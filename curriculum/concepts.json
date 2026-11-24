@@ -222,7 +222,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/chem_voltage_window.py",
+        "command": "python bms-book/code/chem_voltage_window.py",
+        "proof": "4S LFP 与 NCM 整包电压差 2.20 V，串数相同但化学体系不同。"
+      }
     },
     {
       "id": "c-rate-current",
@@ -331,7 +336,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/c_rate_current.py",
+        "command": "python bms-book/code/c_rate_current.py",
+        "proof": "10 A 对 10 Ah 电芯是 1C，对 100 Ah 只是 0.1C。"
+      }
     },
     {
       "id": "charge-termination",
@@ -440,7 +450,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/charge_termination.py",
+        "command": "python bms-book/code/charge_termination.py",
+        "proof": "CV 尾电流 30 min 后降到阈值，满充不是电压到顶就停。"
+      }
     },
     {
       "id": "soc-capacity-denominator",
@@ -549,7 +564,12 @@
       },
       "routes": [
         "C"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/soc_capacity_denominator.py",
+        "command": "python bms-book/code/soc_capacity_denominator.py",
+        "proof": "同一剩余电量，用老化容量作分母得到的 SOC 更高。"
+      }
     },
     {
       "id": "deep-discharge-triage",
@@ -658,7 +678,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/deep_discharge_triage.py",
+        "command": "python bms-book/code/deep_discharge_triage.py",
+        "proof": "1.2 V 电芯走慢充激活路径，低于 1.0 V 直接报废。"
+      }
     },
     {
       "id": "cathode-family-traits",
@@ -767,7 +792,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/cathode_family_traits.py",
+        "command": "python bms-book/code/cathode_family_traits.py",
+        "proof": "LFP 电压窗口 1.15 V 小于 NCM 的 1.45 V。"
+      }
     },
     {
       "id": "ion-electron-paths",
@@ -874,7 +904,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/ion_electron_paths.py",
+        "command": "python bms-book/code/ion_electron_paths.py",
+        "proof": "3 Ah x 3.7 V = 11.1 Wh，离子走内部、电子走外部。"
+      }
     },
     {
       "id": "load-voltage-drop",
@@ -2026,7 +2061,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/series_parallel_taps.py",
+        "command": "python bms-book/code/series_parallel_taps.py",
+        "proof": "4S2P 包需要 4 路电压采样，与并联数无关。"
+      }
     },
     {
       "id": "bms-five-modules",
@@ -2133,7 +2173,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/bms_five_modules.py",
+        "command": "python bms-book/code/bms_five_modules.py",
+        "proof": "五模块总环路延迟 9.0 ms。"
+      }
     },
     {
       "id": "five-protections-table",
@@ -2240,7 +2285,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/five_protections_table.py",
+        "command": "python bms-book/code/five_protections_table.py",
+        "proof": "SCP 由硬件直接断开，需要复位恢复。"
+      }
     },
     {
       "id": "protection-accident-origin",
@@ -2349,7 +2399,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/protection_accident_origin.py",
+        "command": "python bms-book/code/protection_accident_origin.py",
+        "proof": "少掉 SCP 会先出短路起火事故。"
+      }
     },
     {
       "id": "dtdt-early-warning",
@@ -2458,7 +2513,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/dtdt_early_warning.py",
+        "command": "python bms-book/code/dtdt_early_warning.py",
+        "proof": "温升速率 2 C/min 在温度到阈值前就触发预警。"
+      }
     },
     {
       "id": "bms-three-forms",
@@ -2567,7 +2627,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/bms_three_forms.py",
+        "command": "python bms-book/code/bms_three_forms.py",
+        "proof": "保护板没有 SOC/均衡/通信能力。"
+      }
     },
     {
       "id": "protection-state-machine",
@@ -2676,7 +2741,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/protection_state_machine.py",
+        "command": "python bms-book/code/protection_state_machine.py",
+        "proof": "连续 3 拍超限才从 NORMAL 切到 TRIPPED。"
+      }
     },
     {
       "id": "balance-current-scale",
@@ -2785,7 +2855,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/balance_current_scale.py",
+        "command": "python bms-book/code/balance_current_scale.py",
+        "proof": "50 mA 均衡补 0.5 Ah 差需 10 h。"
+      }
     },
     {
       "id": "protocol-resync",
@@ -3241,7 +3316,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/board_parts_id.py",
+        "command": "python bms-book/code/board_parts_id.py",
+        "proof": "保护板可识别五类器件。"
+      }
     },
     {
       "id": "terminal-port-topology",
@@ -3350,7 +3430,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/terminal_port_topology.py",
+        "command": "python bms-book/code/terminal_port_topology.py",
+        "proof": "B-/P-/C-/D- 四端子各司其职。"
+      }
     },
     {
       "id": "dw01-three-judgements",
@@ -3459,7 +3544,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/dw01_three_judgements.py",
+        "command": "python bms-book/code/dw01_three_judgements.py",
+        "proof": "DW01 做 OV/UV/OC 三类判断。"
+      }
     },
     {
       "id": "ov-hysteresis-recovery",
@@ -3570,7 +3660,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/ov_hysteresis_recovery.py",
+        "command": "python bms-book/code/ov_hysteresis_recovery.py",
+        "proof": "OVP 恢复阈值 4.10 V 低于触发 4.25 V。"
+      }
     },
     {
       "id": "multicell-floating-channels",
@@ -3679,7 +3774,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/multicell_floating_channels.py",
+        "command": "python bms-book/code/multicell_floating_channels.py",
+        "proof": "三串电芯不能用三颗单节保护芯片堆叠。"
+      }
     },
     {
       "id": "oc-tiers-i2t",
@@ -3790,7 +3890,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/oc_tiers_i2t.py",
+        "command": "python bms-book/code/oc_tiers_i2t.py",
+        "proof": "短路 I2t 远大于正常工况。"
+      }
     },
     {
       "id": "mos-drive-and-heat",
@@ -3900,7 +4005,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/mos_drive_and_heat.py",
+        "command": "python bms-book/code/mos_drive_and_heat.py",
+        "proof": "共源比共漏发热更低。"
+      }
     },
     {
       "id": "ntc-placement-temp-window",
@@ -4010,7 +4120,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/ntc_placement_temp_window.py",
+        "command": "python bms-book/code/ntc_placement_temp_window.py",
+        "proof": "MOS 旁 NTC 先报警而电芯 NTC 不报。"
+      }
     },
     {
       "id": "protection-bench-record",
@@ -4124,7 +4239,12 @@
       },
       "routes": [
         "A"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/protection_bench_record.py",
+        "command": "python bms-book/code/protection_bench_record.py",
+        "proof": "OVP/OCP 注入用例全部 PASS。"
+      }
     },
     {
       "id": "afe-mcu-split",
@@ -4234,7 +4354,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/afe_mcu_split.py",
+        "command": "python bms-book/code/afe_mcu_split.py",
+        "proof": "AFE 采样保护、MCU 逻辑通信。"
+      }
     },
     {
       "id": "mux-scan-budget",
@@ -4345,7 +4470,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/mux_scan_budget.py",
+        "command": "python bms-book/code/mux_scan_budget.py",
+        "proof": "16 通道 x100us = 1.60 ms。"
+      }
     },
     {
       "id": "sampling-error-budget",
@@ -4456,7 +4586,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/sampling_error_budget.py",
+        "command": "python bms-book/code/sampling_error_budget.py",
+        "proof": "RSS 误差 0.62 < 1.0。"
+      }
     },
     {
       "id": "afe-crc-register-read",
@@ -4566,7 +4701,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/afe_crc_register_read.py",
+        "command": "python bms-book/code/afe_crc_register_read.py",
+        "proof": "CRC8 能检测单比特翻转。"
+      }
     },
     {
       "id": "balance-settle-window",
@@ -4676,7 +4816,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/balance_settle_window.py",
+        "command": "python bms-book/code/balance_settle_window.py",
+        "proof": "90 s 窗口内 30 s 未稳定。"
+      }
     },
     {
       "id": "hv-daisy-isolation",
@@ -4786,7 +4931,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/hv_daisy_isolation.py",
+        "command": "python bms-book/code/hv_daisy_isolation.py",
+        "proof": "12 节点全隔离通过。"
+      }
     },
     {
       "id": "fault-latch-recovery",
@@ -4897,7 +5047,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/fault_latch_recovery.py",
+        "command": "python bms-book/code/fault_latch_recovery.py",
+        "proof": "故障锁存需显式复位。"
+      }
     },
     {
       "id": "loop-slack-watchdog",
@@ -5009,7 +5164,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/loop_slack_watchdog.py",
+        "command": "python bms-book/code/loop_slack_watchdog.py",
+        "proof": "执行 10.5 ms 超过 10 ms 周期触发看门狗。"
+      }
     },
     {
       "id": "highside-lowside-choice",
@@ -5119,7 +5279,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/highside_lowside_choice.py",
+        "command": "python bms-book/code/highside_lowside_choice.py",
+        "proof": "400 V 共模选高侧隔离放大。"
+      }
     },
     {
       "id": "bringup-ladder-openwire",
@@ -5232,7 +5397,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/bringup_ladder_openwire.py",
+        "command": "python bms-book/code/bringup_ladder_openwire.py",
+        "proof": "第 3 节开路被检出。"
+      }
     },
     {
       "id": "pcb-five-disciplines",
@@ -5343,7 +5513,12 @@
       },
       "routes": [
         "E"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/pcb_five_disciplines.py",
+        "command": "python bms-book/code/pcb_five_disciplines.py",
+        "proof": "PCB 五大纪律：布局/布线/接地/EMC/热。"
+      }
     },
     {
       "id": "soc-four-troublemakers",
@@ -5453,7 +5628,12 @@
       },
       "routes": [
         "C"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/soc_four_troublemakers.py",
+        "command": "python bms-book/code/soc_four_troublemakers.py",
+        "proof": "四大误差源：偏置、老化、温度、自放电。"
+      }
     },
     {
       "id": "soc-anchor-conditions",
@@ -5562,7 +5742,12 @@
       },
       "routes": [
         "C"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/soc_anchor_conditions.py",
+        "command": "python bms-book/code/soc_anchor_conditions.py",
+        "proof": "静置 600 s 且电流 <0.1 A 才允许 OCV 锚定。"
+      }
     },
     {
       "id": "shunt-offset-tempco",
@@ -5672,7 +5857,12 @@
       },
       "routes": [
         "C"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/shunt_offset_tempco.py",
+        "command": "python bms-book/code/shunt_offset_tempco.py",
+        "proof": "60 C 时偏置漂移 +0.175 mV。"
+      }
     },
     {
       "id": "ekf-gain-trust",
@@ -5783,7 +5973,12 @@
       },
       "routes": [
         "C"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/ekf_gain_trust.py",
+        "command": "python bms-book/code/ekf_gain_trust.py",
+        "proof": "K=0.9 时 SOC 更快靠向观测 0.60。"
+      }
     },
     {
       "id": "soh-dual-indicators",
@@ -5893,7 +6088,12 @@
       },
       "routes": [
         "C"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/soh_dual_indicators.py",
+        "command": "python bms-book/code/soh_dual_indicators.py",
+        "proof": "容量 SOH 80%、电阻 SOH 83.3%。"
+      }
     },
     {
       "id": "soh-window-and-dqdv",
@@ -6003,7 +6203,12 @@
       },
       "routes": [
         "C"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/soh_window_and_dqdv.py",
+        "command": "python bms-book/code/soh_window_and_dqdv.py",
+        "proof": "dQ/dV 峰位偏移 -0.11 V。"
+      }
     },
     {
       "id": "temp-derate-charge",
@@ -6113,7 +6318,12 @@
       },
       "routes": [
         "C"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/temp_derate_charge.py",
+        "command": "python bms-book/code/temp_derate_charge.py",
+        "proof": "-5 C 充电限流 0 A，25 C 满流 2 A。"
+      }
     },
     {
       "id": "soc-engineering-landing",
@@ -6225,7 +6435,12 @@
       },
       "routes": [
         "C"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/soc_engineering_landing.py",
+        "command": "python bms-book/code/soc_engineering_landing.py",
+        "proof": "融合后 SOC = 0.565。"
+      }
     },
     {
       "id": "sim-referee-not-signoff",
@@ -6309,12 +6524,12 @@
           ]
         },
         "L3": {
-          "goal": "手算一笔「仿真不是电芯考试」：把 EKF 的 0.2004% 与实际电池分开说。",
-          "entry_path": "docs/stages/stage-4-主线-模型与校正.md#45-卡尔曼滤波用电压校正积分-分析",
-          "retrieve_task": "合上页面，说出 compare.py 的 10.6183% 与 0.2004% 各在什么前提下成立。",
-          "pass_check": "说清 0.20% 是参数与真值完全相同的最好情形，不能搬到真电池上。",
+          "goal": "复算平台区与两端的误差差距，并说明合成裁判的适用边界。",
+          "entry_path": "docs/stages/stage-4-主线-模型与校正.md#44-等效电路从端电压中分离动态压降-分析",
+          "retrieve_task": "合上页面，说出分窗口 RMSE 的三个数，并解释合成裁判为什么不能替真实电芯签字。",
+          "pass_check": "平台区 3.08 mV、两端 14.32/19.87 mV；裁判是合成模型，标准答案已知只用于检验结构误差，不是真实电芯的认证报告。",
           "media": [
-            "code/soc/compare.py"
+            "bms-book/code/pybamm_fit.py"
           ]
         },
         "L4": {
@@ -6561,7 +6776,12 @@
       "routes": [
         "B",
         "D"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/comm_three_layers.py",
+        "command": "python bms-book/code/comm_three_layers.py",
+        "proof": "通信三层：物理/协议/应用。"
+      }
     },
     {
       "id": "frame-structure-vs-trust",
@@ -6672,7 +6892,12 @@
       "routes": [
         "B",
         "D"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/frame_structure_vs_trust.py",
+        "command": "python bms-book/code/frame_structure_vs_trust.py",
+        "proof": "帧字段含 CRC 与终止符。"
+      }
     },
     {
       "id": "rs485-modbus-framing",
@@ -6783,7 +7008,12 @@
       "routes": [
         "B",
         "D"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/rs485_modbus_framing.py",
+        "command": "python bms-book/code/rs485_modbus_framing.py",
+        "proof": "4 字节数据帧共 8 字节。"
+      }
     },
     {
       "id": "can-arbitration-dbc",
@@ -6894,7 +7124,12 @@
       "routes": [
         "B",
         "D"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/can_arbitration_dbc.py",
+        "command": "python bms-book/code/can_arbitration_dbc.py",
+        "proof": "ID 0x50 赢得仲裁。"
+      }
     },
     {
       "id": "gbt-27930-handshake",
@@ -7004,7 +7239,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/gbt_27930_handshake.py",
+        "command": "python bms-book/code/gbt_27930_handshake.py",
+        "proof": "握手从 BHM 到 BST。"
+      }
     },
     {
       "id": "smbus-ble-boundaries",
@@ -7114,7 +7354,12 @@
       },
       "routes": [
         "B"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/smbus_ble_boundaries.py",
+        "command": "python bms-book/code/smbus_ble_boundaries.py",
+        "proof": "BLE 必须鉴权。"
+      }
     },
     {
       "id": "field-by-variation",
@@ -7224,7 +7469,12 @@
       },
       "routes": [
         "D"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/field_by_variation.py",
+        "command": "python bms-book/code/field_by_variation.py",
+        "proof": "现场数据方差 > 0。"
+      }
     },
     {
       "id": "comm-write-lockdown",
@@ -7334,7 +7584,12 @@
       "routes": [
         "D",
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/comm_write_lockdown.py",
+        "command": "python bms-book/code/comm_write_lockdown.py",
+        "proof": "仅鉴权+服务模式允许写。"
+      }
     },
     {
       "id": "hv-three-tier-hvil",
@@ -7444,7 +7699,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/hv_three_tier_hvil.py",
+        "command": "python bms-book/code/hv_three_tier_hvil.py",
+        "proof": "HVIL 三层：包级/接触器级/手动断开。"
+      }
     },
     {
       "id": "bus-live-shape-diagnosis",
@@ -7554,7 +7814,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/bus_live_shape_diagnosis.py",
+        "command": "python bms-book/code/bus_live_shape_diagnosis.py",
+        "proof": "实测 11.0 V vs 预期 12.0 V 判异常。"
+      }
     },
     {
       "id": "imd-two-equations",
@@ -7666,7 +7931,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/imd_two_equations.py",
+        "command": "python bms-book/code/imd_two_equations.py",
+        "proof": "R+/R- 均为正电阻。"
+      }
     },
     {
       "id": "overcharge-two-root-causes",
@@ -7778,7 +8048,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/overcharge_two_root_causes.py",
+        "command": "python bms-book/code/overcharge_two_root_causes.py",
+        "proof": "过充根因：设定点错误与 OVP 失效。"
+      }
     },
     {
       "id": "production-state-machine",
@@ -7888,7 +8163,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/production_state_machine.py",
+        "command": "python bms-book/code/production_state_machine.py",
+        "proof": "状态机含 ABORTED 路径。"
+      }
     },
     {
       "id": "dtc-snapshot-freeze",
@@ -7999,7 +8279,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/dtc_snapshot_freeze.py",
+        "command": "python bms-book/code/dtc_snapshot_freeze.py",
+        "proof": "故障时冻结帧 SOC=0.5。"
+      }
     },
     {
       "id": "ota-ab-rollback",
@@ -8109,7 +8394,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/ota_ab_rollback.py",
+        "command": "python bms-book/code/ota_ab_rollback.py",
+        "proof": "新镜像失败回滚到 B 槽。"
+      }
     },
     {
       "id": "eol-static-current",
@@ -8221,7 +8511,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/eol_static_current.py",
+        "command": "python bms-book/code/eol_static_current.py",
+        "proof": "0.8 mA <= 1.0 mA PASS。"
+      }
     },
     {
       "id": "trace-chain-identity",
@@ -8331,7 +8626,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/trace_chain_identity.py",
+        "command": "python bms-book/code/trace_chain_identity.py",
+        "proof": "生成 12 位链式身份。"
+      }
     },
     {
       "id": "capstone-rubric-evidence",
@@ -8352,7 +8652,7 @@
         "misconception": "把量规当需求本身，或用文档页数代替安全论证与可复现证据。"
       },
       "explanation": {
-        "mechanism": "评分表只判断证据到了哪一档，不能替项目定义需求。先写清串数、电芯体系、电流、保护和接口，再给每项安排可重复的检查。故障容错时间 FTTI 是故障发展到必须完成安全动作前的总窗口，诊断、确认和执行都要从里面分时间。优秀项目要能拿出独立保护、首份故障记录和压力测试证据，而不是只交更多页文档。",
+        "mechanism": "评分表只判断证据到了哪一档，不能替项目定义需求。先写清串数、电芯体系、电流、保护和接口，再给每项安排可重复的检查。FTTI 按安全机制未激活时、故障发生到可能出现危害事件的最短时间间隔定义；安全机制的检测、确认与执行链需在分析确定的窗口内完成。优秀项目要能拿出独立保护、首份故障记录和压力测试证据，而不是只交更多页文档。",
         "worked_steps": [
           "以16S LFP、100A持续/200A 10s、OVP/UVP/OCP×2/SCD/OTP/UTP/低温禁充/绝缘写需求。",
           "里程碑1–7逐项挂证据：原理图评审、投板焊接、采样调通、保护实测、SOC恒流<5%、通信、文档。",
@@ -8443,7 +8743,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/capstone_rubric_evidence.py",
+        "command": "python bms-book/code/capstone_rubric_evidence.py",
+        "proof": "三项评审标准。"
+      }
     },
     {
       "id": "ai-evidence-first",
@@ -8471,7 +8776,7 @@
           "随已知量改变的列只是候选；一个量可能影响多个字段，还要排除计数器、时间戳和校验字段的联动。",
           "再让模型解释，并列出被否掉的候选。"
         ],
-        "boundary": "单变量对照只证明这一列随该量变，不证明位宽、单位与缩放；映射表仍要datasheet或更多对照。",
+        "boundary": "单变量对照只证明输入特征变化时这一列会随之变化，不证明位宽、单位与缩放；映射表仍需查数据手册或更多对照。",
         "watch_for": "盯两段报文逐格对齐后唯一变动的列；别把字段清单当寄存器表。"
       },
       "estimated_minutes": 25,
@@ -8553,7 +8858,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/ai_evidence_first.py",
+        "command": "python bms-book/code/ai_evidence_first.py",
+        "proof": "AI 输出不能作证据。"
+      }
     },
     {
       "id": "ai-role-circles",
@@ -8663,7 +8973,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/ai_role_circles.py",
+        "command": "python bms-book/code/ai_role_circles.py",
+        "proof": "生成/评审/验证三角色分离。"
+      }
     },
     {
       "id": "ai-signoff-chain",
@@ -8774,7 +9089,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/ai_signoff_chain.py",
+        "command": "python bms-book/code/ai_signoff_chain.py",
+        "proof": "AI 草稿需人工签字。"
+      }
     },
     {
       "id": "ai-failure-probes",
@@ -8884,7 +9204,12 @@
       },
       "routes": [
         "F"
-      ]
+      ],
+      "practice": {
+        "path": "bms-book/code/ai_failure_probes.py",
+        "command": "python bms-book/code/ai_failure_probes.py",
+        "proof": "对抗探测全部通过。"
+      }
     }
   ]
 }

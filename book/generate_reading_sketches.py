@@ -32,6 +32,29 @@ WASH = "#edf1f2"
 MANIFEST = Path(__file__).with_name("reading-sketches.json")
 FONT_PATH = Path(__file__).with_name("assets") / "ReadingSketch.woff2"
 
+# One type scale for every sketch: 36 / 29 / 26 / 24 / 22. At the 390 px reader
+# width a 22 px label still lands near 9 CSS px, so nothing smaller is allowed.
+T_TITLE = 36
+T_HEAD = 29
+T_LABEL = 26
+T_NOTE = 24
+T_SMALL = 22
+T_FOOT = 22
+T_TAKE = 27
+
+HEAD_Y = 180      # panel headings, below the underlined title
+ART_TOP = 208     # top of the drawing area
+LABEL_Y = 512     # labels under the artwork
+NOTE_Y = 546      # secondary labels
+TAKE_Y = 586      # the single take-away line
+RULE_Y = 615      # hairline above the footnote
+FOOT_Y = 658      # footnote baseline
+
+
+def _advance(text: str, size: float) -> float:
+    """Rough advance width of one label, used for underlines and layout."""
+    return sum(size * (1.0 if ord(ch) > 0x2E80 else 0.55) for ch in text)
+
 
 class Pen:
     def __init__(self):
@@ -45,26 +68,45 @@ class Pen:
     def path(self, points, color=INK, width=3, dash=None):
         self.parts.append(line(points, self.seed(), color, width, dash))
 
+    def faint(self, points, width=1.0):
+        """Guide line: a light dashed stroke that reads as pencil, not ink."""
+        self.parts.append(
+            f'<g opacity="0.42">{line(points, self.seed(), INK, width, "2 8")}</g>'
+        )
+
     def rect(self, x, y, w, h, fill="none", color=INK):
         self.parts.append(rough_rect(x, y, w, h, self.seed(), fill, color, 2.7))
 
-    def circle(self, x, y, r, fill="none", color=INK):
-        self.parts.append(rough_circle(x, y, r, self.seed(), fill, color, 2.7))
+    def circle(self, x, y, r, fill="none", color=INK, width=2.7):
+        self.parts.append(rough_circle(x, y, r, self.seed(), fill, color, width))
 
-    def text(self, x, y, value, size=26, anchor="middle", color=INK):
+    def text(self, x, y, value, size=T_LABEL, anchor="middle", color=INK):
         self.parts.append(
             f'<text x="{x}" y="{y}" font-size="{size}" '
             f'text-anchor="{anchor}" fill="{color}">{html.escape(value)}</text>'
         )
 
-    def arrow(self, x1, y1, x2, y2, color=INK, dash=None):
-        self.path([(x1, y1), (x2, y2)], color, 3, dash)
+    def vtext(self, x, y, value, size=T_SMALL, color=INK):
+        """Rotated label, used for the vertical axis name on every plot."""
+        self.parts.append(
+            f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="middle" '
+            f'fill="{color}" transform="rotate(-90 {x} {y})">{html.escape(value)}</text>'
+        )
+
+    def head(self, x, y, value, anchor="middle"):
+        self.text(x, y, value, T_HEAD, anchor)
+
+    def take(self, value):
+        self.text(480, TAKE_Y, value, T_TAKE)
+
+    def arrow(self, x1, y1, x2, y2, color=INK, dash=None, width=3):
+        self.path([(x1, y1), (x2, y2)], color, width, dash)
         a = math.atan2(y2 - y1, x2 - x1)
         self.path(
             [
-                (x2 - 12 * math.cos(a - 0.5), y2 - 12 * math.sin(a - 0.5)),
+                (x2 - 14 * math.cos(a - 0.45), y2 - 14 * math.sin(a - 0.45)),
                 (x2, y2),
-                (x2 - 12 * math.cos(a + 0.5), y2 - 12 * math.sin(a + 0.5)),
+                (x2 - 14 * math.cos(a + 0.45), y2 - 14 * math.sin(a + 0.45)),
             ],
             color,
         )
@@ -81,9 +123,9 @@ class Pen:
         self.path([(x + 8, water), (x + w * 0.45, water - 2), (x + w - 8, water + 1)])
         self.hatch(x + 15, y + h - 27, w - 30, 15)
 
-    def meter(self, x, y, value):
-        self.rect(x - 85, y - 62, 170, 124, PAPER)
-        self.rect(x - 69, y - 43, 138, 52, WASH)
+    def meter(self, x, y, value, w=170, h=124):
+        self.rect(x - w / 2, y - h / 2, w, h, PAPER)
+        self.rect(x - w / 2 + 16, y - h / 2 + 19, w - 32, 52, WASH)
         self.text(x, y - 8, value, 27)
         self.circle(x, y + 37, 13)
         self.path([(x, y + 37), (x + 7, y + 27)])
@@ -98,169 +140,216 @@ class Pen:
                 width=1.0,
             )
 
-    def axes(self, x, y, w, h):
+    def axes(self, x, y, w, h, xlabel="", ylabel=""):
         self.arrow(x, y, x + w, y)
         self.arrow(x, y, x, y - h)
+        if ylabel:
+            self.vtext(x - 24, y - h / 2, ylabel)
+        if xlabel:
+            self.text(x + w + 20, y + 8, xlabel, T_SMALL, anchor="start")
 
-    def wave(self, x, y, w, h, kind="rise", color=INK, dash=None, rate=4):
+    def dim(self, x1, x2, y, label=None, size=T_SMALL, color=INK):
+        self.path([(x1, y - 11), (x1, y + 11)], color, 2.2)
+        self.path([(x2, y - 11), (x2, y + 11)], color, 2.2)
+        self.path([(x1, y), (x2, y)], color, 2.2)
+        if label:
+            self.text((x1 + x2) / 2, y + 32, label, size, color=color)
+
+    def vdim(self, y1, y2, x, label=None, size=T_SMALL, color=INK):
+        self.path([(x - 11, y1), (x + 11, y1)], color, 2.2)
+        self.path([(x - 11, y2), (x + 11, y2)], color, 2.2)
+        self.path([(x, y1), (x, y2)], color, 2.2)
+        if label:
+            self.text(x + 24, (y1 + y2) / 2 + 8, label, size, anchor="start", color=color)
+
+    def zigzag(self, x, y, w, amp=14, color=INK):
+        steps = 6
+        points = [(x, y)]
+        for i in range(steps):
+            points.append(
+                (x + w * (i + 0.5) / steps, y - amp if i % 2 == 0 else y + amp)
+            )
+        points.append((x + w, y))
+        self.path(points, color, 2.6)
+
+    def cap(self, x, y, half=30, gap=10):
+        """Capacitor hanging from (x, y) down to a hand-drawn ground."""
+        self.path([(x, y), (x, y + 22)], width=2.8)
+        self.path([(x - half, y + 22), (x + half, y + 22)], width=4)
+        self.path([(x - half, y + 22 + gap), (x + half, y + 22 + gap)], width=4)
+        self.path([(x, y + 22 + gap), (x, y + 52)], width=2.6)
+        self.hatch(x - 22, y + 52, 44, 12)
+
+    def wave(self, x, y, w, h, rate=4, color=INK, dash=None):
         points = []
         for i in range(41):
             t = i / 40
-            v = (1 - math.exp(-rate * t)) if kind == "rise" else math.exp(-rate * t)
-            points.append((x + t * w, y - v * h))
+            points.append((x + t * w, y - h * (1 - math.exp(-rate * t))))
         self.path(points, color, 3, dash)
 
 
 def rc(p):
-    for x, level, title in [
-        (160, 0.0, "刚接通"),
-        (425, 0.632, "经过 1τ"),
-        (690, 0.993, "经过 5τ"),
+    """One capacitor, three readings: the step from 1τ to 2τ is smaller."""
+    for x, level, head, value in [
+        (110, 0.02, "刚接通", "0 V"),
+        (410, 0.632, "经过 1τ", "3.16 V"),
+        (710, 0.993, "经过 5τ", "4.97 V"),
     ]:
-        p.cell(x, 210, max(0.04, level), 110, 210)
-        p.text(x + 55, 170, title, 30)
-        p.text(x + 55, 467, {160: "0 V", 425: "3.16 V", 690: "4.97 V"}[x], 32)
-    p.arrow(300, 320, 390, 320)
-    p.arrow(565, 320, 655, 320)
-    p.path([(160, 520), (800, 520)])
-    p.text(480, 566, "电压靠近终点时，每一步都会变小", 29)
+        p.head(x + 60, HEAD_Y, head)
+        p.cell(x, 215, level, 120, 245)
+        p.text(x + 60, LABEL_Y + 8, value, 30)
+    p.arrow(245, 340, 395, 340)
+    p.text(320, 322, "+3.16 V", T_NOTE)
+    p.arrow(545, 340, 695, 340)
+    p.text(620, 322, "+1.81 V", T_NOTE)
+    p.take("电压靠近终点时，每一步都会变小")
 
 
 def gate(p):
-    p.text(240, 169, "① 栅极收电荷", 31)
-    p.rect(110, 225, 240, 140, PAPER)
+    """Gate charge queue beside the plateau that the same charge buys."""
+    p.head(300, HEAD_Y, "① 电荷先堆进栅极")
+    p.rect(140, 215, 320, 168, PAPER)
     for i in range(5):
-        p.circle(140 + i * 40, 295, 8, INK)
-    p.arrow(75, 295, 110, 295)
-    p.arrow(350, 295, 390, 295)
-    p.text(230, 421, "Qgd = 1.6 nC", 30)
-    p.text(690, 169, "② 平台占用时间", 31)
-    p.axes(535, 395, 330, 180)
-    p.path([(550, 385), (610, 285), (765, 285), (840, 225)], width=4)
-    p.path([(610, 440), (610, 460), (765, 460), (765, 440)])
-    p.text(685, 503, "160 ns", 34)
-    p.text(480, 565, "驱动电流 10 mA：时间 = 电荷 ÷ 电流", 28)
+        p.circle(195 + i * 56, 299, 11, INK if i < 3 else PAPER)
+    p.arrow(70, 299, 137, 299)
+    p.text(103, 268, "10 mA", T_SMALL)
+    p.arrow(464, 299, 512, 299)
+    p.text(300, 428, "Qgd = 1.6 nC", 28)
+
+    p.head(705, HEAD_Y, "② 平台占一段时间")
+    p.axes(575, 470, 300, 235, xlabel="t", ylabel="VGS")
+    p.path([(600, 452), (655, 330), (790, 330), (855, 272)], width=4)
+    p.dim(655, 790, 496, "160 ns")
+    p.text(722, 246, "VDS 在变，VGS 不动", T_NOTE)
+    p.take("驱动电流 10 mA：时间 = 电荷 ÷ 电流")
 
 
 def feedback(p):
-    p.text(240, 172, "输入与输出都在范围内", 28)
-    p.text(715, 172, "输出已经撞到电源轨", 28)
-    for offset in (0, 470):
-        p.path(
-            [
-                (125 + offset, 245),
-                (125 + offset, 405),
-                (295 + offset, 325),
-                (125 + offset, 245),
-            ]
-        )
-        p.text(152 + offset, 294, "+", 32)
-        p.text(152 + offset, 372, "−", 32)
-        p.path([(80 + offset, 280), (125 + offset, 280)])
-        p.path([(295 + offset, 325), (390 + offset, 325)])
-        p.path(
-            [
-                (350 + offset, 325),
-                (350 + offset, 455),
-                (80 + offset, 455),
-                (80 + offset, 365),
-                (125 + offset, 365),
-            ]
-        )
-    p.text(240, 511, "负反馈稳定 + 环路增益足够", 25)
-    p.text(710, 511, "反馈还连着，近似已失效", 25)
-    p.path([(810, 275), (875, 275)], RED, 5)
-    p.arrow(840, 320, 840, 278, RED)
-    p.text(480, 570, "先查工作条件，再写 V+ ≈ V−", 31)
+    """The feedback wire is still connected while the output sits on the rail."""
+    p.head(250, HEAD_Y, "输入与输出都在范围内")
+    p.head(710, HEAD_Y, "输出已经撞到电源轨")
+    for off in (0, 460):
+        p.path([(140 + off, 233), (140 + off, 377), (280 + off, 305), (140 + off, 233)])
+        p.text(168 + off, 281, "+", 30)
+        p.text(168 + off, 356, "−", 30)
+        p.path([(75 + off, 258), (140 + off, 258)])
+        p.path([(75 + off, 352), (140 + off, 352)])
+        p.path([(280 + off, 305), (400 + off, 305)])
+        p.path([(345 + off, 305), (345 + off, 440), (75 + off, 440), (75 + off, 352)])
+        p.faint([(75 + off, 225), (400 + off, 225)])
+    p.text(215, 470, "反馈线还连着", T_SMALL)
+    p.text(675, 470, "反馈线还连着", T_SMALL)
+    p.path([(800, 300), (800, 240)], RED, 4)
+    p.arrow(800, 300, 800, 236, RED)
+    p.text(800, 212, "电源轨", T_SMALL, color=RED)
+    p.text(795, 508, "输出被钉住", T_NOTE, color=RED)
+    p.take("先查工作条件，再写 V+ ≈ V−")
 
 
 def probe(p):
-    p.text(235, 165, "×1：探头也要充电", 29)
-    p.text(715, 165, "×10：并上的电容更小", 29)
-    for off, cap, tau, end in [
-        (0, "100 pF", "9.09 µs", "0.909 V"),
-        (470, "10 pF", "0.990 µs", "0.990 V"),
+    """The probe capacitor is part of the circuit: slower rise, lower final value."""
+    p.head(250, HEAD_Y, "×1：探头也要充电")
+    p.head(710, HEAD_Y, "×10：并上的电容更小")
+    for off, cap, tau, end, rate in [
+        (0, "100 pF", "9.09 µs", "0.909 V", 4.0),
+        (460, "10 pF", "0.990 µs", "0.990 V", 34.0),
     ]:
-        p.path([(100 + off, 240), (170 + off, 240), (220 + off, 280), (320 + off, 280)])
-        p.path([(220 + off, 280), (220 + off, 320)])
-        p.path([(190 + off, 320), (250 + off, 320)], width=4)
-        p.path([(190 + off, 337), (250 + off, 337)], width=4)
-        p.path([(220 + off, 337), (220 + off, 370)])
-        p.text(335 + off, 340, cap, 27)
-        p.axes(100 + off, 525, 300, 120)
-        p.wave(
-            110 + off, 515, 265, 82 if off == 0 else 90, rate=4 if off == 0 else 36.7
-        )
-        p.text(235 + off, 570, f"τ = {tau}", 28)
-        p.text(285 + off, 420, end, 27)
+        p.text(70 + off, 232, "1 V 阶跃", T_SMALL, anchor="start")
+        p.path([(95 + off, 300), (95 + off, 245), (140 + off, 245)])
+        p.zigzag(140 + off, 245, 95)
+        p.path([(235 + off, 245), (345 + off, 245)])
+        p.cap(290 + off, 245)
+        p.text(330 + off, 272, cap, T_NOTE, anchor="start")
+        p.faint([(105 + off, 348), (368 + off, 348)])
+        p.text(112 + off, 338, end, T_SMALL, anchor="start")
+        p.axes(95 + off, 470, 275, 148, xlabel="t", ylabel="V")
+        p.wave(110 + off, 460, 245, 112, rate=rate)
+        p.text(228 + off, 545, f"τ = {tau}", T_NOTE)
+    p.take("探头并上的电容越大，读数越慢")
 
 
 def command(p):
-    p.sheet(80, 200, 230, 190)
-    p.text(195, 245, "关断命令", 31)
-    p.text(195, 345, "已经发出", 31)
-    p.arrow(330, 295, 450, 295)
-    p.path([(490, 295), (555, 295), (635, 255)], width=5)
-    p.circle(555, 295, 8, INK)
-    p.circle(650, 295, 8, INK)
-    p.path([(650, 295), (730, 295)], width=5)
-    p.text(610, 204, "触点真的分开了吗？", 29)
-    p.arrow(610, 330, 610, 402)
-    p.meter(505, 500, "电流")
-    p.meter(760, 500, "端口电压")
-    p.text(235, 535, "检查有效性", 27)
-    p.text(235, 577, "核对动作时刻", 27)
+    """A command bit, a contact, and two meters that read the physical result."""
+    p.head(175, HEAD_Y, "① 命令位")
+    p.sheet(75, 215, 200, 180)
+    p.text(175, 265, "关断命令", T_LABEL)
+    p.text(175, 325, "已经发出", T_LABEL)
+    p.arrow(297, 305, 360, 305)
+    p.head(490, HEAD_Y, "② 动作与回读")
+    p.text(490, 214, "触点真的分开了吗？", T_LABEL)
+    p.path([(390, 305), (440, 305), (505, 265)], width=5)
+    p.circle(440, 305, 8, INK)
+    p.circle(530, 305, 8, INK)
+    p.path([(530, 305), (615, 305)], width=5)
+    p.path([(490, 345), (490, 372)])
+    p.path([(400, 372), (700, 372)])
+    p.arrow(400, 372, 400, 390)
+    p.arrow(700, 372, 700, 390)
+    p.meter(400, 455, "电流")
+    p.meter(700, 455, "端口电压")
+    p.text(400, 545, "读到的才是结果", T_SMALL)
+    p.text(700, 545, "还要记下时刻", T_SMALL)
+    p.take("命令位变了，也要回读电流、电压与时刻")
 
 
 def ruler(p):
-    for y, label, shift in [(230, "真实刻度", 0), (395, "偏了的刻度", 38)]:
-        p.text(240, y - 48, label, 32)
-        p.path([(95 + shift, y), (855 + shift, y)], width=4)
-        for i in range(15):
-            x = 100 + shift + i * 50
-            p.path([(x, y), (x, y + 27 if i % 5 == 0 else y + 15)], width=2)
-    p.path([(490, 185), (490, 465)], dash="8 7")
-    p.arrow(490, 470, 528, 470, RED)
-    p.text(680, 514, "平均后：偏移还在", 30)
-    p.text(480, 575, "刻度细、重复稳、量得准，是三件事", 30)
+    """Same tick spacing, different zero: a finer scale is not a better zero."""
+    p.head(240, 195, "真实刻度")
+    p.path([(95, 245), (855, 245)], width=4)
+    for i in range(15):
+        x = 100 + i * 50
+        p.path([(x, 245), (x, 245 + (26 if i % 5 == 0 else 14))], width=2)
+    p.dim(100, 150, 300, "间距相同")
+
+    p.head(240, 398, "偏了的刻度")
+    p.path([(135, 430), (895, 430)], width=4)
+    for i in range(15):
+        x = 140 + i * 50
+        p.path([(x, 430), (x, 430 + (26 if i % 5 == 0 else 14))], width=2)
+    p.dim(140, 190, 485, "间距相同")
+
+    p.faint([(100, 232), (100, 452)])
+    p.dim(100, 140, 462, None, color=RED)
+    p.text(152, 456, "零点挪了位置", T_SMALL, anchor="start", color=RED)
+    p.take("刻度细、重复稳、量得准，是三件事")
 
 
 def scan(p):
+    """Four strings of one sixteen-string sweep, each waiting then converting."""
     for i in range(4):
-        y = 200 + i * 83
-        x = 255 + i * 133
-        p.cell(70, y - 27, 0.6, 55, 56)
-        p.text(175, y + 12, f"第 {i + 1} 串", 27)
-        p.rect(x, y - 24, 106, 39, WASH)
-        p.rect(x + 106, y - 24, 27, 39, PAPER)
+        y = 235 + i * 76
+        p.cell(95, y - 24, 0.6, 52, 54)
+        p.text(182, y + 10, f"第 {i + 1} 串", T_LABEL, anchor="start")
+        x = 300 + i * 108
+        p.rect(x, y - 20, 88, 34, WASH)
+        p.rect(x + 88, y - 20, 22, 34, PAPER)
         if i < 3:
-            p.arrow(x + 133, y + 20, x + 133, y + 52)
-    p.text(430, 150, "等稳 80 µs", 29)
-    p.text(730, 150, "转换 20 µs", 29)
-    p.arrow(255, 553, 850, 553)
-    p.text(480, 595, "16 串：16 × 100 µs = 1.60 ms", 31)
+            p.arrow(x + 110, y + 16, x + 110, y + 44)
+    p.text(344, 200, "等稳 80 µs", T_SMALL)
+    p.text(654, 200, "转换 20 µs", T_SMALL)
+    p.arrow(300, 558, 810, 558)
+    p.text(836, 566, "t", T_SMALL, anchor="start")
+    p.take("16 串：16 × 100 µs = 1.60 ms")
 
 
 def independent(p):
-    p.text(480, 160, "共用同一个失效点，备份也会一起失明", 29)
-    for x in [245, 710]:
-        p.meter(x, 270, "采样")
-        p.arrow(x, 340, x, 435)
-        p.path([(x - 65, 485), (x - 10, 485), (x + 42, 450)], width=5)
-        p.circle(x - 10, 485, 7, INK)
-        p.circle(x + 55, 485, 7, INK)
-    p.text(245, 540, "主保护路径", 31)
-    p.text(710, 540, "独立的后备路径", 31)
-    p.path([(475, 210), (475, 535)], dash="7 10")
-    p.text(480, 590, "检查电源、采样、时钟和执行器的共同原因", 27)
+    """Two paths may still share one silent common cause."""
+    p.head(480, 172, "共用同一个失效点，备份也会一起失明")
+    p.path([(480, 200), (480, 470)], dash="7 10")
+    for x, label in [(250, "主保护路径"), (710, "独立的后备路径")]:
+        p.meter(x, 285, "采样")
+        p.arrow(x, 348, x, 400)
+        p.path([(x - 55, 440), (x - 5, 440), (x + 45, 405)], width=5)
+        p.circle(x - 5, 440, 7, INK)
+        p.circle(x + 55, 440, 7, INK)
+        p.text(x, LABEL_Y + 6, label, T_LABEL)
+    p.take("检查电源、采样、时钟和执行器的共同原因")
 
 
 def ocv(p):
-    p.axes(145, 505, 700, 305)
-    p.text(105, 190, "V", 30)
-    p.text(855, 550, "SOC", 30)
-    lower = []
-    upper = []
+    """Two rest curves from different histories cross one SOC at two voltages."""
+    p.axes(150, 505, 690, 315, xlabel="SOC", ylabel="V")
+    lower, upper = [], []
     for i in range(30):
         x = 180 + i * 21
         y = 432 - i * 5 - 16 * math.tanh((i - 15) / 4)
@@ -268,148 +357,176 @@ def ocv(p):
         upper.append((x, y - 55))
     p.path(lower, width=4)
     p.path(upper, width=3, dash="8 6")
-    p.text(320, 259, "充电后静置", 28)
-    p.text(665, 445, "放电后静置", 28)
-    p.path([(520, 490), (520, 283)], dash="5 8")
-    p.text(480, 580, "同一 SOC，历史不同，电压仍可能不同", 29)
+    p.text(318, 258, "充电后静置", T_NOTE)
+    p.text(700, 470, "放电后静置", T_NOTE)
+    p.faint([(520, 500), (520, 282)])
+    p.vdim(292, 348, 520, None)
+    p.text(502, 318, "压差", T_SMALL, anchor="end")
+    p.take("同一 SOC，历史不同，电压仍可能不同")
 
 
 def ledger(p):
-    p.text(240, 169, "① 修好电流计", 31)
-    p.text(715, 169, "② 再核对旧账", 31)
-    p.meter(240, 285, "0.0 A")
-    p.sheet(590, 215, 250, 230)
-    p.text(715, 270, "原来的记录", 29)
-    p.text(715, 360, "52.4%", 40)
-    p.arrow(360, 310, 550, 310)
-    p.path([(160, 445), (330, 445)], width=4)
-    p.text(240, 505, "从此停止记错", 28)
-    p.text(715, 505, "还需合格参考校正", 28)
-    p.text(480, 577, "归零修的是新读数，旧的 2.4 Ah 仍在账上", 28)
+    """Fixing the ammeter stops the leak; it does not rewrite the old ledger."""
+    p.head(240, HEAD_Y, "① 修好电流计")
+    p.meter(240, 300, "0.0 A")
+    p.arrow(355, 300, 520, 300)
+    p.head(715, HEAD_Y, "② 再核对旧账")
+    p.sheet(560, 215, 265, 235)
+    p.text(692, 268, "原来的记录", T_NOTE)
+    p.text(692, 352, "52.4%", 40)
+    p.text(692, 404, "已多记 2.4 Ah", T_NOTE, color=RED)
+    p.text(240, 412, "从此停止记错", T_LABEL)
+    p.text(692, 505, "还需合格参考校正", T_LABEL)
+    p.take("归零修的是新读数，旧的 2.4 Ah 仍在账上")
 
 
 def aging(p):
-    p.cell(430, 180, 0.3, 100, 130)
-    p.text(480, 155, "可用容量变少", 32)
-    for x in [190, 480, 770]:
-        p.arrow(480, 335, x, 405)
-        p.circle(x, 460, 43)
-    p.path([(166, 460), (214, 460)], width=6)
-    p.path([(456, 435), (504, 483)], width=5)
-    p.path([(750, 460), (790, 460)], width=2, dash="5 5")
-    p.text(190, 544, "活性锂损失", 29)
-    p.text(480, 544, "活性材料损失", 29)
-    p.text(770, 544, "温度 / 端点改变", 27)
-    p.text(480, 592, "同一症状不能替代机制辨认", 30)
+    """A capacity drop is a question with three candidate answers."""
+    p.head(480, 190, "可用容量变少")
+    p.cell(425, 215, 0.3, 110, 120)
+    for x, glyph in [(190, "bar"), (480, "break"), (770, "shift")]:
+        p.arrow(480, 350, x, 405)
+        p.circle(x, 455, 42)
+    p.path([(168, 455), (212, 455)], width=6)
+    p.path([(456, 431), (504, 479)], width=5)
+    p.path([(506, 431), (458, 479)], width=5)
+    p.arrow(742, 455, 800, 455, dash="6 6", width=2.6)
+    p.text(190, 545, "活性锂损失", T_LABEL)
+    p.text(480, 545, "活性材料损失", T_LABEL)
+    p.text(770, 545, "温度 / 端点改变", T_SMALL)
+    p.take("同一症状不能替代机制辨认")
 
 
 def freshness(p):
-    for i, (counter, age) in enumerate(
-        [("7", "0 ms"), ("7", "100 ms"), ("7", "200 ms")]
-    ):
-        x = 85 + i * 300
-        p.sheet(x, 220, 200, 210)
-        p.text(x + 100, 271, "CRC ✓", 30)
-        p.text(x + 100, 337, f"计数 {counter}", 32)
-        p.text(x + 100, 493, age, 31)
+    """CRC passes on a message that stopped being news."""
+    for i, age in enumerate(["0 ms", "100 ms", "200 ms"]):
+        x = 90 + i * 300
+        p.sheet(x, 225, 200, 195)
+        p.text(x + 100, 274, "CRC ✓", T_LABEL)
+        p.text(x + 100, 332, "计数 7", T_LABEL)
+        p.text(x + 100, 480, age, T_LABEL)
         if i < 2:
-            p.arrow(x + 215, 325, x + 275, 325)
-    p.arrow(115, 548, 845, 548)
-    p.text(480, 595, "字节没坏，时间却一直在走", 32)
+            p.arrow(x + 208, 322, x + 278, 322)
+    p.text(790, 205, "过期", T_NOTE, color=RED)
+    p.arrow(105, 528, 855, 528)
+    p.text(480, 566, "字节没坏，时间却一直在走", T_LABEL)
+    p.take("CRC 只说明字节一致，不说明这包是新的")
 
 
 def bus(p):
-    for y, width, title in [
-        (210, 560, "物理层：电气连通"),
-        (345, 430, "帧格式：边界与校验"),
-        (480, 300, "数据：地址与单位"),
-    ]:
-        x = (960 - width) / 2
-        p.rect(x, y, width, 70, PAPER)
-        p.text(480, y + 45, title, 30)
-        p.path([(x - 22, y + 68), (x - 22, y + 90), (x + width + 22, y + 90)], width=2)
-    p.text(480, 162, "从接上线，到读懂同一句话", 31)
-    p.text(480, 600, "接线成功，只走完了第一层", 30)
+    """Three layers of acceptance; connecting the wires fills only the first."""
+    for i, (y, w, label, note) in enumerate([
+        (240, 640, "物理层：电气连通", "灯亮"),
+        (360, 520, "帧格式：边界与校验", "收到字节"),
+        (480, 400, "数据：地址与单位", "读懂数值"),
+    ]):
+        x = (960 - w) / 2
+        p.rect(x, y, w, 74, PAPER)
+        p.text(x - 34, y + 46, "①②③"[i], T_HEAD)
+        p.text(480, y + 48, label, T_HEAD)
+        p.text(x + w + 14, y + 46, note, T_SMALL, anchor="start")
+    p.take("接线成功，只走完了第一层")
 
 
 def identity(p):
-    for x, title, detail in [
-        (75, "文件身份", "SHA-256"),
-        (375, "选行身份", "时间窗 / 行号"),
-        (675, "语义身份", "单位 / 正负号"),
+    """A file hash, a selection rule, and a unit convention are three identities."""
+    for x, head, line1, line2 in [
+        (75, "文件身份", "SHA-256", "9f2c5a"),
+        (375, "选行身份", "时间窗 · 行号", "10~20 s"),
+        (675, "语义身份", "单位 / 正负号", "A / mA"),
     ]:
-        p.sheet(x, 235, 205, 210)
-        p.text(x + 102, 185, title, 30)
-        p.text(x + 102, 289, detail, 25)
-        if x < 675:
-            p.arrow(x + 215, 375, x + 280, 375)
-    p.text(480, 520, "同一个文件，可以切出不同的实验", 29)
-    p.text(480, 580, "同一串数字，也可以被不同单位误读", 29)
+        p.head(x + 102, 190, head)
+        p.sheet(x, 215, 205, 205)
+        p.text(x + 102, 288, line1, T_NOTE)
+        p.text(x + 102, 344, line2, T_NOTE)
+    p.arrow(285, 318, 370, 318)
+    p.arrow(585, 318, 670, 318)
+    p.text(480, 470, "同一个文件，可以切出不同的实验", T_NOTE)
+    p.text(480, 508, "同一串数字，也可以被不同单位误读", T_NOTE)
+    p.take("三层都得记下，一层不能代替另外两层")
 
 
 def ownership(p):
-    for x, label in [(90, "生产者"), (385, "验证者"), (680, "决策者")]:
-        p.sheet(x, 220, 190, 190)
-        p.text(x + 95, 170, label, 32)
-        p.text(x + 95, 279, {90: "原始读数", 385: "值 + 质量", 680: "动作许可"}[x], 28)
-        if x < 680:
-            p.arrow(x + 205, 345, x + 275, 345)
-    p.path([(185, 450), (185, 530), (775, 530), (775, 450)], dash="8 6")
-    p.text(480, 585, "沿同一个样本追到测试证据", 31)
+    """Follow one sample through producer, verifier, and decision owner."""
+    for x, head, body in [
+        (90, "生产者", "原始读数"),
+        (385, "验证者", "值 + 质量"),
+        (680, "决策者", "动作许可"),
+    ]:
+        p.head(x + 95, 190, head)
+        p.sheet(x, 215, 190, 190)
+        p.text(x + 95, 305, body, T_LABEL)
+    p.arrow(285, 310, 370, 310)
+    p.arrow(580, 310, 665, 310)
+    p.path([(185, 425), (185, 505), (775, 505), (775, 425)], dash="8 6")
+    p.take("沿同一个样本追到测试证据")
 
 
 def coverage(p):
-    p.text(240, 165, "重复同一种注入", 31)
-    p.text(710, 165, "覆盖不同的失效路径", 29)
+    """Hitting one path four times is not covering four paths."""
+    p.head(240, 190, "重复同一种注入")
+    p.circle(240, 315, 40, WASH)
     for i in range(4):
-        p.circle(140 + i * 65, 300, 20, WASH)
-    for x, y in [(610, 255), (805, 255), (610, 410), (805, 410)]:
-        p.circle(x, y, 27)
-    p.path([(610, 255), (805, 410)], dash="8 6")
-    p.path([(805, 255), (610, 410)], dash="8 6")
-    p.text(240, 418, "命中次数很多", 29)
-    p.text(480, 532, "代表性、漏检后果、动作时限", 31)
-    p.text(480, 585, "三项都需要证据，不能只除一次百分比", 27)
+        p.arrow(120 + i * 14, 258 + i * 34, 200 + i * 4, 306 + i * 4)
+    p.text(240, 415, "命中 4 次", T_NOTE)
+    p.text(240, 470, "还是同一个失效点", T_SMALL)
+
+    p.head(710, 190, "覆盖不同失效路径")
+    for x, y in [(615, 250), (785, 250), (615, 385), (785, 385)]:
+        p.rect(x, y, 62, 62, PAPER)
+        p.arrow(x - 42, y + 31, x - 6, y + 31)
+    p.text(700, 490, "四个位置各一次", T_NOTE)
+    p.take("代表性、漏检后果、动作时限，三项都要证据")
 
 
 def hash_scope(p):
-    p.sheet(110, 210, 220, 235)
-    p.text(220, 265, "报告", 32)
-    p.sheet(590, 210, 240, 235)
-    p.text(710, 265, "原始数据", 32)
-    p.path([(100, 480), (100, 510), (340, 510), (340, 480)])
-    p.text(220, 565, "只对报告计算哈希", 27)
-    p.path([(610, 325), (810, 325)], RED, 4)
-    p.text(710, 377, "内容已替换", 29, color=RED)
-    p.text(710, 565, "报告的哈希不会变", 27)
+    """The hash seals the report, not the data the report was computed from."""
+    p.sheet(110, 215, 220, 225)
+    p.text(220, 268, "报告", T_HEAD)
+    p.path([(100, 470), (100, 500), (340, 500), (340, 470)])
+    p.text(220, 545, "只对报告计算哈希", T_NOTE)
+    p.sheet(590, 215, 240, 225)
+    p.text(710, 268, "原始数据", T_HEAD)
+    p.path([(600, 336), (820, 336)], RED, 4)
+    p.text(710, 390, "内容已替换", T_LABEL, color=RED)
+    p.text(710, 545, "报告的哈希不会变", T_NOTE)
+    p.arrow(360, 342, 570, 342)
+    p.text(465, 322, "算过一次", T_SMALL)
+    p.take("哈希覆盖不到的地方，替换不会留痕")
 
 
 def variance(p):
-    p.text(240, 170, "标准差：长度", 32)
-    p.text(715, 170, "方差：长度的平方", 30)
-    p.path([(105, 325), (375, 325)], width=4)
-    for x in [105, 375]:
-        p.path([(x, 309), (x, 341)])
-    p.text(240, 390, "5 mV = 0.005 V", 29)
-    p.rect(605, 225, 215, 215, WASH)
-    p.hatch(615, 235, 195, 195)
-    p.text(715, 495, "0.000025 V²", 31)
-    p.text(480, 575, "R 填的是方差；0.005 V² 会放大 200 倍", 28)
+    """σ is a length; R wants an area, so σ has to be squared first."""
+    p.head(240, 190, "标准差：长度")
+    p.path([(110, 320), (370, 320)], width=4)
+    for x in (110, 370):
+        p.path([(x, 298), (x, 342)], width=3)
+    p.text(240, 392, "5 mV = 0.005 V", T_NOTE)
+    p.arrow(422, 320, 528, 320)
+    p.text(475, 300, "平方", T_NOTE)
+
+    p.head(715, 190, "方差：长度的平方")
+    p.rect(600, 232, 210, 210, WASH)
+    p.hatch(614, 246, 182, 182)
+    p.text(705, 490, "0.000025 V²", T_LABEL)
+    p.text(705, 528, "0.005 V × 0.005 V", T_SMALL)
+    p.take("R 填的是方差；填 0.005 会放大 200 倍")
 
 
 def hppc(p):
-    p.axes(120, 500, 730, 300)
-    p.text(93, 187, "V", 28)
-    p.text(875, 510, "t", 28)
-    p.path([(145, 255), (290, 255), (290, 385)], width=4)
-    pts = [(290 + i * 13, 385 + 65 * (1 - math.exp(-i / 10))) for i in range(38)]
+    """One voltage drop, two time windows, two different numbers."""
+    p.axes(130, 500, 700, 305, xlabel="t", ylabel="V")
+    p.path([(160, 262), (300, 262), (300, 388)], width=4)
+    pts = [(300 + i * 13, 388 + 62 * (1 - math.exp(-i / 9))) for i in range(38)]
     p.path(pts, width=4)
-    p.path([(290, 520), (290, 545), (355, 545), (355, 520)])
-    p.path([(290, 565), (290, 590), (770, 590), (770, 565)])
-    p.text(205, 355, "瞬时跳变", 29)
-    p.text(535, 312, "随后还含极化响应", 30)
-    p.text(420, 548, "短窗", 27)
-    p.text(820, 594, "长窗", 27)
+    p.vdim(268, 386, 286, None)
+    p.text(196, 350, "欧姆跳变", T_NOTE)
+    p.text(520, 300, "随后还含极化响应", T_NOTE)
+    p.path([(300, 520), (300, 545), (356, 545), (356, 520)])
+    p.text(396, 552, "短窗", T_SMALL, anchor="start")
+    p.path([(300, 500), (300, 528), (770, 528), (770, 500)], width=2.4)
+    p.text(790, 524, "长窗", T_SMALL, anchor="start")
+    p.take("换一个时间窗，同一条压降就换了答案")
 
 
 def cccv(p):
@@ -484,15 +601,56 @@ def cccv(p):
 
 
 def heat(p):
-    p.cell(115, 190, 0.8, 210, 270)
-    p.path([(180, 245), (160, 275), (185, 305), (165, 335)], RED, 4)
-    p.text(220, 518, "核心先热", 31)
-    p.path([(330, 310), (425, 310), (425, 375), (540, 375)], width=4)
-    p.rect(366, 275, 30, 70, WASH)
-    p.text(430, 240, "热路径 + 贴合层", 26)
-    p.meter(735, 375, "测点温度")
-    p.text(735, 518, "读数随后跟上", 31)
-    p.text(480, 588, "温度平稳，不代表内部没有热点", 30)
+    """Heat travels inside faster than the sensor outside can report it."""
+    p.cell(110, 215, 0.75, 175, 230)
+    p.path([(165, 268), (142, 302), (172, 336), (148, 372)], RED, 4)
+    p.arrow(300, 330, 620, 330, width=3)
+    p.rect(330, 300, 26, 60, WASH)
+    p.text(430, 296, "热路径 + 贴合层", T_NOTE)
+    p.meter(760, 330, "测点温度")
+    p.text(198, 490, "核心先热", T_LABEL)
+    p.text(760, 490, "读数随后跟上", T_LABEL)
+    p.text(640, 268, "热流", T_SMALL)
+    p.take("温度平稳，不代表内部没有热点")
+
+
+def sop_walls(p):
+    """Three permission bars on one scale; the shortest one sets the current."""
+    p.head(190, HEAD_Y, "① 三堵墙各挡多少")
+    bars = [("电压墙", 45, INK), ("SOC 墙", 24, RED), ("电流帽", 30, INK)]
+    x0, scale, h = 250, 11, 44
+    for i, (name, amperes, color) in enumerate(bars):
+        y = 238 + i * 86
+        p.text(230, y + h / 2 + 9, name, T_LABEL, anchor="end")
+        p.rect(x0, y, amperes * scale, h, PAPER, color)
+        p.text(x0 + amperes * scale + 56, y + h / 2 + 9, f"{amperes} A", T_LABEL, color=color)
+    p.text(382, 314, "最紧", T_SMALL, color=RED)
+    p.dim(x0, x0 + 50 * scale, 505, "同一把尺：0–50 A")
+    p.head(755, HEAD_Y, "② 放行取最矮")
+    p.meter(755, 300, "24 A")
+    p.text(755, 470, "平均 33 A 会提前", T_NOTE, color=RED)
+    p.text(755, 500, "穿过 SOC 下限", T_NOTE, color=RED)
+    p.take("放行电流取最矮的墙，不是平均值")
+
+
+def verdict_ticket(p):
+    """One four-row ticket; the verdict is stamped against the repo text."""
+    p.head(210, HEAD_Y, "① 逐格填单")
+    p.sheet(90, 230, 250, 280)
+    for i, row in enumerate(["模型的话", "自称出处", "仓库原句", "判定"]):
+        y = 282 + i * 58
+        p.text(215, y, row, T_LABEL)
+        if i < 3:
+            p.arrow(215, y + 14, 215, y + 32)
+    p.head(700, HEAD_Y, "② 判定只有四种")
+    verdicts = [("可用", "原文对得上", INK), ("降级", "数值没出处", INK),
+                ("待查", "记下去哪查", INK), ("打回", "编数或绕保护", RED)]
+    for i, (name, note, color) in enumerate(verdicts):
+        y = 232 + i * 72
+        p.rect(560, y, 116, 46, PAPER, color)
+        p.text(618, y + 33, name, T_LABEL, color=color)
+        p.text(700, y + 33, note, T_SMALL, anchor="start", color=color)
+    p.take("判定回仓库对原句，不记「它说过」")
 
 
 DRAWINGS = {
@@ -517,6 +675,8 @@ DRAWINGS = {
     "hppc": hppc,
     "cccv": cccv,
     "heat": heat,
+    "sop_walls": sop_walls,
+    "verdict_ticket": verdict_ticket,
 }
 
 
@@ -540,16 +700,39 @@ def drawing_font(text):
     return base64.b64encode(buffer.getvalue()).decode('ascii')
 
 
+def _footnote_lines(text: str, size: float = T_FOOT, max_width: float = 864) -> list[str]:
+    """Wrap a long footnote at punctuation so it stays inside the 960 px canvas."""
+    if _advance(text, size) <= max_width:
+        return [text]
+    cut = 0
+    for index, char in enumerate(text):
+        if char in "，。；：、 " and _advance(text[: index + 1], size) <= max_width:
+            cut = index + 1
+    if cut == 0:
+        cut = max(1, len(text) // 2)
+    return [text[:cut], text[cut:].lstrip()]
+
+
 def render(entry, *, embed_font=True):
     pen = Pen()
     DRAWINGS[entry["drawing"]](pen)
-    pen.path([(48, 615), (912, 615)], width=1.1)
-    pen.text(480, 658, entry["footnote"], 24)
+    pen.path([(48, RULE_Y), (912, RULE_Y)], width=1.1)
+    lines = _footnote_lines(entry["footnote"])
+    ys = [FOOT_Y] if len(lines) == 1 else [FOOT_Y - 13, FOOT_Y + 13]
+    for y, line in zip(ys, lines):
+        pen.text(480, y, line, T_FOOT)
+    # A hand-drawn underline ties the title to the paper; it grows with the
+    # title instead of being a fixed decoration.
+    title_width = _advance(entry["title"], T_TITLE)
+    pen.path(
+        [(48, 122), (48 + title_width * 0.46, 118), (48 + title_width + 6, 123)],
+        width=3.2,
+    )
     family = f'ReadingSketch-{entry["drawing"]}'
     body = (
         f'<g font-family="{family}, Noto Serif SC, serif">\n'
-        f'<text x="48" y="57" font-size="23" fill="{INK}">手绘札记 · {entry["volume"]}</text>\n'
-        f'<text x="48" y="105" font-size="36" fill="{INK}">{html.escape(entry["title"])}</text>\n'
+        f'<text x="48" y="57" font-size="{T_SMALL}" fill="{INK}">手绘札记 · {entry["volume"]}</text>\n'
+        f'<text x="48" y="105" font-size="{T_TITLE}" fill="{INK}">{html.escape(entry["title"])}</text>\n'
         + '\n'.join(pen.parts) + '\n</g>\n'
     )
     style = ''

@@ -34,11 +34,11 @@
 22. ECE5710 Modeling, Simulation, and Identification：http://mocha-java.uccs.edu/ECE5710/index.html
 23. IntechOpen, *Battery Management System for Electric Drive Vehicles*：https://www.intechopen.com/chapters/49272
 24. Battery University：https://batteryuniversity.com/
-25. Battery Archive（公开电池数据集）：https://www.batteryarchive.org/
+25. Battery Archive（公开电池数据集）：https://batteryarchive.org/
 26. AlterWL/Battery_SOC_Estimation（EKF 工程参考）：https://github.com/AlterWL/Battery_SOC_Estimation
 27. Plett BMS 课程页：http://mocha-java.uccs.edu/BMS1
 
-## D.3a 开源课程与课程代码
+## D.3.1 开源课程与课程代码
 
 - MathWorks Teaching Resources, *Battery Systems*（BSD-3-Clause）：https://github.com/MathWorks-Teaching-Resources/Battery-Systems 。交互脚本覆盖 pack 设计、电芯模型、热模型、BMS 与 SOC。
 - leadacid, *Algorithms for Battery Management Systems*：https://github.com/leadacid/Algorithms-for-Battery-Management-Systems 。课程代码仓库未标许可证，只读结构与练习，不复用代码。
@@ -56,10 +56,12 @@
 35. GB 38031（动力电池安全要求，含热扩散条款）
 36. GB 18384（电动汽车安全要求，绝缘电阻与主动放电）
 37. GB/T 34131（电力储能用电池管理系统）
-38. QC/T 897（电动汽车用电池管理系统技术条件）
-39. GB/T 27930（充电机与 BMS 通信协议）
+38. [GB/T 38661-2020《电动汽车用电池管理系统技术条件》](https://std.samr.gov.cn/gb/search/gbDetailed?id=A24AF19F41115C2EE05397BE0A0A5E0D)（现行）
+
+    QC/T 897-2011 同名标准已废止（2023-12-12）；官方状态页未说明二者为直接替代关系。
+39. [GB/T 27930-2023《非车载传导式充电机与电动汽车之间的数字通信协议》](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=6ECF725CD2BCCA2819082279F6B2E243)
 40. GB/T 32960（车载终端与平台数据交换）
-41. ISO 14229-1（道路车辆统一诊断服务 UDS）
+41. [ISO 14229-1:2026 Road vehicles — Unified diagnostic services — Part 1: Application layer](https://www.iso.org/standard/87962.html)（现行版；正文需按项目采用版本核对）
 42. ISO 15031-6（诊断故障码 DTC 格式）
 43. SAE J2464（电池系统安全与滥用测试；不作为本书 HPPC 方法出处）
 

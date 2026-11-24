@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 590" role="img" font-family="ui-monospace, Consolas, monospace">
-  <title>功能安全示意：硬件通道在教学反应时间 10 ms 切断，停掉的软件一直不断。100 ms 是同一笔示意 FTTI，不是认证结论。</title>
+  <title>功能安全示意：硬件通道在教学反应时间 10 ms 切断，停掉的软件一直不断。100 ms 是示意 FTTI 窗口，不是认证结论。</title>
   <desc>绿线在 10 ms 跳到已切断，红线停在 0。金点沿绿线走。记录里要能看出切断时间，不能只改软件阈值。</desc>
   <style>
     .bg { fill: #fffdf5; }

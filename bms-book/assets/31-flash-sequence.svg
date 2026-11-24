@@ -19,7 +19,7 @@
   <rect x="404" y="116" width="40" height="18" rx="9" fill="#f6e2df" stroke="#7c648e"/>
   <text x="424" y="129" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="11.3" fill="#7c648e" letter-spacing="0.2px">SBL</text>
   <text x="350" y="148" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="800" fill="#293b3a" letter-spacing="0.3px">2 · 0x36 传数据块 ×N</text>
-  <text x="350" y="168" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#626d65" letter-spacing="0.3px">一块一 CRC16</text>
+  <text x="350" y="168" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#626d65" letter-spacing="0.3px">（已移除）</text>
   <text x="350" y="186" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="11.3" fill="#626d65" letter-spacing="0.2px">CRC 错 → 单块重传</text>
 
   <line x1="450" y1="153" x2="474" y2="153" stroke="#377b60" stroke-width="2"/>
@@ -74,5 +74,7 @@
   <text x="665" y="348" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="800" fill="#b84745" letter-spacing="0.3px">未确认：自动回滚旧分区</text>
   <text x="665" y="368" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="11.3" fill="#626d65" letter-spacing="0.2px">自检失败 / 刷写中断</text>
 
-  <text x="24" y="406" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">断电恢复：重启后从最后一个 CRC 完整的块续传（0x34 带偏移重协商），绝不整包重来。</text>
+  <text x="24" y="406" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">断电恢复：重启后从最后一个 CRC 完整的块续传（0x34 带偏移重协商），（已移除）。</text>
 </svg>
+
+<!-- 块序号 + 数据 | 块序号 + 数据 | 标准 + 教学 -->

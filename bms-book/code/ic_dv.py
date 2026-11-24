@@ -7,6 +7,9 @@
     aged(V)  = 0.65 × fresh(V - 0.03)     老化：峰高 ×0.65，两座峰各右移 0.03 V
 
 峰顶斜率为 0。温度或倍率一变，峰会搬迁——对齐工况再比高矮。
+
+两种取数口径：E1 按公式逐点取值（峰高 1.20/0.70）；E5 按
+(Q(V)-Q(V-h))/h 做段均值重建，峰高随步长变矮（第 15 章那笔步长账）。
 """
 from __future__ import annotations
 
@@ -33,6 +36,21 @@ def ic_fresh(v: float) -> float:
 def ic_aged(v: float) -> float:
     """老化电芯的 dQ/dV (Ah/V)：高度 ×0.65，右移 0.03 V。"""
     return AGE_H * ic_fresh(v - AGE_DV)
+
+
+def ic_charge(v: float) -> float:
+    """从 V_LO 起累计的安时 Q(V) = ∫ ic_fresh：两个高斯的解析积分。"""
+    total = 0.0
+    for amp, mu, sig in ((A1, MU1, S1), (A2, MU2, S2)):
+        scale = amp * sig * math.sqrt(math.pi / 2)
+        total += scale * (math.erf((v - mu) / (sig * math.sqrt(2)))
+                          - math.erf((V_LO - mu) / (sig * math.sqrt(2))))
+    return total
+
+
+def ic_seg_mean(vs: list[float], h: float) -> list[float]:
+    """按 (Q(V)-Q(V-h))/h 重建 dQ/dV：每个值是 [V-h, V] 的段均值。"""
+    return [(ic_charge(v) - ic_charge(v - h)) / h for v in vs]
 
 
 def make_grid() -> list[float]:
@@ -92,6 +110,12 @@ def main() -> int:
           f"{DSOC_WIN:.0%} 窗口 → Q = {q_win:.2f} Ah，"
           f"SOH = {q_win / NAMEPLATE:.0%}（示意）；5% 窗的噪声和容量同一量级，"
           f"不能当 SOH 发布")
+
+    print("\n[E5 段均值重建] 起点 3.20 V，按 (Q(V)-Q(V-h))/h 读第一峰高：")
+    for h in (0.002, 0.005, 0.010, 0.020):
+        grid = [V_LO + i * h for i in range(round((V_HI - V_LO) / h) + 1)]
+        peak_h = max(ic_seg_mean(grid, h))
+        print(f"  {h * 1e3:.0f} mV → {peak_h:.4f} Ah/V（真值 {A1:.4f}）")
 
     checks = [
         ("峰位 3.40 / 3.68 V",

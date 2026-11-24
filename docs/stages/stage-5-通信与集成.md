@@ -208,9 +208,9 @@ CRC 错了要计数并重新找帧头，不能把坏帧静默丢掉。图上的�
 > **自检**　把一帧拆成“谁先发送”和“数据表示什么”，并说明比例因子为什么不属于仲裁规则。
 
 
-  显性 0 盖过隐性 1，ID 小者通吃，输家自动退出发送——**赢家甚至不知道发生过竞争**。所以 BMS 的关键报文（故障、限功率）要分配小 ID；
-- **物理层**：CAN_H/CAN_L 差分，两端 120Ω 终端；电池包上**必须隔离**（隔离收发器 + 隔离电源）；
-- **DBC 文件**：CAN 世界的"寄存器映射表"——定义每条报文里每个信号的起始位、长度、因子、偏移、单位。会读 DBC，车规通信就会了一半；
+- **仲裁优先级**：显性 0 盖过隐性 1，输家退出发送，赢家不感知竞争。时限紧迫的报文通常应分配较高优先级（较小 ID）；具体排序应按系统时限需求设计。
+- **物理层**：CAN_H/CAN_L 差分，线缆两端通常各接 120 Ω 终端。若通信跨越高压与低压参考域，需按系统的绝缘和共模要求配置隔离收发器及隔离供电；是否隔离由系统架构与安全要求决定。
+- **DBC 文件**：CAN 信号的描述文件——定义报文中信号的位置、长度、因子、偏移和单位。它说明如何解码信号，不单独定义完整的通信状态机和故障处理。
 - **典型交互**：BMS 周期广播单体极值/SOC/故障；充电时与充电机握手（见下节）；
 - 参考：[dexterbg/Twizy-Virtual-BMS](https://github.com/dexterbg/Twizy-Virtual-BMS)（车规 CAN 仿真）。
 
@@ -355,7 +355,7 @@ CP 上还有电压台阶，常见教学说法是大约 12 V、9 V、6 V，表示
 
 ## 5.5 SMBus 与 BLE：笔记本和移动端接口 [理解]
 
-- **SMBus**：笔记本电池的国际标准（SBS 命令集）——I2C 物理层 + 标准化命令（Voltage()、Current()、RelativeStateOfCharge()…）。逆向实战看 [BQ20Z70 逆向工程](https://github.com/omarKmekkawy/Reverse_Engineering_BQ20z70_Laptop_BMS)；
+- **SMBus**：双线系统管理总线协议，常用于笔记本智能电池通信；SBS 另行定义常见命令和数据项（如 Voltage()、Current()、RelativeStateOfCharge()…）。总线电气与时序要求按适用的 SMBus 版本核对。逆向实战看 [BQ20Z70 逆向工程](https://github.com/omarKmekkawy/Reverse_Engineering_BQ20z70_Laptop_BMS)；
 
 ![SMBus 读电压的一次往返](../circuits/assets/smbus-sbs-roundtrip.svg)
 
@@ -375,7 +375,7 @@ Voltage() 是 0x09，两个字节，单位 mV，低字节在前。7 位地址常
 
 一帧 BMS 数据往往更长，会被切成多条通知。接收端按帧头和长度把片拼回去，超时的半帧丢掉。MTU 谈大了，片数变少，重组还是要做。
 
-> **原理**　SMBus 把电压、电流、SOC 收成标准命令，底下仍是双线时钟。BLE 没有这套标准命令，各家把同样的量塞进私有特征值，所以要先谈 MTU，再重组。
+> **原理**　SBS 定义的电压、电流和 SOC 命令可通过 SMBus 传输。BLE 用 GATT 组织服务和特征值；它没有适用于所有电池的统一命令集，产品可使用标准配置或厂商自定义特征。较长数据还需处理 MTU、分包和重组。
 > **证据**　命令字和字节序对照 [BQ20Z70 逆向笔记](https://github.com/omarKmekkawy/Reverse_Engineering_BQ20z70_Laptop_BMS)（英文，可选）。芯片长什么样见 [BQ20Z45 照片](../circuits/assets/photos/bq20z45-pack-controller.jpg)。默认 ATT MTU 为 23 字节，入口是 [蓝牙核心规范](https://www.bluetooth.com/specifications/specs/core-specification-5-4/)（英文，可选）。多家 BLE 帧的对照实现是 [batmon-ha](https://github.com/fl4p/batmon-ha)（英文，可选）。
 
 <img src="../circuits/assets/photos/bq20z45-pack-controller.jpg" width="1280" height="960" loading="lazy" alt="笔记本电池包内的 TI BQ20Z45 控制板，用于认识智能电池通信所在的硬件">
