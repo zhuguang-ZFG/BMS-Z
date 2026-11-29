@@ -37,6 +37,10 @@ def test_default_demo_keeps_published_values():
     assert "48 min" in output
     assert "29 min" in output
     assert "SOC 才到 0.80" in output
+    assert "触发时物理 SOC 真值 0.95" in output
+    assert "按协议把显示 SOC 锚到 100%" in output
+    assert "不是把物理 SOC 改成 1" in output
+    assert "BMS 才把 SOC 校准到 100%" not in output
     assert output.count("[PASS]") == 12
     assert "[FAIL]" not in output
 
@@ -103,6 +107,8 @@ def test_cv_timeout_does_not_claim_cutoff_or_soc_calibration():
     assert status == 1
     assert "尚未截止" in output
     assert "CV 段尚未达到截止电流" in output
+    assert "当前物理 SOC" in output
+    assert "不能按协议把显示 SOC 锚到 100%" in output
     assert "触发时真值" not in output
     assert "BMS 才把 SOC 校准到 100%" not in output
 

@@ -23,10 +23,14 @@ EXPLICIT_ID_RE = re.compile(r'<[A-Za-z][^>]*\bid=["\']([^"\']+)["\']', re.I)
 
 # 文档站（VitePress）的依赖与构建产物不是文档：node_modules 里有上千个第三方
 # README.md，.vitepress 下的 dist/cache 是生成页面。混进遍历会把好链接误报成死链。
+# 仓根 tmp/ 是本机 pytest 的 --basetemp 与冒烟产物（见 .gitignore）。里面的整书
+# HTML 副本带着指向仓库的 blob 自链，扫进来会让本地门报几十条假死链，而 CI 的
+# checkout 里根本没有它——和 .tmp-* 同类，必须按临时目录整棵跳过。
 PRUNED_DIRS = {
     "node_modules", ".vitepress", ".venv", "__pycache__", ".pytest_cache",
     ".git", "dist", ".local",
 }
+TMP_ROOT = ROOT / "tmp"
 
 # 卷 I（analog/）有自己的文档门：src 相对链接按 MkDocs 站点解析（test_docs_links /
 # test_readme_links），这里的 VitePress 口径会把它们误报成死链。两库门各跑各的，
@@ -46,6 +50,10 @@ def is_pruned(path: Path) -> bool:
     return bool(
         PRUNED_DIRS.intersection(path.parts)
         or any(part.startswith(".tmp-") for part in path.parts)
+        # 只跳仓根 tmp/，不按目录名全局匹配：文档树里真叫 tmp 的小节不该被
+        # 顺手漏掉。仓根 tmp/ 是本机 pytest 的 --basetemp，见 .gitignore。
+        or path == TMP_ROOT
+        or TMP_ROOT in path.parents
     )
 
 

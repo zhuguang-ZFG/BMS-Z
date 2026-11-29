@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "如引用本仓库或其成书，请使用以下格式。"
+type: software
+title: "BMS-Z：从模拟电路到 BMS 的开源学习手册与配套代码"
+abstract: >-
+  BMS-Z 是《从模拟电路到 BMS》两卷本的开源仓库与站点源：卷一《通往模拟电路之路》
+  从欧姆定律与 RC 走到运放、基准、PCB 与排故；卷二《BMS 实战：从一颗电芯到一套
+  证据链》覆盖保护板、AFE 采样、SOC/SOH/SOP、均衡、通信、诊断与高压安全。
+  仓库同时包含课程、动画、视频与可在 PC 上运行的配套代码。文档采用 CC BY-SA 4.0，
+  代码采用 MIT。
+authors:
+  - name: "BMS-Z 开源社区"
+repository-code: "https://github.com/zhuguang-ZFG/BMS-Z"
+url: "https://zhuguang-zfg.github.io/BMS-Z/"
+license: "MIT"
+version: 2.0.0
+date-released: "2026-11-12"
+keywords:
+  - battery-management-system
+  - BMS
+  - state-of-charge
+  - state-of-health
+  - functional-safety
+  - UDS
+  - "电池管理系统"
+  - "模拟电路"
+preferred-citation:
+  type: book
+  title: "从模拟电路到 BMS"
+  authors:
+    - name: "BMS-Z 开源社区"
+  year: 2026
+  date-released: "2026-11-12"
+  version: "2.0.0"
+  license: "CC-BY-SA-4.0"
+  url: "https://zhuguang-zfg.github.io/BMS-Z/"
+  identifiers:
+    - type: url
+      value: "https://github.com/zhuguang-ZFG/BMS-Z/releases/tag/v2.0.0"
+      description: "两卷本 v2.0.0 发布页"

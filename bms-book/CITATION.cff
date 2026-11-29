@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "如引用本书，请使用以下格式。"
-type: book
-title: "BMS 实战：从一颗电芯到一套证据链"
+type: software
+title: "《BMS 实战：从一颗电芯到一套证据链》书稿与配套代码"
 abstract: >-
   BMS-Z 开源教程的配套深读书：以证据链叙事组织 32 章正文与 5 个附录，
   每章先用核心问题、读完交付与论证边界定向，再给现场、可复现数字、坑与
@@ -11,7 +11,7 @@ authors:
   - name: "BMS-Z 开源社区"
 repository-code: "https://github.com/zhuguang-ZFG/BMS-Z"
 url: "https://zhuguang-zfg.github.io/BMS-Z/reading"
-license: "CC-BY-SA-4.0"
+license: "MIT"
 version: 0.6.16
 date-released: "2026-11-26"
 keywords:
@@ -22,7 +22,17 @@ keywords:
   - functional-safety
   - UDS
   - "电池管理系统"
-identifiers:
-  - type: url
-    value: "https://github.com/zhuguang-ZFG/BMS-Z/tree/main/bms-book"
-    description: "书稿、demo 与构建脚本所在目录（随主仓库发布）"
+preferred-citation:
+  type: book
+  title: "BMS 实战：从一颗电芯到一套证据链"
+  authors:
+    - name: "BMS-Z 开源社区"
+  year: 2026
+  date-released: "2026-11-26"
+  version: "0.6.16"
+  license: "CC-BY-SA-4.0"
+  url: "https://zhuguang-zfg.github.io/BMS-Z/reading"
+  identifiers:
+    - type: url
+      value: "https://github.com/zhuguang-ZFG/BMS-Z/tree/main/bms-book"
+      description: "书稿、demo 与构建脚本所在目录（随主仓库发布）"
