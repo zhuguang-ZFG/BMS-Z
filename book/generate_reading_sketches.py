@@ -384,7 +384,7 @@ def aging(p):
     """A capacity drop is a question with three candidate answers."""
     p.head(480, 190, "可用容量变少")
     p.cell(425, 215, 0.3, 110, 120)
-    for x, glyph in [(190, "bar"), (480, "break"), (770, "shift")]:
+    for x, _glyph in [(190, "bar"), (480, "break"), (770, "shift")]:
         p.arrow(480, 350, x, 405)
         p.circle(x, 455, 42)
     p.path([(168, 455), (212, 455)], width=6)
@@ -719,8 +719,8 @@ def render(entry, *, embed_font=True):
     pen.path([(48, RULE_Y), (912, RULE_Y)], width=1.1)
     lines = _footnote_lines(entry["footnote"])
     ys = [FOOT_Y] if len(lines) == 1 else [FOOT_Y - 13, FOOT_Y + 13]
-    for y, line in zip(ys, lines):
-        pen.text(480, y, line, T_FOOT)
+    for y, text_line in zip(ys, lines, strict=True):
+        pen.text(480, y, text_line, T_FOOT)
     # A hand-drawn underline ties the title to the paper; it grows with the
     # title instead of being a fixed decoration.
     title_width = _advance(entry["title"], T_TITLE)

@@ -6,8 +6,8 @@ LAYERS = ["physical (wiring/clock)", "protocol (frame/CRC)", "application (seman
 
 
 def main() -> None:
-    for i, l in enumerate(LAYERS, 1):
-        print(f"{i}. {l}")
+    for i, layer in enumerate(LAYERS, 1):
+        print(f"{i}. {layer}")
     assert len(LAYERS) == 3
 
 
