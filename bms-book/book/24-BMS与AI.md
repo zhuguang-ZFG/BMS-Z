@@ -334,7 +334,7 @@ print(f"RMSE 20.74 → 4.92 个百分点；新息 RMS 15.1 → 3.7 mV（改的�
 
 <figure class="reading-sketch">
 <img src="../assets/reading-sketches/verdict-ticket.svg" alt="左侧一张四格取证单，右侧可用、降级、待查、打回四个判定章，打回标红。" width="960" height="720">
-<figcaption>图 24-9　判定回仓库对原句：有原文且单位、条件对得上记可用；数值没有出处只能降级讨论；仓库里没有记待查；编数字或建议绕过保护直接打回。 原理示意 / 非实拍。</figcaption>
+<figcaption>图 24-8　判定回仓库对原句：有原文且单位、条件对得上记可用；数值没有出处只能降级讨论；仓库里没有记待查；编数字或建议绕过保护直接打回。 原理示意 / 非实拍。</figcaption>
 <p class="visual-question"><strong>看图追问：</strong>自称出处和仓库原句对不上时，为什么不能记「它说过」？</p>
 </figure>
 
