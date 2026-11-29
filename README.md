@@ -1,5 +1,7 @@
 # BMS-Z
 
+[English](README.en.md) | **中文**
+
 电池管理系统（BMS）的中文开源学习手册。从电芯与保护板开始，逐步学习采样、状态估算、通信和工程验证。教程配有动画、原创伴读书和可在电脑上运行的实验。
 
 [![tests](https://github.com/zhuguang-ZFG/BMS-Z/actions/workflows/tests.yml/badge.svg)](https://github.com/zhuguang-ZFG/BMS-Z/actions/workflows/tests.yml)
@@ -180,6 +182,8 @@
 ## 维护
 
 外链由 [lychee 月度巡检](.github/workflows/links.yml)（反爬站点按 `.lychee.toml` 配置豁免）；代码测试、ruff 静态检查，以及文档一致性检查（SVG 数量与画风、README 阶段表动画张数对账、动画索引与 assets 清单双向对账、相对链接与锚点）随 PR 运行；文档站的构建与产物对账也随 PR 跑（tests.yml 的 site-build job），站点坏在 PR 上就拦，不等合并。文档站（在线版）由 [deploy-pages](.github/workflows/deploy-pages.yml) 在 push 到 main 时构建发布：统一成书链 `python book/build.py all`（VitePress 站点、两卷单文件 HTML、A4/16K PDF、EPUB、两卷下载目录）先过总审计，发布前再对最终产物跑三轮对账——站内链接/锚点、以及「每一页都得被别处链到」和图片懒加载/宽高的反向对账（[check_pages.py](.github/scripts/check_pages.py)），加上「正文里有的词，搜索必须翻到」的中文检索对账（[check_search.mjs](.github/scripts/check_search.mjs)），不过不发版。发现错误欢迎提 Issue。
+
+**质量边界**：上述门禁证明的是构建、链接、结构约定和配套代码测试，不等于每章技术结论都经过第三方复现或认证。章节内容依靠来源锚点、勘误与读者反馈持续校对；用于真实设计前，请按电芯/芯片 datasheet 与适用标准独立验证。
 
 版本基线见 [Releases](https://github.com/zhuguang-ZFG/BMS-Z/releases)；变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
