@@ -332,6 +332,12 @@ print(f"RMSE 20.74 → 4.92 个百分点；新息 RMS 15.1 → 3.7 mV（改的�
 
 「模型给候选、程序复算、人签字」这条链，与卷 I 第 7 章《比较器：专为“判决”而生》同构：放大链可以把信号放大成候选，过门限的判决必须由专门的判决器件完成，门限与迟滞写在电路里，不写在语气里。AI 的通顺输出相当于放大后的信号，签字就是过比较器的那一刻。门限在需求单里，判定不可复算就等于没接比较器。
 
+<figure class="reading-sketch">
+<img src="../assets/reading-sketches/verdict-ticket.svg" alt="左侧一张四格取证单，右侧可用、降级、待查、打回四个判定章，打回标红。" width="960" height="720">
+<figcaption>图 24-9　判定回仓库对原句：有原文且单位、条件对得上记可用；数值没有出处只能降级讨论；仓库里没有记待查；编数字或建议绕过保护直接打回。 原理示意 / 非实拍。</figcaption>
+<p class="visual-question"><strong>看图追问：</strong>自称出处和仓库原句对不上时，为什么不能记「它说过」？</p>
+</figure>
+
 ## 本讲服务知识点
 
 <!-- kp-backlink:start -->
@@ -453,7 +459,7 @@ A 得可复核证据；B 只在抓包后列候选；C 凭空补齐测量与地�
 
 <figure>
 <img src="../assets/kp/evidence-signoff.png" alt="手绘原理示意：解释归模型判定归程序" width="960" height="560">
-<figcaption>图 24-8　解释归模型判定归程序。原理示意 / 非实拍；数字沿用本节教学条件，不作产品参数。</figcaption>
+<figcaption>图 24-9　解释归模型判定归程序。原理示意 / 非实拍；数字沿用本节教学条件，不作产品参数。</figcaption>
 </figure>
 
 **先自己判断**　拿一段模型回答，把所有数字标成原文、运行记录或无证据三类，并统计各类数量。
@@ -497,12 +503,6 @@ A 得可复核证据；B 只在抓包后列候选；C 凭空补齐测量与地�
 </details>
 
 <!-- kp-backlink:end -->
-
-<figure class="reading-sketch">
-<img src="../assets/reading-sketches/verdict-ticket.svg" alt="左侧一张四格取证单，右侧可用、降级、待查、打回四个判定章，打回标红。" width="960" height="720">
-<figcaption>图 24-9　判定回仓库对原句：有原文且单位、条件对得上记可用；数值没有出处只能降级讨论；仓库里没有记待查；编数字或建议绕过保护直接打回。 原理示意 / 非实拍。</figcaption>
-<p class="visual-question"><strong>看图追问：</strong>自称出处和仓库原句对不上时，为什么不能记「它说过」？</p>
-</figure>
 
 ## 练习
 
