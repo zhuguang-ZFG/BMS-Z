@@ -126,11 +126,13 @@ def main(t_max_s: float | None = None) -> int:
             s_wrong = r["s_sw"]
             print(f"[E3 判据] 若把「电压到 {V_CV:.2f} V」当满充：SOC 锚在 {s_wrong:.2f}，"
                   f"少记 {r['ah_cv']:.2f} Ah（{100 * (r['s_cut'] - s_wrong):.0f} 个百分点）；"
-                  f"正确判据是 CV 段电流 < {I_CUT / Q_AH:.2f}C（stage-4 §4.8），触发时真值 "
-                  f"{r['s_cut']:.2f}，BMS 才把 SOC 校准到 100%")
+                  f"正确判据是 CV 段电流 < {I_CUT / Q_AH:.2f}C（stage-4 §4.8），"
+                  f"触发时物理 SOC 真值 {r['s_cut']:.2f}；BMS 按协议把显示 SOC 锚到 100%，"
+                  "不是把物理 SOC 改成 1")
         else:
             print("[E3 判据] CV 段尚未达到截止电流；"
-                  f"当前 SOC {r['s_cut']:.2f} 只是仿真末点，不是满充真值，不能校准到 100%")
+                  f"当前物理 SOC {r['s_cut']:.2f} 只是仿真末点，不是满充真值；"
+                  "不能按协议把显示 SOC 锚到 100%")
 
     wall = (V_CV - ocv(0.95)) / (R0 + R1)
     allowed = min(ichg_map(25.0, 0.95), wall)
