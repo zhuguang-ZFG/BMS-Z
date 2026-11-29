@@ -38,6 +38,9 @@ docs/.vitepress/cache/
 
 # 本机工具留下的临时脚本（约定以 .tmp- 开头，如 .tmp-inject-style.py）
 .tmp-*
+# 本机 pytest --basetemp（如 tmp/pytest-basetemp）与手工冒烟产物。整书 HTML
+# 副本会带自链，混进文档门会把本地门报成假死链；仓根 tmp/ 不入库。
+/tmp/
 
 # 书籍/白皮书 PDF 本地副本：版权限制再分发，不入库（同瑞萨白皮书先例）
 books/
