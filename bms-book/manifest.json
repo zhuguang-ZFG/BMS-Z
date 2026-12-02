@@ -1205,6 +1205,13 @@
       "license": "文档／配图 CC BY-SA 4.0",
       "snapshot": "7c2dcc1c4f266ce2a977c386ddaa4319f1ed1095"
     },
+    "libresolar-c1-thermal-issue-42": {
+      "title": "LibreSolar C1 issue #42 · Thermal Performance Tests",
+      "authority": "开源项目社区热测试记录",
+      "url": "https://github.com/LibreSolar/bms-c1/issues/42",
+      "accessed": "2026-12-03",
+      "scope": "2023-10-09 创建，2025-04-05 更新；记录无散热器 100 A/35 min、加散热器 100 A/25 min 与 122 A/4 h 的热像结果。条件和热点位置不同，不是额定值或认证结论。"
+    },
     "kuphaldt-dc-ch5": {
       "title": "Tony R. Kuphaldt · Lessons in Electric Circuits, Vol. I, Ch. 5（功耗计算、欧姆定律与实物接线）",
       "authority": "公开教材",
@@ -1225,6 +1232,13 @@
       "url": "https://github.com/syssi/esphome-jk-bms/blob/444602fb6808a9ba05bffe6ec7adf1159b148461/components/jk_bms_ble/jk_bms_ble.cpp",
       "accessed": "2026-11-25",
       "scope": "L300–305、L624–657：模256累加和、前导与校验失败的缓存处置"
+    },
+    "jk-ble-issue-1048": {
+      "title": "esphome-jk-bms #1048：JK BLE 字段值异常报告",
+      "authority": "社区原始问题报告",
+      "url": "https://github.com/syssi/esphome-jk-bms/issues/1048",
+      "accessed": "2026-12-03",
+      "scope": "2026-08-07 的型号与固件限定报告：稳定收到 304 字节帧，但若干解码值异常；字段偏移差异仅为报告者假设，不视为已确认根因。"
     },
     "labbe-multivariate-pinned": {
       "title": "Roger Labbe · Kalman and Bayesian Filters in Python，第 6 章",
@@ -1263,6 +1277,13 @@
       "license": "MIT",
       "snapshot": "07d7be1fcfd17e41af9a30f1c5573774e45bcdbd"
     },
+    "udsoncan-transferdata-issue-282": {
+      "title": "python-udsoncan issue #282 · TransferData NRC 0x71 报告",
+      "authority": "社区原始问题报告；未确认根因",
+      "url": "https://github.com/pylessard/python-udsoncan/issues/282",
+      "accessed": "2026-12-03",
+      "scope": "2025-07-31 报告 CAN FD 刷写成功、经典 CAN 首个 TransferData 收到 ECU 否定响应 7F 36 71；调整 STmin 未解决。只作为分层排查案例，不据此归因 ISO-TP 或客户端库。"
+    },
     "batteryml": {
       "title": "BatteryML: An Open-Source Tool for Machine Learning on Battery Degradation（ICLR 2024）",
       "authority": "开源研究工具（Microsoft，MIT License）",
@@ -1282,6 +1303,27 @@
       "authority": "行业规范",
       "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=A24AF19F41115C2EE05397BE0A0A5E0D",
       "accessed": "2026-11-25"
+    },
+    "pybop-identifiability-pinned": {
+      "title": "PyBOP 参数辨识局限与 Hessian 示例",
+      "url": "https://github.com/pybop-team/PyBOP/blob/5b615fdac40a91761d224db7f48b887845a32d15/examples/notebooks/battery_parameterisation/echem_identification_pitfalls.ipynb",
+      "authority": "开源示例，固定提交",
+      "accessed": "2026-11-30",
+      "scope": "BSD-3-Clause；源码阅读，未运行上游 notebook；本书用原创一阶 RC 合成实验说明实际可辨识性"
+    },
+    "foxbms-precharge-tests-pinned": {
+      "title": "foxBMS 2 v1.12.0 预充与 BMS 单元测试",
+      "url": "https://github.com/foxBMS/foxbms-2/blob/73dbde670f7e9ec59afc33855bcf27576bd874de/tests/unit/app/application/bms/test_bms.c",
+      "authority": "开源单元测试，固定提交",
+      "accessed": "2026-11-30",
+      "scope": "BSD-3-Clause；已读联合判据、有效性和超时测试；仍有 TODO，未执行上游固件，本书回放为原创教学模块"
+    },
+    "pybop-hessian-pinned": {
+      "title": "PyBOP Hessian 与尺度归一化敏感度",
+      "url": "https://github.com/pybop-team/PyBOP/blob/5b615fdac40a91761d224db7f48b887845a32d15/examples/notebooks/battery_parameterisation/sensitivity_analysis_hessian.ipynb",
+      "authority": "开源示例，固定提交",
+      "accessed": "2026-11-30",
+      "scope": "BSD-3-Clause；源码阅读，未运行上游 notebook；本书用原创一阶 RC 合成实验说明实际可辨识性"
     }
   },
   "book_sources": [
@@ -1486,13 +1528,15 @@
       "bmsz-circuits-04",
       "bmsz-stage-6",
       "bmsz-gongxue-03",
-      "iso-org-26262"
+      "iso-org-26262",
+      "foxbms-precharge-tests-pinned"
     ],
     "26-从原型到产品.md": [
       "bmsz-stage-6",
       "std-gb-t-34131",
       "std-qc-t-897",
-      "std-gb-t-38661"
+      "std-gb-t-38661",
+      "foxbms-precharge-tests-pinned"
     ],
     "27-EKF的六个矩阵.md": [
       "bmsz-stage-4",
@@ -1524,6 +1568,7 @@
       "modbus-org-specs",
       "crc-reveng-smbus",
       "jk-ble-checksum-pinned",
+      "jk-ble-issue-1048",
       "modbus-serial-v102"
     ],
     "30-热的一阶账本.md": [
@@ -1531,7 +1576,8 @@
       "bmsz-thermal-demo",
       "bmsz-ece5710-notes07",
       "paper-bernardi-1985",
-      "libresolar-c1-test-v03"
+      "libresolar-c1-test-v03",
+      "libresolar-c1-thermal-issue-42"
     ],
     "31-UDS诊断与刷写.md": [
       "std-iso-14229-1",
@@ -1539,7 +1585,8 @@
       "bmsz-stage-5",
       "bmsz-stage-6",
       "iso14229",
-      "python-udsoncan"
+      "python-udsoncan",
+      "udsoncan-transferdata-issue-282"
     ],
     "32-高压安全与绝缘检测.md": [
       "std-gb-t-18384",

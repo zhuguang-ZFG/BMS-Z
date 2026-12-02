@@ -100,6 +100,8 @@ ECU 通常处于默认会话（0x01），主要响应基础只读请求；扩展
 2. **0x36 传数据块**：按块序号传输。分块校验与重传策略属于本章的实现示例，UDS 标准本身不规定每块必须带 CRC；传完由 0x37 退出，再按产品安全设计验证整包签名。CRC 可检出偶然传输错误，不能证明镜像来源。新的 RequestDownload/传输周期中，新的 0x36 块序号从 1 重新开始。
 3. **双分区与回滚（实现方案）**：若平台采用 A/B 分区，新镜像写入非活动分区并保留旧镜像。新固件通过规定的启动自检后才确认启用；未确认时由引导程序按设计回退。若系统还实现断点续传，则应原子记录最后一个完整提交块，并在重启后从该块之后继续；这些恢复行为不是 UDS 自动提供的保证。无可信提交检查点时，整包重刷是合法回退，不应被视为事故。
 
+**社区排查：收到 NRC 先确认是谁发的。** python-udsoncan issue #282 报告：同一刷写工具通过 CAN FD 可完成升级；改用经典 CAN 后，应用刷写在首个 TransferData 请求处收到 `7F 36 71`（服务 0x36 的否定响应，NRC 0x71：TransferDataSuspended）。报告者尝试调大 STmin 未解决问题，但帖子没有给出确认根因。这里的日志不是客户端等待超时，而是已收到 ECU 的否定响应；下一步应保留原始 CAN 流、0x34 协商出的最大块长、实际 0x36 请求长度与序号、ECU 会话/下载状态，再按目标 ECU 的实现查拒绝条件。不要仅凭 CAN 与 CAN FD 的差异，就认定是传输层或某个库的缺陷。
+
 ## 31.6 边界
 
 - **诊断是签字仪式，不是安全回路**：0x27 解得开刷写口，解不开安全目标。第 7 章的三层保护在诊断会话里一条都不能松：诊断口被攻破的最坏情况，也必须兜在硬件保护之内。
@@ -237,6 +239,5 @@ DTC 的 testFailed→pending→confirmed 状态可与卷 I 第 18 章《大师�
 ## 参考资料
 
 - 标准：ISO 14229-1:2026 Road vehicles — Unified diagnostic services — Part 1: Application layer（现行版；本节服务语义仍须按项目采用的标准全文核对）；ISO 15031-6:2015 Diagnostic trouble code definitions。
-- iso14229: https://github.com/driftregion/iso14229
-- python-udsoncan DTC: https://github.com/pylessard/python-udsoncan/blob/07d7be1fcfd17e41af9a30f1c5573774e45bcdbd/udsoncan/common/dtc.py
+- iso14229：服务端／客户端实现；python-udsoncan DTC 源码（固定提交）：https://github.com/driftregion/iso14229 ；https://github.com/pylessard/python-udsoncan/blob/07d7be1fcfd17e41af9a30f1c5573774e45bcdbd/udsoncan/common/dtc.py ；社区刷写问题 #282（根因未由报告证实）：https://github.com/pylessard/python-udsoncan/issues/282
 - BMS-Z 配套教程：[阶段 5《通信与集成》](https://github.com/zhuguang-ZFG/BMS-Z/blob/main/docs/stages/stage-5-通信与集成.md)；[阶段 6《精通与毕业项目》](https://github.com/zhuguang-ZFG/BMS-Z/blob/main/docs/stages/stage-6-精通与毕业项目.md)
