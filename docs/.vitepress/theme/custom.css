@@ -1325,3 +1325,8 @@ html.book-calm .book-reading .VPDoc.has-aside .content-container { max-width: 46
   cursor: pointer;
 }
 .vp-doc details.course-check > p:last-child { margin-bottom: .2rem; }
+/* Whiteboard lessons keep a static figure in all modes; video is opt-in. */
+.book-whiteboard-video { margin: 1rem 0; padding: .75rem; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
+.book-whiteboard-video summary { cursor: pointer; font-weight: 600; }
+.book-whiteboard-video video { display: block; max-width: 100%; margin-top: .75rem; background: #f5ebd7; }
+@media print { .book-whiteboard-video { display: none !important; } }

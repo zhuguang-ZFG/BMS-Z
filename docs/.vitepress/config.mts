@@ -7,6 +7,7 @@ import type { HeadConfig } from 'vitepress'
 import { BASE, SITE_ORIGIN } from './base'
 import { checklistTaskItems } from './checklist-render'
 import { tokenizeCjk } from './cjk-search'
+import { compactSearchIndexPlugin } from './compact-search-index.mjs'
 import { escapingLinksToGitHub } from './escaping-links'
 import { INTERNAL_DOC_GLOBS } from './internal-docs.mjs'
 import { lazyImagesWithDimensions } from './lazy-images'
@@ -81,7 +82,7 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'BMS-Z',
   description:
-    '两卷中文工程书：卷一从欧姆定律讲到芯片内部结构，卷二从入门讲到产品级 BMS——配 177 张动画电路图、可调计算器与 PC 可跑的代码。',
+    '两卷中文工程书：卷一从欧姆定律讲到芯片内部结构，卷二从入门讲到产品级 BMS——配 183 张动画电路图、可调计算器与 PC 可跑的代码。',
 
   // 站点级 <head>，全站一份。每篇自己的 og:title / og:url / 摘要由下面的
   // transformHead 补，两边不重复推同一个键。
@@ -196,14 +197,14 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [reducedMotionAssetsPlugin(DOCS_DIR)],
+    plugins: [reducedMotionAssetsPlugin(DOCS_DIR), compactSearchIndexPlugin()],
     build: {
-      // 默认 4KB 以下的 SVG 会被内联成 base64 data URL。关掉内联，让 177 张动画
+      // 默认 4KB 以下的 SVG 会被内联成 base64 data URL。关掉内联，让 183 张动画
       // 始终以真实 .svg 文件出站点，SMIL 行为与在 GitHub 上打开时一致。
       assetsInlineLimit: 0,
-      // 本站的中文本地搜索索引按需加载，当前约 4.3 MB；Vite 的统一 500 kB 提示
+      // 本站的中文本地搜索索引经无损编码后按需加载；Vite 的统一 500 kB 提示
       // 无法区分它和首屏脚本。这里关闭那条泛化提示，实际预算由
-      // tools/check_site_bundle.mjs 分别约束搜索索引与普通页面脚本。
+      // tools/check_site_bundle.mjs 约束原始体积，check_search.mjs 另守 1200 KiB gzip 预算。
       chunkSizeWarningLimit: 5000,
     },
   },
