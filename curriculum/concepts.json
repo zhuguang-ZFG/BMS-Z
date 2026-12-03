@@ -7128,7 +7128,7 @@
       "practice": {
         "path": "bms-book/code/can_arbitration_dbc.py",
         "command": "python bms-book/code/can_arbitration_dbc.py",
-        "proof": "ID 0x50 赢得仲裁。"
+        "proof": "同类标准数据帧 ID 0x50 赢得仲裁；手算并解码 3E 96 00 A0 0F 4B 00 07，负电流将 96 00 改为 6A FF；可用 --cross-check 做 DBC 与虚拟总线对照。"
       }
     },
     {

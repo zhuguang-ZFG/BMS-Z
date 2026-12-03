@@ -1,0 +1,20 @@
+VERSION "BMS-Z teaching status 1.0"
+
+NS_ :
+    CM_
+
+BS_:
+
+BU_: BMS Learner
+
+BO_ 384 TeachingStatus: 8 BMS
+ SG_ soc : 0|8@1+ (1,0) [0|100] "%" Learner
+ SG_ current : 8|16@1- (0.1,0) [-3276.8|3276.7] "A" Learner
+ SG_ voltage : 24|16@1+ (0.1,0) [0|6553.5] "V" Learner
+ SG_ temperature : 40|8@1+ (1,-40) [-40|215] "degC" Learner
+ SG_ fault : 48|8@1+ (1,0) [0|255] "" Learner
+ SG_ counter : 56|8@1+ (1,0) [0|255] "" Learner
+
+CM_ BO_ 384 "Original teaching protocol, not a vendor DBC. Ranges describe representation, not safe operation.";
+CM_ SG_ 384 current "Positive discharge, negative charge.";
+CM_ SG_ 384 counter "Raw counter only; no replay or freshness validation.";

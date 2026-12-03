@@ -45,6 +45,7 @@ DEMO_ASSERTIONS = {
     "ekf_soc.py": ["9.4605%", "0.1382%"],
     "hppc_fit.py": ["0.47%", "17.5%"],
     "frame_parser.py": ["2 1 0 1 5"],
+    "can_arbitration_dbc.py": ["0x50", "3E 96 00 A0 0F 4B 00 07", "3E 6A FF A0 0F 4B 00 07"],
     "thermal_lump.py": ["31.117", "2.424"],
     "cccv_charge.py": ["48 min", "29 min"],
     "ic_dv.py": ["SOH 90%"],

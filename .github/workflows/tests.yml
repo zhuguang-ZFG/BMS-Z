@@ -79,6 +79,11 @@ jobs:
       - name: protocol tests
         working-directory: code/protocol
         run: python -m pytest tests/ ../firmware/tests/ -q
+      - name: CAN DBC and virtual bus cross-check
+        run: |
+          python -m pip install -r bms-book/requirements-can.txt
+          python -m pytest bms-book/tests/test_can_dbc.py bms-book/tests/test_can_dbc_tools.py -q
+          python bms-book/code/can_arbitration_dbc.py --cross-check
       - name: arena baselines
         run: python -m pytest challenges/01-soc/test_arena.py challenges/02-frames/test_rescue.py -q
       - name: Sequential course behavior and learner checker
