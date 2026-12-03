@@ -19,10 +19,13 @@ static int32_t cell_min(const Bms *b, const BmsInputs *in) {
 static void take_snapshot(Bms *b, const BmsInputs *in, FaultCode code) {
     b->snapshot.tick = b->tick;
     b->snapshot.code = code;
-    b->snapshot.current_ma = in->current_ma;
-    b->snapshot.temp_c10 = in->temp_c10;
     b->snapshot.soc_pct = b->soc_pct;
-    memcpy(b->snapshot.cell_mv, in->cell_mv, sizeof(in->cell_mv));
+    b->snapshot.measurements_valid = in != NULL;
+    if (in != NULL) {
+        b->snapshot.current_ma = in->current_ma;
+        b->snapshot.temp_c10 = in->temp_c10;
+        memcpy(b->snapshot.cell_mv, in->cell_mv, sizeof(in->cell_mv));
+    }
     b->snapshot_valid = true;
 }
 
@@ -41,6 +44,7 @@ static void take_snapshot(Bms *b, const BmsInputs *in, FaultCode code) {
 static void enter_fault(Bms *b, const BmsInputs *in) {
     uint32_t mask = b->fault_mask;
     if (mask & FM_SCD)      b->active_fault = FC_SCD;
+    else if (mask & FM_INPUT) b->active_fault = FC_INPUT;
     else if (mask & FM_OT)  b->active_fault = FC_OT;
     else if (mask & FM_OVP) b->active_fault = FC_OVP;
     else if (mask & FM_UVP) b->active_fault = FC_UVP;
@@ -48,8 +52,8 @@ static void enter_fault(Bms *b, const BmsInputs *in) {
     b->level = FL_TRIP;
     if (!b->snapshot_valid)          /* 只保留第一现场，不被后续故障覆盖 */
         take_snapshot(b, in, b->active_fault);
-    b->charge_mos_on = !(mask & (FM_OVP | FM_SCD | FM_OT));
-    b->discharge_mos_on = !(mask & (FM_UVP | FM_OCD | FM_SCD | FM_OT));
+    b->charge_mos_on = !(mask & (FM_OVP | FM_SCD | FM_OT | FM_INPUT));
+    b->discharge_mos_on = !(mask & (FM_UVP | FM_OCD | FM_SCD | FM_OT | FM_INPUT));
     memset(b->balance_on, 0, sizeof(b->balance_on));
 }
 
@@ -102,10 +106,23 @@ void bms_init(Bms *bms, const BmsConfig *cfg, uint8_t cell_count, uint8_t soc_pc
 
 void bms_tick(Bms *b, const BmsInputs *in) {
     const BmsConfig *c = &b->cfg;
+    b->tick++;
+
+    /* 必须先查输入再读电芯。缺测不能当成正常值，不能解除既有故障或伪造快照。 */
+    if (in == NULL || b->cell_count == 0 || b->cell_count > BMS_MAX_CELLS) {
+        /* 缺测打断连续观测，清除尚未确认的去抖计数。 */
+        b->cnt_ovp = 0;
+        b->cnt_uvp = 0;
+        b->cnt_ocd = 0;
+        b->fault_mask |= FM_INPUT;
+        enter_fault(b, NULL);
+        b->state = ST_FAULT;
+        b->idle_ticks = 0;
+        return;
+    }
+    b->fault_mask &= ~(uint32_t)FM_INPUT;
     int32_t vmax = cell_max(b, in);
     int32_t vmin = cell_min(b, in);
-
-    b->tick++;
 
     /* 1. 保护永远最先评估：记录全部未恢复故障，再合并断口并决定迁移。 */
     eval_protections(b, in);
@@ -220,7 +237,7 @@ const char *bms_state_name(BmsState s) {
 }
 
 const char *bms_fault_name(FaultCode f) {
-    static const char *names[] = {"NONE", "OVP", "UVP", "OCD", "SCD", "OT"};
+    static const char *names[] = {"NONE", "OVP", "UVP", "OCD", "SCD", "OT", "INPUT"};
     unsigned i = (unsigned)f;            /* 同上：-1 在 int 枚举下会读 names[-1] */
-    return (i <= (unsigned)FC_OT) ? names[i] : "?";
+    return (i <= (unsigned)FC_INPUT) ? names[i] : "?";
 }

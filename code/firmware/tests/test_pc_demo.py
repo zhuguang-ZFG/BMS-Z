@@ -31,6 +31,7 @@ def test_protection_controls_next_tick_and_keeps_first_snapshot(replay):
     assert rows[60]["snapshot_tick"] == 48
     assert rows[60]["snapshot_current_ma"] == 2000
     assert rows[60]["snapshot_cell0_mv"] == 4300
+    assert rows[60]["snapshot_measurements_valid"] == 1
     for previous, current in zip(rows[:-1], rows[1:], strict=True):
         key = "charge_on" if current["requested_a"] > 0 else "discharge_on"
         assert current["actual_a"] == (current["requested_a"] if previous[key] else 0.0)
@@ -83,15 +84,18 @@ def test_bridge_rejects_malformed_input_before_deciding(executable, line):
     assert "invalid input" in result.stderr
 
 
-def test_decode_rejects_reserved_fault_mask_bits():
+def test_decode_accepts_input_fault_and_rejects_reserved_bits():
     def frame_with_fault_mask(fault_mask):
         payload = pc_demo.TELEMETRY.pack(
             1, 1, 50, fault_mask, 0, 0, 0, 250, 3700, 3700, 3700, 3700)
         return pc_demo.Frame(1, 0x10, payload)
 
     assert pc_demo.decode(frame_with_fault_mask(0x10))["fault_mask"] == 0x10
-    with pytest.raises(ValueError, match="遥测字段越界"):
-        pc_demo.decode(frame_with_fault_mask(0x20))
+    for mask in (0x20, 0x28, 0x3F):
+        assert pc_demo.decode(frame_with_fault_mask(mask))["fault_mask"] == mask
+    for mask in (0x40, 0x80, 0x8000, 0xFFFF):
+        with pytest.raises(ValueError, match="遥测字段越界"):
+            pc_demo.decode(frame_with_fault_mask(mask))
 
 
 def test_cli_writes_reviewable_artifacts(tmp_path, executable):

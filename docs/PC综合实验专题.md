@@ -72,6 +72,10 @@ python code/firmware/pc_demo.py
 
 `events.json` 是 PC 端日志；`snapshot_*` 才是固件骨架保存的首次故障。骨架没有新增 NVM 存储，也没有改变“上电以来第一次故障”的快照生命周期。
 
+固件缺测输入与故障恢复的 GitHub 对读记录见[研究说明](research/2026-12-03-firmware-input-fail-safe.md)。
+
+`snapshot_measurements_valid=0` 表示该首次现场因缺采样或串数无效而停机，快照中的测量字段是零值占位，不可当作实测。有效样本到达后，固件会清除可恢复的 INPUT 并重新执行全部物理保护；它不清除仍未满足自身恢复条件的故障，也不跨过“FAULT→STANDBY→下一拍决策”的合闸间隔。运行本实验的正常行输入不会注入 INPUT；如需观察，可在 C 单元测试中传 `NULL`。
+
 在 `samples.csv` 对照第 48、49、61 拍，再到 `telemetry.csv` 找相同拍次。第 61 拍的当前故障应该是 `SCD`，快照原因仍应是 `OVP`，快照拍次仍是 48。
 
 ## 5. 遥测协议表
@@ -83,12 +87,14 @@ python code/firmware/pc_demo.py
 | 0–3 | tick | uint32，拍次 |
 | 4 | state | uint8，依次为 INIT、STANDBY、CHARGE、DISCHARGE、BALANCE、FAULT、SLEEP |
 | 5 | SOC | uint8，百分数 |
-| 6–7 | fault_mask | uint16，bit0–4 为 OVP、UVP、OCD、SCD、OT |
+| 6–7 | fault_mask | uint16，bit0–5 为 OVP、UVP、OCD、SCD、OT、INPUT；bit6–15 保留 |
 | 8 | MOS | uint8，bit0 充电、bit1 放电，1 表示导通 |
 | 9 | balance_mask | uint8，bit0–3 对应四串 |
 | 10–13 | 电流 | int32，mA，充正放负 |
 | 14–15 | 温度 | int16，0.1°C |
 | 16–23 | 四串电压 | 四个 uint16，mV |
+
+升级后的遥测消费者需要识别 `fault_mask` bit5（INPUT）。只接受原 bit0–4 的旧解码器可能拒绝或丢弃带 INPUT 的帧；接入该版本固件前应更新解码器。载荷仍为 24 字节，字段偏移不变。
 
 第 13 帧被故意破坏 CRC；第 33 帧前加入三个垃圾字节。接收器逐字节消费，**只在整个流结束时调用 `flush()`**。任意读取分块都不被冒充为帧间超时。
 
