@@ -656,7 +656,40 @@ static void test_full_reset_requires_present_charger(void) {
     puts("ok absent charger cannot trigger a full reset");
 }
 
+static void test_invalid_sample_fails_safe(void) {
+    Bms b = make_bms();
+    BmsInputs in = nominal();
+    bms_tick(&b, &in);
+    bms_tick(&b, &in);
+    assert(b.charge_mos_on && b.discharge_mos_on);
+
+    bms_tick(&b, NULL);
+    assert(b.state == ST_FAULT);
+    assert(!b.charge_mos_on && !b.discharge_mos_on);
+    for (int i = 0; i < BMS_MAX_CELLS; i++) assert(!b.balance_on[i]);
+
+    /* 恢复拍只回待机；下一拍再次评估保护后才能合闸。 */
+    bms_tick(&b, &in);
+    assert(b.state == ST_STANDBY);
+    assert(!b.charge_mos_on && !b.discharge_mos_on);
+    bms_tick(&b, &in);
+    assert(b.charge_mos_on && b.discharge_mos_on);
+}
+
+static void test_zero_cell_configuration_stays_disabled(void) {
+    Bms b;
+    bms_init(&b, &CFG, 0, 50);
+    BmsInputs in = nominal();
+    for (int i = 0; i < 5; i++) {
+        bms_tick(&b, &in);
+        assert(b.state == ST_FAULT);
+        assert(!b.charge_mos_on && !b.discharge_mos_on);
+    }
+}
+
 int main(void) {
+    test_zero_cell_configuration_stays_disabled();
+    test_invalid_sample_fails_safe();
     test_charge_activity_takes_priority_over_balance();
     test_balance_rechecks_activity_and_voltage_floor();
     test_full_reset_requires_present_charger();
