@@ -12,7 +12,7 @@ import numpy as np
 import edge_tts
 
 from voice_whiteboard_labs import RATE, ROOT, ass_time, digest, ffmpeg, pcm, wav, wrap_caption
-from voice_whiteboard_labs_02 import ASS_HEADER, FOLDER, SCENES, WORK
+from voice_whiteboard_labs_02 import ASS_HEADER, FOLDER, SCENES
 
 REVIEW = FOLDER/'review/polish'
 SCRATCH = ROOT/'tmp/whiteboard-polish-02'
@@ -59,7 +59,7 @@ async def prepare():
     track = np.zeros(RATE*60, dtype=np.int16)
     for scene_index, name in enumerate(SCENES):
         starts = VOICE_START[scene_index]
-        for i, (start, (draw_start, draw_end)) in enumerate(zip(starts, DRAW[scene_index])):
+        for i, (start, (draw_start, draw_end)) in enumerate(zip(starts, DRAW[scene_index], strict=False)):
             n = scene_index*5+i
             approved = baseline['clips'][n]
             drawing = drawings[n]

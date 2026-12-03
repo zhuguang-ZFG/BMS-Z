@@ -58,24 +58,33 @@ def validate(source):
     else:
         raise ValueError('Unknown chapter lesson: ' + source['slug'])
     ids={f['id'] for f in ledger['facts']}
-    if len(ids)!=len(ledger['facts']): raise ValueError('Duplicate fact IDs')
+    if len(ids)!=len(ledger['facts']):
+        raise ValueError('Duplicate fact IDs')
     used=set()
     for f in ledger['facts']:
-        if not f['claim'] or not f['sources']: raise ValueError('Empty fact')
+        if not f['claim'] or not f['sources']:
+            raise ValueError('Empty fact')
         for ref in f['sources']:
-            if not ref.get('locator'): raise ValueError('Missing source locator')
+            if not ref.get('locator'):
+                raise ValueError('Missing source locator')
             if 'path' in ref and not (ROOT/ref['path']).is_file():
                 raise ValueError('Missing source: '+ref['path'])
     beats=[b for seg in source['segments'] for b in seg['beats']]
-    if len({b['id'] for b in beats})!=len(beats): raise ValueError('Duplicate beat IDs')
+    if len({b['id'] for b in beats})!=len(beats):
+        raise ValueError('Duplicate beat IDs')
     for b in beats:
         for fid in b['facts']:
-            if fid not in ids: raise ValueError('Unknown fact '+fid)
+            if fid not in ids:
+                raise ValueError('Unknown fact '+fid)
             used.add(fid)
-        if not b['vo'] or len(b['vo'])>260: raise ValueError('Narration too long/empty')
-        if len(b['on_screen'])>2: raise ValueError('More than two main text groups')
-        if b['model_case'] not in known_cases: raise ValueError('Unknown model case')
-        if not b['landscape'] or not b['portrait']: raise ValueError('Missing aspect direction')
+        if not b['vo'] or len(b['vo'])>260:
+            raise ValueError('Narration too long/empty')
+        if len(b['on_screen'])>2:
+            raise ValueError('More than two main text groups')
+        if b['model_case'] not in known_cases:
+            raise ValueError('Unknown model case')
+        if not b['landscape'] or not b['portrait']:
+            raise ValueError('Missing aspect direction')
         if voltage_lesson:
             if b.get('view') not in VOLTAGE_VIEWS:
                 raise ValueError('Unknown voltage diagram view: ' + b['id'])
@@ -106,10 +115,12 @@ def validate(source):
             pause = b['pause_after_seconds_planned']
             if not isinstance(pause, (int, float)) or not 0 <= pause <= 10:
                 raise ValueError('Invalid question hold: ' + b['id'])
-    if used!=ids: raise ValueError('Unused facts: '+str(ids-used))
+    if used!=ids:
+        raise ValueError('Unused facts: '+str(ids-used))
     recorded=json.loads((ROOT/source['model_evidence']).read_text(encoding='utf-8'))
     expected = calculate()
-    if recorded!=expected: raise ValueError('Stale calculations')
+    if recorded!=expected:
+        raise ValueError('Stale calculations')
     return ledger,beats
 
 
@@ -148,7 +159,8 @@ def circuit(case,*,hide=False,focus='current'):
     if focus in ('voltage','nodes','drops','formula','swap','recap','next'):
         parts += [text(250,181,f'＋ {vleft} −',22,anchor='middle'),text(430,181,f'＋ {vright} −',22,anchor='middle'),
             text(340,286,f'B对C：{mid}',22,anchor='middle')]
-    if case=='open_switch': parts.append(text(125,110,'两端5 V',17,anchor='middle'))
+    if case=='open_switch':
+        parts.append(text(125,110,'两端5 V',17,anchor='middle'))
     parts.append('</svg>')
     return ''.join(parts)
 
@@ -167,7 +179,7 @@ def voltmeter(model, pair, hidden):
         'C': 'M530 240 Q480 229 441 233 H{jack} V200',
     }
     leads, tips = [], []
-    for node, label, color, jack in zip(pair, ('红', '黑'), ('#a63836', '#27312f'), (279, 321)):
+    for node, label, color, jack in zip(pair, ('红', '黑'), ('#a63836', '#27312f'), (279, 321), strict=False):
         x, y = PROBE_NODES[node]
         route = paths[node].format(jack=jack)
         leads.extend([f'<path d="{route}" fill="none" stroke="#fffdf5" stroke-width="7"/>',
@@ -199,7 +211,7 @@ def voltage_circuit(model, view, *, pair=None, hidden=False):
         parts.append(text(293, 276, f'I = {model["currents_ma"][0]:g} mA', 23, '#8c501b', 'middle'))
     if view in {'r1', 'drops', 'walk'}:
         spans = [(187, 335)] if view == 'r1' else [(187, 335), (335, 530)]
-        for (x1, x2), drop in zip(spans, model['drops_v']):
+        for (x1, x2), drop in zip(spans, model['drops_v'], strict=False):
             parts += [f'<path d="M{x1} 120 v13 H{x2} v-13" fill="none" stroke="#176b73" stroke-width="2.5"/>',
                       text((x1+x2)/2, 162, f'{drop:g} V', 28, '#176b73', 'middle')]
     if view == 'probe':
@@ -216,9 +228,9 @@ def voltage_panel(beat, model):
         xs = [43, 122, 202, 281]
         ys = [270 - 18*v for v in model['loop_steps_v']]
         staircase = f'M{xs[0]} {ys[0]:g}' + ''.join(
-            f' H{(x0+x1)/2:g} V{y:g} H{x1}' for x0, x1, y in zip(xs, xs[1:], ys[1:]))
+            f' H{(x0+x1)/2:g} V{y:g} H{x1}' for x0, x1, y in zip(xs, xs[1:], ys[1:], strict=False))
         parts.append(f'<path d="{staircase}" fill="none" stroke="#b88032" stroke-width="3"/>')
-        for node, x, y, v in zip('CABC', xs, ys, model['loop_steps_v']):
+        for node, x, y, v in zip('CABC', xs, ys, model['loop_steps_v'], strict=False):
             parts += [f'<circle cx="{x}" cy="{y:g}" r="5" fill="#176b73"/>',
                       text(x, y-14, f'{v:g} V', 18, '#176b73', 'middle'),
                       text(x, 305, node, 18, '#263b3d', 'middle')]
@@ -329,7 +341,8 @@ def production_status(source,finished=None):
 def verified_record(source,folder):
     """File existence alone must never promote an unfinished lesson."""
     path=folder/'review-record.json'
-    if not path.exists():return None
+    if not path.exists():
+        return None
     record=json.loads(path.read_text(encoding='utf-8'))
     if record.get('slug')!=source['slug'] or set(record.get('files',{}))!={'16x9','9x16'}:
         raise ValueError('Finished review requires both audited aspects')
@@ -571,7 +584,8 @@ show();
         'VOICE':escape(beats[0]['vo']),'LANDSCAPE':escape(beats[0]['landscape']),'PORTRAIT':escape(beats[0]['portrait']),
         'TRANSCRIPTS':transcripts,'FACTS':fact_rows,'DATA':json.dumps(data,ensure_ascii=False).replace('<','\\u003c'),
         'MODELS':json.dumps(models,ensure_ascii=False).replace('<','\\u003c')}
-    for key,value in values.items(): html=html.replace('__'+key+'__',value)
+    for key,value in values.items():
+        html=html.replace('__'+key+'__',value)
     html=html.replace('__STATUS__',escape(production_status(source,finished)))
     if voltage_lesson or divider_lesson or loaded_lesson:
         html=html.replace('</style>',
@@ -650,4 +664,5 @@ def main():
         'voice_characters':sum(len(b['vo']) for b in beats),'status':production_status(source,finished)},ensure_ascii=False))
 
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    main()

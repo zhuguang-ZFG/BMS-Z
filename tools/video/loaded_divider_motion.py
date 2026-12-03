@@ -190,7 +190,7 @@ def note_rows(lesson, width, height):
     small=height<500
     bid=lesson['id']
     rows=[]
-    for i,(name,txt) in enumerate(zip(ROW_CUES[bid],lesson['on_screen'])):
+    for i,(name,txt) in enumerate(zip(ROW_CUES[bid],lesson['on_screen'], strict=False)):
         rows.append((name,txt,62+i*(70 if small else 83),36 if small else 33,i==0))
     for i,(name,txt) in enumerate(LEDGER.get(bid,())):
         rows.append((name,txt,(212 if small else 264)+i*(43 if small else 56),

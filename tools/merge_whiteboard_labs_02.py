@@ -61,7 +61,7 @@ const decoded=document.createElement('textarea');decoded.innerHTML=document.quer
 track.src=URL.createObjectURL(new Blob([decoded.value],{{type:'text/vtt'}}));
 document.querySelectorAll('[data-time]').forEach(button=>button.addEventListener('click',()=>{{video.currentTime=Number(button.dataset.time);video.focus();}}));
 </script></html>'''
-    (REVIEW/'index.html').write_text(page,encoding='utf-8')
+    (REVIEW/'index.html').write_text(page,encoding='utf-8', newline='\n')
 
 
 def main():
@@ -86,8 +86,8 @@ def main():
     vtt = 'WEBVTT\n\n'+'\n\n'.join(f'{timestamp(c["startMs"])} --> {timestamp(c["endMs"])}\n{c["text"]}' for c in caption_cues)+'\n'
     srt = '\n\n'.join(f'{i}\n{timestamp(c["startMs"],True)} --> {timestamp(c["endMs"],True)}\n{c["text"]}' for i,c in enumerate(caption_cues,1))+'\n'
     vtt_path, srt_path = FOLDER/f'{BASE}-whiteboard.vtt', FOLDER/f'{BASE}-whiteboard.srt'
-    vtt_path.write_text(vtt,encoding='utf-8')
-    srt_path.write_text(srt,encoding='utf-8')
+    vtt_path.write_text(vtt,encoding='utf-8', newline='\n')
+    srt_path.write_text(srt,encoding='utf-8', newline='\n')
     silent = FOLDER/f'{BASE}-whiteboard.mp4'
     merge([FOLDER/f'{n}-whiteboard.mp4' for n in NAMES],silent)
     # Assemble exactly 30 seconds per approved audio file. This removes codec
@@ -179,7 +179,7 @@ def main():
              'subtitle_boundary_gap_ms':1,'subtitle_onsets_unchanged':True,
              'audio_method':'Decode approved AAC; keep exactly 30 seconds per scene; concatenate PCM; encode AAC once.',
              'page_sha256':digest(REVIEW/'index.html')}
-    (REVIEW/'merge-validation.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (REVIEW/'merge-validation.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8', newline='\n')
     print('PASS: 60-second merge, three video editions, one audio timeline, 10 correctly offset subtitles.',flush=True)
 
 

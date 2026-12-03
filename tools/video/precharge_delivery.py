@@ -6,7 +6,7 @@ import hashlib
 import json
 import shutil
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 
 import common
@@ -59,7 +59,7 @@ def main():
     common.save_json(PACKAGE/'collection-position.json',pack['collection_position'])
     common.save_json(PACKAGE/'quality-audit.json',review['audits'])
     shutil.copy2(common.ROOT/spec.load_spec(SLUG)['facts_file'],PACKAGE/'facts.json')
-    approval={'confirmed_at':datetime.now(timezone.utc).isoformat(),'user_confirmation':args.approval,
+    approval={'confirmed_at':datetime.now(UTC).isoformat(),'user_confirmation':args.approval,
         'video_sha256':approved,'cover_sha256':covers,'scope':'prepare-local-publishing-package',
         'uploaded':False}
     common.save_json(REVIEW/'approval.json',approval)

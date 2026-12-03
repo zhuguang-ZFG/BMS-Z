@@ -2,9 +2,8 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 import hashlib
-import json
 import os
 from pathlib import Path
 import subprocess
@@ -52,7 +51,8 @@ def download():
                  'tokenizer_config.json','vocab.json','speech_tokenizer/config.json',
                  'speech_tokenizer/configuration.json','speech_tokenizer/preprocessor_config.json'):
         target=MODEL_DIR/name
-        if target.exists(): continue
+        if target.exists():
+            continue
         print('Downloading pinned configuration:',name,flush=True)
         partial=Path(str(target)+'.part')
         subprocess.run(['curl.exe','-sS','-L','--fail','--connect-timeout','15','--max-time','120',
@@ -74,9 +74,11 @@ def run(indices):
     from qwen_tts import Qwen3TTSModel
 
     source=common.load_json(MODEL_DIR/'local-source.json',{})
-    if source!={'model':MODEL,'revision':REVISION}: raise ValueError('Download pinned model first')
+    if source!={'model':MODEL,'revision':REVISION}:
+        raise ValueError('Download pinned model first')
     beats=list(spec.beats(spec.load_spec(BASE)))
-    if any(i<0 or i>=len(beats) for i in indices): raise ValueError('Invalid beat')
+    if any(i<0 or i>=len(beats) for i in indices):
+        raise ValueError('Invalid beat')
     WORK.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(6)
     torch.set_num_interop_threads(1)
@@ -118,7 +120,7 @@ def run(indices):
             record.update(status='complete',seconds=len(audio)/sr,generation_seconds=time.monotonic()-started,
                 audio_sha256=sha(output),sample_rate=sr,peak=float(np.abs(audio).max()),
                 clipped_samples=int(np.count_nonzero(np.abs(audio)>=.999)),
-                rss_gib=process.memory_info().rss/2**30,completed_at=datetime.now(timezone.utc).isoformat())
+                rss_gib=process.memory_info().rss/2**30,completed_at=datetime.now(UTC).isoformat())
             common.save_json(record_path,record)
             print(index,'audio',record['seconds'],'s; generation',round(record['generation_seconds'],1),'s',flush=True)
         except Exception as exc:
@@ -132,6 +134,9 @@ if __name__=='__main__':
     parser.add_argument('--download',action='store_true')
     parser.add_argument('--beats',type=int,nargs='+')
     args=parser.parse_args()
-    if args.download: download()
-    elif args.beats: run(args.beats)
-    else: parser.error('Choose --download or --beats')
+    if args.download:
+        download()
+    elif args.beats:
+        run(args.beats)
+    else:
+        parser.error('Choose --download or --beats')

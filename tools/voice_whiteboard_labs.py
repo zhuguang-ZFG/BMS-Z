@@ -146,7 +146,7 @@ Style: Default,Microsoft YaHei,42,&H00FFFFFF,&H00FFFFFF,&H00202830,&H80202830,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 '''
     ass += '\n'.join(f'Dialogue: 0,{ass_time(c["startMs"])},{ass_time(c["endMs"])},Default,,0,0,0,,{wrap_caption(c["text"])}' for c in cues)+'\n'
-    (REVIEW/'captions.ass').write_text(ass, encoding='utf-8-sig')
+    (REVIEW/'captions.ass').write_text(ass, encoding='utf-8-sig', newline='\n')
     burned = FOLDER/'reference-labs-narrated-captioned.mp4'
     if not args.skip_burn:
         ffmpeg('-i', output, '-map', '0:v:0', '-map', '0:a:0',
@@ -160,7 +160,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
               'duration_seconds': 90, 'sample_rate': RATE, 'clips': clips,
               'source_videos': {p.name: digest(p) for p in [FOLDER/f'{n}-whiteboard.mp4' for n in SCENES]+[FOLDER/'reference-labs-whiteboard.mp4']},
               'outputs': {p.name: {'bytes': p.stat().st_size, 'sha256': digest(p)} for p in outputs}}
-    (REVIEW/'render.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    (REVIEW/'render.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8', newline='\n')
     print('PASS: narration, embedded subtitles and captioned video exported', flush=True)
 
 

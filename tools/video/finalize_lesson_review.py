@@ -4,8 +4,8 @@ from __future__ import annotations
 import hashlib
 import os
 import shutil
-from datetime import datetime,timezone
-from datetime import date
+from datetime import datetime
+from datetime import date, UTC
 import argparse
 
 import common
@@ -57,7 +57,8 @@ def build(slug=SLUG):
         common.ff('-loglevel','error','-ss',str(min(150,max(0,tl['duration']-2))),'-i',str(video),'-frames:v','1',
                   '-q:v','2',str(folder/f'poster-{aspect}.jpg'))
         pages=sorted((common.ROOT/'.local').glob(f'contact-{slug}-{aspect}-p*.png'))
-        if not pages:raise ValueError('Actual video contact sheets missing: '+aspect)
+        if not pages:
+            raise ValueError('Actual video contact sheets missing: '+aspect)
         for page in pages:
             name=page.name.replace('contact-'+slug+'-','contact-')
             shutil.copy2(page,folder/name)
@@ -74,7 +75,7 @@ def build(slug=SLUG):
     common.save_json(source_path,source)
     common.save_json(work/'timeline.json',tl)
     shutil.copy2(work/'episode.srt',folder/'episode.srt')
-    record={'slug':slug,'checked_at':datetime.now(timezone.utc).isoformat(),
+    record={'slug':slug,'checked_at':datetime.now(UTC).isoformat(),
         'status':'awaiting-finished-video-review','source_sha256':digest(source_path),
         'voice':'zm_yunjian','cloning':False,'seconds':tl['duration'],
         'frames':round(tl['duration']*common.FPS),'files':files,'chapters':chapters,

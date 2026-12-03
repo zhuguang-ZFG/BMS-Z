@@ -154,7 +154,7 @@ def measured_timing(beat: dict, rate: str, duration: float, engine: str = 'sapi'
         cursor = index + len(chunk)
     starts[0] = 0.
     ends = starts[1:] + [duration]
-    if any(a >= b for a,b in zip(starts,ends)):
+    if any(a >= b for a,b in zip(starts,ends, strict=False)):
         raise ValueError('Non-increasing measured caption times')
     cues = [[0., 0.]]
     for cue in beat.get('animation_cues', []):
@@ -180,7 +180,7 @@ def measured_timing(beat: dict, rate: str, duration: float, engine: str = 'sapi'
         if not 0 <= at < duration:
             raise ValueError(f'Effect outside narration: {cue}')
         effects.append({**cue,'second':round(at,6)})
-    return {'caption_cues':list(zip(starts,ends,chunks)),
+    return {'caption_cues':list(zip(starts,ends,chunks, strict=False)),
             'effect_cues':effects,
             'clip_cues':cues if len(cues)>1 else [],
             'timing_source':data.get('timing_source','SAPI word events; reproduced PCM identical')}

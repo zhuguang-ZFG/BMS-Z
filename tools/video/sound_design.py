@@ -32,7 +32,8 @@ def music_loop(mood='focus', sr=SR):
     def place(at, tone):
         pos = round(at*beat_n)
         count = min(len(tone), n-pos)
-        if count>0: out[pos:pos+count] += tone[:count]
+        if count>0:
+            out[pos:pos+count] += tone[:count]
     for bar in range(16):
         chord=CHORDS[bar%4]
         phrase=bar//4
@@ -40,15 +41,18 @@ def music_loop(mood='focus', sr=SR):
         t=np.arange(duration)/sr
         env=smooth(t/.35)*smooth((duration/sr-t)/.45)
         voicing=list(chord[:3])
-        if phrase in (1,3): voicing[0]+=12
+        if phrase in (1,3):
+            voicing[0]+=12
         pad=sum(np.sin(2*np.pi*(440*2**((m-69)/12))*t) for m in voicing)/3
         place(bar*4,pad*env*.13)
-        if mood=='focus' and bar%2: continue
+        if mood=='focus' and bar%2:
+            continue
         motifs=(((.3,chord[2]),(2.5,chord[3])),((.5,chord[3]),(2.2,chord[1])),
                 ((.3,chord[1]),),((.65,chord[2]),(2.75,chord[1])))
         pattern=motifs[phrase] if mood!='focus' else ((.5,chord[1 if phrase%2==0 else 2]),)
         for beat,note in pattern:
-            if bar%4==3: note-=12
+            if bar%4==3:
+                note-=12
             t=np.arange(round(1.9*sr))/sr
             f=440*2**((note-69)/12)
             env=smooth(t/.012)*np.exp(-t/0.48)*smooth((1.9-t)/.15)
@@ -71,8 +75,10 @@ def speech_envelope(tl,n,sr=SR):
     envelope=np.zeros(n)
     for beat in tl['beats']:
         start,end=beat['start'],beat['start']+beat['vo_dur']
-        a=max(0,round((start-.18)*sr)); b=min(n,round((end+.50)*sr))
-        if b<=a: continue
+        a=max(0,round((start-.18)*sr))
+        b=min(n,round((end+.50)*sr))
+        if b<=a:
+            continue
         times=np.arange(a,b)/sr
         env=smooth((times-(start-.18))/.14)*smooth((end+.50-times)/.50)
         envelope[a:b]=np.maximum(envelope[a:b],env)
@@ -89,7 +95,8 @@ def action_sound(name, sr=SR):
         # Finite difference removes DC; smoothing takes the harsh edge off.
         noise=np.convolve(np.diff(noise,prepend=noise[0]),np.ones(5)/5,mode='same')
         tone=noise*window
-        if name=='write': tone*=.35+.65*np.sin(2*np.pi*11*t)**2
+        if name=='write':
+            tone*=.35+.65*np.sin(2*np.pi*11*t)**2
     else:
         f=520 if name=='confirm' else 410
         tone=np.sin(2*np.pi*f*t)*np.exp(-t/.05)*window
@@ -107,7 +114,8 @@ def build(tl,voice,sr=SR):
     for beat in tl['beats']:
         seg=beat['seg']
         mood='curious' if seg=='s00' else ('resolve' if seg==tl['beats'][-1]['seg'] else 'focus')
-        a=max(0,round(beat['start']*sr)); b=min(n,round(beat['end']*sr))
+        a=max(0,round(beat['start']*sr))
+        b=min(n,round(beat['end']*sr))
         loop=music_loop(mood,sr)
         music[a:b]=loop[np.arange(a,b)%len(loop)]
         if previous and previous!=seg:
@@ -117,7 +125,8 @@ def build(tl,voice,sr=SR):
             prev_loop=music_loop(moods[-1]['mood'],sr)
             w=smooth(np.linspace(0,1,k))
             music[a:a+k]=prev_loop[np.arange(a,a+k)%len(prev_loop)]*(1-w)+music[a:a+k]*w
-        if previous!=seg: moods.append({'start':beat['start'],'mood':mood})
+        if previous!=seg:
+            moods.append({'start':beat['start'],'mood':mood})
         previous=seg
         for cue in beat.get('effect_cues',[]):
             if cue.get('sound'):
@@ -127,9 +136,11 @@ def build(tl,voice,sr=SR):
     level_db=-27+( -35 - (-27))*env
     for beat in tl['beats']:
         for cue in beat.get('effect_cues',[]):
-            if not cue.get('quiet'): continue
+            if not cue.get('quiet'):
+                continue
             start=beat['start']+cue['second']
-            a=max(0,round((start-.15)*sr)); b=min(n,round((start+2.6)*sr))
+            a=max(0,round((start-.15)*sr))
+            b=min(n,round((start+2.6)*sr))
             ts=np.arange(a,b)/sr
             amount=smooth((ts-start+.15)/.15)*smooth((start+2.6-ts)/.6)
             level_db[a:b]-=6*amount
@@ -141,9 +152,12 @@ def build(tl,voice,sr=SR):
     music*=gain
     for at,name in hits:
         tone=action_sound(name,sr)
-        a=round(at*sr); b=min(n,a+len(tone))
-        if b>a: sfx[a:b]+=tone[:b-a]
-    fade_in=min(n,round(.8*sr)); fade_out=min(n,round(1.4*sr))
+        a=round(at*sr)
+        b=min(n,a+len(tone))
+        if b>a:
+            sfx[a:b]+=tone[:b-a]
+    fade_in=min(n,round(.8*sr))
+    fade_out=min(n,round(1.4*sr))
     music[:fade_in]*=smooth(np.linspace(0,1,fade_in))
     music[-fade_out:]*=smooth(np.linspace(1,0,fade_out))
     margin=20*math.log10(max(vrms,1e-12)/max(mrms*gain,1e-12))

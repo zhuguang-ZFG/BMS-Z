@@ -6,7 +6,7 @@ Save the queue event before waiting; reruns resume rather than submit twice.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime,timezone
+from datetime import datetime,UTC
 import hashlib
 import json
 from pathlib import Path
@@ -55,7 +55,7 @@ def generate(variant_id,source_path=SOURCE,retry_failed=False):
     if previous.get('status')=='failed':
         if not retry_failed:
             raise ValueError('Previous attempt failed; inspect its saved error before using --retry-failed')
-        stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        stamp=datetime.now(UTC).strftime('%Y%m%dT%H%M%S%fZ')
         archive=folder/f'{variant_id}-failed-{stamp}.json'
         common.save_json(archive,previous)
         previous={'previous_attempt':archive.name}
@@ -63,7 +63,7 @@ def generate(variant_id,source_path=SOURCE,retry_failed=False):
     record=dict(previous,variant=variant_id,model=source['model'],payload_sha256=identity,
         text=source['text'],instruct=row['instruct'],endpoint=API)
     if not record.get('event_id'):
-        record.update(status='submitting',submitted_at=datetime.now(timezone.utc).isoformat())
+        record.update(status='submitting',submitted_at=datetime.now(UTC).isoformat())
         common.save_json(record_path,record)
         response=session.post(API,json=payload,timeout=(15,45))
         response.raise_for_status()
@@ -79,15 +79,18 @@ def generate(variant_id,source_path=SOURCE,retry_failed=False):
             if time.monotonic()-started>240:
                 raise TimeoutError('Queue wait exceeded four minutes; event can be resumed')
             line=raw.decode('utf-8') if isinstance(raw,bytes) else raw
-            if not line: continue
-            if line.startswith('event: '): event=line[7:]
+            if not line:
+                continue
+            if line.startswith('event: '):
+                event=line[7:]
             elif line.startswith('data: '):
                 data=json.loads(line[6:])
                 if event=='error':
                     record.update(status='failed',error=data)
                     common.save_json(record_path,record)
                     raise RuntimeError(f'Official demo returned: {data}')
-                if event!='complete': continue
+                if event!='complete':
+                    continue
                 if not data or data[0] is None:
                     record.update(status='failed',error=data)
                     common.save_json(record_path,record)
@@ -101,7 +104,7 @@ def generate(variant_id,source_path=SOURCE,retry_failed=False):
                 seconds=common.wav_duration(output)
                 record.update(status='complete',seconds=seconds,audio=output.name,
                     audio_sha256=hashlib.sha256(audio.content).hexdigest(),provider_status=data[1],
-                    completed_at=datetime.now(timezone.utc).isoformat())
+                    completed_at=datetime.now(UTC).isoformat())
                 common.save_json(record_path,record)
                 print(f'{output}: {seconds:.2f} seconds',flush=True)
                 return

@@ -11,7 +11,7 @@ import io
 import json
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -125,7 +125,7 @@ class Publisher:
         report={'mid':account['mid'],'account':account['name'],'title':self.title,'category':category,
                 'season_id':self.args.season,'season_title':season['season']['title'],
                 'section_id':self.args.section,'section_title':section['title'],
-                'video_sha256':sha(self.video),'cover_sha256':sha(self.cover),'checked_at':datetime.now(timezone.utc).isoformat()}
+                'video_sha256':sha(self.video),'cover_sha256':sha(self.cover),'checked_at':datetime.now(UTC).isoformat()}
         common.save_json(self.out/'preflight.json',report)
         return report
 
@@ -138,7 +138,7 @@ class Publisher:
         if matches:
             raise RuntimeError('An archive with this title already exists: '+matches[0])
         print(json.dumps({'preflight':report,'state':'uploading'},ensure_ascii=False),flush=True)
-        claim_attempt(self.attempt,{**report,'started_at':datetime.now(timezone.utc).isoformat(),
+        claim_attempt(self.attempt,{**report,'started_at':datetime.now(UTC).isoformat(),
             'authorization':'User: 继续下一步, following approval of the final video and publishing package',
             'state':'started','bvid':None})
         output=self.cli(['upload',str(self.video),'--submit','web','--copyright','1',
@@ -159,7 +159,8 @@ class Publisher:
             raise RuntimeError('No submitted BV ID recorded; check upload log and remote archives without re-uploading')
         bvid=attempt['bvid']
         account=self.api('https://api.bilibili.com/x/space/myinfo')
-        if account['mid']!=self.args.mid: raise RuntimeError('Account changed')
+        if account['mid']!=self.args.mid:
+            raise RuntimeError('Account changed')
         query=urlencode({'bvid':bvid,'access_key':self.login['token_info']['access_token']})
         client=self.api('https://member.bilibili.com/x/client/archive/view?'+query)
         if client['archive']['bvid']!=bvid:
@@ -185,7 +186,8 @@ class Publisher:
             'description_is_prefix':self.desc.startswith(archive.get('desc','')),
             'videos':[{'cid':v.get('cid'),'duration':v.get('duration'),'title':v.get('title')} for v in videos]})
         url=archive.get('cover','')
-        if not url.startswith(('https://','http://')): raise RuntimeError('No platform cover')
+        if not url.startswith(('https://','http://')):
+            raise RuntimeError('No platform cover')
         with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0','Referer':'https://www.bilibili.com/'}),timeout=30) as r:
             cover_bytes=r.read()
         with Image.open(io.BytesIO(cover_bytes)) as remote,Image.open(self.cover) as original:
@@ -196,7 +198,7 @@ class Publisher:
                 'video_sha256':sha(self.video),'cover_sha256':sha(self.cover),'platform_cover':url,
                 'cover_mean_pixel_difference':round(delta,4),'metadata_checks':checks,
                 'season_id':self.args.season,'section_id':self.args.section,'collection_added':False,
-                'checked_at':datetime.now(timezone.utc).isoformat()}
+                'checked_at':datetime.now(UTC).isoformat()}
         common.save_json(self.result,result)
         if not all(checks.values()):
             print(json.dumps(result,ensure_ascii=False),flush=True)
@@ -207,10 +209,13 @@ class Publisher:
             common.save_json(self.out/'collection-readback.json',parsed)
             def walk(value):
                 if isinstance(value,dict):
-                    if value.get('bvid')==bvid: yield value
-                    for item in value.values(): yield from walk(item)
+                    if value.get('bvid')==bvid:
+                        yield value
+                    for item in value.values():
+                        yield from walk(item)
                 elif isinstance(value,list):
-                    for item in value: yield from walk(item)
+                    for item in value:
+                        yield from walk(item)
             return list(walk(parsed))
         membership=members()
         # The collection add command can only resolve publicly available archives.

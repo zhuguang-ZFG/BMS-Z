@@ -1,8 +1,7 @@
 """Prepare a versioned replacement package after actual finished-video approval."""
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 import hashlib
-from pathlib import Path
 import re
 import shutil
 
@@ -41,13 +40,15 @@ def build(slug, reply):
     total=round(tl['duration'])
     desc,n=re.subn(r'本集 \d+ 分 \d+ 秒，5 段，按章节跳转：',
                    f'本集 {total//60} 分 {total%60} 秒，5 段，按章节跳转：',desc)
-    if n!=1: raise ValueError('Expected one duration line')
+    if n!=1:
+        raise ValueError('Expected one duration line')
     for seconds,title in chapters:
         desc,n=re.subn(r'(?m)^\d{2}:\d{2} '+re.escape(title)+r'$',publish.ts(seconds)+' '+title,desc)
-        if n!=1: raise ValueError(f'Expected chapter: {title}')
+        if n!=1:
+            raise ValueError(f'Expected chapter: {title}')
     (package/'bilibili-description.txt').write_text(desc,encoding='utf-8')
     (package/'bilibili-chapters.txt').write_text(''.join(f'{publish.ts(t)} {name}\n' for t,name in chapters),encoding='utf-8')
-    approval={'confirmed':True,'confirmed_at':datetime.now(timezone.utc).isoformat(),
+    approval={'confirmed':True,'confirmed_at':datetime.now(UTC).isoformat(),
         'user_reply':reply,'scope':'approved revised audio/video; prepare same-archive replacement',
         'video_sha256':{a:record['files'][a]['sha256'] for a in common.ASPECTS},
         'cover_sha256':{'16x9':sha(package/'cover-16x9.jpg'),'3x4':sha(package/'cover-3x4.jpg')},

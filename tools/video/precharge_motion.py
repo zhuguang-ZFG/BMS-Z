@@ -5,7 +5,6 @@ measurements: physical values come from the book's ideal RC model.
 """
 from __future__ import annotations
 
-import math
 from functools import lru_cache
 from PIL import Image, ImageDraw
 
@@ -72,7 +71,8 @@ def circuit(d,s,t):
     d.line([(138,265),(x1,265)],fill=INK,width=3)
     for y,closed,name in ((165,s['k2'],'K2'),(265,s['k1'],'K1')):
         d.line([(96,y),(138,y if closed else y-22)],fill=BLUE,width=4)
-        for x in (96,138): d.ellipse((x-4,y-4,x+4,y+4),fill=PAPER,outline=INK,width=2)
+        for x in (96,138):
+            d.ellipse((x-4,y-4,x+4,y+4),fill=PAPER,outline=INK,width=2)
         d.text((101,y-55),name,font=common.font('bold',23),fill=BLUE)
     d.text((166,197),'170 Ω',font=common.font('mono',20),fill=GOLD)
     # No precharge dots once K1 has taken the main path.
@@ -131,7 +131,8 @@ def instruments(beat,source_t,local_t):
         phase=min(3,int(source_t/1.4))
         for i,name in enumerate(names):
             y=252+i*63
-            if i==phase: ld.rounded_rectangle((18,y-5,282,y+44),radius=6,fill='#e6d3a0')
+            if i==phase:
+                ld.rounded_rectangle((18,y-5,282,y+44),radius=6,fill='#e6d3a0')
             label(ld,y,f'{i+1:02d}  {name}',BLUE if i==phase else MUTED)
         for i,txt in enumerate(('来源清楚','时间有效','相互印证')):
             label(rd,140+i*110,txt,BLUE,30)

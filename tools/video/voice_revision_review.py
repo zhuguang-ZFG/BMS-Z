@@ -5,10 +5,8 @@ import argparse
 import hashlib
 from html import escape
 import os
-from pathlib import Path
 import shutil
 
-import numpy as np
 
 import assemble
 import common
@@ -36,7 +34,8 @@ def build(slug):
     common.write_wav(out/'voice-only.wav', voice*gain)
     common.ff('-v','error','-i',str(common.OUT/f'{slug}-16x9.mp4'),'-vn',
               '-c:a','copy',str(out/'final-audio.m4a'))
-    links = lambda path: escape(os.path.relpath(path,out).replace('\\','/'),quote=True)
+    def links(path):
+        return escape(os.path.relpath(path,out).replace('\\','/'),quote=True)
     old = common.OUT/f"{source['revision']['base_slug']}-16x9.mp4"
     videos = ''.join(f'''<article><h2>{label}</h2><video class="{aspect}" controls preload="metadata"
       src="{links(common.OUT/f'{slug}-{aspect}.mp4')}"></video>

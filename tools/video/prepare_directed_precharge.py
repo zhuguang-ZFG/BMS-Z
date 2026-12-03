@@ -39,7 +39,7 @@ def build():
       9:[('evidence0','命令','mark',False),('evidence1','辅助状态','mark',False),
          ('evidence2','主回路观测','mark',False),('evidence3','时间信息','mark',False)],
       10:[],11:[]}
-    for seg,beat,i in spec.beats(source):
+    for _seg,beat,i in spec.beats(source):
         beat['effects']=[]
         for name,phrase,sound,quiet in cues[i]:
             if beat['vo'].count(phrase)!=1:
@@ -68,4 +68,5 @@ def build():
         'effects':sum(len(b['effect_cues']) for b in tl['beats']),'finished_video_approved':False},ensure_ascii=False))
 
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    build()

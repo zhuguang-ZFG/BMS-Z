@@ -45,7 +45,8 @@ def build(slug):
     voice_path=common.MEDIA/'review'/f'{previous}-20261201'/'voice-only.wav'
     common.ff('-v','error','-i',str(common.OUT/f'{slug}-16x9.mp4'),'-vn','-c:a','copy',str(out/'final-audio.m4a'))
     (out/'episode.srt').write_text(spec.srt(tl),encoding='utf-8')
-    link=lambda p:escape(os.path.relpath(p,out).replace('\\','/'),quote=True)
+    def link(p):
+        return escape(os.path.relpath(p,out).replace('\\','/'),quote=True)
     compared=source['revision'].get('previous_effects_slug',previous)
     old=link(common.OUT/f'{compared}-16x9.mp4')
     new=link(common.OUT/f'{slug}-16x9.mp4')
@@ -59,7 +60,7 @@ def build(slug):
     for beat in tl['beats']:
         if beat['id'] in labels:
             jumps.append(f'<button data-time="{beat["start"]}">{escape(labels[beat["id"]])}</button>')
-    l=reports['16x9']['output_loudness']
+    loudness=reports['16x9']['output_loudness']
     approval=source.get('approval',{}).get('finished_video',{})
     approved=bool(approval.get('confirmed') and all(
         approval.get('video_sha256',{}).get(a)==r['video_sha256'] for a,r in reports.items()))
@@ -106,7 +107,7 @@ button.active{{background:#176b73;color:#fff}}a{{color:#176b73}}img{{max-width:1
 <details><summary>单独听背景音乐与动作音效</summary><p>配乐单轨，保留成片实际低音量</p><audio controls preload="none" src="music-only.wav"></audio>
 <p>笔写与动作音效单轨</p><audio controls preload="none" src="effects-only.wav"></audio>
 <p>已确认的纯人声</p><audio controls preload="none" src="{link(voice_path)}"></audio></details></article>
-<article><h2>检查结果与来源</h2><p>最终音轨 {l['lufs']:.2f} LUFS，真峰值 {l['true_peak_dbtp']:.2f} dBTP；横竖版均通过音画审计。人声活动段与配乐的 RMS 差为 {sound['speech_music_margin_db']:.1f} dB。指标用于检查混音与编码，实际听感请以播放为准。</p>
+<article><h2>检查结果与来源</h2><p>最终音轨 {loudness['lufs']:.2f} LUFS，真峰值 {loudness['true_peak_dbtp']:.2f} dBTP；横竖版均通过音画审计。人声活动段与配乐的 RMS 差为 {sound['speech_music_margin_db']:.1f} dB。指标用于检查混音与编码，实际听感请以播放为准。</p>
 <p>GitHub 工作流参考已记录到项目说明：旁白事件触发动作、图形来自同一计算模型、按时间轴设置音量。继续使用现有渲染管线。</p>
 <p><a href="{link(common.ROOT/'tools/video/revisions'/f'{slug}.SPEC.md')}">本轮修改与来源</a> · <a href="review-record.json">审阅记录</a> · <a href="mix-report.json">混音记录</a></p></article>
 </main><script>

@@ -1,4 +1,4 @@
-﻿"""Stage-five region plan; write candidates to --output-dir before editor save."""
+"""Stage-five region plan; write candidates to --output-dir before editor save."""
 import argparse
 import json
 from pathlib import Path
@@ -57,7 +57,7 @@ def build(output_dir=SOURCE):
                 handPath=dict(start=[x+w/2,y+h/2],end=[x+w,y+h/2],easing='easeInOut')))
         data=dict(sceneId=name,canvas=dict(width=1920,height=1080),
                   storyBasis=parsed['scenes'][scene_index]['text'],sceneDurationMs=30000,elements=elements)
-        (output_dir/f'{name}.annotation.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        (output_dir/f'{name}.annotation.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8', newline='\n')
     print('Three scene plans: 5/8/5 regions, serial timing, 30s per scene, 1s final hold.')
 
 

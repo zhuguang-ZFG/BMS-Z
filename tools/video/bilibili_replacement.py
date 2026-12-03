@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 import io
 import json
 from pathlib import Path
@@ -142,7 +142,7 @@ class Replacement:
             raise RuntimeError('Remote ownership or collection changed')
         common.save_json(self.out/'validated-edit.json',{'path':self.staged['path'],'payload':self.payload,
             'video_sha256':sha(self.video),'account':account})
-        attempt={'state':'sending','started_at':datetime.now(timezone.utc).isoformat(),
+        attempt={'state':'sending','started_at':datetime.now(UTC).isoformat(),
             'aid':self.approval['original_aid'],'bvid':self.approval['original_bvid'],
             'video_sha256':sha(self.video),'new_cid':self.payload['videos'][0]['cid'],
             'user_reply':self.approval['user_reply'],'submitted':None}
@@ -157,7 +157,7 @@ class Replacement:
             raise
         common.save_json(self.out/'edit-response.json',{'code':0,'data':response})
         common.save_json(self.attempt,{**attempt,'state':'accepted','submitted':True,
-            'accepted_at':datetime.now(timezone.utc).isoformat()})
+            'accepted_at':datetime.now(UTC).isoformat()})
         print(json.dumps({'state':'accepted','bvid':attempt['bvid'],'new_cid':attempt['new_cid']},ensure_ascii=False),flush=True)
         return self.verify()
 
@@ -175,10 +175,13 @@ class Replacement:
         common.save_json(self.out/'collection-readback.json',collection)
         def members(value):
             if isinstance(value,dict):
-                if value.get('bvid')==self.approval['original_bvid']: yield value
-                for item in value.values(): yield from members(item)
+                if value.get('bvid')==self.approval['original_bvid']:
+                    yield value
+                for item in value.values():
+                    yield from members(item)
             elif isinstance(value,list):
-                for item in value: yield from members(item)
+                for item in value:
+                    yield from members(item)
         entries=list(members(collection))
         checks['section']=any(int(v.get('sectionId',v.get('section_id',0)))==self.args.section for v in entries)
         cover_url=creator['archive']['cover']
@@ -199,7 +202,7 @@ class Replacement:
             'video_sha256':sha(self.video),'cover_sha256':sha(self.cover),
             'cover_mean_pixel_difference':round(delta,4),'checks':checks,
             'collection_id':self.args.season,'section_id':self.args.section,
-            'checked_at':datetime.now(timezone.utc).isoformat()}
+            'checked_at':datetime.now(UTC).isoformat()}
         common.save_json(self.out/'result.json',result)
         print(json.dumps(result,ensure_ascii=False),flush=True)
         return result

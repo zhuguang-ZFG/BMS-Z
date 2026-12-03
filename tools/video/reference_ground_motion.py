@@ -230,7 +230,6 @@ def _return_scene(beat, t):
             d.line(((start, 216), (start + 13, 216)), fill=RED, width=3)
         _text(d, (454, 236), '敏感参考路径（按布局核对）', 20, RED, anchor='mm')
         _text(d, (754, 402), 'GND 是参考标注，不是回流铜线', 20, INK, anchor='rm')
-    bid = beat['lesson']['id']
     if view == 'closed_loop':
         _ground(d, 155, 362, 'N')
     if ((view == 'closed_loop' and t >= cue(beat, 'closed'))
@@ -242,9 +241,9 @@ def _return_scene(beat, t):
             p = (index / 10 + t * .12) % 1
             if view == 'check_loop' and t < cue(beat, 'return') and p > .43:
                 continue
-            lengths = [math.dist(a, b) for a, b in zip(path, path[1:])]
+            lengths = [math.dist(a, b) for a, b in zip(path, path[1:], strict=False)]
             distance = p * sum(lengths)
-            for a, b, length in zip(path, path[1:], lengths):
+            for a, b, length in zip(path, path[1:], lengths, strict=False):
                 if distance <= length:
                     f = distance / length
                     x, y = a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])

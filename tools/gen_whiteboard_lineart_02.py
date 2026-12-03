@@ -69,10 +69,10 @@ def evidence_plot(d,report,which,x,y,w,h):
         return x+w*t/times[-1],y+h-h*v/vmax
     d.line(x,y-10,x,y+h,INK,3)
     d.line(x,y+h,x+w+12,y+h,INK,3)
-    for candidate,color,dash in zip(report['candidates'],(BLUE,ORANGE),(None,'12 9')):
-        d.plot([point(t,v) for t,v in zip(times,candidate[key])],color,5,dash)
+    for candidate,color,dash in zip(report['candidates'],(BLUE,ORANGE),(None,'12 9'), strict=False):
+        d.plot([point(t,v) for t,v in zip(times,candidate[key], strict=False)],color,5,dash)
     step=1 if which=='short' else 14
-    for t,v in list(zip(times,block['observed_v']))[::step]:
+    for t,v in list(zip(times,block['observed_v'], strict=False))[::step]:
         px,py=point(t,v)
         d.circle(px,py,3.2,INK,INK)
 
@@ -196,7 +196,7 @@ def render_and_check():
     sheet=Image.new('RGB',(1200,1480),'#fffaf0')
     draw=ImageDraw.Draw(sheet)
     font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',30)
-    for i,(row,title) in enumerate(zip(rows,('01 先冻结参数，再检验预测','02 扫频、改幅度、测斜率'))):
+    for i,(row,title) in enumerate(zip(rows,('01 先冻结参数，再检验预测','02 扫频、改幅度、测斜率'), strict=False)):
         y=i*740
         draw.text((30,y+20),title,font=font,fill=INK)
         scene=Image.open(OUT/f'{row["scene"]}.png').convert('RGB').resize((1152,648),Image.Resampling.LANCZOS)

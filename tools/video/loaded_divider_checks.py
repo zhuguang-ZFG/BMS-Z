@@ -45,7 +45,7 @@ def check():
                 strokes=board.line_strokes(value,(30,y),min(px,int((w-62)/max(1,len(value)*.78))))
                 if strokes:
                     points=[p for line,_,_ in strokes for p in line]
-                    xs,ys=zip(*points)
+                    xs,ys=zip(*points, strict=False)
                     box=(min(xs)-2,min(ys)-2,max(xs)+2,max(ys)+2)
                     canvas=Image.new('RGB',(w,h),motion.art.PAPER)
                     tip=motion.ink.trace_strokes(canvas,strokes,.66)
@@ -53,16 +53,16 @@ def check():
                         pen_errors.append(f'{key}/{bid}/{value}')
                     pen_samples+=1
                 else:
-                    l,top,r,bottom=font.getbbox(value,anchor='lt')
-                    box=(30+l,y+top,30+r,y+bottom)
-                l,top,r,bottom=box
-                if not (0<=l<r<=w and 0<=top<bottom<=h):
+                    left,top,r,bottom=font.getbbox(value,anchor='lt')
+                    box=(30+left,y+top,30+r,y+bottom)
+                left,top,r,bottom=box
+                if not (0<=left<r<=w and 0<=top<bottom<=h):
                     layout.append(f'{key}/{bid}/{value}: note clipped')
                 for name,old in boxes:
-                    if min(old[2],r)>max(old[0],l) and min(old[3],bottom)>max(old[1],top):
+                    if min(old[2],r)>max(old[0],left) and min(old[3],bottom)>max(old[1],top):
                         spacing.append(f'{key}/{bid}: {value} / {name}')
                 boxes.append((value,box))
-            for event,state in motion.states(lesson):
+            for _event,state in motion.states(lesson):
                 if not (motion.PLATES/motion.plate_name(state)).is_file():
                     layout.append(f'{bid}: missing plate {state}')
             if bid in {'b07','b18'}:

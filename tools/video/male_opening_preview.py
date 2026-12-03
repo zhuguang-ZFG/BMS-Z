@@ -3,13 +3,10 @@ from __future__ import annotations
 
 import copy
 import hashlib
-from html import escape
-import json
 import shutil
 import subprocess
 
 import numpy as np
-from PIL import Image
 
 import assemble
 import common
@@ -80,15 +77,20 @@ def build():
             try:
                 for i in range(frames):
                     image=frame(tl,beat,aspect,i/common.FPS)
-                    if i in (30,135,240,342): image.save(OUT/f'frame-{aspect}-{i}.png')
+                    if i in (30,135,240,342):
+                        image.save(OUT/f'frame-{aspect}-{i}.png')
                     process.stdin.write(image.tobytes())
                 process.stdin.close()
-                if process.wait()!=0: raise RuntimeError(f'Encoder failed; see {log_path}')
+                if process.wait()!=0:
+                    raise RuntimeError(f'Encoder failed; see {log_path}')
             finally:
-                if process.poll() is None: process.kill(); process.wait()
+                if process.poll() is None:
+                    process.kill()
+                    process.wait()
         common.ff('-v','error','-i',str(output),'-f','null','-')
         loud=assemble.measure_output_loudness(output)
-        if loud['true_peak_dbtp']>=-1: raise ValueError('Encoded peak too high')
+        if loud['true_peak_dbtp']>=-1:
+            raise ValueError('Encoded peak too high')
         report['files'][aspect]={'sha256':hashlib.sha256(output.read_bytes()).hexdigest(),
             'frames':frames,'seconds':frames/common.FPS,'output_loudness':loud}
         print(aspect,frames,'frames',loud,flush=True)
@@ -114,4 +116,5 @@ video,audio{width:100%;display:block}video{background:#0d1117}.portrait{max-widt
     print(OUT/'index.html',flush=True)
 
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    build()

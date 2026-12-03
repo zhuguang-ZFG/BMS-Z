@@ -9,7 +9,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-import gen_balance_settle_storyboard as generator
+import gen_balance_settle_storyboard as generator  # noqa: E402 -- repository script path
 
 STORY = ROOT / 'docs/circuits/handraw/storyboard/balance-settle-window'
 EXPORT = ROOT / 'docs/circuits/handraw/exports'
@@ -35,7 +35,7 @@ def test_tail_geometry_uses_polarization_not_ohmic_amplitude():
     assert points[0] == pytest.approx((500,181), abs=.0005)
     assert points[45] == pytest.approx((633.333333333,300.470785619), abs=.0005)
     assert points[135] == pytest.approx((900,360.590244078), abs=.0005)
-    assert all(a[1] < b[1] for a,b in zip(points,points[1:]))
+    assert all(a[1] < b[1] for a,b in zip(points,points[1:], strict=False))
 
 
 def test_animation_has_five_frames_and_print_uses_complete_last_panel():

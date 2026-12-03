@@ -136,7 +136,7 @@ def annotate_circuits(rgb,scene,t,bounds=(0,0,1920,920)):
             continue
         opacity=min(1,(t-item['start'])/.25)
         if item['leader'] and opacity>0:
-            color=tuple(round(p+(v-p)*opacity) for p,v in zip(PAPER,item['color']))
+            color=tuple(round(p+(v-p)*opacity) for p,v in zip(PAPER,item['color'], strict=False))
             a,b=map(np.array,item['leader'])
             length=float(np.linalg.norm(b-a))
             for offset in range(0,math.ceil(length),12):
@@ -171,7 +171,7 @@ class Handwriting:
                     cv2.circle(covered,(x,y),8,255,-1)
             # Include isolated dots that have no two-point skeleton edge.
             ys,xs=np.where((mask>0)&(covered==0))
-            for x,y in zip(xs,ys):
+            for x,y in zip(xs,ys, strict=False):
                 points.append((int(x)+i*78,int(y),True))
         self.mask=np.array(im)
         self.points=points
@@ -277,7 +277,8 @@ def signal_panel(c,cue,age):
             line(c,(center[0]+96*math.cos(a),center[1]+96*math.sin(a)),
                  (center[0]+108*math.cos(a),center[1]+108*math.sin(a)),MUTED,2)
         cv2.circle(c,center,74,INK,3,cv2.LINE_AA)
-        u=float(np.clip(age/2.2,0,1)); u=u*u*(3-2*u)
+        u=float(np.clip(age/2.2,0,1))
+        u=u*u*(3-2*u)
         angle=math.radians((-115+230*u if cue<2 else 115-230*u)-90)
         line(c,center,(center[0]+61*math.cos(angle),center[1]+61*math.sin(angle)),ORANGE,7)
         cv2.circle(c,center,9,ORANGE,-1,cv2.LINE_AA)

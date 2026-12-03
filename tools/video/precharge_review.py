@@ -190,8 +190,8 @@ def finished_review():
         chapters.append(f'<li><button data-time="{second:.3f}">{publish.ts(second)} · {escape(title)}</button></li>')
     table=[]
     for aspect,report in reports.items():
-        v,a,l=report['video_stats'],report['audio_stats'],report['output_loudness']
-        table.append(f'<tr><td>{aspect}</td><td>{int(v["frames"])}</td><td>{l["lufs"]:.2f} LUFS</td><td>{l["true_peak_dbtp"]:.2f} dBTP</td><td>{a["dc_offset"]:.6f}</td><td>{v["flash_ratio"]*100:.3f}%</td><td>0 项失败</td></tr>')
+        v,a,loudness=report['video_stats'],report['audio_stats'],report['output_loudness']
+        table.append(f'<tr><td>{aspect}</td><td>{int(v["frames"])}</td><td>{loudness["lufs"]:.2f} LUFS</td><td>{loudness["true_peak_dbtp"]:.2f} dBTP</td><td>{a["dc_offset"]:.6f}</td><td>{v["flash_ratio"]*100:.3f}%</td><td>0 项失败</td></tr>')
     sequence=''.join(f'<figure><a href="{f["file"]}"><img src="{f["file"]}" alt="{escape(f["label"])}"></a><figcaption>{escape(f["label"])} · {f["second"]:.2f}s</figcaption></figure>' for f in frames if f['aspect']=='16x9')
     text=''.join(f'<p><strong>{i:02d} · {escape(e["seg_title"])}</strong><br>{escape(e["vo"])}</p>' for i,e in enumerate(tl['beats'],1))
     html=f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -277,7 +277,7 @@ def main():
         for aspect,geo in common.ASPECTS.items():
             page.emulate_media(color_scheme=common.VIDEO_THEME)
             lay=compose.Layout(geo)
-            for i,(seg,beat,index) in enumerate(spec.beats(source)):
+            for i,(seg,beat,_index) in enumerate(spec.beats(source)):
                 e={**beat,'svg':beat.get('svg'),'seg_title':seg['title']}
                 caption=spec.split_captions(beat['vo'])[0]
                 img=compose.beat_base(geo,lay,frame_meta,e,caption,progress=i/12)

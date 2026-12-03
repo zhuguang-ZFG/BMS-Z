@@ -41,7 +41,6 @@ def main():
     if revision != PIN:
         raise ValueError(f'Expected reviewed skill {PIN}, found {revision}')
     sys.path.insert(0, str(skill/'scripts'))
-    import cv2
     import numpy as np
     import render_stream_whiteboard as engine
     import stream_render as sr
@@ -80,7 +79,7 @@ def main():
         if len(rows) != len(annotation['elements']):
             raise ValueError(f'Unexpected number of drawing windows for {args.scene}')
         previous_end = 0
-        for element, row in zip(annotation['elements'], rows):
+        for element, row in zip(annotation['elements'], rows, strict=False):
             start, end = row['draw_start_ms'], row['draw_end_ms']
             if (element['subtitle'] != row['text'] or previous_end > start
                     or not 0 <= start < end <= 29500 or start % 50 or end % 50):
@@ -170,7 +169,7 @@ def main():
             visible = True
             if args.polish_dir is not None:
                 if self.phase == 'ink':
-                    if self.last_tip and sum((a-b)**2 for a,b in zip(point,self.last_tip)) > 72**2:
+                    if self.last_tip and sum((a-b)**2 for a,b in zip(point,self.last_tip, strict=False)) > 72**2:
                         self.lift_remaining = 3
                     visible = self.lift_remaining == 0
                     self.lift_remaining = max(0, self.lift_remaining-1)
@@ -203,7 +202,7 @@ def main():
     if final != output:
         raise RuntimeError('H.264 delivery failed; raw intermediate is not the deliverable')
     trace_path = review/f'{args.scene}-pen-trace.json'
-    trace_path.write_text(json.dumps(renderer.tip_trace,separators=(',',':'))+'\n',encoding='utf-8')
+    trace_path.write_text(json.dumps(renderer.tip_trace,separators=(',',':'))+'\n',encoding='utf-8', newline='\n')
     metadata = {'scene':args.scene,'skill_commit':PIN,'config':asdict(cfg),
         'paper_hex':paper_hex,'pen':'upstream procedural marker; no text or hand image',
         'source_sha256':sha256(source_path),'annotation_sha256':sha256(annotation_path),
@@ -217,7 +216,7 @@ def main():
                         branded_pen_metadata_sha256=sha256(branded_pen.with_suffix('.json')),
                         caption_safe_y=920,
                         pen='channel-branded marker during nearby ink strokes only; hidden during coloring and lifts')
-    (review/f'{args.scene}-render.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (review/f'{args.scene}-render.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n',encoding='utf-8', newline='\n')
     print(f'OUTPUT={final}', flush=True)
 
 

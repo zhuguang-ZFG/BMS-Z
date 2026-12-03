@@ -26,7 +26,8 @@ def build(slug=SLUG, hz=10):
     director.pen=recorded_pen
     try:
         for beat in tl['beats']:
-            if not beat.get('pen_drawing'): continue
+            if not beat.get('pen_drawing'):
+                continue
             visible=0
             for i in range(round(beat['dur']*hz)):
                 t=i/hz
@@ -38,8 +39,10 @@ def build(slug=SLUG, hz=10):
                     director.circuit(board,beat,t,source_t,risk=subject=='risk')
                 else:
                     director.curve(board,subject,beat,t,source_t)
-                if len(calls)>1: failures.append(f'{beat["id"]}@{t}: multiple pens')
-                if calls: visible+=1
+                if len(calls)>1:
+                    failures.append(f'{beat["id"]}@{t}: multiple pens')
+                if calls:
+                    visible+=1
                 x0,y0,w,h=director.camera_box(subject,source_t,1000,600)
                 for x,y in calls:
                     left=x>730
@@ -62,7 +65,8 @@ def build(slug=SLUG, hz=10):
         'renderer_sha256':hashlib.sha256((common.ROOT/'tools/video/precharge_director.py').read_bytes()).hexdigest()}
     common.save_json(work/'pen-audit.json',report)
     print(report)
-    if failures: raise SystemExit(1)
+    if failures:
+        raise SystemExit(1)
 
 
 if __name__=='__main__':

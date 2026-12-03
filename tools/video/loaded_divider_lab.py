@@ -38,7 +38,7 @@ def run(folder: Path) -> dict:
         output = completed.stdout
         (folder / (key + '.log')).write_text(output, encoding='utf-8')
 
-        def read(vector):
+        def read(vector, output=output, key=key):
             line = re.search(r'^\s*' + re.escape(vector) + r'\s*=\s*([-+\d.eE]+)\s*$', output, re.M | re.I)
             if not line:
                 raise ValueError(f'{key}: missing ngspice vector {vector}')

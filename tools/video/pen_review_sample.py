@@ -49,7 +49,8 @@ def build():
             for i in range(round(beat['dur']*common.FPS)):
                 process.stdin.write(frame(timeline,beat,aspect,i/common.FPS).tobytes())
             process.stdin.close()
-            if process.wait()!=0: raise RuntimeError('Sample encoder failed; see pen-sample-encoder.log')
+            if process.wait()!=0:
+                raise RuntimeError('Sample encoder failed; see pen-sample-encoder.log')
         finally:
             if process.poll() is None:
                 process.kill()
@@ -61,4 +62,5 @@ def build():
     print(out/'pen-sample.mp4')
 
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    build()

@@ -120,7 +120,7 @@ def record(beat: dict, rate: str, folder: Path) -> dict:
         row['second'] = max(0., round(row['second']-lead_trim, 6))
         if beat['vo'][row['index']:row['index']+row['length']] != row['text']:
             raise ValueError(f'Word offset mismatch: {row}')
-    if any(a['second'] > b['second'] for a,b in zip(rows,rows[1:])) or rows[-1]['second'] >= len(approved)/sr:
+    if any(a['second'] > b['second'] for a,b in zip(rows,rows[1:], strict=False)) or rows[-1]['second'] >= len(approved)/sr:
         raise ValueError('Word events are outside the approved recording')
     result = {'engine':'sapi', 'text':beat['vo'], 'wav_sha256':fingerprint,
               'timing_version':2,'native_rate':event_data['nativeRate'],

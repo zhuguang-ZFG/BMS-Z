@@ -68,9 +68,11 @@ def published_archive(tmp_path, monkeypatch):
     calls=[]
     def api(url,data=None):
         calls.append(url)
-        if url.endswith('/myinfo'): return {'mid':42}
+        if url.endswith('/myinfo'):
+            return {'mid':42}
         item=dict(archive)
-        if '/x/client/' in url: item['desc']=publisher.desc[:250]
+        if '/x/client/' in url:
+            item['desc']=publisher.desc[:250]
         return {'archive':item,'videos':[{'cid':99,'duration':191}]}
     monkeypatch.setattr(publisher,'api',api)
     monkeypatch.setattr(publisher,'cli',lambda argv: json.dumps([{'bvid':'BV1RK1YzjE5o','sectionId':20}]))

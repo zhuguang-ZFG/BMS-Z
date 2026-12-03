@@ -213,7 +213,7 @@ def notes(beat, t, width, height):
     x, y1, y2, visual_y = note_geometry(width,height)
     # Only one nib is visible when two clauses share a spoken trigger.
     tips = []
-    for index,(label,name,y) in enumerate(zip(lesson['on_screen'],ROW_CUES[bid],(y1,y2))):
+    for index,(label,name,y) in enumerate(zip(lesson['on_screen'],ROW_CUES[bid],(y1,y2), strict=False)):
         start = cue_at(beat,name)
         if index and name == ROW_CUES[bid][0]:
             start += 1.45
@@ -238,7 +238,7 @@ def notes(beat, t, width, height):
         strokes = open_divider_ink.fraction_groups()
         triggers = [(cue_at(beat,'mark'),1.8),(cue_at(beat,'mark')+1.9,.45),
                     (cue_at(beat,'numerator'),1.0),(cue_at(beat,'denominator'),1.15)]
-        for group,(start,length) in zip(strokes,triggers):
+        for group,(start,length) in zip(strokes,triggers, strict=False):
             p = advance(t,start,length)
             if p:
                 pen_trace(paper,group,p)

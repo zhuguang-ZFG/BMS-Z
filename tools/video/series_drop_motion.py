@@ -5,7 +5,6 @@ import math
 
 from PIL import Image, ImageDraw
 
-import common
 import current_loop_model
 import lesson_motion as base
 import precharge_director as ink
@@ -140,9 +139,9 @@ LOOP = ((100, 230), (100, 150), (800, 150), (800, 410), (100, 410), (100, 320))
 
 
 def _point_on(points, p):
-    lengths = [math.dist(a, b) for a, b in zip(points, points[1:])]
+    lengths = [math.dist(a, b) for a, b in zip(points, points[1:], strict=False)]
     distance = (p % 1) * sum(lengths)
-    for a, b, length in zip(points, points[1:], lengths):
+    for a, b, length in zip(points, points[1:], lengths, strict=False):
         if distance <= length:
             f = distance / length
             return a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
@@ -172,7 +171,7 @@ def _draw_probe(d, beat, t, pair, reading, hidden):
                 'AC' if t < cue(beat, 'four') else 'BC')
     if beat['lesson']['id'] == 'b15' and t < cue(beat, 'move'):
         pair = 'AB'
-    for node, color, jack in ((pair[0], RED, pair[0]), (pair[1], ink.INK, pair[1])):
+    for node, color, _jack in ((pair[0], RED, pair[0]), (pair[1], ink.INK, pair[1])):
         points = routes[node]
         d.line(points, fill=WHITE, width=9, joint='curve')
         d.line(points, fill=color, width=4, joint='curve')
@@ -367,7 +366,6 @@ def panel(beat, t, width, height):
 
 
 def draw(img, geo, beat, t, source_t=None):
-    s = state(beat, t)
     board = circuit(beat, t)
     # Controlled push-in holds on the point being explained, then returns to
     # the full diagram before the next idea starts.

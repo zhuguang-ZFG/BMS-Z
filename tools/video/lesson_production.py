@@ -3,9 +3,8 @@ from __future__ import annotations
 
 import copy
 import json
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
-import common
 import lesson_review
 
 LESSON_PROFILES = {
@@ -155,7 +154,7 @@ def approve(reply, slug='I-C00-L01-current-loop'):
     lesson_review.validate(source)
     source['approval']['content'] = {
         'confirmed':True, 'user_reply':reply,
-        'confirmed_at':datetime.now(timezone.utc).isoformat(),
+        'confirmed_at':datetime.now(UTC).isoformat(),
         'scope':'approved narration, facts, storyboard; proceed with selected stock Mandarin voice/rate'}
     path.write_text(json.dumps(source,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return source

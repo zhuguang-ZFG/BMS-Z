@@ -52,7 +52,7 @@ def clip_frame_index(beat: dict, frame: int) -> int:
     if not cues:
         return frame
     t = frame/common.FPS
-    for (a,x),(b,y) in zip(cues,cues[1:]):
+    for (a,x),(b,y) in zip(cues,cues[1:], strict=False):
         if t <= b:
             return max(0, int(round((x+(y-x)*max(0,t-a)/(b-a))*common.FPS)))
     return int(round(cues[-1][1]*common.FPS))

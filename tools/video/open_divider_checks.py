@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import hashlib
-import math
 
 from PIL import Image, ImageDraw
 
@@ -18,7 +17,7 @@ def note_boxes(beat, width, height):
     d = ImageDraw.Draw(Image.new('RGB',(width,height)))
     x, y1, y2, chart_y = motion.note_geometry(width,height)
     boxes = []
-    for i,(value,y) in enumerate(zip(beat['lesson']['on_screen'], (y1,y2))):
+    for i,(value,y) in enumerate(zip(beat['lesson']['on_screen'], (y1,y2), strict=False)):
         if beat['lesson']['id']=='b09' and i==0:
             boxes.append(('手写分式',(20,chart_y+13,535,chart_y+122)))
             continue
@@ -47,7 +46,7 @@ def check():
     tl=spec.timeline(slug)
     layout, spacing, inks = [], [], []
     formula_count = 0
-    for ordinal,beat in enumerate(tl['beats']):
+    for _ordinal,beat in enumerate(tl['beats']):
         bid=beat['lesson']['id']
         for event in beat['effect_cues']:
             if not 0 <= event['second'] <= beat['vo_dur']:

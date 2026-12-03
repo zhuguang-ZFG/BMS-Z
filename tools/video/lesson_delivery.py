@@ -5,8 +5,8 @@ import argparse
 import hashlib
 import json
 import shutil
-from datetime import datetime, timezone
-from datetime import date
+from datetime import datetime
+from datetime import date, UTC
 from uuid import uuid4
 from zipfile import ZipFile
 
@@ -88,7 +88,7 @@ def build(reply, slug=SLUG):
             raise ValueError('The recorded approval belongs to different videos')
     elif reply and reply.strip():
         approval = {
-            'confirmed': True, 'user_reply': reply, 'recorded_at': datetime.now(timezone.utc).isoformat(),
+            'confirmed': True, 'user_reply': reply, 'recorded_at': datetime.now(UTC).isoformat(),
             'scope': 'approved finished video; prepare local publishing package',
             'video_sha256': video_shas,
         }

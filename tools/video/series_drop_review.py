@@ -8,7 +8,6 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 import common
-import compose
 import lesson_motion
 import series_drop_motion as motion
 import spec
@@ -107,7 +106,7 @@ def build(slug=SLUG):
             local = common.ROOT/'.local'/f'preview-{slug}-{aspect}-{bid}.png'
             frame.save(local)
             contact[aspect].append((bid, local))
-    for formula, cue_name in motion.FORMULAS.values():
+    for formula, _cue_name in motion.FORMULAS.values():
         try:
             lesson_motion.lettering(formula, (10, 10), 30)
         except ValueError as exc:

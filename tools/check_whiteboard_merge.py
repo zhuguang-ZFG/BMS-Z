@@ -54,7 +54,7 @@ def main():
     actual_packets=packet_hashes(output)
     # FFmpeg concat inserts SPS/PPS at keyframes. Packet bytes may therefore
     # differ without re-encoding; compare every decoded YUV pixel instead.
-    changed_packets=[i for i,(a,b) in enumerate(zip(expected_packets,actual_packets)) if a!=b]
+    changed_packets=[i for i,(a,b) in enumerate(zip(expected_packets,actual_packets, strict=False)) if a!=b]
     assert len(actual_packets)==5400
     checks=[]
     with av.open(str(output)) as container:
@@ -84,8 +84,8 @@ def main():
         assert cue['startMs']==index*6000 and cue['endMs']==(index+1)*6000
     vtt='WEBVTT\n\n'+'\n\n'.join(f'{timestamp(c["startMs"])} --> {timestamp(c["endMs"])}\n{c["text"]}' for c in cues)+'\n'
     srt='\n\n'.join(f'{i}\n{timestamp(c["startMs"],True)} --> {timestamp(c["endMs"],True)}\n{c["text"]}' for i,c in enumerate(cues,1))+'\n'
-    (FOLDER/'reference-labs-whiteboard.vtt').write_text(vtt,encoding='utf-8')
-    (FOLDER/'reference-labs-whiteboard.srt').write_text(srt,encoding='utf-8')
+    (FOLDER/'reference-labs-whiteboard.vtt').write_text(vtt,encoding='utf-8', newline='\n')
+    (FOLDER/'reference-labs-whiteboard.srt').write_text(srt,encoding='utf-8', newline='\n')
     sheet=Image.new('RGB',(1440,636),'#F5EBD7')
     draw=ImageDraw.Draw(sheet)
     font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',22)
@@ -116,7 +116,7 @@ const decoded=document.createElement('textarea');decoded.innerHTML=document.quer
 track.src=URL.createObjectURL(new Blob([decoded.value],{{type:'text/vtt'}}));
 document.querySelectorAll('[data-time]').forEach(button=>button.addEventListener('click',()=>{{video.currentTime=Number(button.dataset.time);video.focus();}}));
 </script></html>'''
-    (REVIEW/'index.html').write_text(page,encoding='utf-8')
+    (REVIEW/'index.html').write_text(page,encoding='utf-8', newline='\n')
     report={'stage':7,'merged':True,'inputs':sources,'file':output.name,'sha256':digest(output),
         'bytes':output.stat().st_size,'width':1920,'height':1080,'fps':60,'frames':count,
         'seconds':90,'codec':'h264','pixel_format':'yuv420p','audio_tracks':0,
@@ -124,7 +124,7 @@ document.querySelectorAll('[data-time]').forEach(button=>button.addEventListener
         'packets_checked':len(actual_packets),'remux_packet_changes':changed_packets,
         'frame_checks':checks,'subtitle_cues':15,'cuts_seconds':[30,60],
         'subtitles_sha256':{'srt':digest(FOLDER/'reference-labs-whiteboard.srt'),'vtt':digest(FOLDER/'reference-labs-whiteboard.vtt')}}
-    (REVIEW/'merge-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (REVIEW/'merge-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8', newline='\n')
     print('PASS: 90s, all 5400 decoded YUV frames identical to approved scenes in order, 18 RGB spot checks, 15 subtitle cues.')
 
 

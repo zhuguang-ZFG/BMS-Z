@@ -20,7 +20,8 @@ def beat(bid):
 def test_all_director_phrases_exist_once_in_approved_narration():
     source=json.loads(SOURCE.read_text(encoding='utf-8'))
     for s in source['segments']:
-        for b in s['beats']:motion.effects(b)
+        for b in s['beats']:
+            motion.effects(b)
 
 
 def test_opening_never_leaks_current_answers_and_reveal_follows_speech():
@@ -69,7 +70,8 @@ def test_voltage_lesson_handwriting_glyphs_have_real_stroke_paths(value):
 @pytest.mark.parametrize('bid',['b01','b03','b12','b16'])
 def test_close_narration_cues_never_create_two_simultaneous_pens(monkeypatch,bid):
     b=beat(bid)
-    for i,event in enumerate(b['effect_cues']):event['second']=1+i*.6
+    for i,event in enumerate(b['effect_cues']):
+        event['second']=1+i*.6
     calls=[]
     monkeypatch.setattr(motion,'draw_pen',lambda *args:calls.append(1))
     for t in [i/30 for i in range(180)]:

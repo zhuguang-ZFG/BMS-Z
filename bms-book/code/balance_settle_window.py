@@ -74,7 +74,7 @@ def settle_ok(elapsed_s: float, window_s: float) -> bool:
 def main() -> None:
     for n, (discharged, charged) in enumerate(equal_ah_cycles(), 1):
         print(f"cycle {n}: discharged={discharged}, recharged={charged} Ah")
-        assert all(math.isclose(a, b) for a, b in zip(charged, (10, 9.9)))
+        assert all(math.isclose(a, b) for a, b in zip(charged, (10, 9.9), strict=False))
     demand = daily_balance_demand(19.8, .001, .001, .0005, .1, 10)
     print(f"daily demand={demand:.4f} Ah; 40mA*2h window=0.0800 Ah")
     print("ohmic drop while ON=18.0 mV; removed immediately in ideal switch-off")

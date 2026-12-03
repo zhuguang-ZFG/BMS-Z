@@ -5,7 +5,6 @@ import hashlib
 
 import common
 import enhanced_review
-import spec
 
 SLUG='m04-precharge-gate-enhanced-pen'
 BASE='m04-precharge-gate-enhanced'
@@ -18,7 +17,8 @@ def sha(path):
 def encoded_audio_hash(path):
     result=common.ff('-v','error','-i',str(path),'-map','0:a:0','-c:a','copy','-f','hash','-')
     value=result.strip()
-    if not value.startswith('SHA256='): raise ValueError('Missing audio-stream hash')
+    if not value.startswith('SHA256='):
+        raise ValueError('Missing audio-stream hash')
     return value.removeprefix('SHA256=')
 
 
@@ -34,7 +34,8 @@ def build():
     for aspect in common.ASPECTS:
         old=encoded_audio_hash(common.OUT/f'{BASE}-{aspect}.mp4')
         new=encoded_audio_hash(common.OUT/f'{SLUG}-{aspect}.mp4')
-        if old!=new: raise ValueError('Encoded audio changed: '+aspect)
+        if old!=new:
+            raise ValueError('Encoded audio changed: '+aspect)
         identity['aspects'][aspect]={'aac_identical':True,'aac_sha256':new}
     common.save_json(work/'audio-identity-check.json',identity)
     enhanced_review.build(SLUG)
@@ -90,4 +91,5 @@ def build():
     print('Audited review ready; original archive unchanged.')
 
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    build()

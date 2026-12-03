@@ -21,7 +21,8 @@ import assemble
 
 def decode(path, *, start=0, seconds=None):
     args=[common.ffmpeg_exe(),'-v','error','-ss',str(start),'-i',str(path)]
-    if seconds is not None: args+=['-t',str(seconds)]
+    if seconds is not None:
+        args+=['-t',str(seconds)]
     # The published track is dual mono. Select its first channel explicitly;
     # FFmpeg's automatic downmix can add 3 dB and fabricate clipping here.
     args+=['-vn','-af','pan=mono|c0=c0','-ar','48000','-f','f32le','pipe:1']
@@ -37,10 +38,13 @@ def compare(reference, candidate):
     lags=correlation_lags(len(y),len(x),mode='full')
     keep=np.abs(lags)<=4000
     lag=int(lags[keep][np.argmax(c[keep])])*6
-    if lag>=0: candidate=candidate[lag:]
-    else: reference=reference[-lag:]
+    if lag>=0:
+        candidate=candidate[lag:]
+    else:
+        reference=reference[-lag:]
     n=min(len(reference),len(candidate))
-    x=reference[:n].astype(float); y=candidate[:n].astype(float)
+    x=reference[:n].astype(float)
+    y=candidate[:n].astype(float)
     gain=float(np.dot(x,y)/np.dot(x,x))
     residual=y-gain*x
     return {'alignment_seconds':lag/48000, 'gain_db':20*math.log10(abs(gain)),
@@ -111,4 +115,5 @@ def main():
     print(json.dumps(metadata,ensure_ascii=False,indent=2))
 
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    main()

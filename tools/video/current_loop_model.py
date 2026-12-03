@@ -50,13 +50,13 @@ def voltage_drop_evidence():
     """Compare two ideal series loops and a nonloading voltmeter."""
     def readings(r2_ohm):
         case = series_loop(r2_ohm=r2_ohm)
-        nodes = dict(zip('ABC', case['node_voltages_v']))
+        nodes = dict(zip('ABC', case['node_voltages_v'], strict=False))
         return {
             **case,
             'total_resistance_ohm': case['r1_ohm'] + case['r2_ohm'],
             'probe_readings_v': {pair: nodes[pair[0]] - nodes[pair[1]] for pair in PROBE_PAIRS},
             'loop_steps_v': [nodes[node] for node in 'CABC'],
-            'loop_changes_v': [nodes[end] - nodes[start] for start, end in zip('CAB', 'ABC')],
+            'loop_changes_v': [nodes[end] - nodes[start] for start, end in zip('CAB', 'ABC', strict=False)],
         }
 
     return {

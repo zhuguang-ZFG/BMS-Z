@@ -8,7 +8,7 @@ import io
 import json
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -155,7 +155,7 @@ def main() -> None:
     publication["cover"] = cover_url
     publication["description_sha256"] = hashlib.sha256(description.encode("utf-8")).hexdigest()
     publication["tags"] = tags
-    publication["metadata_verified_at_utc"] = datetime.now(timezone.utc).isoformat()
+    publication["metadata_verified_at_utc"] = datetime.now(UTC).isoformat()
     publication["platform_checks"] = list(publication.get("platform_checks", [])) + [
         "Bilibili archive edit read-back: full description, all 10 tags, and uploaded approved cover",
         "cover compared against approved 1920x1080 source image",

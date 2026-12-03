@@ -35,7 +35,7 @@ import argparse
 import hashlib
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -533,7 +533,7 @@ def audit(slug: str, aspect: str) -> int:
     pfails, pstats = audit_provenance(path, slug)
     fails = vfails + afails + pfails
     common.save_json(common.EPISODES / tl['slug'] / f'{tl["slug"]}-{aspect}-audit.json', {
-        'slug': tl['slug'], 'aspect': aspect, 'checked_at': datetime.now(timezone.utc).isoformat(),
+        'slug': tl['slug'], 'aspect': aspect, 'checked_at': datetime.now(UTC).isoformat(),
         'video': common.rel(path), 'video_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
         'failures': fails, 'video_stats': vstats, 'audio_stats': astats, 'provenance_stats': pstats,
         'output_loudness': meta.get('output_loudness'),

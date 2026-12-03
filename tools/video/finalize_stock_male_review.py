@@ -11,7 +11,7 @@ REV=common.ROOT/'tools/video/revisions'
 
 
 def build():
-    source=spec.load_spec(SLUG)
+    spec.load_spec(SLUG)
     work=common.EPISODES/SLUG
     folder=common.MEDIA/'review'/f'{SLUG}-20261201'
     record=common.load_json(folder/'review-record.json')

@@ -30,7 +30,8 @@ def prepare():
         shutil.copy2(source_path,history/source_path.name)
         for name,path in [('work',common.EPISODES/SLUG),
                           ('review',common.MEDIA/'review'/f'{SLUG}-20261201')]:
-            if path.exists(): shutil.copytree(path,history/name)
+            if path.exists():
+                shutil.copytree(path,history/name)
         source['approval']['previous_voice']=copy.deepcopy(source['approval']['voice'])
         source['approval']['voice']=copy.deepcopy(profile['approval'])
         source['delivery'].update(voice=profile['voice'],voice_rate=profile['rate'],voice_label='云健男声',
@@ -39,7 +40,8 @@ def prepare():
         source['delivery'].pop('measured_seconds',None)
         source['delivery'].pop('narration_path',None)
         for segment in source['segments']:
-            for beat in segment['beats']: beat['timing_status']='awaiting-yunjian-recording'
+            for beat in segment['beats']:
+                beat['timing_status']='awaiting-yunjian-recording'
         common.save_json(source_path,source)
     print(source_path)
 
@@ -72,7 +74,8 @@ def retime(slug=SLUG):
         narration_status=f'{len(rows)} Yunjian beats recorded; animation in production',
         narration_path=common.rel(work/'narrate.json'),narration_review_file='narration-yunjian.wav')
     for segment in source['segments']:
-        for beat in segment['beats']:beat['timing_status']='kokoro-yunjian-recorded'
+        for beat in segment['beats']:
+            beat['timing_status']='kokoro-yunjian-recorded'
     common.save_json(source_path,source)
     common.save_json(work/'timeline.json',tl)
     (work/'episode.srt').write_text(spec.srt(tl),encoding='utf-8')

@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 from check_whiteboard_voice import packets, clean
-from voice_whiteboard_labs_02 import FOLDER, REVIEW, SCENES, WORK, RATE, digest, pcm
+from voice_whiteboard_labs_02 import FOLDER, REVIEW, SCENES, RATE, digest, pcm
 
 
 def main():

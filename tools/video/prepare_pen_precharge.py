@@ -73,4 +73,5 @@ def build():
     print(f'{SLUG}: {timeline["duration"]:.4f}s; same 12 voice files, subtitles and sound cues')
 
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    build()

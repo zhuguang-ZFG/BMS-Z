@@ -6,10 +6,9 @@ Only the approved generated reference and the selected narration are uploaded.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 import hashlib
 import json
-from pathlib import Path
 import time
 from urllib.parse import urljoin, urlparse
 import uuid
@@ -48,7 +47,8 @@ def reference():
 def generate(index):
     profile,ref=reference()
     beats=list(spec.beats(spec.load_spec(BASE)))
-    if index<0 or index>=len(beats): raise ValueError('Beat index outside episode')
+    if index<0 or index>=len(beats):
+        raise ValueError('Beat index outside episode')
     text=beats[index][1]['vo']
     WORK.mkdir(parents=True,exist_ok=True)
     output=WORK/f'beat-{index:02d}.wav'
@@ -82,7 +82,7 @@ def generate(index):
         file_data={'path':paths[0],'orig_name':ref.name,'mime_type':'audio/wav',
             'meta':{'_type':'gradio.FileData'}}
         record.update(status='submitting',session_hash=uuid.uuid4().hex,
-            submitted_at=datetime.now(timezone.utc).isoformat(),endpoint=API+'/queue/join')
+            submitted_at=datetime.now(UTC).isoformat(),endpoint=API+'/queue/join')
         common.save_json(record_path,record)
         payload={'data':[file_data,profile['reference_text'],text,'Chinese',False,'1.7B'],
             'fn_index':dependency['id'],'session_hash':record['session_hash']}
@@ -104,10 +104,13 @@ def generate(index):
             if time.monotonic()-started>240:
                 raise TimeoutError('Queue exceeded four minutes; saved event may be resumed')
             line=raw.decode('utf-8') if isinstance(raw,bytes) else raw
-            if not line or not line.startswith('data: '): continue
+            if not line or not line.startswith('data: '):
+                continue
             message=json.loads(line[6:])
-            if message.get('event_id')!=record['event_id']: continue
-            if message.get('msg')!='process_completed': continue
+            if message.get('event_id')!=record['event_id']:
+                continue
+            if message.get('msg')!='process_completed':
+                continue
             result=message.get('output',{})
             data=result.get('data') or []
             if not message.get('success') or not data or data[0] is None:
@@ -122,11 +125,12 @@ def generate(index):
             partial=output.with_suffix('.part.wav')
             partial.write_bytes(audio.content)
             seconds=common.wav_duration(partial)
-            if not 1<seconds<90: raise ValueError('Unexpected output duration')
+            if not 1<seconds<90:
+                raise ValueError('Unexpected output duration')
             partial.replace(output)
             record.update(status='complete',audio=output.name,seconds=seconds,
                 audio_sha256=sha(output),provider_status=data[1],
-                completed_at=datetime.now(timezone.utc).isoformat())
+                completed_at=datetime.now(UTC).isoformat())
             common.save_json(record_path,record)
             print(output,seconds,'seconds',flush=True)
             return

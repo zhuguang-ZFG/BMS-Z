@@ -28,7 +28,7 @@ PUNCTUATION = {'、':', ', '，':', ', '。':'. ', '．':'. ', '！':'! ',
 LETTERS = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', (
     'ˈeɪ','bˈiː','sˈiː','dˈiː','ˈiː','ˈɛf','dʒˈiː','ˈeɪtʃ','ˈaɪ',
     'dʒˈeɪ','kˈeɪ','ˈɛl','ˈɛm','ˈɛn','ˈoʊ','pˈiː','kjˈuː','ˈɑɹ',
-    'ˈɛs','tˈiː','jˈuː','vˈiː','dˈʌbəljuː','ˈɛks','wˈaɪ','zˈiː')))
+    'ˈɛs','tˈiː','jˈuː','vˈiː','dˈʌbəljuː','ˈɛks','wˈaɪ','zˈiː'), strict=False))
 
 
 def model_dir():
@@ -73,7 +73,7 @@ def aligned_phonemes(text):
                 readings = lazy_pinyin(word, style=Style.TONE3, neutral_tone_with_five=True)
                 if len(readings) != len(word):
                     raise ValueError(f'Cannot align Chinese word: {word}')
-                for ci, (char, reading) in enumerate(zip(word, readings, strict=True)):
+                for ci, (_char, reading) in enumerate(zip(word, readings, strict=True)):
                     ipa = ZHG2P.py2ipa(reading).replace(chr(815), '')
                     position = match.start()+start+ci
                     spans.append({'index':position, 'length':1,

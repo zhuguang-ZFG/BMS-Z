@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-import motion_style
+import motion_style  # noqa: E402 -- repository script path
 
 LEDGER = ROOT / "tools/video/microcourses/m04-precharge-gate.FACTS.json"
 ASSETS = ROOT / "docs/circuits/assets"
@@ -73,10 +73,13 @@ def visible(content: str, start=0.0, end=1.0, id="") -> str:
     # Base opacity is the last readable state when SMIL is unsupported.
     values, times = [int(start == 0)], [0.0]
     if start:
-        values.append(1); times.append(start)
+        values.append(1)
+        times.append(start)
     if end < 1:
-        values.append(0); times.append(end)
-    values.append(int(end == 1)); times.append(1.0)
+        values.append(0)
+        times.append(end)
+    values.append(int(end == 1))
+    times.append(1.0)
     return (f'<g id="{id}" opacity="{int(end == 1)}">' +
             animation("opacity", ";".join(map(str, values)), ";".join(map(str, times))) +
             content + "</g>")
@@ -246,7 +249,7 @@ def permit_scene() -> str:
             ('主路径动作已确认','辅助反馈与有效电压、电流、时序交叉核对'),
             ('再断 K2，核对反馈','交接完成；K1 承载主路径')]
     body+='<g class="animated-scene">'+circuit()
-    for i,(start,permit,command,observed,k2) in enumerate(PERMIT_STATES):
+    for i,(start,_permit,_command,_observed,_k2) in enumerate(PERMIT_STATES):
         end=PERMIT_STATES[i+1][0] if i+1<len(PERMIT_STATES) else 1
         group=text(500,545,labels[i][0],'big blue',text_anchor='middle')
         group+=text(500,590,labels[i][1],'label',text_anchor='middle')

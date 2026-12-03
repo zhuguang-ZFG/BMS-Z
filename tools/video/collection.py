@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'book'))
-import references
+import references  # noqa: E402 -- repository script path
 
 LEDGER=ROOT/'curriculum/video-collection.json'
 OUTLINE=ROOT/'tools/video/COLLECTION.md'
@@ -189,4 +189,5 @@ def main():
     print(json.dumps({v['id']:{'chapters':len(v['chapters']),'sections':sum(len(c['sections']) for c in v['chapters'])} for v in data['volumes']}))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()

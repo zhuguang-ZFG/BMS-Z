@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'bms-book/code'))
-from balance_settle_window import polarization_after_off, tail_wait_s
+from balance_settle_window import polarization_after_off, tail_wait_s  # noqa: E402 -- repository script path
 
 INK = '#003153'
 RED = '#E34234'
@@ -48,7 +48,7 @@ def panel(number):
              text(60, 126, '总偏低 / mV：关断附近', 19),
              text(478, 126, '极化偏低 / mV：关断后的慢尾', 19)]
     # Two explicitly different scales avoid concealing the small polarization.
-    x0, y0 = 90, 370
+    y0 = 370
     for value in (0, 10, 20):
         y = y0 - value * 9
         parts += [text(78,y+6,str(value),17,anchor='end'),

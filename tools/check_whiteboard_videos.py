@@ -70,7 +70,8 @@ def main():
             count=0
             for index,frame in enumerate(container.decode(video=0)):
                 assert abs(float(frame.time)-index/60)<.001,(name,index,frame.time)
-                if index in samples:selected[index]=frame.to_ndarray(format='rgb24')
+                if index in samples:
+                    selected[index]=frame.to_ndarray(format='rgb24')
                 count+=1
             assert count==1800,(name,count)
         first_error=int(np.max(np.abs(selected[0].astype(np.int16)-paper)))
@@ -90,11 +91,13 @@ def main():
             allowed=np.zeros((1080,1920),dtype=np.uint8)
             for element in elements:
                 if time_ms>=element['reveal']['startMs']:
-                    r=element['region'];allowed[r['y']:r['y']+r['height'],r['x']:r['x']+r['width']]=1
+                    r=element['region']
+                    allowed[r['y']:r['y']+r['height'],r['x']:r['x']+r['width']]=1
             # Later rectangles override ownership, including when not yet started.
             for element in elements:
                 if time_ms<element['reveal']['startMs']:
-                    r=element['region'];allowed[r['y']:r['y']+r['height'],r['x']:r['x']+r['width']]=0
+                    r=element['region']
+                    allowed[r['y']:r['y']+r['height'],r['x']:r['x']+r['width']]=0
             safe=cv2.dilate(allowed,np.ones((11,11),np.uint8))>0
             if index in tips:
                 point=tips[index]
@@ -124,8 +127,8 @@ def main():
             srt.append(f'{i}\n{timestamp(start,True)} --> {timestamp(end,True)}\n{cue["text"]}')
             transcript.append(f'<li><time>{start//1000:02}–{end//1000:02} 秒</time>{html.escape(cue["text"])}</li>')
         vtt='WEBVTT\n\n'+'\n\n'.join(blocks)+'\n'
-        (FOLDER/f'{name}-whiteboard.vtt').write_text(vtt,encoding='utf-8')
-        (FOLDER/f'{name}-whiteboard.srt').write_text('\n\n'.join(srt)+'\n',encoding='utf-8')
+        (FOLDER/f'{name}-whiteboard.vtt').write_text(vtt,encoding='utf-8', newline='\n')
+        (FOLDER/f'{name}-whiteboard.srt').write_text('\n\n'.join(srt)+'\n',encoding='utf-8', newline='\n')
         cards.append(f'''<section aria-labelledby="{name}-title"><h2 id="{name}-title">{scene_index+1}. {title}</h2>
 <video controls playsinline preload="metadata" poster="../../{name}.png" aria-label="{title}，30 秒白板动画">
 <source src="../../{name}-whiteboard.mp4" type="video/mp4"><track kind="subtitles" srclang="zh" label="中文字幕" default>
@@ -140,7 +143,7 @@ def main():
                      'video_sha256':metadata['video_sha256'],'bytes':path.stat().st_size})
     sheet.save(REVIEW/'video-contact-sheet.png')
     (REVIEW/'video-validation.json').write_text(json.dumps({'stage':6,'merged':False,'videos':rows},
-         ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+         ensure_ascii=False,indent=2)+'\n',encoding='utf-8', newline='\n')
     page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>书籍白板动画 · 三幕审阅</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5ebd7;color:#34383c;font:17px/1.7 system-ui,"Microsoft YaHei",sans-serif}
@@ -163,7 +166,7 @@ document.querySelectorAll('section').forEach(section=>{
 </script></html>'''
     if args.batch == '2':
         page=page.replace('三幕','两幕')
-    (REVIEW/'index.html').write_text(page,encoding='utf-8')
+    (REVIEW/'index.html').write_text(page,encoding='utf-8', newline='\n')
     print(f'PASS: {len(SCENES)} H.264 videos, 1800 frames each, 1080p60, total {30*len(SCENES)}s; {sum(len(r["sample_checks"]) for r in rows)} decoded-frame checks.')
 
 

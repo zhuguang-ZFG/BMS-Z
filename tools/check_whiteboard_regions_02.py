@@ -73,7 +73,8 @@ def main():
         for seq,element in enumerate(elements,1):
             assert element['sequence']==seq
             reveal=element['reveal']
-            start=reveal['startMs'];end=start+reveal['durationMs']
+            start=reveal['startMs']
+            end=start+reveal['durationMs']
             assert type(start) is int and type(end) is int and previous_end<=start<end
             cue=next(c for c in parsed['cues'] if c['text']==element['subtitle'])
             offset=scene_index*30000

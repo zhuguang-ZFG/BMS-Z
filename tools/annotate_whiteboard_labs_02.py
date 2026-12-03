@@ -75,7 +75,7 @@ def main():
     # upstream editor with the companion helper after running this command.
     for path,text in pending:
         path.write_text(text,encoding='utf-8',newline='\n')
-    (FOLDER/'annotation-validation.json').write_text(json.dumps({'stage':3,'scenes':records},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (FOLDER/'annotation-validation.json').write_text(json.dumps({'stage':3,'scenes':records},ensure_ascii=False,indent=2)+'\n',encoding='utf-8', newline='\n')
     print('PASS: 7 + 5 regions; all ink assigned once; serial cue-aligned timing; 1s final hold.')
 
 

@@ -17,10 +17,12 @@ from voice_design_audition import SOURCE,audition_config
 
 def inspect(path):
     samples,sr=common.read_wav(path)
-    if not np.isfinite(samples).all(): raise ValueError('Invalid audio samples')
+    if not np.isfinite(samples).all():
+        raise ValueError('Invalid audio samples')
     clipping=int(np.count_nonzero(np.abs(samples)>=.999))
     peak=float(np.max(np.abs(samples)))
-    if peak<1e-4: raise ValueError('Silent audio')
+    if peak<1e-4:
+        raise ValueError('Silent audio')
     return {'seconds':len(samples)/sr,'sample_rate':sr,'channels':samples.shape[1],
         'peak':peak,'clipped_samples':clipping,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
 
@@ -33,7 +35,8 @@ def matched(path,key,folder,target_lufs=-23):
     common.ff('-v','error','-i',str(path),'-af',f'volume={gain:.5f}dB',
         '-ar','48000','-ac','1','-c:a','pcm_s16le',str(target))
     after=inspect(target)
-    if after['clipped_samples']: raise ValueError('Clipped level-matched audition')
+    if after['clipped_samples']:
+        raise ValueError('Clipped level-matched audition')
     return {'file':target.name,'raw':before,'linear_gain_db':gain,
         'input_loudness':measured,'output':after,'output_loudness':assemble.measure_output_loudness(target)}
 
@@ -42,7 +45,8 @@ def build(source_path=SOURCE,allow_partial=False):
     source,folder=audition_config(source_path)
     tl=spec.timeline('m04-precharge-gate-enhanced-pen')
     beat=tl['beats'][0]
-    if beat['vo']!=source['text']: raise ValueError('Audition text differs from reference')
+    if beat['vo']!=source['text']:
+        raise ValueError('Audition text differs from reference')
     folder.mkdir(parents=True,exist_ok=True)
     old=assemble.voice_path(beat,'kokoro')
     shutil.copy2(old,folder/'xiaoxiao-original.wav')
@@ -60,7 +64,8 @@ def build(source_path=SOURCE,allow_partial=False):
         if request['audio_sha256']!=hashlib.sha256(path.read_bytes()).hexdigest():
             raise ValueError('Generated audio hash changed')
         candidates.append((row['id'],row['label'],path))
-    if not candidates: raise ValueError('No generated voices available for review')
+    if not candidates:
+        raise ValueError('No generated voices available for review')
     candidates.append(('xiaoxiao','原版小晓 · 对照',folder/'xiaoxiao-original.wav'))
     results={key:dict(matched(path,key,folder),label=label) for key,label,path in candidates}
     common.save_json(folder/'audio-check.json',{

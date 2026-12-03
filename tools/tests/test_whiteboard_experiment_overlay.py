@@ -22,7 +22,7 @@ class ExperimentOverlayTests(unittest.TestCase):
                 self.assertFalse(writer.frames[0].any())
                 self.assertGreater(np.count_nonzero(writer.mask),500)
                 np.testing.assert_array_equal(writer.frames[-1],writer.mask)
-                for left,right in zip(writer.frames,writer.frames[1:]):
+                for left,right in zip(writer.frames,writer.frames[1:], strict=False):
                     self.assertTrue(np.all(right>=left),'Previously written ink disappeared')
                     self.assertTrue(np.all(right<=writer.mask),'Ink escaped the intended glyph')
                 for x in range(0,writer.width-14,78):

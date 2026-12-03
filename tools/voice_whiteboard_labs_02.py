@@ -3,7 +3,6 @@ import argparse
 import asyncio
 import hashlib
 import json
-from pathlib import Path
 
 import edge_tts
 import numpy as np
@@ -38,12 +37,12 @@ def build_review_page():
         ('参数可辨识性', '读图说明：短窗和长窗使用不同时间与电压尺度；两组候选参数先冻结，再对照独立数据。电路卡片中的电阻长度只表示取值不同。'),
         ('运放带宽与压摆率', '读图说明：中、右面板频率相同，幅度分别归一化。虚线为输入、蓝线为输出；下方虚线框的削顶波形是独立排查示意，不是本模型的输出。'),
     )
-    for name, (title, note) in zip(SCENES, notes):
+    for name, (title, note) in zip(SCENES, notes, strict=False):
         marker = f'<a href="../../{name}-whiteboard.srt" download>下载字幕</a>'
         page = page.replace(marker, marker+f'<a href="../../{name}-narrated-captioned.mp4" download>下载固定字幕版</a><a href="../../{name}-narration.m4a" download>下载配音</a>')
         page = page.replace(f'{title}</h2>', f'{title}</h2><p>{note}</p>')
     page = page.replace('.links{display:flex;gap:', '.links{display:flex;flex-wrap:wrap;gap:')
-    (REVIEW/'index.html').write_text(page,encoding='utf-8')
+    (REVIEW/'index.html').write_text(page,encoding='utf-8', newline='\n')
 
 
 async def main():
@@ -99,12 +98,12 @@ async def main():
               'source_cues_sha256':digest(FOLDER/'parsed-scenes.json'),
               'source_srt_sha256':digest(FOLDER/'narration.srt'),
               'clips':clips, 'sample_rate':RATE}
-    (REVIEW/'preparation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (REVIEW/'preparation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8', newline='\n')
     if args.prepare_only:
         print('PREPARED: 10 Mandarin female narration cues; two independent 30-second masters.',flush=True)
         return
     outputs, videos = {}, {}
-    for scene_index, (name, mastered) in enumerate(zip(SCENES, masters)):
+    for scene_index, (name, mastered) in enumerate(zip(SCENES, masters, strict=False)):
         silent = FOLDER/f'{name}-whiteboard.mp4'
         videos[silent.name] = digest(silent)
         output = FOLDER/f'{name}-narrated.mp4'
@@ -119,7 +118,7 @@ async def main():
             f'Dialogue: 0,{ass_time(c["startMs"]-scene_index*30000)},{ass_time(c["endMs"]-scene_index*30000)},Default,,0,0,0,,{wrap_caption(c["text"])}'
             for c in cues[scene_index*5:scene_index*5+5])+'\n'
         ass_path = REVIEW/f'{name}.ass'
-        ass_path.write_text(ass,encoding='utf-8-sig')
+        ass_path.write_text(ass,encoding='utf-8-sig', newline='\n')
         burned = FOLDER/f'{name}-narrated-captioned.mp4'
         ffmpeg('-i',output,'-map','0:v:0','-map','0:a:0',
                '-vf',f'ass={ass_path.relative_to(ROOT).as_posix()}',
@@ -128,7 +127,7 @@ async def main():
         for path in (output,audio,burned):
             outputs[path.name] = {'bytes':path.stat().st_size,'sha256':digest(path)}
     report.update(source_videos=videos, outputs=outputs)
-    (REVIEW/'render.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (REVIEW/'render.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8', newline='\n')
     build_review_page()
     print('PASS: two narrated scenes, embedded subtitles, captioned editions and review page.',flush=True)
 

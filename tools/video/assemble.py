@@ -424,7 +424,7 @@ def sound_mix_failures(tl: dict, meta: dict) -> list[str]:
         actual = sound.get('action_sounds', [])
         if (meta['sfx_hits'] != len(expected) or len(actual) != len(expected)
                 or any(name != other_name or abs(at-other_at) > 1/SR
-                       for (at,name),(other_at,other_name) in zip(expected,actual))):
+                       for (at,name),(other_at,other_name) in zip(expected,actual, strict=False))):
             fails.append('Directed sounds differ from narration cues or chapter boundaries')
     else:
         ds, dg = meta['duck_during_speech_db'], meta['duck_in_gaps_db']

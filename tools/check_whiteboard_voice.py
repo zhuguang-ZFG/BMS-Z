@@ -4,12 +4,11 @@ import hashlib
 import json
 import re
 import subprocess
-from pathlib import Path
 
 import av
 import numpy as np
 
-from voice_whiteboard_labs import FOLDER, REVIEW, ROOT, SCENES, WORK, pcm
+from voice_whiteboard_labs import FOLDER, REVIEW, WORK, pcm
 
 
 def packets(path):

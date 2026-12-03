@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import argparse
-from pathlib import Path
 
 import av
 import numpy as np
@@ -105,7 +104,7 @@ def visual_checks():
             raise ValueError(f'Stale caption on a blank boundary at {frame_index}')
     final_checks = []
     motion = any('-motion.mp4' in name for name in report.get('scene_inputs',[]))
-    for scene_index,(scene,index) in enumerate(zip(SCENES,(1740,3540) if motion else (1799,3599))):
+    for scene_index,(scene,index) in enumerate(zip(SCENES,(1740,3540) if motion else (1799,3599), strict=False)):
         source = np.array(Image.open(REVIEW.parent.parent/f'{scene}.png').convert('RGB'))
         actual = soft_frames[index]
         if motion:
@@ -141,7 +140,7 @@ def visual_checks():
 
     font = ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',22)
     writing_sheet=Image.new('RGB',(1560,400),'#f5ebd7')
-    for i,(index,scene,progress) in enumerate(handwriting_samples):
+    for i,(index,_scene,progress) in enumerate(handwriting_samples):
         x,y=i%3*520,i//3*200
         writing_sheet.paste(Image.fromarray(soft_frames[index]).crop((160,760,680,916)),(x,y+40))
         ImageDraw.Draw(writing_sheet).text((x+12,y+5),f'{index/60:.2f} 秒 · '+('写完' if progress>1 else '落笔中'),font=font,fill='#383838')
@@ -160,7 +159,7 @@ def visual_checks():
         transition.paste(Image.fromarray(fixed_frames[index]).resize((640,360),Image.Resampling.LANCZOS),(x,y+30))
         ImageDraw.Draw(transition).text((x+12,y+2),f'{index/60:.3f} 秒',font=font,fill='#383838')
     transition.save(REVIEW/'motion-transition-contact-sheet.png')
-    for scene,index in zip(SCENES,(120,1860)):
+    for scene,index in zip(SCENES,(120,1860), strict=False):
         Image.fromarray(soft_frames[index]).save(REVIEW/f'{scene[:8]}-pen-check.png')
     before = next(f for i,f in enumerate(frames(REVIEW/'before-rich'/f'{STEM}-captioned.mp4')) if i==2640)
     before_image = Image.fromarray(before.to_ndarray(format='rgb24'))

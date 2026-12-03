@@ -90,11 +90,11 @@ def compose(rgb,scene,t,ctx):
 
 def camera(scene,t):
     points = CAMERA[scene]
-    for left,right in zip(points,points[1:]):
+    for left,right in zip(points,points[1:], strict=False):
         if t<=right[0]:
             u = np.clip((t-left[0])/(right[0]-left[0]),0,1)
             ease = u*u*(3-2*u)
-            return tuple(a+(b-a)*ease for a,b in zip(left[1:],right[1:]))
+            return tuple(a+(b-a)*ease for a,b in zip(left[1:],right[1:], strict=False))
     return points[-1][1:]
 
 
@@ -133,13 +133,15 @@ def render(scene):
             canvas = compose(rgb,scene,t,ctx)
             output = av.VideoFrame.from_ndarray(canvas,format='rgb24')
             output.pts=index
-            for packet in stream.encode(output): out.mux(packet)
+            for packet in stream.encode(output):
+                out.mux(packet)
             if index%300==0:
                 trace.append(dict(frame=index,camera=camera(scene,t)))
                 print(f'{name}: {index}/1800',flush=True)
         if index!=1799:
             raise ValueError(f'Unexpected source duration: {index+1}')
-        for packet in stream.encode(): out.mux(packet)
+        for packet in stream.encode():
+            out.mux(packet)
     partial.replace(target)
     metadata=dict(scene=name,source_sha256=digest(source),output_sha256=digest(target),
                   timing_sha256=digest(REVIEW/'drawing-timing.json'),script_sha256=digest(Path(__file__)),

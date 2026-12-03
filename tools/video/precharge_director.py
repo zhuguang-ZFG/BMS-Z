@@ -71,11 +71,12 @@ def text(d,xy,value,size=30,color=INK,anchor=None,bold=False):
 
 
 def path(d,points,p=1.,fill=BLUE,width=4):
-    lengths=[math.dist(a,b) for a,b in zip(points,points[1:])]
+    lengths=[math.dist(a,b) for a,b in zip(points,points[1:], strict=False)]
     remaining=sum(lengths)*max(0,min(1,p))
     tip=points[0]
-    for a,b,length in zip(points,points[1:],lengths):
-        if remaining<=0: break
+    for a,b,length in zip(points,points[1:],lengths, strict=False):
+        if remaining<=0:
+            break
         f=min(1,remaining/max(length,1e-9))
         end=(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f)
         d.line([a,end],fill=fill,width=width)
@@ -141,7 +142,8 @@ def pen_asset(scale=1.,left=False):
     # Redraw the branding on either pose; never mirror the Chinese lettering.
     text(d,(33 if left else 48,28),'小电讲电路',24,WHITE)
     d.line((35 if left else 51,29,184 if left else 197,29),fill='#74a0a2',width=2)
-    if scale!=1: pen=pen.resize((round(230*scale),round(70*scale)),Image.Resampling.LANCZOS)
+    if scale!=1:
+        pen=pen.resize((round(230*scale),round(70*scale)),Image.Resampling.LANCZOS)
     return pen
 
 
@@ -158,8 +160,10 @@ def lettering(value,xy,size=31,color=BLUE):
     strokes=[]
     advance=size*.78
     for index,char in enumerate(value):
-        if char==' ': continue
-        if char not in GLYPHS: raise ValueError('Missing handwriting glyph '+char)
+        if char==' ':
+            continue
+        if char not in GLYPHS:
+            raise ValueError('Missing handwriting glyph '+char)
         for line in GLYPHS[char]:
             points=tuple((xy[0]+index*advance+x*size*.58,xy[1]+y*size) for x,y in line)
             strokes.append((points,color,3))
@@ -169,15 +173,17 @@ def lettering(value,xy,size=31,color=BLUE):
 def trace_strokes(img,strokes,p):
     """Reveal actual ink in order; lift/move between strokes without drawing joins."""
     d=ImageDraw.Draw(img)
-    lengths=[max(8.,sum(math.dist(a,b) for a,b in zip(s,s[1:]))) for s,_,_ in strokes]
+    lengths=[max(8.,sum(math.dist(a,b) for a,b in zip(s,s[1:], strict=False))) for s,_,_ in strokes]
     lift=20.
     left=(sum(lengths)+lift*max(0,len(strokes)-1))*max(0.,min(1.,p))
     tip=None
-    for i,((s,color,width),length) in enumerate(zip(strokes,lengths)):
-        if left<=0: break
+    for i,((s,color,width),length) in enumerate(zip(strokes,lengths, strict=False)):
+        if left<=0:
+            break
         tip=path(d,s,min(1,left/length),color,width)
         left-=length
-        if left<=0: break
+        if left<=0:
+            break
         if i+1<len(strokes):
             if left<lift:
                 a,b=s[-1],strokes[i+1][0][0]
@@ -190,7 +196,8 @@ def trace_strokes(img,strokes,p):
 
 def write_label(img,value,xy,p,size=31,color=BLUE):
     tip=trace_strokes(img,lettering(value,xy,size,color),p)
-    if tip and 0<p<1: pen(img,*tip)
+    if tip and 0<p<1:
+        pen(img,*tip)
 
 
 def writing_progress(beat,name,t,duration,default):
@@ -243,17 +250,19 @@ def circuit_strokes(k1,k2):
 
 def orbit(d,xy,t,color=GOLD,radius=21):
     # Two rings settle, without repeated flashing.
-    if not 0<=t<1.2: return
+    if not 0<=t<1.2:
+        return
     rr=radius+12*ease(t/1.2)
     color=tuple(round(a+(b-a)*ease(t/1.2)) for a,b in zip(
-        tuple(int(color[i:i+2],16) for i in (1,3,5)),(245,239,223)))
+        tuple(int(color[i:i+2],16) for i in (1,3,5)),(245,239,223), strict=False))
     d.ellipse((xy[0]-rr,xy[1]-rr,xy[0]+rr,xy[1]+rr),outline=color,width=3)
 
 
 def curve(img,subject,beat,t,source_t):
     d=ImageDraw.Draw(img)
     x0,x1,y0,y1=150,870,420,120
-    point=lambda sec,v:(x0+(x1-x0)*sec/.8,y0-(y0-y1)*v/400)
+    def point(sec, v):
+        return (x0+(x1-x0)*sec/.8,y0-(y0-y1)*v/400)
     fault=subject in {'question','timeout'}
     state=scene_state(subject,source_t)
     tip=None
@@ -275,11 +284,13 @@ def curve(img,subject,beat,t,source_t):
         observed=[(0,0),(.045,16),(.1,31),(.17,38),(.3,40),(.5,40),(.8,40)]
         progress=max(0.,min(1.,(t-.35)/2.55)) if beat.get('pen_drawing') else ease(t/2.2)
         end=path(d,[point(*v) for v in observed],progress,GOLD,5)
-        if beat.get('pen_drawing') and 0<progress<1: tip=end
+        if beat.get('pen_drawing') and 0<progress<1:
+            tip=end
         p=writing_progress(beat,'plateau',t,1.65,default=3.1)
         if p>0:
             end=trace_strokes(img,lettering('40 V',(610,340),34,GOLD),p)
-            if end: tip=end
+            if end:
+                tip=end
             d=ImageDraw.Draw(img)
             d.line((680,382,*point(.65,40)),fill=GOLD,width=2)
         text(d,(590,180),'理想 RC 对照',27,MUTED)
@@ -290,25 +301,31 @@ def curve(img,subject,beat,t,source_t):
         text(d,(550,187),'理想 RC 参考',25,MUTED)
         shown=[point(sec,v) for sec,v in samples if sec<=state['time']]
         shown.append(point(state['time'],state['voltage']))
-        if len(shown)>1: d.line(shown,fill=BLUE,width=5)
+        if len(shown)>1:
+            d.line(shown,fill=BLUE,width=5)
         cx,cy=point(state['time'],state['voltage'])
         d.ellipse((cx-7,cy-7,cx+7,cy+7),fill=BLUE,outline=WHITE,width=2)
         if beat.get('pen_drawing') and 0<state['time']<visuals.calculated()['t95']-1e-9:
             tip=(cx,cy)
         for sec,v in ((.17,visuals.calculated()['at_tau']),(.509,380)):
-            if state['time']<sec: continue
+            if state['time']<sec:
+                continue
             x,y=point(sec,v)
-            for yy in range(round(y),y0,14): d.line((x,yy,x,min(yy+7,y0)),fill=GOLD,width=2)
+            for yy in range(round(y),y0,14):
+                d.line((x,yy,x,min(yy+7,y0)),fill=GOLD,width=2)
         p=writing_progress(beat,'voltage',t,1.7,default=4)
         if p>0:
             # Include the lifted nib and the pen body in the camera's top margin.
             end=trace_strokes(img,lettering('380 V',(610,90),33),p)
-            if end: tip=end
+            if end:
+                tip=end
         p=writing_progress(beat,'difference',t,2.7,default=8)
         if p>0:
             end=trace_strokes(img,lettering('400 − 380 = 20 V',(220,516),34,GOLD),p)
-            if end: tip=end
-    if tip: pen(img,*tip)
+            if end:
+                tip=end
+    if tip:
+        pen(img,*tip)
 
 
 def circuit(img,beat,t,source_t,risk=False):
@@ -319,19 +336,21 @@ def circuit(img,beat,t,source_t,risk=False):
     p=max(0.,min(1.,(t-plan.get('start',.4))/plan.get('duration',10.4))) if constructing else 1.
     tip=trace_strokes(img,circuit_strokes(s['k1'],s['k2']),p)
     d=ImageDraw.Draw(img)
-    if p==1: text(d,(415,215),'主闸',30,BLUE)
+    if p==1:
+        text(d,(415,215),'主闸',30,BLUE)
     if not risk:
         if s['k2'] and not s['k1']:
             route=[(240,180),(240,100),(760,100),(760,180),(860,180),(860,450),(140,450)]
         else:
             route=[(140,180),(860,180),(860,450),(140,450)]
-        lengths=[math.dist(a,b) for a,b in zip(route,route[1:])]
+        lengths=[math.dist(a,b) for a,b in zip(route,route[1:], strict=False)]
         total=sum(lengths)
         for k in range(10):
             distance=((t*.06+k/10)%1)*total
-            for a,b,ln in zip(route,route[1:],lengths):
+            for a,b,ln in zip(route,route[1:],lengths, strict=False):
                 if distance<=ln:
-                    x=a[0]+(b[0]-a[0])*distance/ln; y=a[1]+(b[1]-a[1])*distance/ln
+                    x=a[0]+(b[0]-a[0])*distance/ln
+                    y=a[1]+(b[1]-a[1])*distance/ln
                     # Do not draw a wire or particles across the capacitor gap.
                     if not (abs(x-860)<1 and 291<y<345):
                         d.ellipse((x-5,y-5,x+5,y+5),fill=GOLD)
@@ -349,13 +368,16 @@ def circuit(img,beat,t,source_t,risk=False):
             at=mark.get('start',0.)
             if 'cue' in mark:
                 cue=next((c for c in beat.get('effect_cues',[]) if c['name']==mark['cue']),None)
-                if cue is None: raise ValueError('Missing pen cue '+mark['cue'])
+                if cue is None:
+                    raise ValueError('Missing pen cue '+mark['cue'])
                 at=cue['second']
             q=max(0.,min(1.,(t-at)/mark.get('duration',1.2)))
             points=mark['points']
             end=path(d,points,q,GOLD,4)
-            if 0<q<1: tip=end
-    if tip: pen(img,*tip)
+            if 0<q<1:
+                tip=end
+    if tip:
+        pen(img,*tip)
 
 
 def energy(img,beat,t,source_t):
@@ -368,7 +390,8 @@ def energy(img,beat,t,source_t):
         p=phrase_progress(beat,trigger,t,default=2+i*4)
         text(d,(80,y-58),'到 95%' if i==0 else '理想稳态',31,INK,bold=True)
         text(d,(80,y-13),f'源供 {source:g} J',28,BLUE)
-        x=300; scale=3.25
+        x=300
+        scale=3.25
         d.rounded_rectangle((x,y-35,x+160*scale,y+18),radius=5,fill='#e2ddcb')
         if p>0:
             d.rectangle((x,y-35,x+heat*scale*p,y+18),fill='#e8c576')
@@ -390,7 +413,8 @@ def evidence(img,beat,t,source_t):
         text(d,(92,y+25),f'{i+1:02d}',34,GOLD,bold=True)
         text(d,(170,y+30),title,31,BLUE,bold=True)
         text(d,(425,y+33),desc,28,INK)
-        if i<3: arrow(d,(111,y+97),(111,y+109),MUTED,2)
+        if i<3:
+            arrow(d,(111,y+97),(111,y+109),MUTED,2)
     text(d,(180,548),'有记录 ≠ 已取得合闸许可',32,RED)
 
 
@@ -398,7 +422,7 @@ def candidates(img,beat,t):
     d=ImageDraw.Draw(img)
     centers=[(265,170),(725,170),(265,380),(725,380)]
     titles=['支路','负载','参数','测量']
-    for i,((x,y),title) in enumerate(zip(centers,titles)):
+    for i,((x,y),title) in enumerate(zip(centers,titles, strict=False)):
         p=phrase_progress(beat,'candidate'+str(i),t,default=1+i)
         d.line((500,275,x,y),fill=LINE,width=3)
         d.rounded_rectangle((x-145,y-53,x+145,y+53),radius=20,fill=WHITE,outline=BLUE if p else LINE,width=3)
@@ -483,19 +507,26 @@ def _wrap(value,n):
 
 
 def subject_of(beat):
-    if beat.get('svg'): return beat['svg'].split('m04-precharge-')[-1].removesuffix('.svg')
+    if beat.get('svg'):
+        return beat['svg'].split('m04-precharge-')[-1].removesuffix('.svg')
     return {'s01-002':'risk','s03-008':'candidates','s04-011':'conclusion'}[beat['id']]
 
 
 def draw(img,geo,beat,t,source_t):
     subject=subject_of(beat)
     board=Image.new('RGB',(1000,600),PAPER)
-    if subject in {'curve','question','timeout'}: curve(board,subject,beat,t,source_t)
-    elif subject in {'permit','risk'}: circuit(board,beat,t,source_t,risk=subject=='risk')
-    elif subject=='energy': energy(board,beat,t,source_t)
-    elif subject=='evidence': evidence(board,beat,t,source_t)
-    elif subject=='candidates': candidates(board,beat,t)
-    else: conclusion(board,beat,t)
+    if subject in {'curve','question','timeout'}:
+        curve(board,subject,beat,t,source_t)
+    elif subject in {'permit','risk'}:
+        circuit(board,beat,t,source_t,risk=subject=='risk')
+    elif subject=='energy':
+        energy(board,beat,t,source_t)
+    elif subject=='evidence':
+        evidence(board,beat,t,source_t)
+    elif subject=='candidates':
+        candidates(board,beat,t)
+    else:
+        conclusion(board,beat,t)
     x,y,w,h=camera_box(subject,source_t,1000,600)
     # All labels lie within the guaranteed camera-safe inner rectangle.
     board=board.crop((round(x),round(y),round(x+w),round(y+h)))

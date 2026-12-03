@@ -55,7 +55,8 @@ def progress(beat,name,t,duration=.8):
     start=cue(beat,name)
     following=[e['second'] for e in beat.get('effect_cues',[]) if e['second']>start]
     # Finish the current gesture before the next spoken object needs the pen.
-    if following:duration=min(duration,max(.05,min(following)-start-.08))
+    if following:
+        duration=min(duration,max(.05,min(following)-start-.08))
     return max(0.,min(1.,(t-start)/duration))
 
 
@@ -63,14 +64,19 @@ def state(beat,t):
     lesson=beat['lesson']
     bid=lesson['id']
     case=lesson['model_case']
-    if bid=='b20':case='swapped' if t>=cue(beat,'swap')+1.4 else 'base'
-    if bid=='b22':case='both_doubled' if t>=cue(beat,'double') else 'base'
-    if bid=='b23':case='open_switch' if t>=cue(beat,'open') else 'base'
+    if bid=='b20':
+        case='swapped' if t>=cue(beat,'swap')+1.4 else 'base'
+    if bid=='b22':
+        case='both_doubled' if t>=cue(beat,'double') else 'base'
+    if bid=='b23':
+        case='open_switch' if t>=cue(beat,'open') else 'base'
     model=current_loop_model.evidence()[case]
     hidden=lesson.get('hide_readouts',False) or bid in {'b01','b20','b25'}
     readings=[None if hidden else v for v in model['currents_ma']]
-    if bid=='b08':readings=[v if t>=cue(beat,k) else None for k,v in zip(('p','q','r'),model['currents_ma'])]
-    if bid=='b26' and t<cue(beat,'p'):readings=[None]*3
+    if bid=='b08':
+        readings=[v if t>=cue(beat,k) else None for k,v in zip(('p','q','r'),model['currents_ma'], strict=False)]
+    if bid=='b26' and t<cue(beat,'p'):
+        readings=[None]*3
     moving=model['closed'] and bid not in {'b01','b03','b07','b20','b25'}
     return {'case':case,'model':model,'readings':readings,
         'moving':moving,'hidden':hidden,'bid':bid,'number':int(bid[1:]),
@@ -85,14 +91,15 @@ def wrap(d,xy,value,width,size=32,color=ink.INK,bold=False):
     import compose
     font=common.font('bold' if bold else 'text',size)
     lines=compose.wrap_punct_first(value,font,width)
-    for i,line in enumerate(lines):txt(d,(xy[0],xy[1]+i*size*1.35),line,size,color,bold=bold)
+    for i,line in enumerate(lines):
+        txt(d,(xy[0],xy[1]+i*size*1.35),line,size,color,bold=bold)
     return len(lines)*size*1.35
 
 
 def point_on(points,p):
-    lengths=[math.dist(a,b) for a,b in zip(points,points[1:])]
+    lengths=[math.dist(a,b) for a,b in zip(points,points[1:], strict=False)]
     distance=(p%1)*sum(lengths)
-    for a,b,length in zip(points,points[1:],lengths):
+    for a,b,length in zip(points,points[1:],lengths, strict=False):
         if distance<=length:
             f=distance/length
             return a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f
@@ -130,9 +137,11 @@ EXTRA={
 def lettering(value,xy,size=33,color=BLUE):
     strokes=[]
     for i,char in enumerate(value):
-        if char==' ':continue
+        if char==' ':
+            continue
         glyph=EXTRA.get(char,ink.GLYPHS.get(char))
-        if glyph is None:raise ValueError('No technical handwriting glyph '+char)
+        if glyph is None:
+            raise ValueError('No technical handwriting glyph '+char)
         for line in glyph:
             strokes.append((tuple((xy[0]+i*size*.78+x*size*.58,xy[1]+y*size) for x,y in line),color,3))
     return tuple(strokes)
@@ -140,7 +149,8 @@ def lettering(value,xy,size=33,color=BLUE):
 
 def write(img,value,xy,p,size=33):
     tip=ink.trace_strokes(img,lettering(value,xy,size),p)
-    if tip:draw_pen(img,*tip)
+    if tip:
+        draw_pen(img,*tip)
     return tip
 
 
@@ -155,20 +165,28 @@ def draw_pen(img,x,y):
 def circle(img,center,radius,p):
     points=tuple((center[0]+radius*math.cos(i*math.tau/80),center[1]+radius*math.sin(i*math.tau/80)) for i in range(81))
     tip=ink.trace_strokes(img,((points,GOLD,4),),p)
-    if tip:draw_pen(img,*tip)
+    if tip:
+        draw_pen(img,*tip)
 
 
 def base_circuit(beat,t):
-    s=state(beat,t);m=s['model'];bid=s['bid']
-    img=Image.new('RGB',(900,510),PAPER);d=ImageDraw.Draw(img)
+    s=state(beat,t)
+    m=s['model']
+    bid=s['bid']
+    img=Image.new('RGB',(900,510),PAPER)
+    d=ImageDraw.Draw(img)
     d.line(LOOP,fill=BLUE,width=6,joint='curve')
     d.ellipse((54,230,146,322),fill=WHITE,outline=BLUE,width=5)
-    txt(d,(100,247),'+',36,BLUE,anchor='mm');txt(d,(100,298),'−',36,BLUE,anchor='mm')
-    if bid!='b03':txt(d,(175,355),'V1  5 V',36,BLUE)
+    txt(d,(100,247),'+',36,BLUE,anchor='mm')
+    txt(d,(100,298),'−',36,BLUE,anchor='mm')
+    if bid!='b03':
+        txt(d,(175,355),'V1  5 V',36,BLUE)
     d.rectangle((175,139,236,161),fill=PAPER)
-    for x in (180,230):d.ellipse((x-5,145,x+5,155),fill=BLUE)
+    for x in (180,230):
+        d.ellipse((x-5,145,x+5,155),fill=BLUE)
     d.line(((180,150),(230,150 if m['closed'] else 112)),fill=BLUE,width=5)
-    if bid!='b03':txt(d,(202,92),'S1',32,BLUE,anchor='mm')
+    if bid!='b03':
+        txt(d,(202,92),'S1',32,BLUE,anchor='mm')
     swap=ink.ease((t-cue(beat,'swap'))/1.4) if bid=='b20' else (1. if s['case']=='swapped' else 0.)
     for identity,x0,x1,res in [('R1',390,630,1),('R2',630,390,4)]:
         x=x0+(x1-x0)*swap
@@ -176,7 +194,8 @@ def base_circuit(beat,t):
         color=BLUE if identity=='R1' else GOLD
         d.rounded_rectangle((x-55,y-24,x+55,y+24),radius=4,fill=WHITE,outline=color,width=5)
         value=res*(2 if s['case']=='both_doubled' else 1)
-        if bid!='b03':txt(d,(x,y-60),f'{identity}  {value:g} kΩ',36,color,anchor='mm',bold=True)
+        if bid!='b03':
+            txt(d,(x,y-60),f'{identity}  {value:g} kΩ',36,color,anchor='mm',bold=True)
     if bid=='b03':
         for label,xy,name in [('V1=5 V',(175,335),'v1'),('S1',(170,70),'s1'),
                               ('R1=1 kΩ',(300,70),'r1'),('R2=4 kΩ',(550,70),'r2')]:
@@ -186,14 +205,17 @@ def base_circuit(beat,t):
         for i in range(22):
             x,y=point_on(LOOP,i/22+(beat.get('start',0)+t)*speed)
             # Symbols remain readable; points indicate current outside device bodies.
-            if y==150 and (335<x<445 or 575<x<685 or 175<x<235):continue
+            if y==150 and (335<x<445 or 575<x<685 or 175<x<235):
+                continue
             d.ellipse((x-5,y-5,x+5,y+5),fill=GOLD)
     if bid=='b04':
         tip=ink.path(d,((100,150),(800,150),(800,410),(100,410)),progress(beat,'trace',t,8),GOLD,6)
-        if 0<progress(beat,'trace',t,8)<1:draw_pen(img,*tip)
+        if 0<progress(beat,'trace',t,8)<1:
+            draw_pen(img,*tip)
     if bid not in {'b20','b25'}:
-        ink.arrow(d,(705,150),(755,150));ink.arrow(d,(335,410),(280,410))
-    for i,((label,x,y),value) in enumerate(zip((('P',300,230),('Q',560,230),('T',560,330)),s['readings'])):
+        ink.arrow(d,(705,150),(755,150))
+        ink.arrow(d,(335,410),(280,410))
+    for i,((label,x,y),value) in enumerate(zip((('P',300,230),('Q',560,230),('T',560,330)),s['readings'], strict=False)):
         color=BLUE if value is not None else MUTED
         d.rounded_rectangle((x-98,y-28,x+98,y+35),radius=12,fill=WHITE,outline=color,width=2)
         txt(d,(x,y),f'{label}: '+('?' if value is None else f'{value:g} mA'),35,color,anchor='mm',bold=True)
@@ -201,9 +223,10 @@ def base_circuit(beat,t):
         d.line(((x,y-28 if i<2 else y+35),(ox,oy)),fill=ink.LINE,width=2)
         d.ellipse((ox-6,oy-6,ox+6,oy+6),fill=BLUE)
     if bid=='b01':
-        for k,(x,y) in zip(('p','q','r'),((300,230),(560,230),(560,330))):
+        for k,(x,y) in zip(('p','q','r'),((300,230),(560,230),(560,330)), strict=False):
             p=progress(beat,k,t,1.1)
-            if p>0:circle(img,(x,y),54,p)
+            if p>0:
+                circle(img,(x,y),54,p)
     if s['number']>=12:
         for label,x,y in [('A',285,150),('B',510,150),('C',800,410)]:
             d.ellipse((x-6,y-6,x+6,y+6),fill=BLUE)
@@ -218,8 +241,10 @@ def base_circuit(beat,t):
         elif bid=='b14':
             index=1 if t>=cue(beat,'r2') else 0
             probe=([(285,150),(510,150)][index],[(510,150),(800,410)][index],m['drops_v'][index])
-        elif bid=='b21':probe=((510,150),(800,410),m['node_voltages_v'][1])
-        elif bid=='b23' and t>=cue(beat,'voltage'):probe=((180,150),(230,150),5.)
+        elif bid=='b21':
+            probe=((510,150),(800,410),m['node_voltages_v'][1])
+        elif bid=='b23' and t>=cue(beat,'voltage'):
+            probe=((180,150),(230,150),5.)
         if probe:
             a,b,value=probe
             d.line((a,(a[0],185),(720,185),(720,255)),fill=RED,width=3)
@@ -230,9 +255,12 @@ def base_circuit(beat,t):
                 offset=-10 if a==b and mark=='+' else 0
                 d.ellipse((x-7+offset,y-7,x+7+offset,y+7),fill=color)
                 txt(d,(x-36 if a==b and mark=='+' else x+13,y+12),mark,26,color)
-    if bid=='b20':txt(d,(260,455),'重接示意 · 移动期间不通电',28,RED)
-    elif bid=='b23':txt(d,(240,455),'只看断开后的直流稳态',28,RED)
-    else:txt(d,(240,455),'计算观察窗 · 非实测',28,MUTED)
+    if bid=='b20':
+        txt(d,(260,455),'重接示意 · 移动期间不通电',28,RED)
+    elif bid=='b23':
+        txt(d,(240,455),'只看断开后的直流稳态',28,RED)
+    else:
+        txt(d,(240,455),'计算观察窗 · 非实测',28,MUTED)
     return img
 
 
@@ -250,8 +278,12 @@ def water_panel(d,box,t):
 
 
 def notes(beat,t,w,h):
-    img=Image.new('RGB',(w,h),PAPER);d=ImageDraw.Draw(img)
-    s=state(beat,t);n=s['number'];m=s['model'];wide=w>700
+    img=Image.new('RGB',(w,h),PAPER)
+    d=ImageDraw.Draw(img)
+    s=state(beat,t)
+    n=s['number']
+    m=s['model']
+    wide=w>700
     size=38 if wide else 32
     y=18
     headlines={3:['跟着笔，认标号和参数'],8:['逐个揭开三处读数'],13:['黑表笔固定在 C'],
@@ -268,10 +300,12 @@ def notes(beat,t,w,h):
         else:
             for i,(label,role) in enumerate([('V1','提供电压'),('R1 + R2','限制整圈电流'),('S1','接通 / 断开')]):
                 yy=top+i*65
-                txt(d,(24,yy),label,32,BLUE,bold=True);txt(d,(220 if wide else 175,yy),role,29)
+                txt(d,(24,yy),label,32,BLUE,bold=True)
+                txt(d,(220 if wide else 175,yy),role,29)
     elif n in (4,5):
         if n==4:
-            ink.arrow(d,(55,top+50),(w-70,top+50));ink.arrow(d,(w-70,top+125),(55,top+125))
+            ink.arrow(d,(55,top+50),(w-70,top+50))
+            ink.arrow(d,(w-70,top+125),(55,top+125))
             txt(d,(w/2,top+85),'去程 + 回程',34,BLUE,anchor='mm')
         else:
             write(img,'1 mA = 1 mC/s',(25,top+30),progress(beat,'unit',t,3),31)
@@ -285,12 +319,13 @@ def notes(beat,t,w,h):
         ink.arrow(d,(w-50,top+140),(60,top+140),BLUE)
         txt(d,(60,top+160),'金属电子漂移方向',31,BLUE)
     elif n in (8,10,26):
-        for i,(name,value) in enumerate(zip(('P','Q','T'),s['readings'])):
+        for i,(name,value) in enumerate(zip(('P','Q','T'),s['readings'], strict=False)):
             xx=30+i*(w-60)/3 if n==26 and wide else 30
             yy=top+20 if n==26 and wide else top+20+i*62
             txt(d,(xx,yy),name,38,BLUE,bold=True)
             txt(d,(xx+80,yy),'?' if value is None else f'{value:g} mA',40,GOLD,bold=True)
-        if n==26:write(img,'1 V + 4 V = 5 V',(25,top+120 if wide else min(h-65,top+230)),progress(beat,'r2',t,2.4),29)
+        if n==26:
+            write(img,'1 V + 4 V = 5 V',(25,top+120 if wide else min(h-65,top+230)),progress(beat,'r2',t,2.4),29)
     elif n==9:
         txt(d,(25,top),'假设小窗',30,RED,bold=True)
         yy=top+80
@@ -299,28 +334,32 @@ def notes(beat,t,w,h):
         ink.arrow(d,(w-115,yy),(w-25,yy),BLUE,width=2)
         count=min(12,int(max(0,t-cue(beat,'hypothesis'))*1.2))
         for i in range(count):
-            x=145+(i%5)*28;py=yy-10+(i//5)*22
+            x=145+(i%5)*28
+            py=yy-10+(i//5)*22
             d.ellipse((x,py,x+10,py+10),fill=GOLD)
         txt(d,(25,yy+80 if wide else yy+95),'进多出少 → 电荷积累',30,RED)
         txt(d,(25,min(h-38,yy+140)),'这不符合直流稳态',30,BLUE)
     elif n==11:
         for i,(label,mode) in enumerate([('A','串联'),('V','两点间')]):
             yy=top+25+i*100
-            if i==0:d.line((30,yy,w-30,yy),fill=BLUE,width=4)
+            if i==0:
+                d.line((30,yy,w-30,yy),fill=BLUE,width=4)
             else:
                 d.line([(30,yy+45),(100,yy+45),(100,yy),(w-100,yy),(w-100,yy+45),(w-30,yy+45)],fill=BLUE,width=3)
                 d.line((30,yy+45,w-30,yy+45),fill=BLUE,width=3)
                 d.rectangle((w/2-40,yy+33,w/2+40,yy+57),fill=WHITE,outline=GOLD,width=3)
             d.ellipse((w/2-30,yy-30,w/2+30,yy+30),fill=WHITE,outline=BLUE,width=3)
-            txt(d,(w/2,yy),label,35,BLUE,anchor='mm');txt(d,(30,yy+65),mode,29)
+            txt(d,(w/2,yy),label,35,BLUE,anchor='mm')
+            txt(d,(30,yy+65),mode,29)
     elif n in (12,13,14):
         if n==12:
             txt(d,(30,top+20),'先定两点，再报电压',33,BLUE)
             write(img,'C = 0 V',(30,top+95),progress(beat,'nodes',t,2.5),38)
         elif n==13:
             active=2 if t>=cue(beat,'c') else 1 if t>=cue(beat,'b') else 0
-            for i,(label,value) in enumerate(zip(('A','B','C'),(5,4,0))):
-                if i>active:continue
+            for i,(label,value) in enumerate(zip(('A','B','C'),(5,4,0), strict=False)):
+                if i>active:
+                    continue
                 txt(d,(30,top+i*68),f'{label} − C',34,BLUE)
                 txt(d,(230,top+i*68),f'{value} V',38,GOLD,bold=True)
         else:
@@ -336,7 +375,8 @@ def notes(beat,t,w,h):
             write(img,'R2: 4 V',(25,top+130),progress(beat,'r2',t,2),36)
     elif n in (17,18,19):
         if n==17:
-            txt(d,(25,top),'电源',34,BLUE);ink.arrow(d,(130,top+18),(w-130,top+18),GOLD)
+            txt(d,(25,top),'电源',34,BLUE)
+            ink.arrow(d,(130,top+18),(w-130,top+18),GOLD)
             txt(d,(w-115,top),'电阻',34,GOLD)
             txt(d,(25,top+85),'电能 → 热',46,GOLD,bold=True)
             txt(d,(25,top+165),'电荷流量仍连续',32,BLUE)
@@ -346,9 +386,11 @@ def notes(beat,t,w,h):
                 yy=top+i*65
                 q=progress(beat,name,t,.8) if n==18 else progress(beat,'energy',t,1.)
                 txt(d,(15,yy),label,28,BLUE)
-                x=100;length=(w-240)*value/5*q
+                x=100
+                length=(w-240)*value/5*q
                 d.rounded_rectangle((x,yy+5,x+max(1,length),yy+30),radius=7,fill=GOLD if i else BLUE)
-                if q>=1:txt(d,(w-125,yy),f'{value} {unit}',29)
+                if q>=1:
+                    txt(d,(w-125,yy),f'{value} {unit}',29)
             txt(d,(18,min(h-38,top+215)),'共用刻度 · 非温度' if n==18 else '计算窗口：1 s',28,MUTED)
     elif n in (20,21,22,23):
         if n==20:
@@ -365,9 +407,11 @@ def notes(beat,t,w,h):
             txt(d,(25,top+180),'电源仍为 5 V',31,MUTED)
         else:
             txt(d,(25,top+15),f'I = {m["currents_ma"][0]:g} mA',44,BLUE)
-            if t>=cue(beat,'voltage'):txt(d,(25,top+100),'开关：5 V',44,GOLD,bold=True)
+            if t>=cue(beat,'voltage'):
+                txt(d,(25,top+100),'开关：5 V',44,GOLD,bold=True)
     elif n==24:
-        cy=top+120;cx=w/2
+        cy=top+120
+        cx=w/2
         ink.arrow(d,(cx,cy+55),(cx,cy),BLUE)
         ink.arrow(d,(cx,cy),(75,cy-65),GOLD)
         ink.arrow(d,(cx,cy),(w-75,cy-65),GOLD)
