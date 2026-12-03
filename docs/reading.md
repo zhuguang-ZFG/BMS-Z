@@ -57,8 +57,8 @@ python bms-book/check.py
 |---|---|---|
 | 行业和电芯常识 | 《锂光：动力电池硬核入门》 | 入门／30–60 分钟／中文／商业教材，购买或图书馆借阅 |
 | 中文算法主线 | 熊瑞《动力电池管理系统核心算法》 | 进阶／每次 45–90 分钟／中文／商业教材，版次和 ISBN 按书单核对 |
-| 等效电路建模 | Plett *Battery Management Systems, Volume I* | 进阶／每次 45–90 分钟／英文／商业教材；可先读[开放讲义中文导读](uccs-中文导读路径.md) |
-| 状态估计与 EKF | Plett *Volume II* | 进阶／每次 60–90 分钟／英文／商业教材；先完成 SOC 实验 |
+| 等效电路建模 | Plett *Battery Management Systems, Volume I* | 进阶／每次 45–90 分钟／英文／商业教材；可先读[开放讲义中文导读](uccs-中文导读路径.md)，再对照第 13 章辨识实验 |
+| 状态估计、健康估计与功率限制 | Plett *Battery Management Systems, Volume II* | 进阶／每次 60–90 分钟／英文／商业教材；出版社目录涵盖状态估计、健康估计、均衡与电压功率限制；先完成 SOC 实验，再按[基石阅读](基石阅读.md#把估计理论和固件实现对读)比较 D12/D13 与 foxBMS 固件 |
 | 采样、拓扑与均衡 | Andrea *Battery Management Systems for Large Lithium-Ion Battery Packs* | 进阶／每次 30–60 分钟／英文／商业教材；芯片参数仍查现用器件手册 |
 | 物理模型与系统工程 | Plett *Volume III*、Rahn & Wang *Battery Systems Engineering* | 深入／每次 60–120 分钟／英文／商业教材；先掌握等效电路模型 |
 
