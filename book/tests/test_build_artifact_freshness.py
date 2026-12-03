@@ -56,6 +56,8 @@ class ArtifactFreshnessTests(unittest.TestCase):
             "analog/scripts/build_site.py",
             "analog/scripts/visual_player.py",
             "analog/scripts/site_media/reading.css",
+            "book/assets/editorial.css",
+            "book/assets/epub-reader.css",
             "book/manifest.json",
             "book/shared/00-title.md",
             "book/shared_front.py",
@@ -101,6 +103,8 @@ class ArtifactFreshnessTests(unittest.TestCase):
     def test_newer_shared_content_marks_volume_ii_artifact_stale(self):
         inputs = (
             "bms-book/ocv-lab.css",
+            "book/assets/editorial.css",
+            "book/assets/epub-reader.css",
             "book/manifest.json",
             "book/shared/00-title.md",
             "book/shared_front.py",

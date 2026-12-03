@@ -1066,7 +1066,6 @@ html.dark { color-scheme: dark; }
 }
 
 .book-reading .vp-doc h3 { color: var(--book-ink); }
-.book-reading .vp-doc :is(h1, h2, h3, h4):focus { outline: none; }
 
 .book-reading .chapter-compass {
   margin: 22px 0 36px;
@@ -1262,7 +1261,7 @@ html.dark { color-scheme: dark; }
    直接盖住正文。停靠条使用整幅底边，正文留出 96 px 滚出余量。 */
 @media (max-width: 959px) {
   .book-reading .vp-doc { padding-bottom: 96px; }
-  html { scroll-padding-bottom: 96px; }
+  html:has(.book-reading) { scroll-padding-bottom: 96px; }
   .reader-tools {
     left: 0;
     right: 0;

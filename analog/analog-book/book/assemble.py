@@ -276,6 +276,7 @@ def inline_css(site_dir: Path, fonts_dir: Path = config.FONTS_DIR
             raise BookError(f"站点缺少样式 {path.name}")
         chunks.append(path.read_text(encoding="utf-8"))
     chunks.append((config.BOOK_DIR / "styles" / "book.css").read_text(encoding="utf-8"))
+    chunks.append((config.ROOT.parent / "book/assets/editorial.css").read_text(encoding="utf-8"))
     print_css = (config.BOOK_DIR / "styles" / "print.css").read_text(encoding="utf-8")
     return font_css, "\n".join(chunks), print_css
 
@@ -778,11 +779,11 @@ def _document(manifest: dict, pages: list[dict], site_dir: Path,
         next_page = pages[index + 1] if index + 1 < len(pages) else None
         sections.append(_page_section(page, prev_page, next_page))
     return f"""<!doctype html>
-<html lang="{_esc(manifest["language"])}">
+<html lang="{_esc(manifest["language"])}" data-book-volume="I" data-book-format="16k">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>{_esc(manifest["title"])}</title>
 <meta name="book-manifest-sha256" content="{_manifest_digest(manifest)}">
 <meta name="book-version" content="{_esc(manifest["version"])}">

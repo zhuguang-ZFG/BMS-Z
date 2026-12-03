@@ -9,6 +9,7 @@ import '../../../bms-book/ocv-lab.css'
 import { mountBookMotion, mountBookLab, mountCalmReader } from '../../../bms-book/reader.js'
 import { mountMathJaxCache } from './mathjax-cache.js'
 import { mountVolumeOneTools } from './volume-1.js'
+import '../../../book/assets/editorial.css'
 
 /**
  * 挂载时把这台浏览器记住的状态写回控件。

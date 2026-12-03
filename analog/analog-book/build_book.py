@@ -561,22 +561,23 @@ def assemble_book(manifest: dict, parts: list[dict],
             index += 1
         body.append("</section>")
     css = inline_css(site_dir)
+    editorial_css = (ROOT.parent / "book/assets/editorial.css").read_text(encoding="utf-8")
     scripts = inline_scripts(site_dir)
     search = inline_static("book-search.js")
     ui = inline_static("book-ui.js")
     mathjax = inline_mathjax()
     document = f"""<!doctype html>
-<html lang="{manifest["language"]}">
+<html lang="{manifest["language"]}" data-book-volume="I" data-book-format="html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>{html.escape(manifest["title"])}</title>
 <meta name="book-manifest-sha256" content="{manifest_sha256()}">
 <meta name="book-version" content="{manifest["version"]}">
 <meta name="book-date" content="{manifest["date"]}">
 <meta name="book-author" content="{html.escape(manifest["author"], quote=True)}">
-<style>{css}{shared_css}</style>
+<style>{css}{shared_css}{editorial_css}</style>
 </head>
 <body data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
 <a class="book-skip" href="#book-toc">跳到目录</a>
