@@ -1,0 +1,76 @@
+diff --git a/scripts/render_annotation_preview.py b/scripts/render_annotation_preview.py
+index 77386e8..3e38797 100644
+--- a/scripts/render_annotation_preview.py
++++ b/scripts/render_annotation_preview.py
+@@ -1,4 +1,5 @@
+ import json
++import math
+ import sys
+ from pathlib import Path
+ 
+@@ -12,27 +13,56 @@ def main(image_path: str, annotation_path: str, output_path: str) -> None:
+     font_file = "C:/Windows/Fonts/msyh.ttc"
+     font = ImageFont.truetype(font_file, 28)
+     small_font = ImageFont.truetype(font_file, 18)
+-    colors = [(38, 103, 255, 225), (255, 105, 92, 225), (41, 167, 102, 225), (181, 100, 255, 225)]
++    colors = [(50, 109, 151, 225), (192, 115, 55, 225), (167, 66, 62, 225)]
+ 
+     data = json.loads(Path(annotation_path).read_text(encoding="utf-8"))
+-    for index, element in enumerate(data["elements"], start=1):
++    elements = sorted(data["elements"], key=lambda item: item["sequence"])
++    for element in elements:
++        index = element["sequence"]
+         region = element["region"]
+         x, y = region["x"], region["y"]
+         right, bottom = x + region["width"], y + region["height"]
+         color = colors[(index - 1) % len(colors)]
+         fill = (*color[:3], 24)
+         draw.rounded_rectangle((x, y, right, bottom), radius=12, outline=color, width=4, fill=fill)
+-        draw.ellipse((x + 8, y + 8, x + 44, y + 44), fill=color)
+-        draw.text((x + 19, y + 8), str(index), anchor="ma", font=small_font, fill="white")
+-        label = f"{index}. {element['label']}  {element['reveal']['direction']}"
+-        draw.rounded_rectangle((x + 52, y + 8, min(right - 8, x + 52 + len(label) * 19), y + 46), radius=6, fill=(255, 255, 255, 225))
+-        draw.text((x + 60, y + 12), label, font=small_font, fill=color)
++        diameter = min(36, region['height']-8, region['width']-8)
+         start = tuple(element["handPath"]["start"])
+         end = tuple(element["handPath"]["end"])
+         draw.line((start, end), fill=color, width=4)
+-        draw.polygon((end, (end[0] - 13, end[1] - 7), (end[0] - 13, end[1] + 7)), fill=color)
++        angle = math.atan2(end[1] - start[1], end[0] - start[0])
++        ux, uy = math.cos(angle), math.sin(angle)
++        draw.polygon((end, (end[0]-13*ux-7*uy, end[1]-13*uy+7*ux),
++                      (end[0]-13*ux+7*uy, end[1]-13*uy-7*ux)), fill=color)
++        # Keep short-region numbers readable above the direction proxy.
++        draw.ellipse((x+4, y+4, x+4+diameter, y+4+diameter), fill=(*color[:3], 255))
++        draw.text((x+4+diameter/2, y+4+diameter/2), str(index), anchor="mm", font=small_font, fill="white")
+ 
+-    result = Image.alpha_composite(image, overlay).convert("RGB")
++    marked = Image.alpha_composite(image, overlay).convert("RGB")
++    result = Image.new("RGB", (image.width + 640, image.height), "#F5EBD7")
++    result.paste(marked, (0, 0))
++    legend = ImageDraw.Draw(result)
++    left = image.width + 28
++    legend.line((image.width, 30, image.width, image.height-30), fill="#326D97", width=2)
++    legend.text((left, 28), "区域与叙事顺序检查", font=font, fill="#34383C")
++    legend.text((left, 74), "左图保留原图像素坐标；编号为绘制顺序", font=small_font, fill="#34383C")
++    directions = {"left_to_right": "从左向右", "right_to_left": "从右向左",
++                  "top_to_bottom": "从上向下", "bottom_to_top": "从下向上"}
++    for row, element in enumerate(elements):
++        top = 130 + row * min(112, 700 / max(1, len(elements)-1))
++        index = element["sequence"]
++        color = colors[(index-1) % len(colors)]
++        reveal = element["reveal"]
++        start = reveal["startMs"] / 1000
++        end = (reveal["startMs"] + reveal["durationMs"]) / 1000
++        legend.text((left, top), f"{index}. {element['label']}", font=font, fill=color)
++        legend.text((left, top+42), f"{start:g}–{end:g} 秒 · {directions[reveal['direction']]}",
++                    font=small_font, fill="#34383C")
++        region = element["region"]
++        legend.text((left, top+68), f"位置 ({region['x']}, {region['y']}) · 尺寸 {region['width']} × {region['height']}",
++                    font=small_font, fill="#34383C")
++    legend.text((left, 948), "重叠处由后绘制区域保留，避免提前露出。", font=small_font, fill="#34383C")
++    legend.text((left, 978), "箭头仅为矩形预览方向，不代表实际笔迹。", font=small_font, fill="#34383C")
++    legend.text((left, 1008), "每幕 30 秒，最后 1 秒保留完整画面。", font=small_font, fill="#34383C")
+     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+     result.save(output_path, quality=95)
+ 

@@ -1,0 +1,179 @@
+{
+  "stage": 5,
+  "source_or_annotation_modified_by_checker": false,
+  "technical_checks": [
+    {
+      "scene": "scene-01-probe",
+      "regions": 5,
+      "bounds_and_serial_timing": "pass",
+      "unassigned_visible_pixels": 0,
+      "final_hold_ms": 1000,
+      "ownership": [
+        {
+          "sequence": 1,
+          "label": "原信号与源阻抗",
+          "visible_pixels_in_rectangle": 6707,
+          "visible_pixels_owned": 6707,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 2,
+          "label": "探头接入与节点变化",
+          "visible_pixels_in_rectangle": 6533,
+          "visible_pixels_owned": 6533,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 3,
+          "label": "示波器与显示连接",
+          "visible_pixels_in_rectangle": 23050,
+          "visible_pixels_owned": 23050,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 4,
+          "label": "补偿调节",
+          "visible_pixels_in_rectangle": 2665,
+          "visible_pixels_owned": 2665,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 5,
+          "label": "加载与显示分别核对",
+          "visible_pixels_in_rectangle": 10102,
+          "visible_pixels_owned": 10102,
+          "deferred_or_protected_pixels": 0
+        }
+      ],
+      "sha256": {
+        "scene-01-probe.png": "3262f6696539b28520c055f3e3b4d9569975f5fcbac6ad7609b5000dea2a74ab",
+        "scene-01-probe.annotation.json": "6398d8aa49c1530ab3a342fa189fb0af0e1f9af9568807e2c5b3749f9321fb70",
+        "scene-01-probe-regions.png": "a49dc41047a2c9b23f122b952202e546c584f3b7a5d14fc8719347cfe389443e"
+      },
+      "full_proxy_frame_matches_source": true
+    },
+    {
+      "scene": "scene-02-sop",
+      "regions": 8,
+      "bounds_and_serial_timing": "pass",
+      "unassigned_visible_pixels": 0,
+      "final_hold_ms": 1000,
+      "ownership": [
+        {
+          "sequence": 1,
+          "label": "电芯与电流请求",
+          "visible_pixels_in_rectangle": 11378,
+          "visible_pixels_owned": 11378,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 2,
+          "label": "电量约束",
+          "visible_pixels_in_rectangle": 9391,
+          "visible_pixels_owned": 9391,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 3,
+          "label": "电压约束",
+          "visible_pixels_in_rectangle": 6491,
+          "visible_pixels_owned": 6491,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 4,
+          "label": "温度约束",
+          "visible_pixels_in_rectangle": 8042,
+          "visible_pixels_owned": 8042,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 5,
+          "label": "历史负载留下的极化",
+          "visible_pixels_in_rectangle": 1548,
+          "visible_pixels_owned": 1548,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 6,
+          "label": "误差与余量变化",
+          "visible_pixels_in_rectangle": 7095,
+          "visible_pixels_owned": 7095,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 7,
+          "label": "同一请求通过全部条件",
+          "visible_pixels_in_rectangle": 10296,
+          "visible_pixels_owned": 10296,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 8,
+          "label": "有限场景下的放行",
+          "visible_pixels_in_rectangle": 3924,
+          "visible_pixels_owned": 3924,
+          "deferred_or_protected_pixels": 0
+        }
+      ],
+      "sha256": {
+        "scene-02-sop.png": "a27a10cd46d9d69bb066c97203f030d0fe75706e5141e085be64bf75b03fbf41",
+        "scene-02-sop.annotation.json": "a257eac62ca381d514b97f3e1bd95c8b53549aa7cd7df97af497a1313f4867b5",
+        "scene-02-sop-regions.png": "a2385ca446acf727f323daf6bf6c4a7f049e271d909b407495097996c262d20b"
+      },
+      "full_proxy_frame_matches_source": true
+    },
+    {
+      "scene": "scene-03-precharge",
+      "regions": 5,
+      "bounds_and_serial_timing": "pass",
+      "unassigned_visible_pixels": 0,
+      "final_hold_ms": 1000,
+      "ownership": [
+        {
+          "sequence": 1,
+          "label": "电池与完整预充回路",
+          "visible_pixels_in_rectangle": 35660,
+          "visible_pixels_owned": 35660,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 2,
+          "label": "许可后的合闸命令",
+          "visible_pixels_in_rectangle": 11351,
+          "visible_pixels_owned": 10054,
+          "deferred_or_protected_pixels": 1297
+        },
+        {
+          "sequence": 3,
+          "label": "命令之后的独立反馈",
+          "visible_pixels_in_rectangle": 1297,
+          "visible_pixels_owned": 1297,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 4,
+          "label": "反馈确认后的重叠计时",
+          "visible_pixels_in_rectangle": 2864,
+          "visible_pixels_owned": 2864,
+          "deferred_or_protected_pixels": 0
+        },
+        {
+          "sequence": 5,
+          "label": "两次确认分别完成",
+          "visible_pixels_in_rectangle": 1328,
+          "visible_pixels_owned": 1328,
+          "deferred_or_protected_pixels": 0
+        }
+      ],
+      "sha256": {
+        "scene-03-precharge.png": "33aed030ccb9d27dbefb2ffacfd71babc38ce443c8140fed661bdb9dd8620877",
+        "scene-03-precharge.annotation.json": "c3afd730b8d901aa8091eb119a36d2799e31b027c2567d0b07ac1fd61da9981a",
+        "scene-03-precharge-regions.png": "d8a8990abb6c450f8afcb182d9b2d66deeebee8d66914ccf6717fe2b386fad06"
+      },
+      "full_proxy_frame_matches_source": true,
+      "no_orange_feedback_before_12s": true
+    }
+  ],
+  "semantic_review": "已调整并经预览台保存，另见 editor-save-validation.json 与 README.md；矩形代理检查不是连续笔迹成片验收。"
+}

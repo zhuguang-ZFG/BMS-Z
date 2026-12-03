@@ -1,0 +1,174 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "synthetic_voice": true,
+  "merged": false,
+  "files": [
+    {
+      "file": "scene-01-identifiability-narrated.mp4",
+      "duration_seconds": 30,
+      "audio_codec": "aac",
+      "original_video_packets_identical": true,
+      "embedded_subtitle_text_matches": true,
+      "peak_dbfs": -1.4666184242911717
+    },
+    {
+      "file": "scene-01-identifiability-narration.m4a",
+      "duration_seconds": 30,
+      "audio_codec": "aac",
+      "peak_dbfs": -1.4666184242911717
+    },
+    {
+      "file": "scene-01-identifiability-narrated-captioned.mp4",
+      "duration_seconds": 30,
+      "audio_codec": "aac",
+      "peak_dbfs": -1.4666184242911717
+    },
+    {
+      "file": "scene-02-opamp-limits-narrated.mp4",
+      "duration_seconds": 30,
+      "audio_codec": "aac",
+      "original_video_packets_identical": true,
+      "embedded_subtitle_text_matches": true,
+      "peak_dbfs": -1.4955389333191844
+    },
+    {
+      "file": "scene-02-opamp-limits-narration.m4a",
+      "duration_seconds": 30,
+      "audio_codec": "aac",
+      "peak_dbfs": -1.4955389333191844
+    },
+    {
+      "file": "scene-02-opamp-limits-narrated-captioned.mp4",
+      "duration_seconds": 30,
+      "audio_codec": "aac",
+      "peak_dbfs": -1.4955389333191844
+    }
+  ],
+  "all_cues_within_original_windows": true,
+  "caption_checks": [
+    {
+      "scene": "scene-01-identifiability",
+      "frame": 240,
+      "caption_in_reserved_band": true,
+      "image": "scene-01-identifiability-caption-1.png"
+    },
+    {
+      "scene": "scene-01-identifiability",
+      "frame": 600,
+      "caption_in_reserved_band": true,
+      "image": "scene-01-identifiability-caption-2.png"
+    },
+    {
+      "scene": "scene-01-identifiability",
+      "frame": 960,
+      "caption_in_reserved_band": true,
+      "image": "scene-01-identifiability-caption-3.png"
+    },
+    {
+      "scene": "scene-01-identifiability",
+      "frame": 1320,
+      "caption_in_reserved_band": true,
+      "image": "scene-01-identifiability-caption-4.png"
+    },
+    {
+      "scene": "scene-01-identifiability",
+      "frame": 1680,
+      "caption_in_reserved_band": true,
+      "image": "scene-01-identifiability-caption-5.png"
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "frame": 240,
+      "caption_in_reserved_band": true,
+      "image": "scene-02-opamp-limits-caption-1.png"
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "frame": 600,
+      "caption_in_reserved_band": true,
+      "image": "scene-02-opamp-limits-caption-2.png"
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "frame": 960,
+      "caption_in_reserved_band": true,
+      "image": "scene-02-opamp-limits-caption-3.png"
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "frame": 1320,
+      "caption_in_reserved_band": true,
+      "image": "scene-02-opamp-limits-caption-4.png"
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "frame": 1680,
+      "caption_in_reserved_band": true,
+      "image": "scene-02-opamp-limits-caption-5.png"
+    }
+  ],
+  "asr_model": "faster-whisper-small",
+  "asr": [
+    {
+      "cue": 1,
+      "expected": "先看短脉冲实验：参数不同，两条曲线却几乎重合。",
+      "recognized": "先看短卖充实验,参数不同,两条曲线却几乎重合。",
+      "character_similarity": 0.9
+    },
+    {
+      "cue": 2,
+      "expected": "电容保持相同，只把电阻翻倍，初始响应还是很难分开。",
+      "recognized": "电容保持相同,只把电阻翻倍,初始响应还是很难分开。",
+      "character_similarity": 1.0
+    },
+    {
+      "cue": 3,
+      "expected": "所以先锁定候选参数，再用它们预测一段更长的脉冲。",
+      "recognized": "所以先鎖定候選參數,再用它們預測一段更長的脈衝",
+      "character_similarity": 0.5454545454545454
+    },
+    {
+      "cue": 4,
+      "expected": "把预测和独立数据放在一起，差异就更容易看清。",
+      "recognized": "把預測和獨立數據放在一起,差異就更容易看清。",
+      "character_similarity": 0.7
+    },
+    {
+      "cue": 5,
+      "expected": "如果看过验证结果再调参，就要另留数据做最终验证。",
+      "recognized": "如果看过验证结果在调餐,就要另留数据,做最终验证。",
+      "character_similarity": 0.9090909090909091
+    },
+    {
+      "cue": 6,
+      "expected": "先用小信号扫频：看看增益何时下降，相位又滞后多少。",
+      "recognized": "先用小信号扫平,看看增益何时下降,向未幼稚后多少。",
+      "character_similarity": 0.7727272727272727
+    },
+    {
+      "cue": 7,
+      "expected": "再固定频率、逐步增大输入，看看输出斜率是否受限。",
+      "recognized": "在固定频率,逐步增大输入,看看输出邪律是否受限。",
+      "character_similarity": 0.8571428571428571
+    },
+    {
+      "cue": 8,
+      "expected": "把输入幅度降下来，波形恢复正弦，这支持压摆率受限的判断。",
+      "recognized": "把輸入幅度降下來,波形恢復正弦,這支持壓擺率受限的判斷。",
+      "character_similarity": 0.72
+    },
+    {
+      "cue": 9,
+      "expected": "如果波形顶部变平，下一步要检查输入范围和输出摆幅。",
+      "recognized": "如果波形顶部变平,下一步要检查输入范围和输出百福。",
+      "character_similarity": 0.9130434782608695
+    },
+    {
+      "cue": 10,
+      "expected": "不过，削顶图只是排查示意；还要结合器件条件和实测来确认。",
+      "recognized": "不过,销顶图只是排查示意,还要结合弃箭条件和实测来确认。",
+      "character_similarity": 0.88
+    }
+  ],
+  "asr_is_not_human_listening": true
+}

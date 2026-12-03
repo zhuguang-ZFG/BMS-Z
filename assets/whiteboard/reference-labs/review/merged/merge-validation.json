@@ -1,0 +1,162 @@
+{
+  "stage": 7,
+  "merged": true,
+  "inputs": [
+    {
+      "scene": "scene-01-probe",
+      "sha256": "d83c19af8a9b709f757e69f2fa5509ed0adcd920d3256ad09f6b481b4d9b8cfa",
+      "start_seconds": 0
+    },
+    {
+      "scene": "scene-02-sop",
+      "sha256": "6ead13f278f5aa3d1c105d037a51b7d7d7fb9378abf28ecefd3c1ab7a0b08c97",
+      "start_seconds": 30
+    },
+    {
+      "scene": "scene-03-precharge",
+      "sha256": "782755b980fbd1fb8cc3946f4949dbb68c9c4c62cba7131b2d2076a069927b33",
+      "start_seconds": 60
+    }
+  ],
+  "file": "reference-labs-whiteboard.mp4",
+  "sha256": "1020f077adc99183967cc48721fa96ad1c1b284f0a90025617ecc0cfd7e4adc5",
+  "bytes": 1566692,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "frames": 5400,
+  "seconds": 90,
+  "codec": "h264",
+  "pixel_format": "yuv420p",
+  "audio_tracks": 0,
+  "decoded_frames_identical_and_ordered": true,
+  "decoded_frames_compared": 5400,
+  "packets_checked": 5400,
+  "remux_packet_changes": [
+    0,
+    250,
+    500,
+    750,
+    1000,
+    1250,
+    1500,
+    1750,
+    1800,
+    2050,
+    2300,
+    2550,
+    2800,
+    3050,
+    3300,
+    3550,
+    3600,
+    3850,
+    4100,
+    4350,
+    4600,
+    4850,
+    5100,
+    5350
+  ],
+  "frame_checks": [
+    {
+      "frame": 0,
+      "seconds": 0.0,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 17,
+      "seconds": 0.283333,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 18,
+      "seconds": 0.3,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 900,
+      "seconds": 15.0,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 1740,
+      "seconds": 29.0,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 1799,
+      "seconds": 29.983333,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 1800,
+      "seconds": 30.0,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 1817,
+      "seconds": 30.283333,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 1818,
+      "seconds": 30.3,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 2700,
+      "seconds": 45.0,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 3540,
+      "seconds": 59.0,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 3599,
+      "seconds": 59.983333,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 3600,
+      "seconds": 60.0,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 3617,
+      "seconds": 60.283333,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 3618,
+      "seconds": 60.3,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 4500,
+      "seconds": 75.0,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 5340,
+      "seconds": 89.0,
+      "source_pixels_identical": true
+    },
+    {
+      "frame": 5399,
+      "seconds": 89.983333,
+      "source_pixels_identical": true
+    }
+  ],
+  "subtitle_cues": 15,
+  "cuts_seconds": [
+    30,
+    60
+  ],
+  "subtitles_sha256": {
+    "srt": "2947c9dd3312bfa36b258472214fdcd8ae274e008e388206e13c7b1e255d38e7",
+    "vtt": "c6ee86baeb16e1b072c369da040e45fa24a4d30c891e2d684c7f32e09b8ea830"
+  }
+}

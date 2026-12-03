@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "published": false,
+  "artifacts": {
+    "narration-script.json": "c713d70cab093722b8820a06ffc150c84d1bcf6f5c42a0afda96008848cdafaf",
+    "drawing-timing.json": "a34c3d6b7e17aa5074ead925ba8b5a2479871a3532a3cbb302569a99cec5bd0e",
+    "timing.json": "e81cded0f56654d1953a2bc4ec38755d571cc6c37d59925ca066fcc186eb9319",
+    "reference-labs-02-polished.mp4": "ea433e347e228c83e76b980758b437b36e58e76806d787dc64a157ca76785214",
+    "reference-labs-02-polished-captioned.mp4": "635044e532a513ee09fdb08951d17e082837533eb4359d97cda364691a447dd4",
+    "validation.json": "4eb9f011aed6118e77849d49c85eff05ae52dd248ee07ab804913a20be35007b",
+    "narration-validation.json": "69f90bff2d135be28c26e7c62949788057a88dcfaacf65fc98e038e9acc060c8",
+    "visual-validation.json": "978daa7333c7f3e696784c4879466b66ad0aa0021543e0e0fad72d293e7a4261",
+    "browser-validation.json": "96b91e70af6472e50d83bb403b76454c70f0b2265f862d49cd00ebdf593dc673",
+    "index.html": "7827af24ff9edfa19f51b2a4a4ba7f0501b80eb25b0049f563af5146f10a84fd"
+  },
+  "scripts": {
+    "whiteboard_workflow_02.py": "036a3d47e71f5e77f8028bb09d4cd62adc9b06c573aec2a7a8d5aba5f2f5e980",
+    "polish_whiteboard_labs_02.py": "2ab275031112907422748d3d6f294555bb08b1491f3f65fab553ce4815c6379b",
+    "motion_whiteboard_labs_02.py": "f8e95f55457e716893663f171351cbbd636b3abc7dd57e03dbf49e5dd0b2a33e",
+    "whiteboard_experiment_overlay.py": "4aeb534e67aa147f9068d88d46ebfab2518b2eac84581af8cc4a47a733c8307d",
+    "check_whiteboard_polish_02.py": "483f58746bd833f1a12039ce357190752620b799ebe925f3f5bc830021759a7e",
+    "tests/test_whiteboard_experiment_overlay.py": "dcd5f89721d8a74bb4bfc285934d3362ffbe959194b5df529fda7249611177a4"
+  },
+  "limitations": [
+    "No complete human listening review",
+    "Browser emulation, not physical phone testing"
+  ]
+}

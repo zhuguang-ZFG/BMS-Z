@@ -1,0 +1,363 @@
+{
+  "scene": "scene-02-opamp-limits",
+  "source_sha256": "808c697d7eb069fc4b07b7a04d30bacc5343df171f6d41508723b175164b5d56",
+  "output_sha256": "4932b6d2fc2c059cf24853ff676cdc31eff046109bea9c12fc47eabe2bb8c264",
+  "timing_sha256": "a34c3d6b7e17aa5074ead925ba8b5a2479871a3532a3cbb302569a99cec5bd0e",
+  "script_sha256": "f8e95f55457e716893663f171351cbbd636b3abc7dd57e03dbf49e5dd0b2a33e",
+  "frames": 1800,
+  "camera_keys": [
+    [
+      0,
+      1.5,
+      0,
+      0
+    ],
+    [
+      0.85,
+      1.6,
+      0,
+      0
+    ],
+    [
+      5.1,
+      1.6,
+      0,
+      0
+    ],
+    [
+      6.4,
+      1.55,
+      0.5,
+      0
+    ],
+    [
+      10.6,
+      1.55,
+      0.5,
+      0
+    ],
+    [
+      11.8,
+      1.6,
+      1,
+      0
+    ],
+    [
+      16.4,
+      1.6,
+      1,
+      0
+    ],
+    [
+      17.8,
+      1.55,
+      0,
+      1
+    ],
+    [
+      22.2,
+      1.55,
+      0,
+      1
+    ],
+    [
+      23.7,
+      1.3,
+      0.8,
+      1
+    ],
+    [
+      27.6,
+      1.3,
+      0.8,
+      1
+    ],
+    [
+      29,
+      1,
+      0.5,
+      0.5
+    ],
+    [
+      30,
+      1,
+      0.5,
+      0.5
+    ]
+  ],
+  "camera_samples": [
+    {
+      "frame": 0,
+      "camera": [
+        1.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 300,
+      "camera": [
+        1.6,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 600,
+      "camera": [
+        1.55,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "frame": 900,
+      "camera": [
+        1.6,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 1200,
+      "camera": [
+        1.55,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 1500,
+      "camera": [
+        1.3,
+        0.8,
+        1.0
+      ]
+    }
+  ],
+  "labels": [
+    "小信号：扫频看变化",
+    "频率固定：增大输入",
+    "频率固定：降低输入",
+    "平顶波形：另查使用条件",
+    "把波形线索交给实测"
+  ],
+  "caption_safe_y": 920,
+  "drawing_viewport": [
+    80,
+    204,
+    1320,
+    798
+  ],
+  "composition_dependencies": {
+    "tools\\whiteboard_experiment_overlay.py": "4aeb534e67aa147f9068d88d46ebfab2518b2eac84581af8cc4a47a733c8307d",
+    "tmp\\srt-whiteboard-animation\\scripts\\stream_render.py": "09609c497301e98f74e303a99e3bc332c8448d111035f46488a821975b4449cc",
+    "C:\\Windows\\Fonts\\simkai.ttf": "95b3e69321f4e55f6ecf36b29d1e31a0c1205acfde0117df6472a17494c3cbd2",
+    "bms-book\\assets\\evidence\\identifiability-report.json": "f686137f51070cf6cab76af4ba7ec4048da9e1a1799e80c59abfc1b5b4057074",
+    "analog\\assets\\labs\\opamp-limits\\config.json": "df73dc015bb87ef7e37e960a4014d53886cb3e814942a24b92195c603449e730",
+    "analog\\assets\\labs\\opamp-limits\\report.json": "4aa28c8cd7b24e53d1c30822890a36faba1ccd769dac962b66b1db0b4a04a8bb"
+  },
+  "pen_trace_sha256": "6fce41f039408ea2b6ba593e02d5e5dac38e411299fdbef4c91adb2092044b71",
+  "handwriting_windows": [
+    [
+      3.6849999999999996,
+      4.935
+    ],
+    [
+      9.115,
+      10.365
+    ],
+    [
+      14.71,
+      15.96
+    ],
+    [
+      20.619999999999997,
+      21.869999999999997
+    ],
+    [
+      26.85,
+      28.1
+    ]
+  ],
+  "handwriting_words": [
+    "小信号扫频",
+    "增大输入",
+    "降低输入",
+    "检查摆幅",
+    "实测确认"
+  ],
+  "circuit_annotations": [
+    {
+      "text": "A1 · 放大通道模型",
+      "x": 130,
+      "y": 34,
+      "size": 34,
+      "color": [
+        67,
+        115,
+        137
+      ],
+      "leader": null,
+      "anchor": [
+        130,
+        34
+      ],
+      "start": 3.5
+    },
+    {
+      "text": "vin",
+      "x": 78,
+      "y": 112,
+      "size": 32,
+      "color": [
+        47,
+        58,
+        61
+      ],
+      "leader": null,
+      "anchor": [
+        78,
+        112
+      ],
+      "start": 3.5
+    },
+    {
+      "text": "vout",
+      "x": 335,
+      "y": 112,
+      "size": 32,
+      "color": [
+        47,
+        58,
+        61
+      ],
+      "leader": null,
+      "anchor": [
+        335,
+        112
+      ],
+      "start": 3.5
+    },
+    {
+      "text": "1 kHz · 输入峰值 50 mV",
+      "x": 130,
+      "y": 180,
+      "size": 32,
+      "color": [
+        47,
+        58,
+        61
+      ],
+      "leader": null,
+      "anchor": [
+        350,
+        285
+      ],
+      "start": 3.5
+    },
+    {
+      "text": "10 kHz · 输入峰值 50 mV",
+      "x": 130,
+      "y": 370,
+      "size": 32,
+      "color": [
+        47,
+        58,
+        61
+      ],
+      "leader": null,
+      "anchor": [
+        350,
+        475
+      ],
+      "start": 3.5
+    },
+    {
+      "text": "10 kHz · 输入峰值 2 V",
+      "x": 775,
+      "y": 18,
+      "size": 32,
+      "color": [
+        184,
+        120,
+        48
+      ],
+      "leader": null,
+      "anchor": [
+        775,
+        18
+      ],
+      "start": 8.966666666666667
+    },
+    {
+      "text": "SR = 0.05 V/μs（模型）",
+      "x": 775,
+      "y": 590,
+      "size": 30,
+      "color": [
+        184,
+        120,
+        48
+      ],
+      "leader": null,
+      "anchor": [
+        775,
+        590
+      ],
+      "start": 8.966666666666667
+    },
+    {
+      "text": "10 kHz · 输入峰值 50 mV",
+      "x": 1380,
+      "y": 18,
+      "size": 32,
+      "color": [
+        67,
+        115,
+        137
+      ],
+      "leader": null,
+      "anchor": [
+        1380,
+        18
+      ],
+      "start": 14.433333333333334
+    },
+    {
+      "text": "中、右面板幅度各自归一化",
+      "x": 1380,
+      "y": 565,
+      "size": 28,
+      "color": [
+        126,
+        126,
+        113
+      ],
+      "leader": null,
+      "anchor": [
+        1380,
+        565
+      ],
+      "start": 14.433333333333334
+    },
+    {
+      "text": "削顶：独立排查示意",
+      "x": 145,
+      "y": 625,
+      "size": 30,
+      "color": [
+        184,
+        120,
+        48
+      ],
+      "leader": null,
+      "anchor": [
+        145,
+        625
+      ],
+      "start": 20.46666666666667
+    }
+  ],
+  "transition": "0.5 second paper slide at scene boundary; no duration overlap"
+}

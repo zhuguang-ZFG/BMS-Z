@@ -1,0 +1,86 @@
+[
+  {
+    "scene": "probe",
+    "pdf": "book-a4.pdf",
+    "matches": [
+      {
+        "file": "book\\dist\\volume-1\\book-a4.pdf",
+        "page": 883
+      }
+    ]
+  },
+  {
+    "scene": "probe",
+    "pdf": "book-16k-*.pdf",
+    "matches": [
+      {
+        "file": "book\\dist\\volume-1\\book-16k-2.pdf",
+        "page": 513
+      }
+    ]
+  },
+  {
+    "scene": "probe",
+    "epub_chapters": [
+      "OEBPS/text/051-p8-03-s8-3.xhtml"
+    ],
+    "embedded_png": true,
+    "no_video_runtime": true
+  },
+  {
+    "scene": "sop",
+    "pdf": "book-a4.pdf",
+    "matches": [
+      {
+        "file": "book\\dist\\volume-2\\book-a4.pdf",
+        "page": 218
+      }
+    ]
+  },
+  {
+    "scene": "sop",
+    "pdf": "book-16k-*.pdf",
+    "matches": [
+      {
+        "file": "book\\dist\\volume-2\\book-16k-1.pdf",
+        "page": 245
+      }
+    ]
+  },
+  {
+    "scene": "sop",
+    "epub_chapters": [
+      "EPUB/book.xhtml"
+    ],
+    "embedded_png": true,
+    "no_video_runtime": true
+  },
+  {
+    "scene": "precharge",
+    "pdf": "book-a4.pdf",
+    "matches": [
+      {
+        "file": "book\\dist\\volume-2\\book-a4.pdf",
+        "page": 336
+      }
+    ]
+  },
+  {
+    "scene": "precharge",
+    "pdf": "book-16k-*.pdf",
+    "matches": [
+      {
+        "file": "book\\dist\\volume-2\\book-16k-1.pdf",
+        "page": 376
+      }
+    ]
+  },
+  {
+    "scene": "precharge",
+    "epub_chapters": [
+      "EPUB/book.xhtml"
+    ],
+    "embedded_png": true,
+    "no_video_runtime": true
+  }
+]

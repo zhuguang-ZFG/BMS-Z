@@ -1,0 +1,196 @@
+
+> docs:build
+> node docs/.vitepress/prepare-stage0.mjs && node docs/.vitepress/prepare-stage2.mjs && node docs/.vitepress/prepare-stage3.mjs && node docs/.vitepress/prepare-stage4.mjs && node docs/.vitepress/prepare-stage5.mjs && node docs/.vitepress/prepare-stage6.mjs && node docs/.vitepress/prepare-volume-1.mjs && node --test docs/.vitepress/whiteboard-media.test.mjs docs/.vitepress/search-index.test.mjs docs/.vitepress/home-workshop.test.mjs docs/.vitepress/learning-progress.test.mjs docs/.vitepress/book-reading-split.test.mjs docs/.vitepress/internal-docs.test.mjs docs/.vitepress/reader-pilot.test.mjs docs/.vitepress/stage1-reading-budget.test.mjs docs/.vitepress/handraw-motion.test.mjs docs/.vitepress/reduced-motion-assets.test.mjs docs/.vitepress/stage2-reading-split.test.mjs docs/.vitepress/stage3-reading-split.test.mjs docs/.vitepress/stage4-reading-split.test.mjs docs/.vitepress/stage5-reading-split.test.mjs docs/.vitepress/stage6-reading-split.test.mjs docs/.vitepress/stage7-reading-budget.test.mjs docs/.vitepress/volume-1.test.mjs && node docs/.vitepress/prepare-book.mjs && vitepress build docs && node docs/.vitepress/copy-site-assets.mjs && node tools/check_site_bundle.mjs
+
+prepared: 5 Stage 0 reading pages from full lecture
+prepared: 4 Stage 2 reading pages from full lecture
+prepared: 4 Stage 3 reading pages from full lecture
+prepared: 5 Stage 4 reading pages from full lecture
+prepared: 4 Stage 5 reading pages from full lecture
+prepared: 5 Stage 6 reading pages from full lecture
+prepared: 64 volume-I pages, gallery (153 cards), 599 assets from D:\Users\BMS-Z\analog\analog-book\manifest.json
+✔ 全部书稿图片在生成页面中使用站点可解析的路径 (257.6915ms)
+✔ 正文手绘进入站点后全部改写为可打包的资源路径 (90.514ms)
+✔ 12-SOC三条路.md 拆分后不丢正文 (1.8875ms)
+✔ 14-SOP与热.md 拆分后不丢正文 (1.9823ms)
+✔ 24-BMS与AI.md 拆分后不丢正文 (1.2329ms)
+✔ 27-EKF的六个矩阵.md 拆分后不丢正文 (1.2421ms)
+✔ 第 27 章主线不含矩阵推导 (1.1577ms)
+✔ 代码围栏里的标题不会触发拆分 (0.3345ms)
+✔ 静态首末帧保持原图，不被误认成需要二次播放的动画 (4.7892ms)
+✔ 独占一段的图会被接管 (0.583ms)
+✔ 图后紧跟文字会被判定为跳过（相邻行启发式漏掉的写法） (0.5078ms)
+✔ 两张图连排会被判定为跳过 (0.2752ms)
+✔ 行内插图（前后都有文字）会被判定为跳过 (0.2933ms)
+✔ 不在段落里的图（例如混进别的块）会被判定为跳过 (0.2304ms)
+✔ 带 title 的写法仍按 src 识别，不因此漏判 (0.36ms)
+✔ 阶段页引用的每张手绘动画都有 -start 静态首帧 (33.7324ms)
+✔ 阶段页至少有一批手绘动画（防止规则被整体绕过） (18.8409ms)
+✔ 带载时电流点沿完整回路运动，0 A 时由状态类停下 (2.9232ms)
+✔ 电流动画遵守系统的减少动态效果设置 (0.3759ms)
+✔ 首页第一屏只有三个入口：零基础开始 / 按目标选路线 / 查一个问题 (0.5078ms)
+✔ 新读者从首页到第一课不超过三次点击 (2.2633ms)
+✔ 内部文档名单同时覆盖目录与整文件两类 (1.6624ms)
+✔ 内部文档都带 search: false（检索门按源码树逐篇核对） (144.1541ms)
+✔ 维护说明仍发布但不进搜索索引（索引预算） (2.6446ms)
+✔ 学习与练习页必须进搜索索引（P2.4 教学/治理边界复审） (8.6294ms)
+✔ 非教学页仍发布但不进搜索索引（P2.4 索引构成审计） (6.4484ms)
+✔ 七个主线阶段都指向实际有条目的验收清单 (3.4073ms)
+✔ 拆分页与完整讲义的旧记录都能计入同一项验收 (1.1253ms)
+✔ 空记录、无关页和已失效条目不增加完成数 (0.3617ms)
+✔ 所有有效条目都已勾选时恰好等于清单总数 (0.7389ms)
+✔ 读者页包含四项任务且不泄露判分答案 (1.7149ms)
+✔ 主持页保留完成标准、逐字记录和安全门槛 (0.4613ms)
+✔ 试读指定的书章和小节仍然存在 (5.2819ms)
+✔ 完整讲义的主题页脚与手写主线路径一致 (8.9243ms)
+✔ supported circuit images receive a reduced-motion source (2.7378ms)
+✔ static SVG generation strips SMIL and keeps the full static teaching layer (28.1189ms)
+✔ the generated variants keep motion groups hidden and preserve each static teaching summary (500.9773ms)
+✔ mobile motion images keep intrinsic width inside a keyboard-scrollable region (0.3453ms)
+✔ the live SVGs retain accessible titles and descriptions (0.9338ms)
+✔ wire format preserves every field, frequency, UTF-16 term and original term order (73.2952ms)
+✔ empty index roundtrips with all metadata intact (6.3864ms)
+✔ broken payload and changed MiniSearch format fail explicitly (2.9022ms)
+✔ Vite plugin adapts only search modules and waits for decoded locale JSON (4.9787ms)
+✔ sole gzip-budget failure exits 1 and never prints a success claim (262.5346ms)
+✔ report combines recall and budget failures; small valid index exits 0 (303.1656ms)
+✔ 阶段 1 主线低于 1.5 万字符 (1.7071ms)
+✔ 阶段 1 保留完整任务链和视觉证据 (0.8467ms)
+✔ 阶段 1 不恢复已删除的模板提示 (2.296ms)
+✔ 阶段 2 的九段正文各进入且只进入一个阅读页 (1.5081ms)
+✔ 阶段 2 三篇主线都低于 1.5 万字符 (0.3869ms)
+✔ 单节主线只讲器件、电流路径和 DW01 (0.374ms)
+✔ 多节主线保留采样、MOS、NTC 和 ID (0.2603ms)
+✔ 实测主线以动手任务和验收收尾，不混入完整自测 (0.3158ms)
+✔ 阶段 3 的十段正文各进入且只进入一个阅读页 (2.8042ms)
+✔ 阶段 3 三篇主线都低于 1.5 万字符 (0.4598ms)
+✔ AFE 主线保留扫描、CRC、时间预算和菊花链 (0.3625ms)
+✔ 固件主线保留状态机、锁存、看门狗和高低边开关 (0.2954ms)
+✔ PCB 主线以任务和验收收尾，不混入完整自测 (0.2261ms)
+✔ 阶段 4 的十四段正文各进入一个阅读页 (2.3365ms)
+✔ 阶段 4 三篇主线都低于 1.5 万字符 (0.4205ms)
+✔ SOC 主线只走安时积分与 OCV 校正 (0.4223ms)
+✔ 模型主线保留等效电路和卡尔曼，不混入在线辨识 (0.2567ms)
+✔ SOH/SOP 主线以动手任务和验收收尾 (0.3526ms)
+✔ 阶段 5 的十段正文各进入且只进入一个阅读页 (1.1722ms)
+✔ 阶段 5 三篇主线都低于 1.5 万字符 (0.2346ms)
+✔ 串口主线只讲通信分层、UART 和 Modbus (0.288ms)
+✔ CAN 主线保留 DBC、GB/T 27930、SMBus 和 BLE (0.1938ms)
+✔ 逆向主线包含安全、任务和验收，不混入完整自测 (0.18ms)
+✔ 阶段 6 的十一段正文各进入一个阅读页 (2.4129ms)
+✔ 阶段 6 两篇主线都低于 1.5 万字符 (1.4173ms)
+✔ 高压主线不混入并簇、云端和法规旁支 (0.3858ms)
+✔ 量产主线保留 DTC、标定、OTA、追溯和验收 (0.2756ms)
+✔ 阶段 7 主线低于 1.5 万字符 (1.1139ms)
+✔ 阶段 7 保留边界、证据、判定和探针任务链 (0.5004ms)
+✔ 阶段 7 的四张机制图不堆叠 (0.6973ms)
+✔ 阶段 7 不恢复逐图模板说明 (1.9127ms)
+prepared: 64 volume-I pages, gallery (153 cards), 599 assets from D:\Users\BMS-Z\analog\analog-book\manifest.json
+✔ 卷一共 63 个内容页，顺序表与书稿目录一致 (0.8343ms)
+✔ 每个页面只有一个 h1，且不再残留 MkDocs 专用标记 (16.4415ms)
+✔ 跨页链接落在站内 .html，资源引用全部有文件 (55.625ms)
+✔ 正文 img 标签可被 Vue 模板编译（alt 内不留裸引号和尖括号） (15.1811ms)
+✔ 动画图都有减弱动效静止版，路线图只替换一次 (18.9644ms)
+✔ 11 只计算器全部来自正文，默认输出与算一笔对齐 (14.9428ms)
+✔ 画廊收齐动画索引，卡片与筛选都写进页面 (9.8057ms)
+✔ 多属性图片的 alt 不被吞，模态图有真实占位 (2.0191ms)
+✔ approved delivery copies match the source videos and static figures (67.0223ms)
+✔ second batch chapters link their own collection and keep accessible static content (0.7312ms)
+✔ second batch publication pages have complete local media and collection routes (0.87ms)
+✔ chapter enhancement keeps static content, native captions and user initiated playback (0.6889ms)
+✔ publication player references only published local assets (0.4772ms)
+ℹ tests 89
+ℹ suites 0
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2304.4747
+prepared: 43 reading pages from book manuscripts and reading list
+
+  vitepress v1.6.4
+
+- building client + server bundles...
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+- generating sitemap...
+[32m✓[0m generating sitemap...
+engineering book ok: 42 units, 13256876 chars, 63 figures inlined -> D:\Users\BMS-Z\docs\.vitepress\site-dist\engineering
+build complete in 106.14s.
+copied: BMS学习路径.html -> site-dist/BMS学习路径.html（改写 3 处 docs/ 前缀）
+copied: docs/circuits/assets -> site-dist/circuits/assets
+copied: docs/circuits/handraw/exports -> site-dist/circuits/handraw/exports
+copied: docs/stages/assets -> site-dist/stages/assets
+bundle 预算通过：普通最大 volume-1_p0-08-cheatsheet.md.DovV5HKL.js 805.0 KiB；搜索索引 chunks/@localSearchIndexroot.DQ4JqY3_.js 1574.4 KiB
+
+ │  ⚠  Warning from the Material for MkDocs team
+ │
+ │  MkDocs 2.0, the underlying framework of Material for MkDocs,
+ │  will introduce backward-incompatible changes, including:
+ │
+ │  × All plugins will stop working – the plugin system has been removed
+ │  × All theme overrides will break – the theming system has been rewritten
+ │  × No migration path exists – existing projects cannot be upgraded
+ │  × Closed contribution model – community members can't report bugs
+ │  × Currently unlicensed – unsuitable for production use
+ │
+ │  Our full analysis:
+ │
+ │  https://squidfunk.github.io/mkdocs-material/blog/2026/02/18/mkdocs-2.0/
+
+Building prefix dict from the default dictionary ...
+Loading model from cache D:\Temp\User\jieba.cache
+Loading model cost 0.580 seconds.
+Prefix dict has been built successfully.
+INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: D:\Users\BMS-Z\analog\build\site
+INFO    -  Documentation built in 9.27 seconds
+站点源已生成：D:\Users\BMS-Z\analog\build\docs（67 页 + 153 张动画卡片）
+mkdocs build -> C:\Users\zhugu\scoop\apps\python313\current\python.exe -X utf8 -m mkdocs build --config-file D:\Users\BMS-Z\analog\build\mkdocs.yml
+html  D:\Users\BMS-Z\analog\analog-book\dist\analog-circuit-book.html (21198848 bytes, 60 pages, 397 images, 2967 formulas, max asset 299983 bytes)
+node:fs:2787
+      const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);
+                            ^
+
+Error: EPERM: operation not permitted, lstat 'C:\Users\zhugu\scoop'
+    at Object.realpathSync (node:fs:2787:29)
+    at toRealPath (node:internal/modules/helpers:63:13)
+    at Module._findPath (node:internal/modules/cjs/loader:803:22)
+    at resolveMainPath (node:internal/modules/run_main:35:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:146:20)
+    at node:internal/main/run_main_module:33:47 {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'lstat',
+  path: 'C:\\Users\\zhugu\\scoop'
+}
+
+Node.js v24.17.0
+book build error: PDF 构建失败: 'PlaywrightContextManager' object has no attribute '_playwright'
+html  D:\Users\BMS-Z\analog\analog-book\dist\analog-circuit-book.html (21198848 bytes, 60 pages, 397 images, 2967 formulas, max asset 299983 bytes)
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py:309> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py", line 310, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py", line 251, in initialize
+    await self._channel.send(
+    ...<5 lines>...
+    )
+  File "C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py", line 563, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+build error: 命令失败（exit 1）：C:\Users\zhugu\scoop\apps\python313\current\python.exe analog-book/build_book.py --pdf --no-build
++ C:\Program Files\nodejs\npm.CMD run docs:build (cwd=.)
+site -> D:\Users\BMS-Z\book\dist\site (214808751 bytes)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe analog-book/build_book.py (cwd=analog)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe analog-book/build_book.py --pdf --no-build (cwd=analog)

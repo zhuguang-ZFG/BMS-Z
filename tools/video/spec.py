@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -26,6 +27,8 @@ import motion_style  # noqa: E402
 
 SPEC_DIR = Path(__file__).resolve().parent / "specs"
 MICRO_SPEC_DIR = Path(__file__).resolve().parent / "microcourses"
+LESSON_SPEC_DIR = Path(__file__).resolve().parent / "lessons"
+REVISION_SPEC_DIR = Path(__file__).resolve().parent / "revisions"
 # 机制动画已切到逐帧手绘序列：正文可能链 assets/<slug>.svg，也可能指向
 # handraw/exports/<slug>.webp。两边都认，并统一归一到 "<slug>.svg"，因为分镜的
 # beat 仍按动画文件名写（视频出片走 archive/ 里的几何源）。
@@ -34,7 +37,7 @@ HEAD_RE = re.compile(r"^(#{2,3})\s+(.*?)\s*$", re.M)
 KOUJUE_RE = re.compile(r"^> \*\*口诀\*\*\s+(.+?)\s*$", re.M)
 CHECK_RE = re.compile(r"^- \[ \]\s+(.+?)\s*$", re.M)
 
-LAYOUTS = {"figure", "split", "card", "number", "checklist", "quiz"}
+LAYOUTS = {"figure", "split", "card", "number", "checklist", "quiz", "lesson"}
 # 与 bgm.py 的 DENSITY / SFX 同名同套：分镜里写错一个名字，混音时才发现就没法看了
 BGM_TRACKS = {"tension", "neutral", "outro"}
 SFX_NAMES = {"whoosh", "tick", "blip"}
@@ -115,6 +118,74 @@ def caption_windows(vo_dur: float, chunks: list[str]) -> list[tuple[float, float
     return out
 
 
+def word_second(words: list[dict], index: int, duration: float) -> float:
+    """Character offset to measured SAPI time; interpolate only inside one word."""
+    for i, word in enumerate(words):
+        start, end = word['index'], word['index'] + word['length']
+        if index <= start:
+            return float(word['second'])
+        if index < end:
+            following = words[i+1]['second'] if i+1 < len(words) else duration
+            return word['second'] + (following-word['second'])*(index-start)/(end-start)
+    return duration
+
+
+def beat_captions(beat: dict) -> list[tuple[float, float, str]]:
+    if 'caption_cues' in beat:
+        return [tuple(c) for c in beat['caption_cues']]
+    return caption_windows(beat['vo_dur'], split_captions(beat['vo']))
+
+
+def measured_timing(beat: dict, rate: str, duration: float, engine: str = 'sapi') -> dict:
+    key = common.voice_cache_key(beat['vo'], beat.get('voice','teacher'), rate, engine)
+    wav = common.TTS / f'{key}.wav'
+    data = common.load_json(wav.with_suffix('.timing.json'), {})
+    if (not wav.exists() or data.get('text') != beat['vo']
+            or data.get('timing_version') != (3 if engine == 'kokoro' else 2)
+            or (engine == 'kokoro' and data.get('engine') != engine)
+            or data.get('wav_sha256') != hashlib.sha256(wav.read_bytes()).hexdigest()
+            or abs(data.get('seconds', -1)-duration) > .001):
+        raise ValueError('Missing/stale measured speech timing; run speech_timing.py for this episode')
+    words = data['words']
+    chunks, starts, cursor = split_captions(beat['vo']), [], 0
+    for chunk in chunks:
+        index = beat['vo'].index(chunk, cursor)
+        starts.append(word_second(words, index, duration))
+        cursor = index + len(chunk)
+    starts[0] = 0.
+    ends = starts[1:] + [duration]
+    if any(a >= b for a,b in zip(starts,ends)):
+        raise ValueError('Non-increasing measured caption times')
+    cues = [[0., 0.]]
+    for cue in beat.get('animation_cues', []):
+        phrase = cue['phrase']
+        if beat['vo'].count(phrase) != 1:
+            raise ValueError(f'Animation phrase must be unique: {phrase}')
+        at = word_second(words, beat['vo'].index(phrase), duration) + cue.get('offset',0.)
+        source = float(cue['source_second'])
+        if not cues[-1][0] < at < duration or source < cues[-1][1]:
+            raise ValueError(f'Non-monotonic animation cue: {cue}')
+        cues.append([round(at,6), source])
+    if beat.get('animation_seconds'):
+        end = float(beat['animation_seconds'])
+        if end < cues[-1][1]:
+            raise ValueError('Animation ends before last cue')
+        cues.append([duration, end])
+    effects=[]
+    for cue in beat.get('effects', []):
+        phrase=cue['phrase']
+        if beat['vo'].count(phrase)!=1:
+            raise ValueError(f'Effect phrase must be unique: {phrase}')
+        at=word_second(words,beat['vo'].index(phrase),duration)+cue.get('offset',0.)
+        if not 0 <= at < duration:
+            raise ValueError(f'Effect outside narration: {cue}')
+        effects.append({**cue,'second':round(at,6)})
+    return {'caption_cues':list(zip(starts,ends,chunks)),
+            'effect_cues':effects,
+            'clip_cues':cues if len(cues)>1 else [],
+            'timing_source':data.get('timing_source','SAPI word events; reproduced PCM identical')}
+
+
 def iter_stage_svgs(stage_doc: Path) -> list[str]:
     """该阶段正文引用的动画，按出现顺序去重——系列结构靠它，不手抄图名。"""
     seen: list[str] = []
@@ -126,14 +197,15 @@ def iter_stage_svgs(stage_doc: Path) -> list[str]:
 
 
 def find_spec(slug: str) -> Path:
-    roots = (SPEC_DIR, MICRO_SPEC_DIR)
+    roots = (SPEC_DIR, MICRO_SPEC_DIR, LESSON_SPEC_DIR, REVISION_SPEC_DIR)
     for root in roots:
         exact = root / f"{slug}.json"
         if exact.exists():
             return exact
     specs = sorted(
         p for root in roots for p in root.glob("*.json")
-        if not p.name.endswith(".FACTS.json")
+        if not p.name.endswith((".FACTS.json", ".CALCULATIONS.json"))
+        and (root != LESSON_SPEC_DIR or p.name.startswith(('I-C', 'II-C')))
     )
     hits = [p for p in specs if p.stem.startswith(slug) or slug in p.stem]
     if len(hits) == 1:
@@ -146,7 +218,16 @@ def find_spec(slug: str) -> Path:
 
 
 def load_spec(slug: str) -> dict:
-    return json.loads(find_spec(slug).read_text(encoding="utf-8"))
+    source = json.loads(find_spec(slug).read_text(encoding="utf-8"))
+    if source.get('kind') == 'chapter-lesson-authoring':
+        from lesson_production import adapt
+        return adapt(source)
+    return source
+
+
+def awaiting_lesson_content_review(source: dict) -> bool:
+    return (source.get("kind") == "chapter-lesson-authoring"
+            and not source.get("approval", {}).get("content", {}).get("confirmed"))
 
 
 def beats(spec: dict):
@@ -220,7 +301,7 @@ def anim_problems(svg_text: str, name: str) -> tuple[list[str], str]:
 
 def facts_problems(spec: dict) -> list[str]:
     """微课事实台账合同：每个 beat 指回一条可复核事实。"""
-    if spec.get("kind", "series") != "microcourse":
+    if spec.get("kind", "series") not in {"microcourse", "chapter-lesson"}:
         return []
 
     problems: list[str] = []
@@ -236,7 +317,8 @@ def facts_problems(spec: dict) -> list[str]:
     except (OSError, json.JSONDecodeError) as exc:
         return [f"事实台账无法读取：{rel}（{exc}）"]
 
-    if ledger.get("slug") != spec.get("slug"):
+    fact_slug = spec.get('revision', {}).get('base_slug', spec.get('slug'))
+    if ledger.get("slug") != fact_slug:
         problems.append(
             f"事实台账 slug 与分镜不一致：{ledger.get('slug')} vs {spec.get('slug')}"
         )
@@ -302,7 +384,7 @@ def facts_problems(spec: dict) -> list[str]:
 
 def visual_system_problems(spec: dict) -> list[str]:
     """微课统一使用已选定的课本边角手绘系统，避免每期换一套皮肤。"""
-    if spec.get("kind", "series") != "microcourse":
+    if spec.get("kind", "series") not in {"microcourse", "chapter-lesson"}:
         return []
     visual = spec.get("visual_system")
     if not isinstance(visual, dict):
@@ -357,10 +439,21 @@ def learning_target(spec: dict) -> dict | None:
 def check(slug: str) -> list[str]:
     problems: list[str] = []
     path = find_spec(slug)
-    spec = json.loads(path.read_text(encoding="utf-8"))
+    source = json.loads(path.read_text(encoding="utf-8"))
+    if awaiting_lesson_content_review(source):
+        from lesson_review import validate
+
+        if source.get("slug") != path.stem:
+            problems.append(f"slug 与文件名不一致：{source.get('slug')} vs {path.stem}")
+        try:
+            validate(source)
+        except (ValueError, OSError, KeyError) as exc:
+            problems.append(f"内容审阅校验失败：{exc}")
+        return problems + facts_problems({**source, "kind": "chapter-lesson"})
+    spec = load_spec(slug)
     kind = spec.get("kind", "series")
-    if kind not in {"series", "microcourse"}:
-        problems.append(f"kind 不认识：{kind!r}（可选 series / microcourse）")
+    if kind not in {"series", "microcourse", "chapter-lesson"}:
+        problems.append(f"kind 不认识：{kind!r}（可选 series / microcourse / chapter-lesson）")
     for key in ("slug", "no", "series", "title", "stage_doc", "segments"):
         if key not in spec:
             problems.append(f"{common.rel(path)} 缺字段 {key}")
@@ -389,11 +482,17 @@ def check(slug: str) -> list[str]:
                 problems.append(f"{bid} 的 vo 为空——全系列旁白驱动，静默 beat 要显式写 silence")
             if len(vo) > 260:
                 problems.append(f"{bid} 的 vo 有 {len(vo)} 字，超过一条字幕上限，拆 beat")
-            if beat.get("voice", "teacher") not in common.VOICE_NAMES:
+            valid_voices = common.VOICE_NAMES
+            if spec.get('speech_timing') == 'kokoro':
+                import kokoro_voice
+                valid_voices = kokoro_voice.VOICES
+            if beat.get("voice", "teacher") not in valid_voices:
                 problems.append(f"{bid} 的 voice 不认识：{beat.get('voice')}")
             layout = beat_layout(beat, seg)
             if layout not in LAYOUTS:
                 problems.append(f"{bid} 的 layout 不认识：{layout}（可选 {sorted(LAYOUTS)}）")
+            if layout == 'lesson' and (kind != 'chapter-lesson' or not beat.get('lesson')):
+                problems.append(f'{bid} lesson布局缺少逐章分镜数据')
             svg = beat.get("svg", seg.get("svg"))
             if layout in {"figure", "split"}:
                 if not svg:
@@ -581,10 +680,20 @@ def timeline(slug: str, durations: dict[str, float] | None = None) -> dict:
             "on_screen": on_screen_lines(beat, seg),
             "vo_dur": round(vo_dur, 4),
             "gap": gap,
+            "hold": hold,
             "start": round(t, 4),
             "end": round(t + dur, 4),
             "dur": dur,
         })
+        if beat.get('lesson'):
+            entries[-1]['lesson'] = beat['lesson']
+        if 'voice_gain_db' in beat:
+            entries[-1]['voice_gain_db'] = beat['voice_gain_db']
+        if beat.get('pen_drawing'):
+            entries[-1]['pen_drawing'] = beat['pen_drawing']
+        if spec.get('speech_timing') in {'sapi', 'kokoro'}:
+            entries[-1].update(measured_timing(
+                beat, beat.get('rate',spec.get('rate','+6%')),vo_dur, spec['speech_timing']))
         t += dur
     out = {
         "slug": spec["slug"],
@@ -593,6 +702,8 @@ def timeline(slug: str, durations: dict[str, float] | None = None) -> dict:
         "title": spec["title"],
         "facts_file": spec.get("facts_file"),
         "visual_system": spec.get("visual_system", {}),
+        "motion_profile": spec.get("motion_profile"),
+        "sound_design": spec.get("sound_design"),
         "fps": common.FPS,
         "duration": round(t, 4),
         "beats": entries,
@@ -603,7 +714,7 @@ def timeline(slug: str, durations: dict[str, float] | None = None) -> dict:
     out["rects_by_aspect"] = plan
     # 每个画幅实际要落几个 clip 文件：同一张图的两个布局可能缩成同一个尺寸，那种共用一份帧
     out["clip_files"] = {
-        a: sorted({(svg, r[2], r[3]) for by_layout in rects.values() for r in by_layout.values()})
+        a: sorted({(svg, r[2], r[3]) for svg,by_layout in rects.items() for r in by_layout.values()})
         for a, rects in plan.items()}
     return out
 
@@ -615,7 +726,7 @@ def srt(tl: dict) -> str:
 
     blocks, n = [], 0
     for e in tl["beats"]:
-        for a, b, text in caption_windows(e["vo_dur"], split_captions(e["vo"])):
+        for a, b, text in beat_captions(e):
             n += 1
             blocks.append(f"{n}\n{stamp(e['start'] + a)} --> {stamp(e['start'] + b)}\n{text}\n")
     return "\n".join(blocks)
@@ -638,11 +749,16 @@ def main() -> int:
         return 0
     if a.check:
         problems = check(a.check)
-        spec = load_spec(a.check)
+        path = find_spec(a.check)
+        source = json.loads(path.read_text(encoding="utf-8"))
+        review_only = awaiting_lesson_content_review(source)
+        spec = source if review_only else load_spec(a.check)
         nb = sum(len(s["beats"]) for s in spec["segments"])
-        print(f"分镜 {common.rel(find_spec(a.check))}：{spec.get('kind', 'series')} / "
+        print(f"分镜 {common.rel(path)}：{spec.get('kind', 'series')} / "
               f"{len(spec['segments'])} 段 / {nb} 个 beat / "
               f"{len(spec.get('checklist', []))} 条验收")
+        if review_only:
+            print("  仅检查内容审阅稿，尚未进入出片。")
         for p in problems:
             print(f"  PROBLEM {p}")
         print("ok" if not problems else f"FAIL：{len(problems)} 条")

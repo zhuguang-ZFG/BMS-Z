@@ -1,0 +1,411 @@
+
+RUN python scripts/build_nonideal_labs.py --check
+Nonideal model, reference CSV, report and chapter answers agree.
+
+RUN python -B -m unittest discover -s scripts -p test_nonideal_labs.py -v
+test_compensation_identity_and_remaining_loading (test_nonideal_labs.NonidealLabTests.test_compensation_identity_and_remaining_loading) ... ok
+test_dc_loading_is_resistor_divider (test_nonideal_labs.NonidealLabTests.test_dc_loading_is_resistor_divider) ... ok
+test_downloads_run_without_repository_or_third_party_packages (test_nonideal_labs.NonidealLabTests.test_downloads_run_without_repository_or_third_party_packages) ... ok
+test_high_frequency_warmup_reaches_analytic_steady_state (test_nonideal_labs.NonidealLabTests.test_high_frequency_warmup_reaches_analytic_steady_state) ... ok
+test_impractical_simulation_and_invalid_display_factors_fail (test_nonideal_labs.NonidealLabTests.test_impractical_simulation_and_invalid_display_factors_fail) ... ok
+test_invalid_physical_inputs_are_rejected (test_nonideal_labs.NonidealLabTests.test_invalid_physical_inputs_are_rejected) ... ok
+test_reports_answers_and_references_are_current (test_nonideal_labs.NonidealLabTests.test_reports_answers_and_references_are_current) ... ok
+test_slew_limited_waveform_has_bounded_secants_and_converges (test_nonideal_labs.NonidealLabTests.test_slew_limited_waveform_has_bounded_secants_and_converges) ... ok
+test_unlimited_waveform_matches_independent_complex_pole_solution (test_nonideal_labs.NonidealLabTests.test_unlimited_waveform_matches_independent_complex_pole_solution) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.421s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_epub.py -v
+test_book_anchors_become_cross_file_links (test_epub.BookLinksTests.test_book_anchors_become_cross_file_links) ... ok
+test_broken_spine_is_rejected (test_epub.EpubTests.test_broken_spine_is_rejected) ... ok
+test_chapter_missing_from_toc_is_rejected (test_epub.EpubTests.test_chapter_missing_from_toc_is_rejected) ... ok
+test_duplicate_ids_are_rejected (test_epub.EpubTests.test_duplicate_ids_are_rejected) ... ok
+test_external_image_is_not_offline (test_epub.EpubTests.test_external_image_is_not_offline) ... ok
+test_font_url_must_exist (test_epub.EpubTests.test_font_url_must_exist) ... ok
+test_manifest_mime_matches_resource (test_epub.EpubTests.test_manifest_mime_matches_resource) ... ok
+test_missing_anchor_is_not_hidden_by_existing_chapter_file (test_epub.EpubTests.test_missing_anchor_is_not_hidden_by_existing_chapter_file) ... ok
+test_missing_formula_glyph_is_detected (test_epub.EpubTests.test_missing_formula_glyph_is_detected) ... ok
+test_paths_cannot_escape_archive (test_epub.EpubTests.test_paths_cannot_escape_archive) ... ok
+test_valid_book_with_encoded_fragment_and_svg_use (test_epub.EpubTests.test_valid_book_with_encoded_fragment_and_svg_use) ... ok
+test_actual_reading_sketches_retain_caption_and_question (test_epub.FigureContentTests.test_actual_reading_sketches_retain_caption_and_question) ... ok
+test_caption_already_first_keeps_its_position (test_epub.FigureContentTests.test_caption_already_first_keeps_its_position) ... ok
+test_legacy_alignment_preserves_layout_with_css (test_epub.FigureContentTests.test_legacy_alignment_preserves_layout_with_css) ... ok
+test_navigation_and_manifest_describe_epub_content (test_epub.FigureContentTests.test_navigation_and_manifest_describe_epub_content) ... ok
+test_shared_front_is_split_into_four_titled_pages (test_epub.SharedPagesTests.test_shared_front_is_split_into_four_titled_pages) ... ok
+test_shared_glossary_page_carries_header_and_first_term (test_epub.SharedPagesTests.test_shared_glossary_page_carries_header_and_first_term) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.267s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_svg_assets.py -v
+test_asset_content (test_svg_assets.SvgAssetTests.test_asset_content) ... ok
+test_asset_inventory (test_svg_assets.SvgAssetTests.test_asset_inventory) ... ok
+test_source_types_share_current_horizontal_voltage_vertical_axes (test_svg_assets.SvgAssetTests.test_source_types_share_current_horizontal_voltage_vertical_axes) ... ok
+test_svg_documents (test_svg_assets.SvgAssetTests.test_svg_documents) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.994s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_readme_links.py -v
+test_all_fragment_links_resolve (test_readme_links.ReadmeLinkTests.test_all_fragment_links_resolve) ... ok
+test_book_carries_the_whole_book_anchor_union (test_readme_links.ReadmeLinkTests.test_book_carries_the_whole_book_anchor_union)
+The full file must anchor far more than the portal, or coverage regressed. ... ok
+test_ids_exist (test_readme_links.ReadmeLinkTests.test_ids_exist) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_a11y.py -v
+test_description_carries_this_diagrams_own_beat_narration (test_a11y.SvgAccessibilityTests.test_description_carries_this_diagrams_own_beat_narration)
+<desc> 的节拍必须与图内字幕**逐字相同**。 ... ok
+test_docs_sources_carry_no_emoji (test_a11y.SvgAccessibilityTests.test_docs_sources_carry_no_emoji)
+docs/ 源文件不得再出现表情符号（v3.82 全退场的永久防线）。 ... ok
+test_every_docs_image_has_a_non_empty_alt (test_a11y.SvgAccessibilityTests.test_every_docs_image_has_a_non_empty_alt) ... ok
+test_every_svg_has_role_name_and_description (test_a11y.SvgAccessibilityTests.test_every_svg_has_role_name_and_description) ... ok
+test_inventory_is_complete (test_a11y.SvgAccessibilityTests.test_inventory_is_complete)
+防假绿：探针必须真的看到 108 张图。 ... ok
+test_no_svg_uses_an_in_svg_reduced_motion_media_query (test_a11y.SvgAccessibilityTests.test_no_svg_uses_an_in_svg_reduced_motion_media_query)
+SVG 里**不得**出现 `prefers-reduced-motion` 的 media query。 ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.127s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_docs_sync.py -v
+test_docs_pages_are_non_empty (test_docs_sync.DocsReadmeSync.test_docs_pages_are_non_empty) ... ok
+test_readme_and_book_are_generated_from_docs (test_docs_sync.DocsReadmeSync.test_readme_and_book_are_generated_from_docs) ... ok
+test_readme_has_no_cross_page_link_leak (test_docs_sync.DocsReadmeSync.test_readme_has_no_cross_page_link_leak)
+拼合后的 README 里不应残留 docs 的跨页链接形式。 ... ok
+test_readme_is_a_short_portal (test_docs_sync.DocsReadmeSync.test_readme_is_a_short_portal)
+README 首页必须保持短入口；完整内容移到 BOOK.md。 ... ok
+test_readme_page_links_point_into_docs (test_docs_sync.DocsReadmeSync.test_readme_page_links_point_into_docs)
+无锚点的整页链接必须带 docs/ 前缀，否则单文件版会指向不存在的文件。 ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.037s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_docs_links.py -v
+test_changelog_quick_view_jumps_resolve (test_docs_links.DocsLinks.test_changelog_quick_view_jumps_resolve)
+更新日志「系列速览」必须真能跳：每个 (#锚点) 都落在本页的 <a id> 上。 ... ok
+test_changelog_series_groups_hold_every_version (test_docs_links.DocsLinks.test_changelog_series_groups_hold_every_version)
+每个版本行必须恰好落在一个系列组里；速览与组标题的条数必须等于实际行数。 ... ok
+test_chapter_and_part_anchors_belong_to_their_content (test_docs_links.DocsLinks.test_chapter_and_part_anchors_belong_to_their_content)
+A link existing on the previous page is still a broken learning route. ... ok
+test_cheatsheet_calc_links_land_on_real_widgets (test_docs_links.DocsLinks.test_cheatsheet_calc_links_land_on_real_widgets)
+速查表的「就地算」链接必须落在真的长着计算器的章节小节。 ... ok
+test_cheatsheet_sections_link_back_to_picks_symmetrically (test_docs_links.DocsLinks.test_cheatsheet_sections_link_back_to_picks_symmetrically)
+速查表段的 ★ 回链与精选条的速查表正链必须互指 —— 只改一侧（映射漂移）即红。 ... ok
+test_cheatsheet_sections_link_back_to_quizzes (test_docs_links.DocsLinks.test_cheatsheet_sections_link_back_to_quizzes) ... ok
+test_credits_page_lists_every_web_photo (test_docs_links.DocsLinks.test_credits_page_lists_every_web_photo) ... ok
+test_cross_page_anchors_exist (test_docs_links.DocsLinks.test_cross_page_anchors_exist) ... ok
+test_every_animation_center_demo_is_linked_from_a_chapter (test_docs_links.DocsLinks.test_every_animation_center_demo_is_linked_from_a_chapter)
+动画中心的 demo 若无任何章节回链，读者只能靠翻到第五篇撞见它。 ... ok
+test_every_chapter_has_a_quiz_and_a_return_link (test_docs_links.DocsLinks.test_every_chapter_has_a_quiz_and_a_return_link) ... ok
+test_every_chapter_links_its_cheatsheet_section (test_docs_links.DocsLinks.test_every_chapter_links_its_cheatsheet_section) ... ok
+test_every_chapter_links_the_model_limits_card (test_docs_links.DocsLinks.test_every_chapter_links_the_model_limits_card)
+19 章章首各带一行「模型边界」卡，指向的卡锚点必须真的在模型边界页。 ... ok
+test_every_page_has_heading (test_docs_links.DocsLinks.test_every_page_has_heading) ... ok
+test_learning_path_cards_link_to_cheatsheet_sections (test_docs_links.DocsLinks.test_learning_path_cards_link_to_cheatsheet_sections)
+首页三条路线卡各带「顺手算」速查表出口，指向的段必须存在。 ... ok
+test_local_photo_references_exist (test_docs_links.DocsLinks.test_local_photo_references_exist) ... ok
+test_model_limits_card_inventory (test_docs_links.DocsLinks.test_model_limits_card_inventory)
+模型边界页的卡与目录必须对账：每张卡都该在目录里有一格。 ... ok
+test_model_limits_cards_cite_every_chapter (test_docs_links.DocsLinks.test_model_limits_cards_cite_every_chapter)
+模型边界页必须把 19 章都引一遍：漏一章，那一章的失效点就没有落点。 ... ok
+test_model_limits_is_wired_into_the_lookup_family (test_docs_links.DocsLinks.test_model_limits_is_wired_into_the_lookup_family)
+五件套互链：目录页速查族、速查表头尾、首页工具行与阶梯出口。 ... ok
+test_numbered_section_links_point_to_the_same_chapter (test_docs_links.DocsLinks.test_numbered_section_links_point_to_the_same_chapter) ... ok
+test_only_youtube_thumbnails_may_stay_remote (test_docs_links.DocsLinks.test_only_youtube_thumbnails_may_stay_remote) ... ok
+test_picks_items_link_to_cheatsheet_section (test_docs_links.DocsLinks.test_picks_items_link_to_cheatsheet_section)
+必读精选每条必须带行级锚点 + 速查表直达链接，且目标段存在。 ... ok
+test_quiz_numbered_references_land_at_the_named_section (test_docs_links.DocsLinks.test_quiz_numbered_references_land_at_the_named_section) ... ok
+test_quiz_return_rows_link_to_cheatsheet_section (test_docs_links.DocsLinks.test_quiz_return_rows_link_to_cheatsheet_section) ... ok
+test_section_labels_match_the_landing_section (test_docs_links.DocsLinks.test_section_labels_match_the_landing_section)
+[§N.M](page#anchor) 的标签小节号必须与落点小节的真号一致。 ... ok
+test_source_anchors_are_unique_in_the_single_file_edition (test_docs_links.DocsLinks.test_source_anchors_are_unique_in_the_single_file_edition) ... ok
+test_svg_references_exist (test_docs_links.DocsLinks.test_svg_references_exist) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.230s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_split_readme.py -v
+test_code_headings_and_gallery_entries_stay_in_their_section (test_split_readme.SplitSectionsTests.test_code_headings_and_gallery_entries_stay_in_their_section) ... ok
+test_pre_heading_anchors_move_with_their_heading (test_split_readme.SplitSectionsTests.test_pre_heading_anchors_move_with_their_heading) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_page_structure.py -v
+test_a_page_that_already_has_an_h1_is_left_alone (test_page_structure.ShiftHeadingsTests.test_a_page_that_already_has_an_h1_is_left_alone)
+篇首页用 `#`，不能跟着再提一级——否则 h1 变没了、Material 又补一个重复标题。 ... ok
+test_a_page_with_two_top_level_sections_gets_only_one_h1 (test_page_structure.ShiftHeadingsTests.test_a_page_with_two_top_level_sections_gets_only_one_h1)
+「🙏 致谢」页有 `## 致谢` + `## 共建者墙` 两个同级标题。 ... ok
+test_an_h1_inside_a_fence_does_not_block_promotion (test_page_structure.ShiftHeadingsTests.test_an_h1_inside_a_fence_does_not_block_promotion)
+`# 注释` 出现在代码块里不算「这页有 h1」——否则整页都不会被提级。 ... ok
+test_an_h2_only_page_gets_promoted_one_level (test_page_structure.ShiftHeadingsTests.test_an_h2_only_page_gets_promoted_one_level) ... ok
+test_fence_chars_pair_with_themselves (test_page_structure.ShiftHeadingsTests.test_fence_chars_pair_with_themselves)
+``` 里的 ~~~ 只是普通文本，不能把它当成围栏结束。 ... ok
+test_fenced_code_is_untouched (test_page_structure.ShiftHeadingsTests.test_fenced_code_is_untouched)
+代码块里的 `# 注释` 是 shell 注释——动它就是把示例改错。 ... ok
+test_front_matter_is_kept_and_never_shifted (test_page_structure.ShiftHeadingsTests.test_front_matter_is_kept_and_never_shifted)
+front-matter 里的 `# 注释` 是 YAML 注释，不是标题。 ... ok
+test_indented_code_and_quotes_and_tables_are_untouched (test_page_structure.ShiftHeadingsTests.test_indented_code_and_quotes_and_tables_are_untouched) ... ok
+test_no_heading_is_ever_promoted_past_h1 (test_page_structure.ShiftHeadingsTests.test_no_heading_is_ever_promoted_past_h1)
+无论第一个标题是几级，整页都只会出现一个 h1。 ... ok
+test_promoting_twice_is_a_no_op (test_page_structure.ShiftHeadingsTests.test_promoting_twice_is_a_no_op)
+提过之后页面就有 h1 了，第二次调用自然原样返回——流水线里重复调用是安全的。 ... ok
+test_a_plain_blockquote_is_left_alone (test_page_structure.WrapCalloutsTests.test_a_plain_blockquote_is_left_alone) ... ok
+test_a_signature_blockquote_becomes_a_card (test_page_structure.WrapCalloutsTests.test_a_signature_blockquote_becomes_a_card) ... ok
+test_an_unknown_label_is_left_alone (test_page_structure.WrapCalloutsTests.test_an_unknown_label_is_left_alone)
+不在词表里的标签不猜——宁可保持普通引用块，也不要错分类。 ... ok
+test_every_wrapped_card_is_closed (test_page_structure.WrapCalloutsTests.test_every_wrapped_card_is_closed) ... ok
+test_fenced_code_is_untouched (test_page_structure.WrapCalloutsTests.test_fenced_code_is_untouched) ... ok
+test_multiline_paragraphs_keep_their_content (test_page_structure.WrapCalloutsTests.test_multiline_paragraphs_keep_their_content) ... ok
+test_two_prompts_in_one_block_split_into_two_cards (test_page_structure.WrapCalloutsTests.test_two_prompts_in_one_block_split_into_two_cards)
+章首固定是「学完你应能」紧跟「公式速查」——不切开会白丢一类视觉信号。 ... ok
+test_why_card_becomes_its_own_kind (test_page_structure.WrapCalloutsTests.test_why_card_becomes_its_own_kind)
+为什么：机制卡。它和「补充想法」不是一回事——读者要一眼认出「这段在讲因果」。 ... ok
+test_a_chapter_opening_gets_wrapped_with_chapter_number (test_page_structure.WrapChapterHeroTests.test_a_chapter_opening_gets_wrapped_with_chapter_number) ... ok
+test_body_callouts_after_first_heading_stay_outside (test_page_structure.WrapChapterHeroTests.test_body_callouts_after_first_heading_stay_outside)
+舞台只吞 h1 之后的连续开场块；正文标题后面的提示卡不能被卷进来。 ... ok
+test_chapter_stage_carries_its_hand_drawn_emblem (test_page_structure.WrapChapterHeroTests.test_chapter_stage_carries_its_hand_drawn_emblem)
+每章一枚单线章徽，紧跟 h1、压在任何开场卡之前。 ... ok
+test_emblem_loader_refuses_missing_or_unsafe_files (test_page_structure.WrapChapterHeroTests.test_emblem_loader_refuses_missing_or_unsafe_files) ... ok
+test_h1_without_followup_gets_no_stage (test_page_structure.WrapChapterHeroTests.test_h1_without_followup_gets_no_stage) ... ok
+test_intro_blockquote_rides_in_the_stage (test_page_structure.WrapChapterHeroTests.test_intro_blockquote_rides_in_the_stage)
+第 0 章式开头：h1 后面跟着普通引用块再接提示卡——引导句也在舞台里。 ... ok
+test_non_chapter_pages_are_untouched (test_page_structure.WrapChapterHeroTests.test_non_chapter_pages_are_untouched) ... ok
+test_part_stage_has_no_chapter_emblem (test_page_structure.WrapChapterHeroTests.test_part_stage_has_no_chapter_emblem) ... ok
+test_wrapped_callout_blocks_keep_their_inner_divs_intact (test_page_structure.WrapChapterHeroTests.test_wrapped_callout_blocks_keep_their_inner_divs_intact)
+提示卡 div 是成对的嵌套结构——舞台必须整块吞、不能拦腰截断。 ... ok
+test_a_bare_demo_line_becomes_a_pill (test_page_structure.WrapDemoLinksTests.test_a_bare_demo_line_becomes_a_pill) ... ok
+test_a_combo_line_with_two_links_becomes_one_pill (test_page_structure.WrapDemoLinksTests.test_a_combo_line_with_two_links_becomes_one_pill) ... ok
+test_falstad_and_inline_links_are_untouched (test_page_structure.WrapDemoLinksTests.test_falstad_and_inline_links_are_untouched) ... ok
+test_trailing_carriage_return_is_tolerated (test_page_structure.WrapDemoLinksTests.test_trailing_carriage_return_is_tolerated)
+Windows 检出会给行尾带 \r——$ 锚点不认它，漏包会让本地与 CI 产物不一致。 ... ok
+test_a_part_page_gets_a_stage_with_part_number (test_page_structure.WrapPartHeroTests.test_a_part_page_gets_a_stage_with_part_number) ... ok
+test_body_headings_after_intro_stay_outside (test_page_structure.WrapPartHeroTests.test_body_headings_after_intro_stay_outside) ... ok
+test_non_part_pages_are_untouched (test_page_structure.WrapPartHeroTests.test_non_part_pages_are_untouched) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.020s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_release_gate.py -v
+test_deployment_requires_tests_links_and_book_at_the_same_revision (test_release_gate.ReleaseGateTests.test_deployment_requires_tests_links_and_book_at_the_same_revision) ... ok
+test_expansion_keeps_a4_online_and_16k_draft_off_pages (test_release_gate.ReleaseGateTests.test_expansion_keeps_a4_online_and_16k_draft_off_pages) ... ok
+test_pages_publishes_the_book_artifact_built_by_the_gated_job (test_release_gate.ReleaseGateTests.test_pages_publishes_the_book_artifact_built_by_the_gated_job) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.044s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_publish_a4_book.py -v
+test_copies_artifacts_and_writes_landing_page (test_publish_a4_book.PublishBookTests.test_copies_artifacts_and_writes_landing_page) ... ok
+test_landing_shows_cover_stats_and_share_metadata (test_publish_a4_book.PublishBookTests.test_landing_shows_cover_stats_and_share_metadata) ... ok
+test_rejects_missing_artifact (test_publish_a4_book.PublishBookTests.test_rejects_missing_artifact) ... ok
+test_rejects_missing_site_index (test_publish_a4_book.PublishBookTests.test_rejects_missing_site_index) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.028s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_publish_book.py -v
+test_copies_artifacts_and_writes_landing_page (test_publish_book.PublishBookTests.test_copies_artifacts_and_writes_landing_page) ... ok
+test_landing_shows_cover_stats_and_share_metadata (test_publish_book.PublishBookTests.test_landing_shows_cover_stats_and_share_metadata) ... ok
+test_rejects_missing_artifact (test_publish_book.PublishBookTests.test_rejects_missing_artifact) ... ok
+test_rejects_missing_cover (test_publish_book.PublishBookTests.test_rejects_missing_cover) ... ok
+test_rejects_missing_site_index (test_publish_book.PublishBookTests.test_rejects_missing_site_index) ... ok
+test_rejects_report_without_required_fields (test_publish_book.PublishBookTests.test_rejects_report_without_required_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.064s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_site_build.py -v
+test_a_missing_anchor_fails_loudly_instead_of_patching_blindly (test_site_build.NavIndexPatchTests.test_a_missing_anchor_fails_loudly_instead_of_patching_blindly) ... ok
+test_the_anchor_appears_exactly_once_upstream (test_site_build.NavIndexPatchTests.test_the_anchor_appears_exactly_once_upstream) ... ok
+test_the_override_differs_from_upstream_only_at_the_anchor (test_site_build.NavIndexPatchTests.test_the_override_differs_from_upstream_only_at_the_anchor) ... ok
+test_the_patch_only_accepts_a_leaf_page (test_site_build.NavIndexPatchTests.test_the_patch_only_accepts_a_leaf_page)
+必须限定 `not item.children`，否则会把子节也当成 index。 ... ok
+test_the_patch_teaches_it_about_part_index_pages (test_site_build.NavIndexPatchTests.test_the_patch_teaches_it_about_part_index_pages)
+判据是「标题相同」——因为重复的根源正是这两处标题相同。 ... ok
+test_animation_images_are_lazy_and_reserve_space (test_site_build.SiteBuildTests.test_animation_images_are_lazy_and_reserve_space)
+第五篇一页嵌 102 张 SVG（约 1.9MB）：必须懒加载，且按画布比例写 height 防抖动。 ... ok
+test_build_log_reports_no_missing_anchors (test_site_build.SiteBuildTests.test_build_log_reports_no_missing_anchors)
+mkdocs 的站内锚点校验必须一条不报，同时更新日志的 8 个锚点仍在产物里。 ... ok
+test_built_pages_carry_no_unrendered_markdown (test_site_build.SiteBuildTests.test_built_pages_carry_no_unrendered_markdown)
+v3.83–v3.85 潜伏回归：公式里的 $X<Y$ 让 Python-Markdown 的 HTML stash ... ok
+test_card_chapters_match_the_index_table (test_site_build.SiteBuildTests.test_card_chapters_match_the_index_table)
+卡片归属的章集合 == 第 5 篇速查索引表里列出的章集合。 ... ok
+test_card_count_equals_the_number_of_signature_prompts_in_docs (test_site_build.SiteBuildTests.test_card_count_equals_the_number_of_signature_prompts_in_docs)
+独立数一遍 docs/ 里的提示行，和产物里的卡片数对上——防「切多 / 切少」。 ... ok
+test_card_images_reserve_space (test_site_build.SiteBuildTests.test_card_images_reserve_space)
+<img> 必须带真实 width/height（否则 102 张图会让画廊疯狂抖动）。 ... ok
+test_card_inventory_matches_animation_headings (test_site_build.SiteBuildTests.test_card_inventory_matches_animation_headings)
+卡片数必须等于第 5 篇里带 demo 锚点的动画条目数。 ... ok
+test_changelog_version_rows_render_as_table_cells (test_site_build.SiteBuildTests.test_changelog_version_rows_render_as_table_cells)
+更新日志每个加粗版本行都要渲染成真 `<td>` 首列，不是字面管道符段落。 ... ok
+test_cheatsheet_cites_every_chapter (test_site_build.SiteBuildTests.test_cheatsheet_cites_every_chapter)
+公式速查表是全站的「算」入口：19 章每章至少贡献一条，新增章节漏入表即红灯。 ... ok
+test_chip_counts_sum_to_card_total (test_site_build.SiteBuildTests.test_chip_counts_sum_to_card_total) ... ok
+test_chips_cover_all_and_every_chapter (test_site_build.SiteBuildTests.test_chips_cover_all_and_every_chapter) ... ok
+test_cross_volume_links_target_the_published_bms_chapters (test_site_build.SiteBuildTests.test_cross_volume_links_target_the_published_bms_chapters)
+卷一站点的跨书引用必须跳到主站卷二页面，而非离开站点的源码路径。 ... ok
+test_demo_links_all_become_pills (test_site_build.SiteBuildTests.test_demo_links_all_become_pills)
+docs/ 里整行动画演示链接必须逐行成为产物药丸，一行不多一行不少。 ... ok
+test_docs_stay_clean (test_site_build.SiteBuildTests.test_docs_stay_clean)
+页脚 / lightbox / 懒加载属性 / description / 提示卡只进站点产物，docs/ 里不能出现。 ... ok
+test_every_animation_image_is_wrapped_in_a_reduce_picture (test_site_build.SiteBuildTests.test_every_animation_image_is_wrapped_in_a_reduce_picture)
+每个动画 <img> 都要包进 <picture>，且 <source> 指向静止版。 ... ok
+test_every_callout_kind_has_light_and_dark_colours (test_site_build.SiteBuildTests.test_every_callout_kind_has_light_and_dark_colours)
+13 类提示卡**每一类**都要有浅色与深色两套 `--co`。 ... ok
+test_every_card_anchor_exists (test_site_build.SiteBuildTests.test_every_card_anchor_exists) ... ok
+test_every_card_has_a_chapter (test_site_build.SiteBuildTests.test_every_card_has_a_chapter)
+每张卡片都要能归到某一章——这条专门守住 DEMO_LINK 正则漂移。 ... ok
+test_every_card_has_a_play_button (test_site_build.SiteBuildTests.test_every_card_has_a_play_button)
+卡片数 == 放大播放按钮数（lightbox 与卡片一一对应）。 ... ok
+test_every_card_svg_exists (test_site_build.SiteBuildTests.test_every_card_svg_exists) ... ok
+test_every_chapter_declares_verifiable_outcomes (test_site_build.SiteBuildTests.test_every_chapter_declares_verifiable_outcomes)
+章首「学完你应能」落实共建铁律 9：新增章节忘写验收标准即红灯。 ... ok
+test_every_chapter_opens_with_a_hero_stage (test_site_build.SiteBuildTests.test_every_chapter_opens_with_a_hero_stage)
+19 个章页产物各有一只章首舞台：章号、h1、开场提示卡与水印一个不少。 ... ok
+test_every_page_has_a_unique_description (test_site_build.SiteBuildTests.test_every_page_has_a_unique_description)
+59 个页面原先共用同一句 site_description：每页必须有自己的、干净的摘要。 ... ok
+test_every_page_renders_exactly_one_h1 (test_site_build.SiteBuildTests.test_every_page_renders_exactly_one_h1)
+正文里必须恰好一个 h1。 ... ok
+test_every_page_ships_parseable_json_ld (test_site_build.SiteBuildTests.test_every_page_ships_parseable_json_ld)
+结构化数据必须能被 json.loads 直接吃下（转义错一个字符就整块失效）。 ... ok
+test_every_part_opens_with_a_stage (test_site_build.SiteBuildTests.test_every_part_opens_with_a_stage)
+9 个篇级落地页各有一只篇首舞台：篇号、h1 与水印一个不少。 ... ok
+test_favicon_is_ours_not_the_theme_default (test_site_build.SiteBuildTests.test_favicon_is_ours_not_the_theme_default)
+favicon 必须是自绘的那张（品牌渐变 + 标识），不能是 Material 默认的深色书本。 ... ok
+test_feedback_footer_on_every_page (test_site_build.SiteBuildTests.test_feedback_footer_on_every_page) ... ok
+test_filter_state_is_shareable (test_site_build.SiteBuildTests.test_filter_state_is_shareable)
+筛选状态要能写进地址栏（?ch=&q=），否则分享出去的链接会丢掉筛选。 ... ok
+test_header_logo_is_ours_not_the_theme_default (test_site_build.SiteBuildTests.test_header_logo_is_ours_not_the_theme_default)
+顶栏标识必须是我们自己的「节点圈 + 正弦」，不能退回 Material 默认的书本图标。 ... ok
+test_header_repo_name_has_no_path (test_site_build.SiteBuildTests.test_header_repo_name_has_no_path)
+顶栏仓库链接的文案里不能带 `/`。 ... ok
+test_hero_stage_css_is_published (test_site_build.SiteBuildTests.test_hero_stage_css_is_published)
+章首/篇首舞台与动画药丸的样式、打印降级必须跟着产物走。 ... ok
+test_homepage_hero_counts_match_the_real_inventory (test_site_build.SiteBuildTests.test_homepage_hero_counts_match_the_real_inventory)
+首页规模清单的数字必须由真实清单推导：加动画/题目/样板忘改首页即红灯。 ... ok
+test_homepage_is_a_webpage_and_the_rest_are_articles (test_site_build.SiteBuildTests.test_homepage_is_a_webpage_and_the_rest_are_articles) ... ok
+test_homepage_local_html_links_and_reading_assets_are_published (test_site_build.SiteBuildTests.test_homepage_local_html_links_and_reading_assets_are_published) ... ok
+test_inline_calc_scripts_are_published_and_wired (test_site_build.SiteBuildTests.test_inline_calc_scripts_are_published_and_wired)
+calc.js 要随产物发布、被 mkdocs 引用，且每个型号都有渲染逻辑。 ... ok
+test_inline_calcs_are_placed_next_to_their_worked_examples (test_site_build.SiteBuildTests.test_inline_calcs_are_placed_next_to_their_worked_examples)
+每个计算器容器都要长在它对应算例的章节里，型号一个不重不漏。 ... ok
+test_json_ld_escapes_html_specials (test_site_build.SiteBuildTests.test_json_ld_escapes_html_specials)
+把模板里的 JSON-LD 表达式抠出来，喂一份恶意摘要，直接看它转义没有。 ... ok
+test_learning_catalog_covers_all_chapters_and_question_anchors (test_site_build.SiteBuildTests.test_learning_catalog_covers_all_chapters_and_question_anchors) ... ok
+test_legacy_links_resolve_to_canonical_source_anchors (test_site_build.SiteBuildTests.test_legacy_links_resolve_to_canonical_source_anchors) ... ok
+test_lesson_assets_and_three_entry_points_are_published (test_site_build.SiteBuildTests.test_lesson_assets_and_three_entry_points_are_published) ... ok
+test_lightbox_is_wired (test_site_build.SiteBuildTests.test_lightbox_is_wired) ... ok
+test_lightbox_prev_next_and_keyboard (test_site_build.SiteBuildTests.test_lightbox_prev_next_and_keyboard) ... ok
+test_mkdocs_yml_has_no_duplicate_keys (test_site_build.SiteBuildTests.test_mkdocs_yml_has_no_duplicate_keys)
+重复键（例如被复制粘贴两遍的 use_directory_urls）必须报错，而不是静默取最后一个。 ... ok
+test_nav_covers_every_content_page (test_site_build.SiteBuildTests.test_nav_covers_every_content_page) ... ok
+test_no_card_is_empty (test_site_build.SiteBuildTests.test_no_card_is_empty)
+空卡片 = 切割切错了（把提示行切走、只剩空行）。 ... ok
+test_no_page_repeats_its_title_as_h1_plus_h2 (test_site_build.SiteBuildTests.test_no_page_repeats_its_title_as_h1_plus_h2) ... ok
+test_no_page_skips_a_heading_level (test_site_build.SiteBuildTests.test_no_page_skips_a_heading_level)
+h1 → h3 这种跳级会让屏幕阅读器读不出层级（WCAG 1.3.1）。 ... ok
+test_no_placeholders_left (test_site_build.SiteBuildTests.test_no_placeholders_left) ... ok
+test_no_signature_blockquote_is_left_unwrapped (test_site_build.SiteBuildTests.test_no_signature_blockquote_is_left_unwrapped)
+包完不该还剩 `> **精髓**：` 这种——漏一张就是「同一类提示两种长相」。 ... ok
+test_non_chapter_pages_have_no_hero_stage (test_site_build.SiteBuildTests.test_non_chapter_pages_have_no_hero_stage)
+舞台是章页专属：首页/速查表/动画中心/篇首页不得被误包。 ... ok
+test_part_landing_pages_link_all_children (test_site_build.SiteBuildTests.test_part_landing_pages_link_all_children)
+篇级落地页不能退化成一句标题：必须给出「怎么读」并链接本篇全部子页。 ... ok
+test_reading_navigation_connects_all_chapters_to_their_quizzes (test_site_build.SiteBuildTests.test_reading_navigation_connects_all_chapters_to_their_quizzes) ... ok
+test_reduce_variants_exist_and_actually_freeze_the_particles (test_site_build.SiteBuildTests.test_reduce_variants_exist_and_actually_freeze_the_particles)
+每个静止版都要真的存在，且带上无条件生效的三条运动选择器。 ... ok
+test_seo_files (test_site_build.SiteBuildTests.test_seo_files) ... ok
+test_sidebar_part_titles_are_links_not_duplicated_rows (test_site_build.SiteBuildTests.test_sidebar_part_titles_are_links_not_duplicated_rows)
+侧栏里每个篇标题只占一行，而且它本身就是进入篇首页的链接。 ... ok
+test_signature_blockquotes_become_cards (test_site_build.SiteBuildTests.test_signature_blockquotes_become_cards)
+真实正文卡片保持完整；全部标签用夹具覆盖，避免强迫正文凑齐卡片类型。 ... ok
+test_social_card_is_self_hosted_and_the_right_size (test_site_build.SiteBuildTests.test_social_card_is_self_hosted_and_the_right_size)
+og:image 必须指向本站的产物，且真是一张 1200×630 的 PNG。 ... ok
+test_typography_layer_is_published_and_linked (test_site_build.SiteBuildTests.test_typography_layer_is_published_and_linked) ... ok
+
+----------------------------------------------------------------------
+Ran 64 tests in 24.366s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_smartsymbols.py -v
+test_every_rewrite_trigger_in_the_prose_has_been_reviewed (test_smartsymbols.SmartsymbolsTests.test_every_rewrite_trigger_in_the_prose_has_been_reviewed)
+正文里出现的每个触发串都必须是「已复核的分数 / 序数」。 ... ok
+test_math_code_comments_and_tag_attributes_survive_the_rewrite (test_smartsymbols.SmartsymbolsTests.test_math_code_comments_and_tag_attributes_survive_the_rewrite)
+证明保护来自上游处理器，而不是「碰巧没写」。 ... ok
+test_prose_never_uses_a_slash_for_a_range (test_smartsymbols.SmartsymbolsTests.test_prose_never_uses_a_slash_for_a_range)
+「第 3/4 章」这类区间必须写成「第 3、4 章」——斜杠会被排成 ¾。 ... ok
+test_the_extension_is_enabled (test_smartsymbols.SmartsymbolsTests.test_the_extension_is_enabled)
+护栏在、功能却被删掉——最常见的假绿，先钉死这一条。 ... ok
+test_the_scanner_actually_finds_triggers (test_smartsymbols.SmartsymbolsTests.test_the_scanner_actually_finds_triggers)
+扫描器自己的自检：正则 / 剥离逻辑坏掉时后面几条会静默全绿。 ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.567s
+
+OK
+
+RUN python -B -m unittest discover -s analog-book/tests -p test_build.py -v
+test_audit_counts (test_build.AssemblyTests.test_audit_counts) ... ok
+test_collapsible_answers_are_open_and_tables_are_wrapped (test_build.AssemblyTests.test_collapsible_answers_are_open_and_tables_are_wrapped) ... ok
+test_cover_art_and_back_to_top_are_wired (test_build.AssemblyTests.test_cover_art_and_back_to_top_are_wired) ... ok
+test_deterministic (test_build.AssemblyTests.test_deterministic) ... ok
+test_front_matter_and_structure (test_build.AssemblyTests.test_front_matter_and_structure) ... ok
+test_ids_are_globally_unique (test_build.AssemblyTests.test_ids_are_globally_unique) ... ok
+test_no_remote_or_site_only_assets (test_build.AssemblyTests.test_no_remote_or_site_only_assets) ... ok
+test_offline_search_is_wired (test_build.AssemblyTests.test_offline_search_is_wired) ... ok
+test_page_footer_navigation_follows_the_reading_sequence (test_build.AssemblyTests.test_page_footer_navigation_follows_the_reading_sequence) ... ok
+test_print_layout_avoids_page_shrink (test_build.AssemblyTests.test_print_layout_avoids_page_shrink) ... ok
+test_reading_progress_skip_link_and_author (test_build.AssemblyTests.test_reading_progress_skip_link_and_author) ... ok
+test_toc_has_every_page (test_build.AssemblyTests.test_toc_has_every_page) ... ok
+test_every_page_keeps_an_h1_title (test_build.ExtractionTests.test_every_page_keeps_an_h1_title) ... ok
+test_ids_are_namespaced_and_unique_across_book (test_build.ExtractionTests.test_ids_are_namespaced_and_unique_across_book) ... ok
+test_reading_checkpoint_survives (test_build.ExtractionTests.test_reading_checkpoint_survives) ... ok
+test_site_only_dom_is_gone (test_build.ExtractionTests.test_site_only_dom_is_gone) ... ok
+test_sixty_pages_in_eleven_parts (test_build.ExtractionTests.test_sixty_pages_in_eleven_parts) ... ok
+test_images_become_data_uris (test_build.LinkAndAssetTests.test_images_become_data_uris) ... ok
+test_links_are_rewritten (test_build.LinkAndAssetTests.test_links_are_rewritten) ... ok
+test_mermaid_is_replaced_by_static_svg (test_build.LinkAndAssetTests.test_mermaid_is_replaced_by_static_svg) ... ok
+test_no_internal_site_links_remain (test_build.LinkAndAssetTests.test_no_internal_site_links_remain) ... ok
+test_youtube_links_are_plain_text_entries (test_build.LinkAndAssetTests.test_youtube_links_are_plain_text_entries) ... ok
+test_covers_every_content_page_exactly_once (test_build.ManifestTests.test_covers_every_content_page_exactly_once) ... ok
+test_metadata_is_complete (test_build.ManifestTests.test_metadata_is_complete) ... ok
+test_print_only_stems_are_exactly_the_three_16k_pages (test_build.ManifestTests.test_print_only_stems_are_exactly_the_three_16k_pages) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 34.381s
+
+OK
+
+RUN python -B scripts/check_visual_manifest.py
+FAIL whiteboard-opamp-limits: prompt 记录 id 不匹配
+FAIL whiteboard-opamp-limits: prompt 缺中/英文本
+manifest: FAIL（2 项）

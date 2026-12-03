@@ -1,0 +1,40 @@
+{
+  "stage": 2,
+  "status": "awaiting_lineart_confirmation",
+  "source_reports": {
+    "identifiability": {
+      "path": "bms-book/assets/evidence/identifiability-report.json",
+      "sha256": "f686137f51070cf6cab76af4ba7ec4048da9e1a1799e80c59abfc1b5b4057074"
+    },
+    "opamp": {
+      "path": "analog/assets/labs/opamp-limits/report.json",
+      "sha256": "4aa28c8cd7b24e53d1c30822890a36faba1ccd769dac962b66b1db0b4a04a8bb"
+    }
+  },
+  "scenes": [
+    {
+      "scene": "scene-01-identifiability",
+      "width": 1920,
+      "height": 1080,
+      "no_visible_text": true,
+      "subtitle_area_y": 920,
+      "bottom_clear_pixels": 160,
+      "sha256": {
+        "svg": "81e2c44e90434cba8fcb05ea4b6b2cac1cd3b14d3f5189f462bf461b501f3976",
+        "png": "db1a7dfb215ba7a9f48b006243882f67292354848ce103507e34ad70f278332f"
+      }
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "width": 1920,
+      "height": 1080,
+      "no_visible_text": true,
+      "subtitle_area_y": 920,
+      "bottom_clear_pixels": 160,
+      "sha256": {
+        "svg": "266d10330cb0d40ef6fb288d8be93d982cdf1a7f35680b032c74f3fdedecb3f0",
+        "png": "f6ada286144f665b39e6396006d7f0d87003e4b7a781d0885f9cae9e3457c7a4"
+      }
+    }
+  ]
+}

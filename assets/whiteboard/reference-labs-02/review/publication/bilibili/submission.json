@@ -1,0 +1,36 @@
+{
+  "title": "曲线重合，参数就准了吗？再聊聊运放失真｜小电讲电路",
+  "description": "短脉冲中两条曲线几乎重合，参数就找准了吗？先锁定候选参数，再用独立数据验证；随后看运放扫频及输入幅度变化带来的波形线索。\n\n读图说明：A/B为一阶RC教学模型，R1=16/32 mΩ，C1=2200 F，短窗与长窗坐标尺度不同。运放为简化模型：10 kHz，输入峰值2 V/50 mV，SR=0.05 V/μs（模型值）。削顶仅为排查示意，需结合器件条件与实测确认。\n\n绘制流程参考 srt-whiteboard-animation（MIT）。",
+  "tags": [
+    "电池管理系统",
+    "BMS",
+    "参数辨识",
+    "电池建模",
+    "运算放大器",
+    "模拟电路",
+    "压摆率",
+    "电路仿真",
+    "科普",
+    "白板动画"
+  ],
+  "category": "科学科普",
+  "duration_seconds": 60,
+  "cover": "cover-1920x1080.png",
+  "video_file": "reference-labs-02-polished-captioned.mp4",
+  "subtitle_file": "reference-labs-02-polished.srt",
+  "video_sha256": "635044e532a513ee09fdb08951d17e082837533eb4359d97cda364691a447dd4",
+  "cover_sha256": "0f64b55728d3d27d8f029edbb6a93013c1e37f60580154955e570d5034732581",
+  "subtitle_sha256": "c9b1d7c588c27f697140c25a53f14cade371325f51b3f42f6c92f77227c7c439",
+  "review_receipt_sha256": "d9b5c06c05fdfaa1d2413720c5151e25173ba0340daf9ebe932aa03d64f7e3e1",
+  "verified_media": {
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 1920,
+    "height": 1080,
+    "fps": "60/1",
+    "pixel_format": "yuv420p",
+    "bytes": 5628123
+  },
+  "proposed_collection_title": "电池与模拟电路：60 秒白板科普",
+  "submission_note": "视频已有固定字幕；外挂 SRT 作为附件保留，上传脚本不自动提交独立字幕。"
+}

@@ -1,0 +1,83 @@
+html  D:\Users\BMS-Z\analog\analog-book\dist\analog-circuit-book.html (21198848 bytes, 60 pages, 397 images, 2967 formulas, max asset 299983 bytes)
+html  D:\Users\BMS-Z\analog\analog-book\dist\analog-circuit-book.html (21198848 bytes, 60 pages, 397 images, 2967 formulas, max asset 299983 bytes)
+pdf   D:\Users\BMS-Z\analog\analog-book\dist\analog-circuit-book.pdf (113448035 bytes)
+html  D:\Users\BMS-Z\analog\analog-book\dist\print\analog-circuit-book.html (34627807 bytes, 77 pages, 463 images, 3075 formulas, 3 warnings)
+html  D:\Users\BMS-Z\analog\analog-book\dist\print\volume-1\analog-circuit-book.html (21277275 bytes, 37 pages, 241 images, 2081 formulas, 3 warnings)
+volume 1: D:\Users\BMS-Z\analog\analog-book\dist\print\volume-1\analog-circuit-book.html
+  37 逻辑页，索引 280 条，跨卷降级 218 处
+pdf warning: 草稿只检查 16K 结构项；字体嵌入、缺字、公式图形、版心溢出、图表跨页与 PDF <100MB 等印前全检在 Phase 5 执行
+pdf   D:\Users\BMS-Z\analog\analog-book\dist\print\volume-1\analog-circuit-book.pdf (71498469 bytes, 616 pages)
+html  D:\Users\BMS-Z\analog\analog-book\dist\print\volume-2\analog-circuit-book.html (18157608 bytes, 64 pages, 222 images, 1456 formulas, 3 warnings)
+volume 2: D:\Users\BMS-Z\analog\analog-book\dist\print\volume-2\analog-circuit-book.html
+  64 逻辑页，索引 271 条，跨卷降级 284 处
+pdf warning: 草稿只检查 16K 结构项；字体嵌入、缺字、公式图形、版心溢出、图表跨页与 PDF <100MB 等印前全检在 Phase 5 执行
+pdf   D:\Users\BMS-Z\analog\analog-book\dist\print\volume-2\analog-circuit-book.pdf (55356459 bytes, 696 pages)
+epub audit {'chapters': 65, 'resources': 3532, 'local_references': 32136}
+epub  D:\Users\BMS-Z\analog\analog-book\dist\analog-circuit-book.epub (15,674,590 bytes, 65 pages, 3463 assets, 2967 formulas (2967 unique svg))
+sha256 72f6ba2c8812a7303e68520cee6758b3af95258e5a36464eb9f7acf09a6d7dcd
+built D:\Users\BMS-Z\book\dist\volume-2\bms-book.html (32834239 bytes, 38 chapters)
+built D:\Users\BMS-Z\book\dist\volume-2\bms-book.html (32834239 bytes, 38 chapters)
+fit   紧排 15 章：02→1 07→1 10→1 12→1 14→1 17→1 21→1 22→1 23→1 26→1 27→1 28→1 30→1 A→1 B→1
+built D:\Users\BMS-Z\book\dist\volume-2\bms-book.html (32834434 bytes, 38 chapters)
+fit   紧排 4 章：02→2 10→2 A→2 B→2
+built D:\Users\BMS-Z\book\dist\volume-2\bms-book.html (32834434 bytes, 38 chapters)
+pdf   D:\Users\BMS-Z\book\dist\volume-2\bms-book.pdf (38142362 bytes, outline + 页眉页脚 + 目录页码 + 元数据)
+built D:\Users\BMS-Z\book\dist\volume-2\bms-book.html (32834246 bytes, 38 chapters)
+fit   紧排 10 章：04→1 06→1 08→1 15→1 16→1 17→1 18→1 26→1 31→1 C→1
+built D:\Users\BMS-Z\book\dist\volume-2\bms-book.html (32834376 bytes, 38 chapters)
+fit   紧排 2 章：04→2 26→2
+built D:\Users\BMS-Z\book\dist\volume-2\bms-book.html (32834376 bytes, 38 chapters)
+pdf   D:\Users\BMS-Z\book\dist\volume-2\bms-book.pdf (38209737 bytes, outline + 页眉页脚 + 目录页码 + 元数据)
+built D:\temp\User\bms-epub-m63iook4\bms-book.html (32834239 bytes, 38 chapters)
+built D:\Users\BMS-Z\book\dist\volume-2\bms-book.epub (15346227 bytes; EPUB3, offline static diagrams)
+site -> D:\Users\BMS-Z\book\dist\site (214808751 bytes)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe analog-book/build_book.py --no-build (cwd=analog)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe analog-book/build_book.py --pdf --no-build (cwd=analog)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe analog-book/build_print_book.py --no-build (cwd=analog)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe analog-book/build_print_book.py --volumes --pdf --no-build (cwd=analog)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe scripts/build_epub.py (cwd=analog)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe bms-book/build_html.py --out-dir D:\Users\BMS-Z\book\dist\volume-2 (cwd=.)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe bms-book/build_html.py --pdf --out-dir D:\Users\BMS-Z\book\dist\volume-2 (cwd=.)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe bms-book/build_print_book.py --out-dir D:\Users\BMS-Z\book\dist\volume-2 (cwd=.)
++ C:\Users\zhugu\scoop\apps\python313\current\python.exe bms-book/build_epub.py --out-dir D:\Users\BMS-Z\book\dist\volume-2 (cwd=.)
+构建合集 EPUB：整理卷首与跨卷引用
+PASS: EPUB {'chapters': 66, 'resources': 4060, 'local_references': 36809, 'chapter_references': 59, 'epubcheck': {'version': '5.4.0', 'nFatal': 0, 'nError': 0, 'nWarning': 0, 'nUsage': 0}}
+构建合集 PDF：重建总目录、链接与卷号页码
+PASS: PDF {'pages': 1521, 'preserved_links_checked': 3665, 'toc_links_checked': 81, 'retained_text_pages_checked': 1510, 'page_labels': True}
+合集与构建记录已更新 -> D:\Users\BMS-Z\book\dist\combined
+[ok] 总 manifest schema: schema=3
+[ok] 卷清单: volumes=['I', 'II']
+[ok] 卷 I manifest 存在: analog\analog-book\manifest.json
+[ok] 卷 II manifest 存在: bms-book\manifest.json
+[ok] BMS manifest 转换与契约校验: 7 parts, 99 terms
+[ok] 跨卷引用审计: 0 个问题
+[ok] 共享术语表同步: 与源术语表一致
+[ok] 术语 lint: 0 个问题
+[ok] 共享卷首: 0 个问题
+[ok] 参考深化数值证据同步: Reference evidence: reports, chapter tables, answers and figures are synchronized.
+[ok] 卷 I 非理想实验数值同步: Nonideal model, reference CSV, report and chapter answers agree.
+[ok] 白板视频与静态出版副本同步: Whiteboard publication assets: 51 files verified.
+[ok] 卷 I 合并书稿同步: docs/ ↔ README.md + BOOK.md 同步 ✔
+[ok] 卷 I 图表清单同步: exit 0
+[ok] 卷 I 实验包同步: 5 lab packages are reproducible.
+[ok] 卷 I 字体字形覆盖: required_text: 2196 个唯一字符
+覆盖 NotoSerifSC-Regular.woff2: 2196/2196
+覆盖 NotoSerifSC-Bold.woff2: 2196/2196
+覆盖 NotoSansSC-Regular.woff2: 2196/2196
+覆盖 NotoSansSC-Bold.woff2: 2196/2196
+覆盖 JetBrainsMono-Regular.woff2: ASCII 95/95
+覆盖 BookSans-Stamp.ttf: 1000/1000
+OK: 5 个 WOFF2 子集 + 印章字体 + 6 份 OFL 许可均已校验
+[ok] 产物 I/book.html: 21198848 bytes（上限 25165824）
+[ok] 产物 I/book-a4.pdf: 113448035 bytes
+[ok] 产物 I/book-16k-1.pdf: 71498469 bytes，616 页（上限 700）
+[ok] 产物 I/book-16k-2.pdf: 55356459 bytes，696 页（上限 700）
+[ok] 产物 I/book.epub: 15674590 bytes
+[ok] 产物 II/book.html: 32834434 bytes（上限 33554432）
+[ok] 产物 II/book-a4.pdf: 38142362 bytes
+[ok] 产物 II/book-16k-1.pdf: 38209737 bytes，608 页（上限 700）
+[ok] 产物 II/book.epub: 15346227 bytes
+[ok] 卷 I 单文件 HTML 审计: check D:\Users\BMS-Z\analog\analog-book\dist\analog-circuit-book.html OK (60 pages, 21198848 bytes)
+[ok] 卷 I 16K 审计: check D:\Users\BMS-Z\analog\analog-book\dist\print\analog-circuit-book.html OK (77 pages, 34627807 bytes, 3 warnings)
+[ok] 卷 II PDF 审计: PASS: PDF publication contract (D:\Users\BMS-Z\book\dist\volume-2\book-a4.pdf)
+报告 -> D:\Users\BMS-Z\book\dist\build-report.json（28 项，0 项失败）

@@ -1,0 +1,171 @@
+{
+  "slug": "I-C00-L03-open-divider",
+  "source_sha256": {
+    "analog/docs/p1-01-ch0.md": "27bbe3302efda2e9861f773581c46e526dd60abcb3d824787fe9ce69241f4b80"
+  },
+  "facts": [
+    {
+      "id": "F01",
+      "level": "demo",
+      "claim": "5 V 理想直流源 V1 驱动两只线性电阻，S1 闭合。A→R1（1 kΩ）→B→R2（4 kΩ）→C。C 接负端并定为 0 V。把图改竖排保持相同的节点连接。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.2 的 5 V 串联回路与 0.3 分压器图"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L02-series-drop.SPEC.md",
+          "locator": "贯穿例中 A、B、C 的约定和 S1 的状态"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "level": "T2",
+      "claim": "输入取 VA−VC，输出取 VB−VC。理想直流电压表读红端电位减黑端电位，并以无限输入电阻观察。红 B 黑 C 跨 R2，红 A 黑 B 跨 R1。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 图中的输出相对地、0.4 参考点、0.5 黑表笔接哪"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "level": "T2",
+      "claim": "本片以从 B 流入外部负载为 Iout 正方向。输出开路时 Iout=0，闭合的电源—R1—R2 回路仍然导通。输出电流为零不要求开路端电压为零。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 四拍推导的第一拍及空载条件"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "level": "T2",
+      "claim": "直流稳态在 B 用 KCL 得 I₁=I₂+Iout，方向分别为沿上、下臂自上向下及从 B 向负载。空载得 I₁=I₂=I。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.2 基尔霍夫电流定律、0.3 空载与带载节点关系"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "level": "T2",
+      "claim": "整圈 Vin=U₁+U₂。欧姆定律给出 Vin=I×R1+I×R2=I×(R1+R2)，所以 I=Vin/(R1+R2)。Vin 的两个端点是 A、C。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.2 欧姆定律与回路电压和、0.3 四拍推导第二拍"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "level": "T2",
+      "claim": "取 B 对 C，Vout 是 R2 两端的压降，等于下臂自身电流 I₂ 乘 R2。空载时才用同一个 I 代入这两臂。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 四拍推导第三拍、0.3 带载后的支路关系"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "level": "T2",
+      "claim": "消去 I 得空载 Vout=Vin×R2/(R1+R2)。分子与所跨的电阻相配，分母对应整个串联段。电阻采用相同单位时比值无量纲。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 四拍推导第四拍、0.7 量纲与工程记号"
+        },
+        {
+          "url": "https://download.analog.com/159850/RealAnalog/RealAnalog-Circuits1-Chapter2.pdf",
+          "locator": "Real Analog, Circuits 1, §2.2，式 (2.8)–(2.9)，串联分压关系"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "level": "demo",
+      "claim": "基准 R2 占总阻值的 4/5，红 B 黑 C 得 +4 V，Iout=0 A。两只电阻均为有限正值、这里 Vin>0，所以 0<Vout<Vin。五等份条表示总阻值的比例，在本例中也表示压降的比例。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "open_divider_evidence 的 base；比较 vout_from_ratio_v 与 red_b_black_c_v"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.2 的 5 V 算例，0.3 空载式"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "level": "demo",
+      "claim": "5 V/5 kΩ=1 mA，R1 压降 1 V。由 VA−I×R1 得 VB=4 V，红 A 黑 B 读 +1 V。继续跨 R2 降 4 V 后回到 C 的 0 V。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "base 的 arm_current_ma、red_a_black_b_v、red_b_black_c_v；节点电位由 series_loop 算出"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.2 算一笔及 KVL"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "level": "demo",
+      "claim": "同为 5 V 且开路，两只电阻同时翻倍成为 2 kΩ、8 kΩ。总阻值 10 kΩ，电流 0.5 mA。8/10=4/5，0.5 mA×8 kΩ=4 V。与基准相比电流减半、空载输出相同。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "open_divider_evidence 的 both_doubled 与 base"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "level": "demo",
+      "claim": "单独换成 4 kΩ、4 kΩ 的新电路，分压比 1/2。5 V 输入时输出 2.5 V，理想表红 B 黑 C 得 +2.5 V。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "open_divider_evidence 的 equal_arms，fraction 与 red_b_black_c_v"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "level": "T2",
+      "claim": "正的有限负载电阻接在 B、C 之间时与 R2 并联。两臂电流由 I₁=I₂+Iout 联系。真实直流电压表具有有限输入电阻，加载误差取决于分压器及仪表输入电阻。片中边界镜头只显示连线与电流关系。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 带载分压的节点方程、0.5 表的有限输入阻抗、跟做实验「分压器带载的两笔账」"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "level": "demo",
+      "claim": "下一讲换用书中例 0-1 的独立电路，电源 12 V、R1=R2=10 kΩ，负载随后接在 B、C 之间。本讲只把这个新例的空载输出留作课后题。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 例 0-1「分压器带载误差」的给定条件"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L01.TOPICS.md",
+          "locator": "第 0 章后续排课草案，第 04 讲"
+        }
+      ]
+    }
+  ]
+}

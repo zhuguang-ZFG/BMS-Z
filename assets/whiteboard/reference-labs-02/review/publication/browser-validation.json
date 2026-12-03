@@ -1,0 +1,67 @@
+[
+  {
+    "scene": "scene-01-identifiability",
+    "width": 1280,
+    "javascript": true,
+    "dark": false,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-01-identifiability",
+    "width": 375,
+    "javascript": true,
+    "dark": true,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-01-identifiability",
+    "width": 375,
+    "javascript": false,
+    "no_video_request_before_intent": true,
+    "static_fallback": true,
+    "native_controls_present": true
+  },
+  {
+    "scene": "scene-02-opamp-limits",
+    "width": 1280,
+    "javascript": true,
+    "dark": false,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-02-opamp-limits",
+    "width": 375,
+    "javascript": true,
+    "dark": true,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-02-opamp-limits",
+    "width": 375,
+    "javascript": false,
+    "no_video_request_before_intent": true,
+    "static_fallback": true,
+    "native_controls_present": true
+  },
+  {
+    "published_collection_seconds": 60,
+    "captions": 10
+  },
+  {
+    "published_scene_collection": true,
+    "collection_boundary_seconds": 30,
+    "active_captions": 1
+  }
+]

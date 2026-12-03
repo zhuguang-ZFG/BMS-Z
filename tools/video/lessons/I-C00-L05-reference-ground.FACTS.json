@@ -1,0 +1,134 @@
+{
+  "slug": "I-C00-L05-reference-ground",
+  "source_sha256": {
+    "analog/docs/p1-01-ch0.md": "27bbe3302efda2e9861f773581c46e526dd60abcb3d824787fe9ce69241f4b80"
+  },
+  "facts": [
+    {
+      "id": "F01",
+      "level": "T2",
+      "claim": "电压是两个节点电位之差。记作 V_AB 时，定义为 V_A−V_B；理想电压表红表笔接 A、黑表笔接 B，读 V_AB。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.2 欧姆定律与电压降，0.5 三个思维习惯第1条"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "level": "demo",
+      "claim": "教学算例使用理想 9 V 电池。红笔接正极、黑笔接负极读 +9 V；红笔接负极、黑笔接正极读 −9 V。电池端点不变，只改变了读数的减法顺序。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.5 三个思维习惯第1条的 9 V 电池例子"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L05-reference-ground.CALCULATIONS.json",
+          "locator": "battery_probe_readings"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "level": "T2",
+      "claim": "电路图中选定一个节点作 0 V 参考后，其他节点电压均相对它定义。将不同节点选作参考会改变标注的节点电压；同一对节点之间的电压差不因此改变。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.4 地：参考点，不是下水道"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "level": "T2",
+      "claim": "原理图中的地符号表示设计者选定的电位参考，不能单独解释为电流的终点。持续电流需要包含电源在内的闭合导电回路。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.4 地：参考点，不是下水道；0.5 三个思维习惯第2条"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "level": "demo",
+      "claim": "假设某段回流铜箔电阻为 0.1 Ω，流过 1 A，则该段压降为 I·R = 0.1 V。阻值和电流是用于说明机制的教学算例，不是通用板级参数。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.4 地：参考点，不是下水道中的地弹例子"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L05-reference-ground.CALCULATIONS.json",
+          "locator": "shared_return"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "level": "demo",
+      "claim": "按 3.3 V 满量程和 12 位理想量化步长估算，LSB = 3.3/4096 ≈ 0.8057 mV。0.1 V 电位偏移相当于约 124 LSB，即接近 7 位的码值跨度；只有偏移实际进入被测信号与 ADC 参考之间时，才可作该输入等效误差解释。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.4 地：参考点，不是下水道中的 12 位 ADC 例子"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L05-reference-ground.CALCULATIONS.json",
+          "locator": "adc_scale"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "level": "T1",
+      "claim": "TI 的 ADS111x 数据手册建议提供良好的地回流路径，并解释信号回流会沿低阻抗路径返回源端，地平面被切断或阻挡时回流可能绕行。该建议用于说明回流路径与布局的关系，不意味着每种板都必须采用相同的分地或汇接方式。",
+      "sources": [
+        {
+          "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+          "locator": "Rev. E, section 11.1 Layout Guidelines, page 38; ground return paths and optional split-ground placement illustration"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "level": "T2",
+      "claim": "对理想电容和理想电感的直流稳态分析，可分别将电容视作开路、电感视作短路；这是直流稳态近似，不用于描述开关瞬态。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.5 三个思维习惯第3条"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "level": "T2",
+      "claim": "交流小信号分析建立在已确定且适用的直流工作点附近。若放大器已进入饱和，围绕线性放大工作点建立的小信号传递关系不再适用。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.5 三个思维习惯第3条及直流工作点补充说明"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "level": "project",
+      "claim": "本讲把初学者的检查顺序归纳为：先写清电压的两端和参考点；再追闭合回路及实际回流路径；最后在讨论交流之前核实直流工作点与模型前提。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.4 地与 0.5 三个思维习惯"
+        },
+        {
+          "path": "tools/video/TEACHING_STYLE.md",
+          "locator": "每讲先给参数、单位、参考地和初始状态；先说明模型前提"
+        }
+      ]
+    }
+  ]
+}

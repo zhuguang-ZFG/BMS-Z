@@ -178,6 +178,15 @@ def main() -> int:
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
 
+    if a.episode in {'I-C00-L03-open-divider','I-C00-L04-loaded-divider'}:
+        import open_divider_capture
+        if a.list:
+            renderer, states = open_divider_capture.plates_for(a.episode)
+            names = {renderer.plate_name(state) for state in states}
+            print('\n'.join(sorted(names)))
+        else:
+            open_divider_capture.build(a.episode)
+        return 0
     if a.list:
         for (asp, layout, svg), (w, h) in needed(a.episode, a.aspect).items():
             mp4, _ = common.clip_paths(svg, w, h, common.FPS)

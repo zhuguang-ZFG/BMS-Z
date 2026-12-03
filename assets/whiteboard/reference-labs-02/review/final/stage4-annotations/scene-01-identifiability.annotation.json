@@ -1,0 +1,235 @@
+{
+  "sceneId": "scene-01-identifiability",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "storyBasis": "短脉冲的合成实验里，两组参数的曲线几乎重合。 电容相同、电阻翻倍，初始响应仍可能难分。 先冻结候选参数，再预测预留的长脉冲。 本例中，对照独立数据，差异就更容易看清。 看过验证结果再调参，就要另留最终验证数据。",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "part-01",
+      "label": "短脉冲与近似重合的预测",
+      "sequence": 1,
+      "narrativeRole": "先呈现合成短窗观测和两组接近的预测，不把噪声画成模型完全相同",
+      "subtitle": "短脉冲的合成实验里，两组参数的曲线几乎重合。",
+      "type": "structure",
+      "region": {
+        "x": 100,
+        "y": 110,
+        "width": 520,
+        "height": 440
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 300,
+        "durationMs": 5400,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          100,
+          330
+        ],
+        "end": [
+          620,
+          330
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-02",
+      "label": "两组不同的 RC 候选",
+      "sequence": 2,
+      "narrativeRole": "同样的电容与不同的电阻是预先选定候选，不是两个拟合最优解",
+      "subtitle": "电容相同、电阻翻倍，初始响应仍可能难分。",
+      "type": "structure",
+      "region": {
+        "x": 745,
+        "y": 165,
+        "width": 330,
+        "height": 450
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 6000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          745,
+          390
+        ],
+        "end": [
+          1075,
+          390
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-03",
+      "label": "冻结候选参数",
+      "sequence": 3,
+      "narrativeRole": "先封存参数，尚未显示留出预测结果",
+      "subtitle": "先冻结候选参数，再预测预留的长脉冲。",
+      "type": "structure",
+      "region": {
+        "x": 770,
+        "y": 630,
+        "width": 280,
+        "height": 155
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 12000,
+        "durationMs": 1700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          770,
+          707
+        ],
+        "end": [
+          1050,
+          707
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-04",
+      "label": "从冻结参数走向预测",
+      "sequence": 4,
+      "narrativeRole": "用箭头承接已冻结候选，禁止从验证结果回流调参",
+      "subtitle": "先冻结候选参数，再预测预留的长脉冲。",
+      "type": "structure",
+      "region": {
+        "x": 1075,
+        "y": 325,
+        "width": 140,
+        "height": 45
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 13900,
+        "durationMs": 1100,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1075,
+          347
+        ],
+        "end": [
+          1215,
+          347
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-05",
+      "label": "独立长脉冲输入",
+      "sequence": 5,
+      "narrativeRole": "冻结后引出预留输入，和左侧短窗采用不同时间尺度",
+      "subtitle": "先冻结候选参数，再预测预留的长脉冲。",
+      "type": "structure",
+      "region": {
+        "x": 1225,
+        "y": 110,
+        "width": 555,
+        "height": 100
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 15200,
+        "durationMs": 2500,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1225,
+          160
+        ],
+        "end": [
+          1780,
+          160
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-06",
+      "label": "留出数据与分开的预测",
+      "sequence": 6,
+      "narrativeRole": "只在此时展开留出结果，不重新估计参数、初态或基线",
+      "subtitle": "本例中，对照独立数据，差异就更容易看清。",
+      "type": "structure",
+      "region": {
+        "x": 1240,
+        "y": 250,
+        "width": 550,
+        "height": 300
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 18000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1240,
+          400
+        ],
+        "end": [
+          1790,
+          400
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-07",
+      "label": "另留最终验证数据",
+      "sequence": 7,
+      "narrativeRole": "如果据此修改模型，需要一批新的最终验证数据，封存图形不代表通过",
+      "subtitle": "看过验证结果再调参，就要另留最终验证数据。",
+      "type": "structure",
+      "region": {
+        "x": 1430,
+        "y": 645,
+        "width": 325,
+        "height": 230
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 24000,
+        "durationMs": 5000,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1430,
+          760
+        ],
+        "end": [
+          1755,
+          760
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

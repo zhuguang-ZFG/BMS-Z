@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "scope": "combined",
+  "generated_at": "2026-11-30T08:49:37.732723+00:00",
+  "git_commit": "c035cc06962def006bd5075d464615df3b7f7c95",
+  "working_tree_changes": [
+    " M .github/scripts/check_search.mjs",
+    " M .github/workflows/book.yml",
+    " M .trellis/spec/frontend/book-evidence-assets.md",
+    " M CHANGELOG.md",
+    " M analog/BOOK.md",
+    " M analog/Makefile",
+    " M analog/analog-book/fonts/NotoSansSC-Bold.woff2",
+    " M analog/analog-book/fonts/NotoSansSC-Regular.woff2",
+    " M analog/analog-book/fonts/NotoSerifSC-Bold.woff2",
+    " M analog/analog-book/fonts/NotoSerifSC-Regular.woff2",
+    " M analog/analog-book/fonts/README.md",
+    " M analog/analog-book/fonts/sources.json",
+    " M analog/docs/p1-02-ch1.md",
+    " M analog/docs/p1-07-ch6.md",
+    " M analog/docs/p1-09-ch8.md",
+    " M analog/docs/p8-03-s8-3.md",
+    " M analog/docs/superpowers/visual/visual-manifest.yml",
+    " M analog/scripts/build_lab_packages.py",
+    " M analog/scripts/test_lab_packages.py",
+    " M bms-book/assets/print/balance-settle-window.webp",
+    " M \"bms-book/book/09-\\345\\235\\207\\350\\241\\241.md\"",
+    " M \"bms-book/book/13-HPPC\\345\\217\\202\\346\\225\\260\\350\\276\\250\\350\\257\\206.md\"",
+    " M \"bms-book/book/14-SOP\\344\\270\\216\\347\\203\\255.md\"",
+    " M \"bms-book/book/15-SOH\\347\\232\\204\\344\\270\\244\\345\\274\\240\\350\\204\\270.md\"",
+    " M \"bms-book/book/22-\\345\\274\\200\\346\\272\\220\\346\\236\\266\\346\\236\\204.md\"",
+    " M \"bms-book/book/32-\\351\\253\\230\\345\\216\\213\\345\\256\\211\\345\\205\\250\\344\\270\\216\\347\\273\\235\\347\\274\\230\\346\\243\\200\\346\\265\\213.md\"",
+    " M \"bms-book/book/\\351\\231\\204\\345\\275\\225E-\\344\\271\\240\\351\\242\\230\\345\\217\\202\\350\\200\\203\\347\\255\\224\\346\\241\\210.md\"",
+    " M bms-book/check.py",
+    " M bms-book/code/balance_settle_window.py",
+    " M bms-book/code/cccv_charge.py",
+    " M bms-book/code/insulation_bridge.py",
+    " M \"bms-book/engineering/D11-HPPC\\344\\270\\216\\345\\217\\202\\346\\225\\260\\350\\276\\250\\350\\257\\206.md\"",
+    " M bms-book/engineering/manifest.json",
+    " M bms-book/manifest.json",
+    " M bms-book/tests/test_cccv_charge.py",
+    " M bms-book/tests/test_insulation_bridge.py",
+    " M bms-book/visuals.json",
+    " M book/build.py",
+    " M book/tests/test_build_artifact_freshness.py",
+    " M curriculum/concepts.json",
+    " M docs/.vitepress/book-sources.mjs",
+    " M docs/.vitepress/config.mts",
+    " M docs/.vitepress/internal-docs.mjs",
+    " M docs/.vitepress/prepare-book.mjs",
+    " M docs/.vitepress/prepare-volume-1.mjs",
+    " M docs/.vitepress/theme/custom.css",
+    " M docs/circuits/README.md",
+    " M docs/circuits/handraw/exports/balance-settle-window-end.webp",
+    " M docs/circuits/handraw/exports/balance-settle-window-start.webp",
+    " M docs/circuits/handraw/exports/balance-settle-window.webp",
+    " M docs/circuits/handraw/prompts/balance-settle-window.md",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-01.svg",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-01.webp",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-02.svg",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-02.webp",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-03.svg",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-03.webp",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-04.svg",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-04.webp",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-05.svg",
+    " M docs/circuits/handraw/storyboard/balance-settle-window/frame-05.webp",
+    " M \"docs/stages/stage-3-AFE-MCU\\346\\231\\272\\350\\203\\275BMS.md\"",
+    " M \"docs/stages/stage-3-\\344\\270\\273\\347\\272\\277-AFE\\344\\270\\216\\351\\207\\207\\346\\240\\267.md\"",
+    " M \"docs/\\346\\240\\270\\345\\277\\203\\351\\227\\256\\351\\242\\230\\345\\234\\260\\345\\233\\276.md\"",
+    " M package.json",
+    "?? .github/scripts/search-report.mjs",
+    "?? analog/assets/figures/whiteboard-opamp-limits.png",
+    "?? analog/assets/figures/whiteboard-probe.png",
+    "?? analog/assets/labs/opamp-limits-lab.zip",
+    "?? analog/assets/labs/opamp-limits/",
+    "?? analog/assets/labs/probe-loading-lab.zip",
+    "?? analog/assets/labs/probe-loading/",
+    "?? analog/docs/superpowers/visual/prompts/whiteboard-opamp-limits.md",
+    "?? analog/docs/superpowers/visual/prompts/whiteboard-probe.md",
+    "?? analog/scripts/build_nonideal_labs.py",
+    "?? analog/scripts/nonideal_lab_model.py",
+    "?? analog/scripts/test_nonideal_labs.py",
+    "?? assets/",
+    "?? bms-book/assets/evidence/",
+    "?? bms-book/assets/ic-sampling-evidence.svg",
+    "?? bms-book/assets/identifiability-evidence.svg",
+    "?? bms-book/assets/whiteboard-identifiability.png",
+    "?? bms-book/assets/whiteboard-precharge.png",
+    "?? bms-book/assets/whiteboard-sop.png",
+    "?? bms-book/code/ic_sampling_evidence.py",
+    "?? bms-book/code/identifiability_evidence.py",
+    "?? bms-book/code/precharge_replay.py",
+    "?? bms-book/code/sop_uncertainty.py",
+    "?? bms-book/tests/test_balance_settle_window.py",
+    "?? bms-book/tests/test_ic_sampling_evidence.py",
+    "?? bms-book/tests/test_identifiability_evidence.py",
+    "?? bms-book/tests/test_precharge_replay.py",
+    "?? bms-book/tests/test_sop_uncertainty.py",
+    "?? book/tests/test_check_output_encoding.py",
+    "?? docs/.vitepress/compact-search-index.mjs",
+    "?? docs/.vitepress/search-index-codec.mjs",
+    "?? docs/.vitepress/search-index.test.mjs",
+    "?? docs/.vitepress/whiteboard-media.mjs",
+    "?? docs/.vitepress/whiteboard-media.test.mjs",
+    "?? docs/public/whiteboard-media/",
+    "?? docs/research/",
+    "?? tools/annotate_whiteboard_labs.py",
+    "?? tools/annotate_whiteboard_labs_02.py",
+    "?? tools/check_whiteboard_merge.py",
+    "?? tools/check_whiteboard_regions_02.py",
+    "?? tools/check_whiteboard_videos.py",
+    "?? tools/check_whiteboard_voice.py",
+    "?? tools/check_whiteboard_voice_02.py",
+    "?? tools/gen_balance_settle_storyboard.py",
+    "?? tools/gen_ic_sampling_evidence.py",
+    "?? tools/gen_whiteboard_lineart.py",
+    "?? tools/gen_whiteboard_lineart_02.py",
+    "?? tools/merge_whiteboard_labs_02.py",
+    "?? tools/render_whiteboard_labs.py",
+    "?? tools/review_whiteboard_timing_02.py",
+    "?? tools/sync_reference_evidence.py",
+    "?? tools/tests/test_balance_settle_storyboard.py",
+    "?? tools/tests/test_reference_evidence_sync.py",
+    "?? tools/voice_whiteboard_labs.py",
+    "?? tools/voice_whiteboard_labs_02.py"
+  ],
+  "inputs": [
+    {
+      "path": "book/dist/volume-1/book.epub",
+      "bytes": 15674590,
+      "sha256": "72f6ba2c8812a7303e68520cee6758b3af95258e5a36464eb9f7acf09a6d7dcd"
+    },
+    {
+      "path": "book/dist/volume-2/book.epub",
+      "bytes": 15346227,
+      "sha256": "4f6bb6fe8a86ba812826805fd0f85d767b7e87966f0e6cab5637aa0d542fb369"
+    },
+    {
+      "path": "book/dist/volume-1/book-a4.pdf",
+      "bytes": 113448035,
+      "sha256": "6db39c886acfc9281e5f6753e6472f928a2e2ff95ebdc2975545ba6df91c8da8"
+    },
+    {
+      "path": "book/dist/volume-2/book-a4.pdf",
+      "bytes": 38142362,
+      "sha256": "9040495f28f647d9783362874ac666397a15731d872a6b8b6eed1094d6b9c7d9"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "book/dist/combined/from-analog-to-bms.epub",
+      "bytes": 31091709,
+      "sha256": "cc9153b246cf609c45d99afa426c6b1e95459f9f5343c9575cd10d88ca76d0e4"
+    },
+    {
+      "path": "book/dist/combined/from-analog-to-bms.pdf",
+      "bytes": 143609115,
+      "sha256": "c458f16cb0670ef0be9f9ad5cb791cabd52dfa4eb8c2672902b440286c07dfb4"
+    }
+  ],
+  "builder_sources": [
+    {
+      "path": "book/build_combined.py",
+      "bytes": 8362,
+      "sha256": "9e013055b96c6098d19aea2f88fa7af76f7d5db121dd80736d8768a8b4e83448"
+    },
+    {
+      "path": "book/combined_epub.py",
+      "bytes": 23070,
+      "sha256": "fb56bc7e8b95d9a66c51d7338a51d7e9aa765cc145ed1864b179097225b92f79"
+    },
+    {
+      "path": "book/combined_pdf.py",
+      "bytes": 14470,
+      "sha256": "d426b2a2da9a139902029825b9b12db606a39ecb4ecbc745cda4c2d1b85692cd"
+    },
+    {
+      "path": "book/combined_front.py",
+      "bytes": 11989,
+      "sha256": "f6b6d48e5dd0d71211b7e6a342a849e8f7395b02c67254454aebde768ac1c10a"
+    },
+    {
+      "path": "book/epub_standard.py",
+      "bytes": 1866,
+      "sha256": "08764944be4148c4e04b317f25e1d128a8e635489252dd3623dc11abaac36768"
+    },
+    {
+      "path": "book/reading_lab.py",
+      "bytes": 4996,
+      "sha256": "b8ea0d7e1dd15e5b857a086e956cebaf7225e60baf5597028b8469b68477ec0b"
+    },
+    {
+      "path": "book/assets/epub-reader.css",
+      "bytes": 943,
+      "sha256": "c77226a46fe1acb6b0e80b839de1be13e031e10a26c7ed6f504880b8342d3f80"
+    }
+  ],
+  "build": {
+    "epub": {
+      "cross_volume_links": [],
+      "content_normalization": {
+        "namespaces": 0,
+        "align_attributes": 0
+      },
+      "restored_print_references": 59,
+      "removed_shared_documents": [
+        "v1/text/000-shared-00-title.xhtml",
+        "v1/text/001-shared-01-reading-guide.xhtml",
+        "v1/text/002-shared-02-toc.xhtml",
+        "v1/text/003-shared-03-colophon.xhtml"
+      ],
+      "removed_shared_sections": 4,
+      "spine_items": 67,
+      "bytes": 31091709
+    },
+    "pdf": {
+      "pages": 1521,
+      "front_pages": 9,
+      "removed_shared_pages": [
+        6,
+        5
+      ],
+      "preserved_links": 3665,
+      "toc_links": 81,
+      "bookmarks": 716,
+      "volume_starts": [
+        10,
+        991
+      ]
+    }
+  },
+  "checks": {
+    "epub": {
+      "chapters": 66,
+      "resources": 4060,
+      "local_references": 36809,
+      "chapter_references": 59,
+      "epubcheck": {
+        "version": "5.4.0",
+        "nFatal": 0,
+        "nError": 0,
+        "nWarning": 0,
+        "nUsage": 0
+      }
+    },
+    "pdf": {
+      "pages": 1521,
+      "preserved_links_checked": 3665,
+      "toc_links_checked": 81,
+      "retained_text_pages_checked": 1510,
+      "page_labels": true
+    }
+  }
+}

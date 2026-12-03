@@ -1,0 +1,122 @@
+{
+  "stage": 7,
+  "skill_commit": "696a7243c0e6ffb6827676e539c2ca5ebae2bf6b",
+  "merge_script_sha256": "856e9146b25a5ef3090d46a77fb928ab70a5e56f82fc19a79466a481354bf2e4",
+  "merged": true,
+  "scene_order": [
+    "scene-01-identifiability",
+    "scene-02-opamp-limits"
+  ],
+  "seconds": 60,
+  "cut_seconds": 30,
+  "input_sha256": {
+    "scene-01-identifiability-whiteboard.mp4": "507503bde572117be8628efa19660dc9ca5af9e29e8ab561db4ed330626e5bdd",
+    "scene-02-opamp-limits-whiteboard.mp4": "49be8019875ee2f9cf1786a39f49e193ea61e5502e4b8c284477eccb34c919a3",
+    "scene-01-identifiability-narrated.mp4": "0d47fb512713fe4690fea723422d7fe24d8c4490bb8775c1cc2803bb75beece0",
+    "scene-01-identifiability-narration.m4a": "9f2872ab0dc60344c7f0f4ba7413cf2bf1f2adfb1ae0d4194c08220ed1192ed1",
+    "scene-01-identifiability-narrated-captioned.mp4": "dfffe16bfbe3f77875c504b6ecc11c401fa9ac8e34f03177acea61040c77a74e",
+    "scene-02-opamp-limits-narrated.mp4": "21a3809c5127e07c1aa034f7e327f9b4758f58d495eee6f2fc1fafecb7f75aea",
+    "scene-02-opamp-limits-narration.m4a": "c8dd55d2c5fd1aca9383e5d0da3d221bd23a6d9009988ba01be87d34e282af7b",
+    "scene-02-opamp-limits-narrated-captioned.mp4": "3becfca9d8fd33cd46b983a3261c46355bd8a48a3315a04e9bd796bbf9662ca5"
+  },
+  "inputs_unchanged": true,
+  "outputs": {
+    "reference-labs-02-whiteboard.mp4": {
+      "sha256": "2c4791b1cd5924143f9137c9cffbd6cce8c5a17f6919bd98e8b7471ec0552592",
+      "bytes": 1361769
+    },
+    "reference-labs-02-narrated.mp4": {
+      "sha256": "ba90a127c5287f99757024db6d59688f82eabdc2e1423796eb3cd64ba88a16e8",
+      "bytes": 2469196
+    },
+    "reference-labs-02-narrated-captioned.mp4": {
+      "sha256": "85229c3b6e1012e9173ec4cde7b671f9e73334b36a65fc4ebfdc6acb44573e78",
+      "bytes": 2856526
+    },
+    "reference-labs-02-narration.m4a": {
+      "sha256": "64de10930a2cd95f11c6d008aa6f4c063119faa720dd176ac173a16c855a1cb7",
+      "bytes": 1064640
+    },
+    "reference-labs-02-whiteboard.srt": {
+      "sha256": "10dfd41d377f3be480ce9600ba34e24a73e3ea4b70e9d9e35b9c99ca55f86d2f",
+      "bytes": 1123
+    },
+    "reference-labs-02-whiteboard.vtt": {
+      "sha256": "4f133c1b5dad0fdf9a9dc0ffa010b0b3a5597a5c71bc84a1ad747cd1a3b26100",
+      "bytes": 1102
+    }
+  },
+  "video_checks": [
+    {
+      "file": "reference-labs-02-whiteboard.mp4",
+      "frames_compared": 3600,
+      "decoded_frames_identical_and_ordered": true
+    },
+    {
+      "file": "reference-labs-02-narrated.mp4",
+      "frames_compared": 3600,
+      "decoded_frames_identical_and_ordered": true
+    },
+    {
+      "file": "reference-labs-02-narrated-captioned.mp4",
+      "frames_compared": 3600,
+      "decoded_frames_identical_and_ordered": true
+    }
+  ],
+  "audio_checks": [
+    {
+      "file": "reference-labs-02-narration.m4a",
+      "peak_dbfs": -1.4650494129900853,
+      "cue_waveform_correlations": [
+        0.9999618144957249,
+        0.9999841460873861,
+        0.999981061714787,
+        0.9999909892398808,
+        0.999991325011471,
+        0.9999669168958308,
+        0.9999719677644682,
+        0.9999774661701661,
+        0.999981533680656,
+        0.9999658461408826
+      ]
+    },
+    {
+      "file": "reference-labs-02-narrated.mp4",
+      "peak_dbfs": -1.4650494129900853,
+      "cue_waveform_correlations": [
+        0.9999618144957249,
+        0.9999841460873861,
+        0.999981061714787,
+        0.9999909892398808,
+        0.999991325011471,
+        0.9999669168958308,
+        0.9999719677644682,
+        0.9999774661701661,
+        0.999981533680656,
+        0.9999658461408826
+      ]
+    },
+    {
+      "file": "reference-labs-02-narrated-captioned.mp4",
+      "peak_dbfs": -1.4650494129900853,
+      "cue_waveform_correlations": [
+        0.9999618144957249,
+        0.9999841460873861,
+        0.999981061714787,
+        0.9999909892398808,
+        0.999991325011471,
+        0.9999669168958308,
+        0.9999719677644682,
+        0.9999774661701661,
+        0.999981533680656,
+        0.9999658461408826
+      ]
+    }
+  ],
+  "subtitle_cues": 10,
+  "embedded_subtitle_times_and_text_match": true,
+  "subtitle_boundary_gap_ms": 1,
+  "subtitle_onsets_unchanged": true,
+  "audio_method": "Decode approved AAC; keep exactly 30 seconds per scene; concatenate PCM; encode AAC once.",
+  "page_sha256": "d711810241de54b27d6407c9c53f3e5c7a5e617a1a4b93d82825674dab90e351"
+}

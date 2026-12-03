@@ -1,0 +1,831 @@
+{
+  "kind": "microcourse",
+  "slug": "m04-precharge-gate-enhanced-pen",
+  "kp_id": "precharge-evidence",
+  "ladder_level": "L3",
+  "through_input": "理想恒压源、空电容、无并联负载：400 V、1 mF、170 Ω；正常爬升与停在 40 V 的异常教学对照。",
+  "retrieve_task": "闭卷复算 RC、90%/95% 时间、初始电流和源/阻/容能量；解释 380 V 为什么仍不足以授权合闸，超时停在 40 V 为什么只能先禁止合闸、不能定根因。",
+  "no": 4,
+  "series": "从模拟电路到 BMS · 逐章精讲",
+  "title": "预充超时，能多等几秒再合闸吗？",
+  "stage_doc": "docs/stages/stage-6-precharge-evidence.md",
+  "facts_file": "tools/video/microcourses/m04-precharge-gate.FACTS.json",
+  "visual_system": {
+    "style_id": "FH-022",
+    "style_name": "Notebook Margin Cartoon",
+    "palette": [
+      "C-06",
+      "C-27",
+      "C-29"
+    ],
+    "direction": "圆珠笔感、小人物、箭头注释与随手草图；孔雀蓝走母线电压与反馈证据，那不勒斯黄承接时间常数与算式，赭石标合闸动作，红色只标「禁止合闸」。"
+  },
+  "bgm": "neutral",
+  "rate": "1.0",
+  "master_gain_db": -1.0,
+  "voice_processing": "none",
+  "motion_profile": "precharge-directed",
+  "body_series_line": "卷二 · 第32章 · 预充专题；《从模拟电路到 BMS》大合集，先修卷一 RC、卷二测量链与保护反馈。本片讲解第32章预充问题，不能替代全章精讲。",
+  "collection_position": {
+    "collection": "从模拟电路到 BMS",
+    "volume": "II",
+    "chapter": 32,
+    "sections": [
+      "32.4",
+      "32.7"
+    ],
+    "role": "topic-demonstration",
+    "prerequisites": [
+      "I-C01",
+      "II-C05",
+      "II-C07"
+    ],
+    "learning_steps": [
+      "认清预充电阻与两只接触器",
+      "解释顺序与独立反馈",
+      "复算时间、电流与能量"
+    ],
+    "next": "II-C32-S05"
+  },
+  "cover_badge": "卷二",
+  "cover_series_line": "小电讲电路 · 从模拟电路到 BMS",
+  "cover_number": "32",
+  "cover_stage": "第32章 · 高压安全与绝缘检测",
+  "bilibili_title": "预充超时，能多等几秒再合闸吗？｜卷二第32章·预充专题｜小电讲电路",
+  "mp_title": "预充超时，能多等几秒再合闸吗？｜卷二第32章·预充专题",
+  "xiaohongshu_title": "预充超时别硬合闸",
+  "douyin_title": "母线电压不往上爬，多等几秒能合闸吗？",
+  "zhihu_title": "预充超时为什么不能「再等等」？40 V 停住的曲线在说什么",
+  "_note": "增强方案已获同意，用户指出笔绘丢失；本修订恢复逐笔电路、标号与曲线，待核对修复后的成片。",
+  "checklist": [
+    "能说出预充顺序，并解释 95% 仍差 20 V，完整许可成立和动作确认后才切换支路",
+    "能复算 RC = 0.17 s、90%/95% 时间、I0 ≈ 2.35 A；区分到 95% 的 152＝79.8＋72.2 J 与稳态 160＝80＋80 J",
+    "能区分命令、辅助反馈、主路径观测和时间证据；超时禁止合闸且不从单曲线确定根因"
+  ],
+  "cta": "本章下一讲：主动放电与上下电时序",
+  "cover_title": [
+    "预充",
+    "超时别硬合"
+  ],
+  "cover_question": "母线不爬，多等几秒行吗？",
+  "cover_metric_label": "先看证据",
+  "cover_chips": [
+    [
+      "400 V 算例",
+      "95% 仍差 20 V"
+    ],
+    [
+      "K1",
+      "完整许可才合"
+    ],
+    [
+      "超时",
+      "未达条件则禁合"
+    ]
+  ],
+  "cover_bubble": "再等等，能合吗？",
+  "cover_mood": "thinking",
+  "depth": {
+    "one_liner": "预充须核对压差、有效测量、过程、保护、反馈与接通能力；超时未达条件禁止合闸，根因另查。",
+    "numbers": [
+      "教材算例：400 V、1 mF、170 Ω，RC = 0.17 s",
+      "零初值无负载：90% 约 0.391 s，95% 约 0.509 s；380 V 仍差 20 V",
+      "I0 ≈ 2.35 A；95% 源供 152 J＝阻热 79.8 J＋容储 72.2 J；稳态 160＝80＋80 J",
+      "异常示意约 40 V；超时未达设计条件禁止合闸，原因待查"
+    ],
+    "myths": [
+      "超时只是「还差一点」，多等几秒就能合闸",
+      "线圈命令发出就说明接触器已经闭合",
+      "预充电阻按连续功率选型即可"
+    ]
+  },
+  "segments": [
+    {
+      "id": "s00",
+      "title": "母线不爬，多等几秒行吗",
+      "beats": [
+        {
+          "layout": "figure",
+          "svg": "m04-precharge-question.svg",
+          "bgm": "tension",
+          "on_screen": [
+            {
+              "t": "命令已发，母线却停住了",
+              "tone": "hi"
+            },
+            {
+              "t": "超时后，还能再等等吗？",
+              "tone": "gold"
+            }
+          ],
+          "facts": [
+            "F05",
+            "F07"
+          ],
+          "vo": "你看，预充命令已经发出，母线却停在四十伏附近。等到超时了，还能再等几秒，把主闸合上吗？先别急，我们顺着这条曲线看看。",
+          "animation_seconds": 9.966667,
+          "voice": "zf_xiaoxiao",
+          "effects": [
+            {
+              "name": "plateau",
+              "phrase": "四十伏",
+              "duration": 0.85,
+              "sound": "write",
+              "quiet": false
+            }
+          ],
+          "pen_drawing": {
+            "mode": "curve-follow",
+            "brand": "小电讲电路"
+          }
+        },
+        {
+          "layout": "figure",
+          "svg": "m04-precharge-curve.svg",
+          "on_screen": [
+            {
+              "t": "空电容、无负载：约 0.51 s 到 380 V",
+              "tone": "gold"
+            },
+            {
+              "t": "仍差 20 V；完整许可另验",
+              "tone": "warn"
+            }
+          ],
+          "facts": [
+            "F03"
+          ],
+          "vo": "先拿正常情况作对照。四百伏、一毫法、一百七十欧，假设是理想恒压源，电容从零开始，旁边没有负载。约零点五一秒，母线到了三百八十伏。看着快满了，主闸两端可还差二十伏。",
+          "animation_seconds": 9.966667,
+          "animation_cues": [
+            {
+              "phrase": "约零点五一秒",
+              "source_second": 0.8,
+              "offset": 0
+            },
+            {
+              "phrase": "三百八十伏",
+              "source_second": 4.15,
+              "offset": 0
+            },
+            {
+              "phrase": "看着快满了",
+              "source_second": 6.4,
+              "offset": 0
+            }
+          ],
+          "voice": "zf_xiaoxiao",
+          "effects": [
+            {
+              "name": "voltage",
+              "phrase": "三百八十伏",
+              "duration": 0.85,
+              "sound": "write",
+              "quiet": true
+            },
+            {
+              "name": "difference",
+              "phrase": "二十伏",
+              "duration": 0.85,
+              "sound": "write",
+              "quiet": true
+            }
+          ],
+          "pen_drawing": {
+            "mode": "curve-follow",
+            "brand": "小电讲电路"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "先限流，再核对许可",
+      "beats": [
+        {
+          "layout": "card",
+          "on_screen": [
+            {
+              "t": "空电容直合闸：有浪涌",
+              "tone": "warn"
+            },
+            {
+              "t": "峰值取决于实际回路阻抗",
+              "tone": "hi"
+            }
+          ],
+          "facts": [
+            "F01"
+          ],
+          "vo": "为什么绕这条支路？空电容直接接电池，浪涌可能烧蚀或熔焊触点。峰值要看实际回路和电源特性；串上电阻，先把充电电流限制住。",
+          "voice": "zf_xiaoxiao",
+          "effects": [],
+          "pen_drawing": {
+            "mode": "construct",
+            "start": 0.4,
+            "duration": 10.4,
+            "order": [
+              "400 V source",
+              "K2 branch",
+              "Rpre = 170 Ω",
+              "Cdc = 1 mF",
+              "return",
+              "K1"
+            ],
+            "brand": "小电讲电路"
+          }
+        },
+        {
+          "svg": "m04-precharge-permit.svg",
+          "layout": "figure",
+          "on_screen": [
+            {
+              "t": "先合 K2：经电阻预充",
+              "tone": "gold"
+            },
+            {
+              "t": "完整许可 → 合 K1 → 确认 → 断 K2",
+              "tone": "hi"
+            }
+          ],
+          "facts": [
+            "F02"
+          ],
+          "vo": "先合预充支路的K二。电压到了，也别急着动K一：采样有效吗，升压过程正常吗，保护、时序和器件限制过关了吗？许可齐了才合主闸，确认动作以后，再断预充。",
+          "animation_seconds": 9.966667,
+          "animation_cues": [
+            {
+              "phrase": "许可齐了",
+              "source_second": 3.04,
+              "offset": 0
+            },
+            {
+              "phrase": "才合主闸",
+              "source_second": 4.64,
+              "offset": 0.1
+            },
+            {
+              "phrase": "确认动作以后",
+              "source_second": 6.44,
+              "offset": 0.25
+            },
+            {
+              "phrase": "再断预充",
+              "source_second": 8.24,
+              "offset": 0.1
+            }
+          ],
+          "voice": "zf_xiaoxiao",
+          "effects": [
+            {
+              "name": "parameter",
+              "phrase": "先合预充",
+              "duration": 0.85,
+              "sound": "write",
+              "quiet": false
+            },
+            {
+              "name": "permit",
+              "phrase": "许可齐了",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "observed",
+              "phrase": "确认动作以后",
+              "duration": 0.85,
+              "sound": "confirm",
+              "quiet": false
+            },
+            {
+              "name": "handover",
+              "phrase": "再断预充",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            }
+          ],
+          "pen_drawing": {
+            "mode": "annotate",
+            "brand": "小电讲电路",
+            "marks": [
+              {
+                "start": 0.25,
+                "duration": 1.25,
+                "points": [
+                  [
+                    330,
+                    78
+                  ],
+                  [
+                    385,
+                    78
+                  ]
+                ]
+              },
+              {
+                "start": 3.5,
+                "duration": 1.25,
+                "points": [
+                  [
+                    348,
+                    263
+                  ],
+                  [
+                    411,
+                    263
+                  ]
+                ]
+              },
+              {
+                "cue": "permit",
+                "duration": 1.25,
+                "points": [
+                  [
+                    462,
+                    227
+                  ],
+                  [
+                    476,
+                    241
+                  ],
+                  [
+                    504,
+                    210
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "svg": "m04-precharge-evidence.svg",
+          "layout": "figure",
+          "sfx": "tick",
+          "on_screen": [
+            {
+              "t": "命令、辅助反馈：各有证明范围",
+              "tone": "hi"
+            },
+            {
+              "t": "主路径还需有效电压、电流与时间证据",
+              "tone": "gold"
+            }
+          ],
+          "facts": [
+            "F06"
+          ],
+          "vo": "屏幕写着已发送，只说明请求发出去了。辅助触点反映辅助机构，主回路还得靠有效的电压、电流交叉核对。别漏掉数据来自哪里、是什么时候采的。",
+          "animation_seconds": 9.966667,
+          "animation_cues": [
+            {
+              "phrase": "辅助触点",
+              "source_second": 1.44,
+              "offset": 0
+            },
+            {
+              "phrase": "主回路",
+              "source_second": 2.84,
+              "offset": 0
+            },
+            {
+              "phrase": "别漏掉",
+              "source_second": 4.24,
+              "offset": 0
+            }
+          ],
+          "voice": "zf_xiaoxiao",
+          "effects": [
+            {
+              "name": "evidence0",
+              "phrase": "已发送",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "evidence1",
+              "phrase": "辅助触点",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "evidence2",
+              "phrase": "主回路",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "evidence3",
+              "phrase": "数据来自哪里",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "同一组参数的两笔账",
+      "beats": [
+        {
+          "layout": "figure",
+          "svg": "m04-precharge-energy.svg",
+          "on_screen": [
+            {
+              "t": "刚接通：约 2.35 A / 941 W",
+              "tone": "hi"
+            },
+            {
+              "t": "源供 = 阻热 + 容储；选型还要查脉冲",
+              "tone": "gold"
+            }
+          ],
+          "facts": [
+            "F04"
+          ],
+          "vo": "电阻有多吃力？刚接通约二点三五安，瞬时功率约九百四十一瓦。到九成五，电源送出的一百五十二焦，分成阻热和容储，账在图上。理想稳态两边各八十焦；选电阻，还得查脉冲、重复热和电压限制。",
+          "animation_seconds": 9.966667,
+          "voice": "zf_xiaoxiao",
+          "effects": [
+            {
+              "name": "current",
+              "phrase": "二点三五安",
+              "duration": 0.85,
+              "sound": null,
+              "quiet": true
+            },
+            {
+              "name": "power",
+              "phrase": "九百四十一瓦",
+              "duration": 0.85,
+              "sound": null,
+              "quiet": true
+            },
+            {
+              "name": "energy95",
+              "phrase": "一百五十二焦",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": true
+            },
+            {
+              "name": "steady",
+              "phrase": "理想稳态",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": true
+            }
+          ]
+        },
+        {
+          "layout": "figure",
+          "svg": "m04-precharge-curve.svg",
+          "on_screen": [
+            {
+              "t": "暂停复算：RC = 0.17 s，此时约 253 V",
+              "tone": "hi"
+            },
+            {
+              "t": "90%：0.391 s；95%：0.509 s",
+              "tone": "gold"
+            }
+          ],
+          "facts": [
+            "F03"
+          ],
+          "vo": "暂停一下，自己算算。电阻乘电容，得到零点一七秒。一个时间常数，母线才到约二百五十三伏。九成约零点三九一秒，九成五约零点五零九秒。这些是算例时间，不是合闸倒计时。",
+          "animation_seconds": 9.966667,
+          "animation_cues": [
+            {
+              "phrase": "二百五十三伏",
+              "source_second": 1.94,
+              "offset": 0
+            },
+            {
+              "phrase": "九成五",
+              "source_second": 4.15,
+              "offset": 0
+            },
+            {
+              "phrase": "这些是算例时间",
+              "source_second": 6.4,
+              "offset": 0
+            }
+          ],
+          "voice": "zf_xiaoxiao",
+          "effects": [
+            {
+              "name": "voltage",
+              "phrase": "九成五",
+              "duration": 0.85,
+              "sound": "write",
+              "quiet": true
+            },
+            {
+              "name": "difference",
+              "phrase": "这些是算例时间",
+              "duration": 0.85,
+              "sound": null,
+              "quiet": true
+            }
+          ],
+          "pen_drawing": {
+            "mode": "curve-follow",
+            "brand": "小电讲电路"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "超时先止步，根因另查",
+      "beats": [
+        {
+          "svg": "m04-precharge-timeout.svg",
+          "layout": "figure",
+          "on_screen": [
+            {
+              "t": "故障示意：停在约 40 V，斜率趋平",
+              "tone": "warn"
+            },
+            {
+              "t": "主闸保持打开",
+              "tone": "warn"
+            }
+          ],
+          "facts": [
+            "F07"
+          ],
+          "vo": "再看这条爬不动的曲线。四十伏只是异常示意，不是故障阈值。现在已经超时，设计条件仍没满足，主闸就保持打开。",
+          "animation_seconds": 9.966667,
+          "voice": "zf_xiaoxiao",
+          "effects": [
+            {
+              "name": "plateau",
+              "phrase": "四十伏",
+              "duration": 0.85,
+              "sound": "write",
+              "quiet": true
+            }
+          ],
+          "pen_drawing": {
+            "mode": "curve-follow",
+            "brand": "小电讲电路"
+          }
+        },
+        {
+          "layout": "card",
+          "on_screen": [
+            {
+              "t": "候选：支路、负载、参数或测量",
+              "tone": "warn"
+            },
+            {
+              "t": "重试须核对脉冲与热限制",
+              "tone": "hi"
+            }
+          ],
+          "facts": [
+            "F05"
+          ],
+          "vo": "先记下现场，按故障策略退出。支路没通、负载太重、参数不对，或者测量出了问题，都要排查。还在通流，电阻就还在发热，不能靠反复重试碰运气。",
+          "voice": "zf_xiaoxiao",
+          "effects": [
+            {
+              "name": "candidate0",
+              "phrase": "支路没通",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "candidate1",
+              "phrase": "负载太重",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "candidate2",
+              "phrase": "参数不对",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "candidate3",
+              "phrase": "测量出了问题",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "回答与复算",
+      "beats": [
+        {
+          "layout": "figure",
+          "svg": "m04-precharge-evidence.svg",
+          "on_screen": [
+            {
+              "t": "命令、辅助反馈、主路径观测与时序",
+              "tone": "gold"
+            },
+            {
+              "t": "先判断许可，再用独立证据查根因",
+              "tone": "hi"
+            }
+          ],
+          "facts": [
+            "F06",
+            "F05"
+          ],
+          "vo": "回头检查时，把命令、辅助状态、主回路观测和时间信息放在一起看。先判断能不能合，再用独立证据查原因；光看这一条曲线，定不了故障位置。",
+          "animation_seconds": 9.966667,
+          "voice": "zf_xiaoxiao",
+          "effects": [
+            {
+              "name": "evidence0",
+              "phrase": "命令",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "evidence1",
+              "phrase": "辅助状态",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "evidence2",
+              "phrase": "主回路观测",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            },
+            {
+              "name": "evidence3",
+              "phrase": "时间信息",
+              "duration": 0.85,
+              "sound": "mark",
+              "quiet": false
+            }
+          ]
+        },
+        {
+          "layout": "figure",
+          "svg": "m04-precharge-permit.svg",
+          "on_screen": [
+            {
+              "t": "合 K2 → 核对全部许可",
+              "tone": "gold"
+            },
+            {
+              "t": "合 K1 → 确认动作 → 断 K2",
+              "tone": "hi"
+            }
+          ],
+          "facts": [
+            "F02"
+          ],
+          "vo": "把顺序连起来：合预充，核对全部许可，合主闸并确认，再断预充。九成五只是一项算例电压条件，不能保证接通时没有电弧。",
+          "animation_seconds": 9.966667,
+          "animation_cues": [
+            {
+              "phrase": "合主闸",
+              "source_second": 3.04,
+              "offset": -0.2
+            },
+            {
+              "phrase": "合主闸",
+              "source_second": 4.64,
+              "offset": 0.1
+            },
+            {
+              "phrase": "并确认",
+              "source_second": 6.44,
+              "offset": 0.15
+            },
+            {
+              "phrase": "再断预充",
+              "source_second": 8.24,
+              "offset": 0.1
+            }
+          ],
+          "voice": "zf_xiaoxiao",
+          "effects": [],
+          "pen_drawing": {
+            "mode": "annotate",
+            "brand": "小电讲电路",
+            "marks": [
+              {
+                "start": 1.3,
+                "duration": 1.2,
+                "points": [
+                  [
+                    330,
+                    78
+                  ],
+                  [
+                    385,
+                    78
+                  ]
+                ]
+              },
+              {
+                "start": 3.7,
+                "duration": 1.2,
+                "points": [
+                  [
+                    348,
+                    263
+                  ],
+                  [
+                    411,
+                    263
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "layout": "card",
+          "on_screen": [
+            {
+              "t": "预充不是等时间",
+              "tone": "hi"
+            },
+            {
+              "t": "完整许可成立才合闸",
+              "tone": "hi"
+            }
+          ],
+          "facts": [
+            "F02",
+            "F05"
+          ],
+          "vo": "所以，超时还没达标，多等几秒不能代替核对。先让主闸保持打开。你要找的，是缺了哪项证据，而不是再凑几秒等待。",
+          "voice": "zf_xiaoxiao",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "speech_timing": "kokoro",
+  "revision": {
+    "base_slug": "m04-precharge-gate",
+    "base_spec_sha256": "6872cfb93aae92dcc34f24d152a8bb345a5f4a790d1a3b176e94ca045fd26197",
+    "reason": "Restore missing circuit pen construction; preserve enhanced sound and approved narration",
+    "bvid": "BV1RK1YzjE5o",
+    "aid": 117709635328108,
+    "cid": 44069881486,
+    "release_action": "replace existing archive after revised-video review; do not create duplicate",
+    "published_original_sha256": "b532f5a0d43b6e334d928882e2cd6d159656e4ff80d31dfb0715d374304265cd",
+    "previous_review_slug": "m04-precharge-gate-xiaoxiao",
+    "previous_effects_slug": "m04-precharge-gate-enhanced"
+  },
+  "approval": {
+    "content": {
+      "confirmed": true,
+      "scope": "unchanged approved m04 narration and visuals"
+    },
+    "voice": {
+      "confirmed": true,
+      "user_reply": "候选女声 · zf_xiaoxiao",
+      "confirmed_at": "2026-12-01T08:35:56.646656+00:00",
+      "scope": "stock Mandarin female voice and audition speed 1.0; m04 and I-C00-L01"
+    },
+    "finished_video": {
+      "confirmed": false,
+      "reason": "User approved proceeding but reported missing pen; corrected files have not yet been viewed"
+    },
+    "effects": {
+      "confirmed": true,
+      "user_reply": "预充也增强，审阅后再换源",
+      "scope": "prepare enhanced review video; do not replace published archive before review"
+    },
+    "pen_correction": {
+      "confirmed": true,
+      "user_reply": "同意及下一步，笔绘怎么没了？",
+      "scope": "Proceed with enhanced direction and restore visible pen drawing; not an approval of future file hashes",
+      "reviewed_video_sha256": {
+        "16x9": "32a43479c51f54c0b30ec889ac711962ad0d59f4b3b9e8282845ac6ea2e8f889",
+        "9x16": "2fe0dc9324db2585136312bcd6f5ebcbe8270a21c614d14a83a8703045c2fd54"
+      }
+    }
+  },
+  "sound_design": "warm-notebook-v1"
+}

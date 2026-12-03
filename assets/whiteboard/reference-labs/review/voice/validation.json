@@ -1,0 +1,154 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "synthetic_voice": true,
+  "files": [
+    {
+      "file": "scene-01-probe-narrated.mp4",
+      "duration_seconds": 30,
+      "audio_codec": "aac",
+      "original_video_packets_identical": true,
+      "embedded_subtitles": true,
+      "peak_dbfs": -1.5046751775921545,
+      "embedded_cues_match_source": true,
+      "embedded_cue_count": 5
+    },
+    {
+      "file": "scene-02-sop-narrated.mp4",
+      "duration_seconds": 30,
+      "audio_codec": "aac",
+      "original_video_packets_identical": true,
+      "embedded_subtitles": true,
+      "peak_dbfs": -1.4942795155277198,
+      "embedded_cues_match_source": true,
+      "embedded_cue_count": 5
+    },
+    {
+      "file": "scene-03-precharge-narrated.mp4",
+      "duration_seconds": 30,
+      "audio_codec": "aac",
+      "original_video_packets_identical": true,
+      "embedded_subtitles": true,
+      "peak_dbfs": -1.5087738569652864,
+      "embedded_cues_match_source": true,
+      "embedded_cue_count": 5
+    },
+    {
+      "file": "reference-labs-narrated.mp4",
+      "duration_seconds": 90,
+      "audio_codec": "aac",
+      "original_video_packets_identical": true,
+      "embedded_subtitles": true,
+      "peak_dbfs": -1.4974284024669582,
+      "embedded_cues_match_source": true,
+      "embedded_cue_count": 15
+    },
+    {
+      "file": "reference-labs-narration.m4a",
+      "duration_seconds": 90,
+      "audio_codec": "aac",
+      "peak_dbfs": -1.4974284024669582
+    },
+    {
+      "file": "reference-labs-narrated-captioned.mp4",
+      "duration_seconds": 90,
+      "audio_codec": "aac",
+      "peak_dbfs": -1.4974284024669582
+    }
+  ],
+  "all_cues_within_original_windows": true,
+  "asr_model": "faster-whisper-small",
+  "asr": [
+    {
+      "cue": 1,
+      "expected": "探头接上电路，不只是旁观，也会成为电路的一部分。",
+      "recognized": "探頭接上電路,不只是旁觀,也會成為電路的一部分。",
+      "character_similarity": 0.7142857142857143
+    },
+    {
+      "cue": 2,
+      "expected": "高阻节点接上示波器，输入电阻和电容会改变原来的信号。",
+      "recognized": "高组节点接上视播器,输入电组和电容会改变原来的信号",
+      "character_similarity": 0.8333333333333334
+    },
+    {
+      "cue": 3,
+      "expected": "换用十倍探头，负载通常减轻，但并没有消失。",
+      "recognized": "换用十倍探头,附在通常减轻,但并没有消失。",
+      "character_similarity": 0.8888888888888888
+    },
+    {
+      "cue": 4,
+      "expected": "补偿匹配后，显示能跟上被测节点，却不能撤销探头造成的加载。",
+      "recognized": "补偿匹配后,显示能跟上备测节点,却不能撤消碳头造成的加载。",
+      "character_similarity": 0.8846153846153846
+    },
+    {
+      "cue": 5,
+      "expected": "所以要分开核对两件事：节点变了多少，仪器又显示得准不准。",
+      "recognized": "所以,要分開核對兩件事,節點變了多少,遺棄又顯示的準不準。",
+      "character_similarity": 0.52
+    },
+    {
+      "cue": 6,
+      "expected": "同样一颗电芯，能放多大电流，取决于你要坚持多长时间。",
+      "recognized": "同样一颗电心,能放多大电流,取决于你要坚持多长时间。",
+      "character_similarity": 0.9565217391304348
+    },
+    {
+      "cue": 7,
+      "expected": "剩余电量、电压和温度，各自给出一条限制。",
+      "recognized": "剩餘電量、電壓和溫度各自給出一條限制。",
+      "character_similarity": 0.5882352941176471
+    },
+    {
+      "cue": 8,
+      "expected": "估计偏高、容量下降，或者上次负载留下极化，都会改变余量。",
+      "recognized": "估计偏高,容量下降,或者上次负载留下极化,都会改变余量。",
+      "character_similarity": 1.0
+    },
+    {
+      "cue": 9,
+      "expected": "把这些条件一起带进预测，只有每条限制都通过，电流才可放行。",
+      "recognized": "把这些条件一起带进预测,只有每条限制都通过,电流才可放行。",
+      "character_similarity": 1.0
+    },
+    {
+      "cue": 10,
+      "expected": "本书比较三十二个合成场景；它们说明误差传播，不是产品安全保证。",
+      "recognized": "本書比較32個合成場景,他們說明物插傳播,不是產品安全保證。",
+      "character_similarity": 0.4727272727272727
+    },
+    {
+      "cue": 11,
+      "expected": "预充让母线电压逐步接近电池电压，但接近了，不等于可以直接接通主回路。",
+      "recognized": "预充让母线电压逐步接近电池电压,但接近了,不等于可以直接接通主回路",
+      "character_similarity": 1.0
+    },
+    {
+      "cue": 12,
+      "expected": "先核对电压、电流、数据时效和保护许可，再发出主接触器合闸命令。",
+      "recognized": "先核对电压、电流、数据实效和保护许可,再发出主接触器核炸命令。",
+      "character_similarity": 0.8888888888888888
+    },
+    {
+      "cue": 13,
+      "expected": "命令发出以后，要等独立触点反馈；旧快照不能证明新动作已完成。",
+      "recognized": "命令发出以后,要等独立出点反馈,就快照不能证明新动作已完成",
+      "character_similarity": 0.9259259259259259
+    },
+    {
+      "cue": 14,
+      "expected": "主触点确认后，才开始重叠计时，再撤销预充支路的合闸命令。",
+      "recognized": "主觸点确认后,才开始重叠计时在撤销域冲之路的核杂命令。",
+      "character_similarity": 0.72
+    },
+    {
+      "cue": 15,
+      "expected": "预充断开也要等反馈。无效数据或超时，就中止流程，留下首次故障记录。",
+      "recognized": "欲冲断开,也要等反馈。无效数据或超时,就终止流程,留下首次故障记录。",
+      "character_similarity": 0.896551724137931
+    }
+  ],
+  "asr_is_not_human_listening": true,
+  "verified_at": "2026-11-30T06:23:08.238112+00:00"
+}

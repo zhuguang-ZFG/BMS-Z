@@ -2,7 +2,9 @@ TARGET:  precharge-evidence / L3；RC、90%/95%时间、V/R及源/阻/容能量�
 GOAL:    观众能解释电压比例与固定等待都不足以授权合闸，
          区分命令、辅助反馈、主路径观测和时序；超时禁止合闸，根因另查。
 OUTPUT:  BMS-Z Python video pipeline, 1920x1080 + 1080x1920, 30 fps
-TIME:    约 120–180 s；旁白实测决定最终帧数
+TIME:    旁白186.5515 s；含停顿时间轴190.1515 s；成片5705帧 / 190.1667 s
+COURSE:  《从模拟电路到 BMS》逐章精讲大合集，卷二第32章预充专题（32.4，兼顾32.7）；
+         先修卷一RC、卷二第5章测量链及第7章保护反馈。全套课单见 tools/video/COLLECTION.md。
 LOOK:    FH-022 Notebook Margin Cartoon；圆珠笔线、小人物和箭头边注；
          孔雀蓝为母线电压与反馈证据，那不勒斯黄为时间常数与算式，赭石为合闸动作，红色只标禁止合闸
 OBJECTS: 一条母线电压曲线（正常例与异常例同一坐标系）、一只预充继电器 K2、
@@ -16,5 +18,19 @@ BANNED:  把40 V说成产品阈值；把0.51 s说成固定等待；把95%直接�
          把命令/辅助触点当主路径证明；把电容储能全算成阻热；由超时/曲线定短路根因；仅凭焦耳数选型
 QA:      同一教学参数；90%约0.391 s、95%约0.509 s且仍差20 V；I0≈2.35 A；
          95%源152＝阻79.8＋容72.2 J，稳态160＝80＋80 J；动作需完整许可；40 V示意且根因待查
-PENDING: 本轮仅改源文本，保留5段/12个beat与既有布局；TIME目标未改，重录后须重新测时。
-         precharge.svg与precharge-sequence-curve旧图提示，以及m04/ep07旧音频、封面、帧和视频成品仍待重制；本轮未渲染。
+SOURCES: 专用六图 m04-precharge-{question,curve,permit,evidence,energy,timeout}.svg；
+         tools/video/precharge_visuals.py 从 FACTS teaching_model 和书中 precharge_timeline.py 生成。
+         阶段伴读 docs/stages/stage-6-precharge-evidence.md 登记全部动画，不改 ep07 图清单。
+DETAIL:  保留5段/12个beat；9拍用专用技术图，3拍用简短卡片；figure 最多两行主结论。
+         正常曲线按模型计算、沿横坐标揭示；95%不触发K1。许可、命令、动作确认、断K2分开。
+         曲线图的笔注逐字揭示，笔杆为“小电讲电路”；减弱动态与打印提供完整静态路径。
+         图中以条件顺序交接，不把10秒展示时间当机械时限；40 V示意不设产品超时秒数。
+VOICE:   普通话女声；用“你看”“暂停复算”引导观察，少背清单；不克隆或模仿名人音色。
+SYNC:    采用与批准录音PCM逐样本一致的SAPI词事件；显式16kHz事件对照校准时间基准。
+         字幕和图中动作按实测旁白事件排布；许可、命令、动作确认、断K2保持不同时间点。
+         电压/压差仪表、接触器路径、阻热/容储能量柱与原图模型同源；横竖版分别排版。
+STATUS:  2026-12-01 用户已确认内容及Huihui女声音色、语速，已录完整12拍并生成横竖版成片。
+         两版190.1667 s，实测−16.96 LUFS、−1.28 dBTP；全片审计通过，检查数据与抽帧见成片审阅页。
+         用户已确认成片与封面，授权准备发布包；实际投稿状态以回执为准。
+         审阅及交付入口 media/video/review/m04-precharge-gate-20261201/index.html。
+         共享 precharge.svg、书中旧 precharge-sequence-curve 与 ep07 成片另待更新。

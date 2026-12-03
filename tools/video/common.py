@@ -42,9 +42,9 @@ VOICE_NAMES = {
 }
 # 断网兜底：本机装了的离线语音。音质降级，但系列不能因为一个在线服务就断更。
 SAPI_NAMES = {
-    "teacher": "Microsoft Huihui Desktop - 中文(中国)",
-    "guest": "Microsoft Huihui Desktop - 中文(中国)",
-    "announcer": "Microsoft Huihui Desktop - 中文(中国)",
+    "teacher": "Microsoft Huihui Desktop",
+    "guest": "Microsoft Huihui Desktop",
+    "announcer": "Microsoft Huihui Desktop",
 }
 
 # 视频统一走站点动画的深色套色：白色动画与近黑卡片交替会整屏闪烁。
@@ -347,6 +347,18 @@ def sha(*parts: object) -> str:
         h.update(str(p).encode("utf-8"))
         h.update(b"\x00")
     return h.hexdigest()[:20]
+
+
+def voice_cache_key(text: str, voice: str, rate: str, engine: str) -> str:
+    if engine == 'kokoro':
+        import kokoro_voice
+        import circuit_pronunciation as terms
+        extra = (terms.VERSION,) if terms.TOKENS.search(text) else ()
+        return sha(text, voice, rate, engine, *kokoro_voice.cache_identity(voice), *extra)
+    if engine == "sapi":
+        # Old SAPI recordings used the Windows default voice, not the selected one.
+        return sha(text, voice, rate, engine, SAPI_NAMES[voice], "explicit-voice-v1")
+    return sha(text, voice, rate, engine)
 
 
 def load_json(path: Path, default=None):

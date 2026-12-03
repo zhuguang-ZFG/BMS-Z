@@ -1,0 +1,171 @@
+{
+  "sceneId": "scene-02-opamp-limits",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "storyBasis": "先用小信号扫频：看看增益何时下降，相位又滞后多少。 再固定频率、逐步增大输入，看看输出斜率是否受限。 把输入幅度降下来，波形恢复正弦，这支持压摆率受限的判断。 如果波形顶部变平，下一步要检查输入范围和输出摆幅。 不过，削顶图只是排查示意；还要结合器件条件和实测来确认。",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "part-01",
+      "label": "小信号扫频",
+      "sequence": 1,
+      "narrativeRole": "先看同幅小信号的频率变化、增益和相位，不提前显示大幅失真",
+      "subtitle": "先用小信号扫频：看看增益何时下降，相位又滞后多少。",
+      "type": "structure",
+      "region": {
+        "x": 110,
+        "y": 70,
+        "width": 500,
+        "height": 490
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 300,
+        "durationMs": 5400,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          110,
+          315
+        ],
+        "end": [
+          610,
+          315
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-02",
+      "label": "同频增大幅度与斜率受限",
+      "sequence": 2,
+      "narrativeRole": "竖向箭头表示幅度增加，波形来自单极点加压摆限制模型",
+      "subtitle": "再固定频率、逐步增大输入，看看输出斜率是否受限。",
+      "type": "structure",
+      "region": {
+        "x": 635,
+        "y": 60,
+        "width": 600,
+        "height": 520
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 6000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          635,
+          320
+        ],
+        "end": [
+          1235,
+          320
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-03",
+      "label": "同频减小幅度",
+      "sequence": 3,
+      "narrativeRole": "幅度降低后恢复近似正弦，支持压摆率受限的解释",
+      "subtitle": "把输入幅度降下来，波形恢复正弦，这支持压摆率受限的判断。",
+      "type": "structure",
+      "region": {
+        "x": 1245,
+        "y": 60,
+        "width": 600,
+        "height": 410
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 12000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1245,
+          265
+        ],
+        "end": [
+          1845,
+          265
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-04",
+      "label": "单独检查削顶与边界",
+      "sequence": 4,
+      "narrativeRole": "虚线框是实物排查示意，不能当作此模型模拟结果",
+      "subtitle": "如果波形顶部变平，下一步要检查输入范围和输出摆幅。",
+      "type": "structure",
+      "region": {
+        "x": 110,
+        "y": 645,
+        "width": 530,
+        "height": 250
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 18000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          110,
+          770
+        ],
+        "end": [
+          640,
+          770
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-05",
+      "label": "斜率幅度与器件条件交叉核对",
+      "sequence": 5,
+      "narrativeRole": "形状只是线索，还需测斜率并核对供电、负载、输入和输出边界",
+      "subtitle": "不过，削顶图只是排查示意；还要结合器件条件和实测来确认。",
+      "type": "structure",
+      "region": {
+        "x": 830,
+        "y": 675,
+        "width": 840,
+        "height": 200
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 24000,
+        "durationMs": 5000,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          830,
+          775
+        ],
+        "end": [
+          1670,
+          775
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

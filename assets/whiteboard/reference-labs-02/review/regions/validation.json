@@ -1,0 +1,138 @@
+{
+  "stage": 4,
+  "skill_commit": "696a7243c0e6ffb6827676e539c2ca5ebae2bf6b",
+  "renderer_sha256": "21290e0a68022082ce20124ba3b351305c83189477a09bbb89e5959cd951c450",
+  "renderer_patch_sha256": "c7617f3e3c268203b2c318b0d399b11bb20e8b81684267c553296b7f48bd7bb4",
+  "baseline_patch_sha256": "a337ee79060e0da110a6333a66b9e0460a58aa9c94f408a63985c979b35ba62f",
+  "contact_sheet_sha256": "e22140e37f83d8dae676b61c72807bef1e364208e0c3c417d834a735c758cac8",
+  "source_or_annotation_modified": false,
+  "technical_checks": [
+    {
+      "scene": "scene-01-identifiability",
+      "regions": 7,
+      "source_and_annotation_unchanged": true,
+      "unassigned_ink_pixels": 0,
+      "ownership": [
+        {
+          "sequence": 1,
+          "label": "短脉冲与近似重合的预测",
+          "start_ms": 300,
+          "end_ms": 5700,
+          "ink_pixels_owned": 10600,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 2,
+          "label": "两组不同的 RC 候选",
+          "start_ms": 6000,
+          "end_ms": 11700,
+          "ink_pixels_owned": 18957,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 3,
+          "label": "冻结候选参数",
+          "start_ms": 12000,
+          "end_ms": 13700,
+          "ink_pixels_owned": 2981,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 4,
+          "label": "从冻结参数走向预测",
+          "start_ms": 13900,
+          "end_ms": 15000,
+          "ink_pixels_owned": 650,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 5,
+          "label": "独立长脉冲输入",
+          "start_ms": 15200,
+          "end_ms": 17700,
+          "ink_pixels_owned": 2496,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 6,
+          "label": "留出数据与分开的预测",
+          "start_ms": 18000,
+          "end_ms": 23700,
+          "ink_pixels_owned": 10186,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 7,
+          "label": "另留最终验证数据",
+          "start_ms": 24000,
+          "end_ms": 29000,
+          "ink_pixels_owned": 10018,
+          "deferred_or_protected_ink_pixels": 0
+        }
+      ],
+      "final_hold_ms": 1000,
+      "sha256": {
+        "scene-01-identifiability.png": "db1a7dfb215ba7a9f48b006243882f67292354848ce103507e34ad70f278332f",
+        "scene-01-identifiability.annotation.json": "a31e1523cb4233c935dec2da3f15298b82218b9df3a96f6f319df4a6899aa499",
+        "scene-01-identifiability.svg": "81e2c44e90434cba8fcb05ea4b6b2cac1cd3b14d3f5189f462bf461b501f3976",
+        "scene-01-identifiability-regions.png": "835e9f3f26714ee2ea0610da92fb9c1a80235c5060bfb9ca1e581bfefae6aacc"
+      }
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "regions": 5,
+      "source_and_annotation_unchanged": true,
+      "unassigned_ink_pixels": 0,
+      "ownership": [
+        {
+          "sequence": 1,
+          "label": "小信号扫频",
+          "start_ms": 300,
+          "end_ms": 5700,
+          "ink_pixels_owned": 14169,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 2,
+          "label": "同频增大幅度与斜率受限",
+          "start_ms": 6000,
+          "end_ms": 11700,
+          "ink_pixels_owned": 10695,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 3,
+          "label": "同频减小幅度",
+          "start_ms": 12000,
+          "end_ms": 17700,
+          "ink_pixels_owned": 7571,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 4,
+          "label": "单独检查削顶与边界",
+          "start_ms": 18000,
+          "end_ms": 23700,
+          "ink_pixels_owned": 8092,
+          "deferred_or_protected_ink_pixels": 0
+        },
+        {
+          "sequence": 5,
+          "label": "斜率幅度与器件条件交叉核对",
+          "start_ms": 24000,
+          "end_ms": 29000,
+          "ink_pixels_owned": 8853,
+          "deferred_or_protected_ink_pixels": 0
+        }
+      ],
+      "final_hold_ms": 1000,
+      "sha256": {
+        "scene-02-opamp-limits.png": "f6ada286144f665b39e6396006d7f0d87003e4b7a781d0885f9cae9e3457c7a4",
+        "scene-02-opamp-limits.annotation.json": "0bb60634eec003fcc3d04feb3c6178ecd6d4fbd30ddb9bcd19c94977f03237d6",
+        "scene-02-opamp-limits.svg": "266d10330cb0d40ef6fb288d8be93d982cdf1a7f35680b032c74f3fdedecb3f0",
+        "scene-02-opamp-limits-regions.png": "09e455c0b637b9f7ebef871911e2391be2d9b2b731be9bb175d48780e26614b0"
+      }
+    }
+  ],
+  "semantic_review": "See README.md; numbered previews are not rendered animation quality approval."
+}

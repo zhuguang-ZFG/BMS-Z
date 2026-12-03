@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Audition an original warm Mandarin female narrator for 小电讲电路",
+  "authorization": "原创普通话女声，温暖自然（推荐）",
+  "provider": "Qwen official public demonstration Space",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "model_card_license": "apache-2.0",
+  "space_revision": "6ae5dfa536c7109b33606b2332b8f0545d45f228",
+  "reference_recording": null,
+  "voice_identity": "original generated voice; no real-person impersonation target",
+  "language": "Chinese",
+  "text": "你看，预充命令已经发出，母线却停在四十伏附近。等到超时了，还能再等几秒，把主闸合上吗？先别急，我们顺着这条曲线看看。",
+  "variants": [
+    {
+      "id": "warm-explainer",
+      "label": "原创女声 A · 温暖讲解",
+      "instruct": "原创成年女性普通话声音，音色温润清澈，中等偏低的音区，发声放松而有支撑，吐字清楚。像一位耐心的电路老师坐在学生旁边，一边观察电路一边解释。说话亲切、自然、有温度，语速适中，句子之间有思考停顿。问句带轻微疑问，先别急三个字温柔而笃定，重音落在关键信息上。句尾自然收住，避免播音腔、夸张表演、气泡音和拖长尾音。"
+    },
+    {
+      "id": "lively-explainer",
+      "label": "原创女声 B · 轻快交流",
+      "instruct": "原创成年女性普通话声音，音色明亮柔和，真实自然的对话感。是一位善于讲电路的老师，面对一个好奇的学生，轻松交流，语气温暖，有一点好奇心。音高和节奏有适度变化，疑问句自然上扬，解释时沉稳清晰，先别急说得轻柔。中等语速，分句之间留短暂停顿，数字和专业词准确清楚。避免广告推销感、广播朗诵腔和过度甜美撒娇。"
+    }
+  ],
+  "comparison": "exact approved opening text against zf_xiaoxiao, no music; match only overall loudness",
+  "release_status": "audition only; neither voice nor replacement video approved"
+}

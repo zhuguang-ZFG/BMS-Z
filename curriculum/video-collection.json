@@ -1,0 +1,5193 @@
+{
+  "schema": 1,
+  "title": "从模拟电路到 BMS · 从入门到精通逐章精讲",
+  "owner": "小电讲电路",
+  "policy": {
+    "hierarchy": [
+      "volume",
+      "chapter",
+      "lesson",
+      "practice"
+    ],
+    "progression": [
+      "建立直觉",
+      "理解机制",
+      "手算例题",
+      "观察验证",
+      "排查反例",
+      "独立练习"
+    ],
+    "lesson_minutes_target": [
+      6,
+      12
+    ],
+    "derivation_lab_minutes_target": [
+      10,
+      18
+    ],
+    "duration_policy": "按知识密度拆讲，不压缩配音或省略推导凑时长",
+    "completion_policy": "章节全部核心节、例题、实验和练习完成并验收后才记精讲完成",
+    "publishing_order": "卷一基础起步，按先修关系连续发布；既有专题作为章节补充",
+    "existing_assets": "八集总课、旧动画和微课先标候选，复核后挂接，不自动视为新精讲完成",
+    "reuse_gate": [
+      "书稿哈希",
+      "事实台账",
+      "字幕与配音",
+      "电路标号参数",
+      "音画质量",
+      "成片审阅"
+    ]
+  },
+  "volumes": [
+    {
+      "id": "I",
+      "title": "通往模拟电路之路",
+      "manifest": "analog/analog-book/manifest.json",
+      "chapters": [
+        {
+          "id": "I-C00",
+          "number": 0,
+          "title": "电路直觉学前班：先上车，再赶路",
+          "source": "analog/docs/p1-01-ch0.md",
+          "source_sha256": "27bbe3302efda2e9861f773581c46e526dd60abcb3d824787fe9ce69241f4b80",
+          "previous_chapter": null,
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "0.1",
+              "title": "水路比喻总纲（全书通用语言）",
+              "source_heading": "0.1 水路比喻总纲（全书通用语言）",
+              "status": "source-inventory",
+              "id": "I-C00-S01"
+            },
+            {
+              "number": "0.2",
+              "title": "欧姆定律与\"电压降\"世界观",
+              "source_heading": "0.2 欧姆定律与\"电压降\"世界观",
+              "status": "source-inventory",
+              "id": "I-C00-S02"
+            },
+            {
+              "number": "0.3",
+              "title": "分压器：模拟电路出场率第一名",
+              "source_heading": "0.3 分压器：模拟电路出场率第一名",
+              "status": "source-inventory",
+              "id": "I-C00-S03"
+            },
+            {
+              "number": "0.4",
+              "title": "地：参考点，不是下水道",
+              "source_heading": "0.4 地：参考点，不是下水道",
+              "status": "source-inventory",
+              "id": "I-C00-S04"
+            },
+            {
+              "number": "0.5",
+              "title": "三个思维习惯",
+              "source_heading": "0.5 三个思维习惯",
+              "status": "source-inventory",
+              "id": "I-C00-S05"
+            },
+            {
+              "number": "0.6",
+              "title": "恒压源与恒流源：电源的两种性格",
+              "source_heading": "0.6 恒压源与恒流源：电源的两种性格",
+              "status": "source-inventory",
+              "id": "I-C00-S06"
+            },
+            {
+              "number": "0.7",
+              "title": "量纲、数量级与工程记号",
+              "source_heading": "0.7 量纲、数量级与工程记号",
+              "status": "source-inventory",
+              "id": "I-C00-S07"
+            },
+            {
+              "number": "0.8",
+              "title": "受控源与放大器雏形",
+              "source_heading": "0.8 受控源与放大器雏形",
+              "status": "source-inventory",
+              "id": "I-C00-S08"
+            },
+            {
+              "number": "0.9",
+              "title": "功率、能量与符号约定",
+              "source_heading": "0.9 功率、能量与符号约定",
+              "status": "source-inventory",
+              "id": "I-C00-S09"
+            },
+            {
+              "number": "0.10",
+              "title": "十个开局误区",
+              "source_heading": "0.10 十个开局误区",
+              "status": "source-inventory",
+              "id": "I-C00-S10"
+            },
+            {
+              "number": "0.11",
+              "title": "本章速查卡与小结",
+              "source_heading": "0.11 本章速查卡与小结",
+              "status": "source-inventory",
+              "id": "I-C00-S11"
+            }
+          ],
+          "practice_sources": [
+            "自检",
+            "验收清单",
+            "跟做实验：分压器带载的两笔账"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C01",
+          "number": 1,
+          "title": "无源元件的真实面目",
+          "source": "analog/docs/p1-02-ch1.md",
+          "source_sha256": "544e6523a815dfd12f3e7be7df5ab2b350d2435d70a87310fd4c5e16514d9e4b",
+          "previous_chapter": "I-C00",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "1.1",
+              "title": "真实电阻的等效模型",
+              "source_heading": "1.1 真实电阻的等效模型",
+              "status": "source-inventory",
+              "id": "I-C01-S01"
+            },
+            {
+              "number": "1.2",
+              "title": "真实电容：ESR 与 ESL",
+              "source_heading": "1.2 真实电容：ESR 与 ESL",
+              "status": "source-inventory",
+              "id": "I-C01-S02"
+            },
+            {
+              "number": "1.3",
+              "title": "真实电感与变压器",
+              "source_heading": "1.3 真实电感与变压器",
+              "status": "source-inventory",
+              "id": "I-C01-S03"
+            },
+            {
+              "number": "1.4",
+              "title": "戴维南与诺顿：把任何网络压成两个元件",
+              "source_heading": "1.4 戴维南与诺顿：把任何网络压成两个元件",
+              "status": "source-inventory",
+              "id": "I-C01-S04"
+            },
+            {
+              "number": "1.5",
+              "title": "品质因数 Q 与选频网络：从「谐振」到「挑频率」",
+              "source_heading": "1.5 品质因数 Q 与选频网络：从「谐振」到「挑频率」",
+              "status": "source-inventory",
+              "id": "I-C01-S05"
+            },
+            {
+              "number": "1.6",
+              "title": "动态分析：LC 谐振的一个周期（四拍拆解）",
+              "source_heading": "1.6 动态分析：LC 谐振的一个周期（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C01-S06"
+            },
+            {
+              "number": "1.7",
+              "title": "电容的隐藏参数：直流偏压降容与介质地图",
+              "source_heading": "1.7 电容的隐藏参数：直流偏压降容与介质地图",
+              "status": "source-inventory",
+              "id": "I-C01-S07"
+            },
+            {
+              "number": "1.8",
+              "title": "动手验证：RC 充放电实验",
+              "source_heading": "1.8 动手验证：RC 充放电实验",
+              "status": "source-inventory",
+              "id": "I-C01-S08"
+            }
+          ],
+          "practice_sources": [
+            "1.8 动手验证：RC 充放电实验",
+            "自检",
+            "验收清单",
+            "跟做实验：RC 充电的两条读数",
+            "翻车对照：无源元件的六个现场签名"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C02",
+          "number": 2,
+          "title": "二极管：单向导电的物理本质",
+          "source": "analog/docs/p1-03-ch2.md",
+          "source_sha256": "2f6977e41b200c003ce37e0de1e8112bfd7a44b78705b691a4dd5bde9dc2534d",
+          "previous_chapter": "I-C01",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "2.1",
+              "title": "PN 结的形成",
+              "source_heading": "2.1 PN 结的形成",
+              "status": "source-inventory",
+              "id": "I-C02-S01"
+            },
+            {
+              "number": "2.2",
+              "title": "伏安特性与数学模型",
+              "source_heading": "2.2 伏安特性与数学模型",
+              "status": "source-inventory",
+              "id": "I-C02-S02"
+            },
+            {
+              "number": "2.3",
+              "title": "整流原理：把交流“翻”成单向",
+              "source_heading": "2.3 整流原理：把交流“翻”成单向",
+              "status": "source-inventory",
+              "id": "I-C02-S03"
+            },
+            {
+              "number": "2.4",
+              "title": "特殊二极管家族",
+              "source_heading": "2.4 特殊二极管家族",
+              "status": "source-inventory",
+              "id": "I-C02-S04"
+            },
+            {
+              "number": "2.5",
+              "title": "故障模式与排故",
+              "source_heading": "2.5 故障模式与排故",
+              "status": "source-inventory",
+              "id": "I-C02-S05"
+            },
+            {
+              "number": "2.6",
+              "title": "动态分析：整流滤波电源的一个周期（四拍拆解）",
+              "source_heading": "2.6 动态分析：整流滤波电源的一个周期（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C02-S06"
+            },
+            {
+              "number": "2.7",
+              "title": "限幅与钳位：二极管的“整形”手艺",
+              "source_heading": "2.7 限幅与钳位：二极管的“整形”手艺",
+              "status": "source-inventory",
+              "id": "I-C02-S07"
+            },
+            {
+              "number": "2.8",
+              "title": "接口保护三件套：TVS + 限流电阻 + 钳位二极管",
+              "source_heading": "2.8 接口保护三件套：TVS + 限流电阻 + 钳位二极管",
+              "status": "source-inventory",
+              "id": "I-C02-S08"
+            },
+            {
+              "number": "2.9",
+              "title": "温度、击穿与安全工作区",
+              "source_heading": "2.9 温度、击穿与安全工作区",
+              "status": "source-inventory",
+              "id": "I-C02-S09"
+            },
+            {
+              "number": "2.10",
+              "title": "整流与纹波设计",
+              "source_heading": "2.10 整流与纹波设计",
+              "status": "source-inventory",
+              "id": "I-C02-S10"
+            },
+            {
+              "number": "2.11",
+              "title": "TVS/ESD 与接口保护选型",
+              "source_heading": "2.11 TVS/ESD 与接口保护选型",
+              "status": "source-inventory",
+              "id": "I-C02-S11"
+            },
+            {
+              "number": "2.12",
+              "title": "桥堆、保险丝与浪涌",
+              "source_heading": "2.12 桥堆、保险丝与浪涌",
+              "status": "source-inventory",
+              "id": "I-C02-S12"
+            },
+            {
+              "number": "2.13",
+              "title": "二极管故障案例",
+              "source_heading": "2.13 二极管故障案例",
+              "status": "source-inventory",
+              "id": "I-C02-S13"
+            },
+            {
+              "number": "2.14",
+              "title": "本章速查卡与小结",
+              "source_heading": "2.14 本章速查卡与小结",
+              "status": "source-inventory",
+              "id": "I-C02-S14"
+            }
+          ],
+          "practice_sources": [
+            "自检",
+            "验收清单",
+            "跟做实验：整流纹波与手算对账",
+            "翻车对照：整流与保护的七个现场"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C03",
+          "number": 3,
+          "title": "BJT 三极管：完整概念体系",
+          "source": "analog/docs/p1-04-ch3.md",
+          "source_sha256": "7944d590aaa2f583bf6de6edca163fa3bc32175a49b30ef170db2d0f21b1a5ac",
+          "previous_chapter": "I-C02",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "3.1",
+              "title": "结构与载流子输运原理",
+              "source_heading": "3.1 结构与载流子输运原理",
+              "status": "source-inventory",
+              "id": "I-C03-S01"
+            },
+            {
+              "number": "3.2",
+              "title": "三个工作区（判断方法是看两个 PN 结的偏置）",
+              "source_heading": "3.2 三个工作区（判断方法是看两个 PN 结的偏置）",
+              "status": "source-inventory",
+              "id": "I-C03-S02"
+            },
+            {
+              "number": "3.3",
+              "title": "三种组态对比",
+              "source_heading": "3.3 三种组态对比",
+              "status": "source-inventory",
+              "id": "I-C03-S03"
+            },
+            {
+              "number": "3.4",
+              "title": "偏置电路：用分压反馈降低 β 灵敏度",
+              "source_heading": "3.4 偏置电路：用分压反馈降低 β 灵敏度",
+              "status": "source-inventory",
+              "id": "I-C03-S04"
+            },
+            {
+              "number": "3.5",
+              "title": "BJT 作开关：驱动 LED/继电器",
+              "source_heading": "3.5 BJT 作开关：驱动 LED/继电器",
+              "status": "source-inventory",
+              "id": "I-C03-S05"
+            },
+            {
+              "number": "3.6",
+              "title": "达林顿管",
+              "source_heading": "3.6 达林顿管",
+              "status": "source-inventory",
+              "id": "I-C03-S06"
+            },
+            {
+              "number": "3.7",
+              "title": "热失控（BJT 特有死因）",
+              "source_heading": "3.7 热失控（BJT 特有死因）",
+              "status": "source-inventory",
+              "id": "I-C03-S07"
+            },
+            {
+              "number": "3.8",
+              "title": "BJT 故障模式速查",
+              "source_heading": "3.8 BJT 故障模式速查",
+              "status": "source-inventory",
+              "id": "I-C03-S08"
+            },
+            {
+              "number": "3.9",
+              "title": "动态分析：信号一个周期里的共射放大器（四拍拆解）",
+              "source_heading": "3.9 动态分析：信号一个周期里的共射放大器（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C03-S09"
+            }
+          ],
+          "practice_sources": [
+            "自检",
+            "验收清单",
+            "跟做实验：分压偏置的 β 扫描",
+            "翻车对照：偏置与开关的七个现场"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C04",
+          "number": 4,
+          "title": "MOSFET：电压控制的开关王者",
+          "source": "analog/docs/p1-05-ch4.md",
+          "source_sha256": "de84d5fac4e7757ee502ee045613c3fa43efb7e6106e86e4f574fa6c4af91dc8",
+          "previous_chapter": "I-C03",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "4.1",
+              "title": "沟道形成原理（N 沟道增强型）",
+              "source_heading": "4.1 沟道形成原理（N 沟道增强型）",
+              "status": "source-inventory",
+              "id": "I-C04-S01"
+            },
+            {
+              "number": "4.2",
+              "title": "输出特性与数学模型",
+              "source_heading": "4.2 输出特性与数学模型",
+              "status": "source-inventory",
+              "id": "I-C04-S02"
+            },
+            {
+              "number": "4.3",
+              "title": "米勒平台：驱动波形的秘密",
+              "source_heading": "4.3 米勒平台：驱动波形的秘密",
+              "status": "source-inventory",
+              "id": "I-C04-S03"
+            },
+            {
+              "number": "4.4",
+              "title": "体二极管与栅极保护",
+              "source_heading": "4.4 体二极管与栅极保护",
+              "status": "source-inventory",
+              "id": "I-C04-S04"
+            },
+            {
+              "number": "4.5",
+              "title": "故障模式速查",
+              "source_heading": "4.5 故障模式速查",
+              "status": "source-inventory",
+              "id": "I-C04-S05"
+            },
+            {
+              "number": "4.6",
+              "title": "动态分析：MOSFET 开通的四个阶段与 Miller 平台（四拍拆解）",
+              "source_heading": "4.6 动态分析：MOSFET 开通的四个阶段与 Miller 平台（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C04-S06"
+            }
+          ],
+          "practice_sources": [
+            "自检",
+            "验收清单",
+            "跟做实验：dv/dt 注入与栅极响应",
+            "翻车对照：MOSFET 的七个现场签名"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C05",
+          "number": 5,
+          "title": "输出结构彻底讲透：推挽、开漏、上拉下拉",
+          "source": "analog/docs/p1-06-ch5.md",
+          "source_sha256": "6cd6380910e7dd3ef55c9fe5b176b3910e4b12c5dc54a4afcfcf56bca131b4e2",
+          "previous_chapter": "I-C04",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "5.1",
+              "title": "推挽输出（Push-Pull / 图腾柱）",
+              "source_heading": "5.1 推挽输出（Push-Pull / 图腾柱）",
+              "status": "source-inventory",
+              "id": "I-C05-S01"
+            },
+            {
+              "number": "5.2",
+              "title": "开漏输出（Open-Drain）",
+              "source_heading": "5.2 开漏输出（Open-Drain）",
+              "status": "source-inventory",
+              "id": "I-C05-S02"
+            },
+            {
+              "number": "5.3",
+              "title": "上拉电阻与下拉电阻",
+              "source_heading": "5.3 上拉电阻与下拉电阻",
+              "status": "source-inventory",
+              "id": "I-C05-S03"
+            },
+            {
+              "number": "5.4",
+              "title": "三态（Tri-State）与高阻态",
+              "source_heading": "5.4 三态（Tri-State）与高阻态",
+              "status": "source-inventory",
+              "id": "I-C05-S04"
+            },
+            {
+              "number": "5.5",
+              "title": "故障案例",
+              "source_heading": "5.5 故障案例",
+              "status": "source-inventory",
+              "id": "I-C05-S05"
+            },
+            {
+              "number": "5.6",
+              "title": "动态分析：推挽输出级的一个周期（四拍拆解）",
+              "source_heading": "5.6 动态分析：推挽输出级的一个周期（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C05-S06"
+            },
+            {
+              "number": "5.7",
+              "title": "跟做实验：用 ngspice 复现上拉上升沿",
+              "source_heading": "5.7 跟做实验：用 ngspice 复现上拉上升沿",
+              "status": "source-inventory",
+              "id": "I-C05-S07"
+            },
+            {
+              "number": "5.8",
+              "title": "翻车对照：输出结构症状排查",
+              "source_heading": "5.8 翻车对照：输出结构症状排查",
+              "status": "source-inventory",
+              "id": "I-C05-S08"
+            },
+            {
+              "number": "5.9",
+              "title": "跨卷同构点：线与、显性位与仲裁",
+              "source_heading": "5.9 跨卷同构点：线与、显性位与仲裁",
+              "status": "source-inventory",
+              "id": "I-C05-S09"
+            }
+          ],
+          "practice_sources": [
+            "5.7 跟做实验：用 ngspice 复现上拉上升沿",
+            "5.8 翻车对照：输出结构症状排查",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C06",
+          "number": 6,
+          "title": "运算放大器：从内部结构到参数字典",
+          "source": "analog/docs/p1-07-ch6.md",
+          "source_sha256": "fafa91120f00ff0da26b627544edbd61d01e7af79156731b773884b29f834562",
+          "previous_chapter": "I-C05",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "6.1",
+              "title": "解剖一只 741：运放内部四大模块",
+              "source_heading": "6.1 解剖一只 741：运放内部四大模块",
+              "status": "source-inventory",
+              "id": "I-C06-S01"
+            },
+            {
+              "number": "6.2",
+              "title": "LM358：从实物认脚，到搭一个跟随器",
+              "source_heading": "6.2 LM358：从实物认脚，到搭一个跟随器",
+              "status": "source-inventory",
+              "id": "I-C06-S02"
+            },
+            {
+              "number": "6.3",
+              "title": "Datasheet 参数逐项解析",
+              "source_heading": "6.3 Datasheet 参数逐项解析",
+              "status": "source-inventory",
+              "id": "I-C06-S03"
+            },
+            {
+              "number": "6.4",
+              "title": "常用运放选型速查",
+              "source_heading": "6.4 常用运放选型速查",
+              "status": "source-inventory",
+              "id": "I-C06-S04"
+            },
+            {
+              "number": "6.5",
+              "title": "经典应用电路原理",
+              "source_heading": "6.5 经典应用电路原理",
+              "status": "source-inventory",
+              "id": "I-C06-S05"
+            },
+            {
+              "number": "6.6",
+              "title": "运放故障案例",
+              "source_heading": "6.6 运放故障案例",
+              "status": "source-inventory",
+              "id": "I-C06-S06"
+            },
+            {
+              "number": "6.7",
+              "title": "动态分析：运放阶跃响应：压摆率与建立时间（四拍拆解）",
+              "source_heading": "6.7 动态分析：运放阶跃响应：压摆率与建立时间（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C06-S07"
+            },
+            {
+              "number": "6.8",
+              "title": "跟做实验：亲手量出噪声增益与带宽的账",
+              "source_heading": "6.8 跟做实验：亲手量出噪声增益与带宽的账",
+              "status": "source-inventory",
+              "id": "I-C06-S08"
+            },
+            {
+              "number": "6.9",
+              "title": "翻车对照：运放症状排查",
+              "source_heading": "6.9 翻车对照：运放症状排查",
+              "status": "source-inventory",
+              "id": "I-C06-S09"
+            },
+            {
+              "number": "6.10",
+              "title": "跨卷同构点：误差预算的两卷写法",
+              "source_heading": "6.10 跨卷同构点：误差预算的两卷写法",
+              "status": "source-inventory",
+              "id": "I-C06-S10"
+            }
+          ],
+          "practice_sources": [
+            "6.8 跟做实验：亲手量出噪声增益与带宽的账",
+            "6.9 翻车对照：运放症状排查",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C07",
+          "number": 7,
+          "title": "比较器：专为\"判决\"而生",
+          "source": "analog/docs/p1-08-ch7.md",
+          "source_sha256": "f4e4d4122c785a8d5e089c7b5552a8147d0d67345a416d95e54c8db3d92e4715",
+          "previous_chapter": "I-C06",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "7.1",
+              "title": "比较器 vs 运放：为什么不能混用",
+              "source_heading": "7.1 比较器 vs 运放：为什么不能混用",
+              "status": "source-inventory",
+              "id": "I-C07-S01"
+            },
+            {
+              "number": "7.2",
+              "title": "解剖 LM393",
+              "source_heading": "7.2 解剖 LM393",
+              "status": "source-inventory",
+              "id": "I-C07-S02"
+            },
+            {
+              "number": "7.3",
+              "title": "迟滞（Hysteresis）：噪声免疫的数学",
+              "source_heading": "7.3 迟滞（Hysteresis）：噪声免疫的数学",
+              "status": "source-inventory",
+              "id": "I-C07-S03"
+            },
+            {
+              "number": "7.4",
+              "title": "比较器故障案例",
+              "source_heading": "7.4 比较器故障案例",
+              "status": "source-inventory",
+              "id": "I-C07-S04"
+            },
+            {
+              "number": "7.5",
+              "title": "动态分析：一个噪声毛刺的命运（四拍拆解）",
+              "source_heading": "7.5 动态分析：一个噪声毛刺的命运（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C07-S05"
+            },
+            {
+              "number": "7.6",
+              "title": "跟做实验：亲手量出响应时间的\"终点\"",
+              "source_heading": "7.6 跟做实验：亲手量出响应时间的\"终点\"",
+              "status": "source-inventory",
+              "id": "I-C07-S06"
+            },
+            {
+              "number": "7.7",
+              "title": "翻车对照：判决电路症状排查",
+              "source_heading": "7.7 翻车对照：判决电路症状排查",
+              "status": "source-inventory",
+              "id": "I-C07-S07"
+            },
+            {
+              "number": "7.8",
+              "title": "跨卷同构点：迟滞的另一副面孔",
+              "source_heading": "7.8 跨卷同构点：迟滞的另一副面孔",
+              "status": "source-inventory",
+              "id": "I-C07-S08"
+            }
+          ],
+          "practice_sources": [
+            "7.6 跟做实验：亲手量出响应时间的\"终点\"",
+            "7.7 翻车对照：判决电路症状排查",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C08",
+          "number": 8,
+          "title": "模拟开关与多路复用器：CMOS 传输门",
+          "source": "analog/docs/p1-09-ch8.md",
+          "source_sha256": "8ffebf8845515fcfbed31c6bd12297410bb93351bdd3a524217667fd0e1a130f",
+          "previous_chapter": "I-C07",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "8.1",
+              "title": "传输门原理：为什么必须 NMOS+PMOS 并联",
+              "source_heading": "8.1 传输门原理：为什么必须 NMOS+PMOS 并联",
+              "status": "source-inventory",
+              "id": "I-C08-S01"
+            },
+            {
+              "number": "8.2",
+              "title": "经典芯片：CD4066 与 CD4051",
+              "source_heading": "8.2 经典芯片：CD4066 与 CD4051",
+              "status": "source-inventory",
+              "id": "I-C08-S02"
+            },
+            {
+              "number": "8.3",
+              "title": "关键参数解析",
+              "source_heading": "8.3 关键参数解析",
+              "status": "source-inventory",
+              "id": "I-C08-S03"
+            },
+            {
+              "number": "8.4",
+              "title": "采样保持：模拟开关最重要的差事",
+              "source_heading": "8.4 采样保持：模拟开关最重要的差事",
+              "status": "source-inventory",
+              "id": "I-C08-S04"
+            },
+            {
+              "number": "8.5",
+              "title": "故障案例",
+              "source_heading": "8.5 故障案例",
+              "status": "source-inventory",
+              "id": "I-C08-S05"
+            },
+            {
+              "number": "8.6",
+              "title": "动态分析：模拟开关开合的一个周期（四拍拆解）",
+              "source_heading": "8.6 动态分析：模拟开关开合的一个周期（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C08-S06"
+            },
+            {
+              "number": "8.7",
+              "title": "跟做实验：把 16 选 1 的时序账跑出来",
+              "source_heading": "8.7 跟做实验：把 16 选 1 的时序账跑出来",
+              "status": "source-inventory",
+              "id": "I-C08-S07"
+            },
+            {
+              "number": "8.8",
+              "title": "翻车对照：模拟开关症状排查",
+              "source_heading": "8.8 翻车对照：模拟开关症状排查",
+              "status": "source-inventory",
+              "id": "I-C08-S08"
+            },
+            {
+              "number": "8.9",
+              "title": "跨卷同构点：巡逻十六串就是 16 选 1",
+              "source_heading": "8.9 跨卷同构点：巡逻十六串就是 16 选 1",
+              "status": "source-inventory",
+              "id": "I-C08-S09"
+            }
+          ],
+          "practice_sources": [
+            "8.7 跟做实验：把 16 选 1 的时序账跑出来",
+            "8.8 翻车对照：模拟开关症状排查",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C09",
+          "number": 9,
+          "title": "电压基准与稳压器：系统的\"定盘星\"",
+          "source": "analog/docs/p1-10-ch9.md",
+          "source_sha256": "bfbe665be17bd30c9084abf732a95dae557971c43b20f5ab7e88e1214e290095",
+          "previous_chapter": "I-C08",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "9.1",
+              "title": "齐纳 vs 带隙：先看补偿机制，再做误差预算",
+              "source_heading": "9.1 齐纳 vs 带隙：先看补偿机制，再做误差预算",
+              "status": "source-inventory",
+              "id": "I-C09-S01"
+            },
+            {
+              "number": "9.2",
+              "title": "TL431：把参考端、阴极电流与补偿一起设计",
+              "source_heading": "9.2 TL431：把参考端、阴极电流与补偿一起设计",
+              "status": "source-inventory",
+              "id": "I-C09-S02"
+            },
+            {
+              "number": "9.3",
+              "title": "LDO：压差、热、效率与稳定性分开算",
+              "source_heading": "9.3 LDO：压差、热、效率与稳定性分开算",
+              "status": "source-inventory",
+              "id": "I-C09-S03"
+            },
+            {
+              "number": "9.4",
+              "title": "7805 / 1117 排故：每个症状都找可验证的条件",
+              "source_heading": "9.4 7805 / 1117 排故：每个症状都找可验证的条件",
+              "status": "source-inventory",
+              "id": "I-C09-S04"
+            },
+            {
+              "number": "9.5",
+              "title": "动态分析：由电容电流积分，拆解负载瞬态",
+              "source_heading": "9.5 动态分析：由电容电流积分，拆解负载瞬态",
+              "status": "source-inventory",
+              "id": "I-C09-S05"
+            },
+            {
+              "number": "9.6",
+              "title": "跟做实验：基准抽电荷的补电账",
+              "source_heading": "9.6 跟做实验：基准抽电荷的补电账",
+              "status": "source-inventory",
+              "id": "I-C09-S06"
+            },
+            {
+              "number": "9.7",
+              "title": "翻车对照：定盘星歪了的表现",
+              "source_heading": "9.7 翻车对照：定盘星歪了的表现",
+              "status": "source-inventory",
+              "id": "I-C09-S07"
+            },
+            {
+              "number": "9.8",
+              "title": "跨卷同构点：定盘星与最坏账",
+              "source_heading": "9.8 跨卷同构点：定盘星与最坏账",
+              "status": "source-inventory",
+              "id": "I-C09-S08"
+            },
+            {
+              "number": "9.9",
+              "title": "延伸阅读",
+              "source_heading": "9.9 延伸阅读",
+              "status": "source-inventory",
+              "id": "I-C09-S09"
+            }
+          ],
+          "practice_sources": [
+            "9.6 跟做实验：基准抽电荷的补电账",
+            "9.7 翻车对照：定盘星歪了的表现",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C10",
+          "number": 10,
+          "title": "555 定时器：门限、状态与充放电",
+          "source": "analog/docs/p1-11-ch10.md",
+          "source_sha256": "b4108d4aacb62a0eb02f9a43fbcaddd279fca402c80c1fae734bd3eed4f58cf7",
+          "previous_chapter": "I-C09",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "10.1",
+              "title": "内部结构：两道门限与一个有记忆的开关",
+              "source_heading": "10.1 内部结构：两道门限与一个有记忆的开关",
+              "status": "source-inventory",
+              "id": "I-C10-S01"
+            },
+            {
+              "number": "10.2",
+              "title": "三种模式：连续振荡、一次定时与状态保持",
+              "source_heading": "10.2 三种模式：连续振荡、一次定时与状态保持",
+              "status": "source-inventory",
+              "id": "I-C10-S02"
+            },
+            {
+              "number": "10.3",
+              "title": "参数与故障：把型号、温度和负载写全",
+              "source_heading": "10.3 参数与故障：把型号、温度和负载写全",
+              "status": "source-inventory",
+              "id": "I-C10-S03"
+            },
+            {
+              "number": "10.4",
+              "title": "无稳态：从两条电流路径推到完整周期",
+              "source_heading": "10.4 无稳态：从两条电流路径推到完整周期",
+              "status": "source-inventory",
+              "id": "I-C10-S04"
+            },
+            {
+              "number": "10.5",
+              "title": "单稳态：触发、漏电、恢复和误差必须一起算",
+              "source_heading": "10.5 单稳态：触发、漏电、恢复和误差必须一起算",
+              "status": "source-inventory",
+              "id": "I-C10-S05"
+            },
+            {
+              "number": "10.6",
+              "title": "跟做实验：用 ngspice 复算两段定时与单稳态脉宽",
+              "source_heading": "10.6 跟做实验：用 ngspice 复算两段定时与单稳态脉宽",
+              "status": "source-inventory",
+              "id": "I-C10-S06"
+            },
+            {
+              "number": "10.7",
+              "title": "翻车对照：555 症状排查",
+              "source_heading": "10.7 翻车对照：555 症状排查",
+              "status": "source-inventory",
+              "id": "I-C10-S07"
+            },
+            {
+              "number": "10.8",
+              "title": "跨卷同构点",
+              "source_heading": "10.8 跨卷同构点",
+              "status": "source-inventory",
+              "id": "I-C10-S08"
+            }
+          ],
+          "practice_sources": [
+            "10.6 跟做实验：用 ngspice 复算两段定时与单稳态脉宽",
+            "10.7 翻车对照：555 症状排查",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C11",
+          "number": 11,
+          "title": "放大电路拓扑：三种组态与四大积木",
+          "source": "analog/docs/p2-01-ch11.md",
+          "source_sha256": "9542089d8c61a4a370ae61aafc891bb6c5cdcadd1b78333830c2aaeef5569bc3",
+          "previous_chapter": "I-C10",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "11.1",
+              "title": "共射、共集与共基：先确定交流公共端",
+              "source_heading": "11.1 共射、共集与共基：先确定交流公共端",
+              "status": "source-inventory",
+              "id": "I-C11-S01"
+            },
+            {
+              "number": "11.2",
+              "title": "差分对：把差模转换成电流分配",
+              "source_heading": "11.2 差分对：把差模转换成电流分配",
+              "status": "source-inventory",
+              "id": "I-C11-S02"
+            },
+            {
+              "number": "11.3",
+              "title": "电流镜：复制关系先服从参考节点 KCL",
+              "source_heading": "11.3 电流镜：复制关系先服从参考节点 KCL",
+              "status": "source-inventory",
+              "id": "I-C11-S03"
+            },
+            {
+              "number": "11.4",
+              "title": "达林顿与推挽：电流能力和偏置一起算",
+              "source_heading": "11.4 达林顿与推挽：电流能力和偏置一起算",
+              "status": "source-inventory",
+              "id": "I-C11-S04"
+            },
+            {
+              "number": "11.5",
+              "title": "米勒效应、环路极点与补偿",
+              "source_heading": "11.5 米勒效应、环路极点与补偿",
+              "status": "source-inventory",
+              "id": "I-C11-S05"
+            },
+            {
+              "number": "11.6",
+              "title": "噪声：先统一谱密度、参考点和积分条件",
+              "source_heading": "11.6 噪声：先统一谱密度、参考点和积分条件",
+              "status": "source-inventory",
+              "id": "I-C11-S06"
+            },
+            {
+              "number": "11.7",
+              "title": "差分对四拍：理想守恒与实际泄漏",
+              "source_heading": "11.7 差分对四拍：理想守恒与实际泄漏",
+              "status": "source-inventory",
+              "id": "I-C11-S07"
+            },
+            {
+              "number": "11.8",
+              "title": "有源负载与 cascode：增益必须包含外负载",
+              "source_heading": "11.8 有源负载与 cascode：增益必须包含外负载",
+              "status": "source-inventory",
+              "id": "I-C11-S08"
+            },
+            {
+              "number": "11.9",
+              "title": "CMRR 与 PSRR：定义和频率不可省略",
+              "source_heading": "11.9 CMRR 与 PSRR：定义和频率不可省略",
+              "status": "source-inventory",
+              "id": "I-C11-S09"
+            },
+            {
+              "number": "11.10",
+              "title": "把频谱积分成 RMS，再谈 SNR",
+              "source_heading": "11.10 把频谱积分成 RMS，再谈 SNR",
+              "status": "source-inventory",
+              "id": "I-C11-S10"
+            },
+            {
+              "number": "11.11",
+              "title": "两级电压放大器：从失败候选到可回算预算",
+              "source_heading": "11.11 两级电压放大器：从失败候选到可回算预算",
+              "status": "source-inventory",
+              "id": "I-C11-S11"
+            },
+            {
+              "number": "11.12",
+              "title": "跟做实验：用 Python 复算四笔账",
+              "source_heading": "11.12 跟做实验：用 Python 复算四笔账",
+              "status": "source-inventory",
+              "id": "I-C11-S12"
+            },
+            {
+              "number": "11.13",
+              "title": "翻车对照",
+              "source_heading": "11.13 翻车对照",
+              "status": "source-inventory",
+              "id": "I-C11-S13"
+            },
+            {
+              "number": "11.14",
+              "title": "跨卷同构点",
+              "source_heading": "11.14 跨卷同构点",
+              "status": "source-inventory",
+              "id": "I-C11-S14"
+            }
+          ],
+          "practice_sources": [
+            "11.12 跟做实验：用 Python 复算四笔账",
+            "11.13 翻车对照",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C12",
+          "number": 12,
+          "title": "运放应用电路族：从节点方程到工作边界",
+          "source": "analog/docs/p2-02-ch12.md",
+          "source_sha256": "350d54460554a54b6257917f482f5cf5df9cda492b359d21d3edb19f7d9262a0",
+          "previous_chapter": "I-C11",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "12.1",
+              "title": "虚短与虚断：分别说明近似来自哪里",
+              "source_heading": "12.1 虚短与虚断：分别说明近似来自哪里",
+              "status": "source-inventory",
+              "id": "I-C12-S01"
+            },
+            {
+              "number": "12.2",
+              "title": "三种基本拓扑：输入口看到的负担不同",
+              "source_heading": "12.2 三种基本拓扑：输入口看到的负担不同",
+              "status": "source-inventory",
+              "id": "I-C12-S02"
+            },
+            {
+              "number": "12.3",
+              "title": "加法、差分与仪表放大器",
+              "source_heading": "12.3 加法、差分与仪表放大器",
+              "status": "source-inventory",
+              "id": "I-C12-S03"
+            },
+            {
+              "number": "12.4",
+              "title": "积分器：给直流误差安排去路",
+              "source_heading": "12.4 积分器：给直流误差安排去路",
+              "status": "source-inventory",
+              "id": "I-C12-S04"
+            },
+            {
+              "number": "12.5",
+              "title": "Sallen-Key：先把电容接法说清楚",
+              "source_heading": "12.5 Sallen-Key：先把电容接法说清楚",
+              "status": "source-inventory",
+              "id": "I-C12-S05"
+            },
+            {
+              "number": "12.6",
+              "title": "精密整流与峰值保持",
+              "source_heading": "12.6 精密整流与峰值保持",
+              "status": "source-inventory",
+              "id": "I-C12-S06"
+            },
+            {
+              "number": "12.7",
+              "title": "四种反馈拓扑：把采样量和输入混合分开",
+              "source_heading": "12.7 四种反馈拓扑：把采样量和输入混合分开",
+              "status": "source-inventory",
+              "id": "I-C12-S07"
+            },
+            {
+              "number": "12.8",
+              "title": "单电源偏置：参考电压也是一个电路",
+              "source_heading": "12.8 单电源偏置：参考电压也是一个电路",
+              "status": "source-inventory",
+              "id": "I-C12-S08"
+            },
+            {
+              "number": "12.9",
+              "title": "容性负载：隔离电阻与反馈取点是两件事",
+              "source_heading": "12.9 容性负载：隔离电阻与反馈取点是两件事",
+              "status": "source-inventory",
+              "id": "I-C12-S09"
+            },
+            {
+              "number": "12.10",
+              "title": "TIA：先区分信号跨阻和噪声增益",
+              "source_heading": "12.10 TIA：先区分信号跨阻和噪声增益",
+              "status": "source-inventory",
+              "id": "I-C12-S10"
+            },
+            {
+              "number": "12.11",
+              "title": "一个积分周期：幅值与初值一起算",
+              "source_heading": "12.11 一个积分周期：幅值与初值一起算",
+              "status": "source-inventory",
+              "id": "I-C12-S11"
+            },
+            {
+              "number": "12.12",
+              "title": "开关电容：从一包电荷到平均电阻",
+              "source_heading": "12.12 开关电容：从一包电荷到平均电阻",
+              "status": "source-inventory",
+              "id": "I-C12-S12"
+            },
+            {
+              "number": "12.13",
+              "title": "输入级选型：先算偏置，再算完整噪声",
+              "source_heading": "12.13 输入级选型：先算偏置，再算完整噪声",
+              "status": "source-inventory",
+              "id": "I-C12-S13"
+            },
+            {
+              "number": "12.14",
+              "title": "跟做实验：用 Python 把六个数字算一遍",
+              "source_heading": "12.14 跟做实验：用 Python 把六个数字算一遍",
+              "status": "source-inventory",
+              "id": "I-C12-S14"
+            },
+            {
+              "number": "12.15",
+              "title": "翻车对照",
+              "source_heading": "12.15 翻车对照",
+              "status": "source-inventory",
+              "id": "I-C12-S15"
+            },
+            {
+              "number": "12.16",
+              "title": "跨卷同构点",
+              "source_heading": "12.16 跨卷同构点",
+              "status": "source-inventory",
+              "id": "I-C12-S16"
+            }
+          ],
+          "practice_sources": [
+            "12.14 跟做实验：用 Python 把六个数字算一遍",
+            "12.15 翻车对照",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C13",
+          "number": 13,
+          "title": "电源与信号产生电路",
+          "source": "analog/docs/p2-03-ch13.md",
+          "source_sha256": "be863d99ee9975985ef721c2882452c7ad5eead77a50a1285d55a8d7a62e2206",
+          "previous_chapter": "I-C12",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "13.1",
+              "title": "分立串联稳压：先给基准留电流",
+              "source_heading": "13.1 分立串联稳压：先给基准留电流",
+              "status": "source-inventory",
+              "id": "I-C13-S01"
+            },
+            {
+              "number": "13.2",
+              "title": "Buck 降压：两条路径共享一只电感",
+              "source_heading": "13.2 Buck 降压：两条路径共享一只电感",
+              "status": "source-inventory",
+              "id": "I-C13-S02"
+            },
+            {
+              "number": "13.3",
+              "title": "Boost 升压：导通储能，关断送能",
+              "source_heading": "13.3 Boost 升压：导通储能，关断送能",
+              "status": "source-inventory",
+              "id": "I-C13-S03"
+            },
+            {
+              "number": "13.4",
+              "title": "文氏桥：选频条件不等于可靠起振",
+              "source_heading": "13.4 文氏桥：选频条件不等于可靠起振",
+              "status": "source-inventory",
+              "id": "I-C13-S04"
+            },
+            {
+              "number": "13.5",
+              "title": "恒流源：先定义流过哪条支路",
+              "source_heading": "13.5 恒流源：先定义流过哪条支路",
+              "status": "source-inventory",
+              "id": "I-C13-S05"
+            },
+            {
+              "number": "13.6",
+              "title": "ADC/DAC：时间离散与幅度离散分别预算",
+              "source_heading": "13.6 ADC/DAC：时间离散与幅度离散分别预算",
+              "status": "source-inventory",
+              "id": "I-C13-S06"
+            },
+            {
+              "number": "13.7",
+              "title": "H 桥：开关状态先决定电压",
+              "source_heading": "13.7 H 桥：开关状态先决定电压",
+              "status": "source-inventory",
+              "id": "I-C13-S07"
+            },
+            {
+              "number": "13.8",
+              "title": "电流检测：先选测量路径与量程",
+              "source_heading": "13.8 电流检测：先选测量路径与量程",
+              "status": "source-inventory",
+              "id": "I-C13-S08"
+            },
+            {
+              "number": "13.9",
+              "title": "音频功放：效率最大值与实际工作点分开",
+              "source_heading": "13.9 音频功放：效率最大值与实际工作点分开",
+              "status": "source-inventory",
+              "id": "I-C13-S09"
+            },
+            {
+              "number": "13.10",
+              "title": "晶体：高 Q、负载频偏和起振是三项指标",
+              "source_heading": "13.10 晶体：高 Q、负载频偏和起振是三项指标",
+              "status": "source-inventory",
+              "id": "I-C13-S10"
+            },
+            {
+              "number": "13.11",
+              "title": "光耦与隔离：屏障指标要逐项分开",
+              "source_heading": "13.11 光耦与隔离：屏障指标要逐项分开",
+              "status": "source-inventory",
+              "id": "I-C13-S11"
+            },
+            {
+              "number": "13.12",
+              "title": "跟做实验：用 Python 复算七组数",
+              "source_heading": "13.12 跟做实验：用 Python 复算七组数",
+              "status": "source-inventory",
+              "id": "I-C13-S12"
+            },
+            {
+              "number": "13.13",
+              "title": "翻车对照",
+              "source_heading": "13.13 翻车对照",
+              "status": "source-inventory",
+              "id": "I-C13-S13"
+            },
+            {
+              "number": "13.14",
+              "title": "跨卷同构点",
+              "source_heading": "13.14 跨卷同构点",
+              "status": "source-inventory",
+              "id": "I-C13-S14"
+            }
+          ],
+          "practice_sources": [
+            "13.12 跟做实验：用 Python 复算七组数",
+            "13.13 翻车对照",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C14",
+          "number": 14,
+          "title": "电路设计方法论",
+          "source": "analog/docs/p3-01-ch14.md",
+          "source_sha256": "1bfa8aac0508033ce0536b544adca91c03b5118420f3530fd8e680c053e391cc",
+          "previous_chapter": "I-C13",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "14.1",
+              "title": "设计流程：从需求到打样（六步）",
+              "source_heading": "14.1 设计流程：从需求到打样（六步）",
+              "status": "source-inventory",
+              "id": "I-C14-S01"
+            },
+            {
+              "number": "14.2",
+              "title": "十条设计军规",
+              "source_heading": "14.2 十条设计军规",
+              "status": "source-inventory",
+              "id": "I-C14-S02"
+            },
+            {
+              "number": "14.3",
+              "title": "电源设计要点",
+              "source_heading": "14.3 电源设计要点",
+              "status": "source-inventory",
+              "id": "I-C14-S03"
+            },
+            {
+              "number": "14.4",
+              "title": "信号链设计实例：PT100 温度采集全链复盘",
+              "source_heading": "14.4 信号链设计实例：PT100 温度采集全链复盘",
+              "status": "source-inventory",
+              "id": "I-C14-S04"
+            },
+            {
+              "number": "14.5",
+              "title": "热设计：从结温倒推散热器",
+              "source_heading": "14.5 热设计：从结温倒推散热器",
+              "status": "source-inventory",
+              "id": "I-C14-S05"
+            },
+            {
+              "number": "14.6",
+              "title": "LTspice 实操方法论：五种分析打天下",
+              "source_heading": "14.6 LTspice 实操方法论：五种分析打天下",
+              "status": "source-inventory",
+              "id": "I-C14-S06"
+            },
+            {
+              "number": "14.7",
+              "title": "动态分析：电源树逐级净化（四拍拆解）",
+              "source_heading": "14.7 动态分析：电源树逐级净化（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C14-S07"
+            },
+            {
+              "number": "14.8",
+              "title": "原型到量产：可制造性与可测试性（DFM / DFT）",
+              "source_heading": "14.8 原型到量产：可制造性与可测试性（DFM / DFT）",
+              "status": "source-inventory",
+              "id": "I-C14-S08"
+            },
+            {
+              "number": "14.9",
+              "title": "指标分解与误差预算：把\"0.1°C\"拆成六份",
+              "source_heading": "14.9 指标分解与误差预算：把\"0.1°C\"拆成六份",
+              "status": "source-inventory",
+              "id": "I-C14-S09"
+            },
+            {
+              "number": "14.10",
+              "title": "最坏情况、容差与 Monte Carlo：三种算法",
+              "source_heading": "14.10 最坏情况、容差与 Monte Carlo：三种算法",
+              "status": "source-inventory",
+              "id": "I-C14-S10"
+            },
+            {
+              "number": "14.11",
+              "title": "测试计划与验证：把\"应该行\"变成\"测过行\"",
+              "source_heading": "14.11 测试计划与验证：把\"应该行\"变成\"测过行\"",
+              "status": "source-inventory",
+              "id": "I-C14-S11"
+            },
+            {
+              "number": "14.12",
+              "title": "完整 PT100 案例：从原理图到可打样",
+              "source_heading": "14.12 完整 PT100 案例：从原理图到可打样",
+              "status": "source-inventory",
+              "id": "I-C14-S12"
+            },
+            {
+              "number": "14.13",
+              "title": "翻车对照：方法论里最容易走反的几步",
+              "source_heading": "14.13 翻车对照：方法论里最容易走反的几步",
+              "status": "source-inventory",
+              "id": "I-C14-S13"
+            },
+            {
+              "number": "14.14",
+              "title": "跟做实验：三只 1% 电阻的容差三本账",
+              "source_heading": "14.14 跟做实验：三只 1% 电阻的容差三本账",
+              "status": "source-inventory",
+              "id": "I-C14-S14"
+            }
+          ],
+          "practice_sources": [
+            "14.13 翻车对照：方法论里最容易走反的几步",
+            "14.14 跟做实验：三只 1% 电阻的容差三本账",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C15",
+          "number": 15,
+          "title": "PCB 绘制注意事项",
+          "source": "analog/docs/p3-02-ch15.md",
+          "source_sha256": "9377c45d7579655b8b32d43b118bf38bad659f8f2b7a57b04c2b43abf8416428",
+          "previous_chapter": "I-C14",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "15.1",
+              "title": "布局（Placement）：决定 80% 的成败",
+              "source_heading": "15.1 布局（Placement）：决定 80% 的成败",
+              "status": "source-inventory",
+              "id": "I-C15-S01"
+            },
+            {
+              "number": "15.2",
+              "title": "接地：模拟工程师的终极命题",
+              "source_heading": "15.2 接地：模拟工程师的终极命题",
+              "status": "source-inventory",
+              "id": "I-C15-S02"
+            },
+            {
+              "number": "15.3",
+              "title": "布线（Routing）规则",
+              "source_heading": "15.3 布线（Routing）规则",
+              "status": "source-inventory",
+              "id": "I-C15-S03"
+            },
+            {
+              "number": "15.4",
+              "title": "丝印、工艺与 DFM",
+              "source_heading": "15.4 丝印、工艺与 DFM",
+              "status": "source-inventory",
+              "id": "I-C15-S04"
+            },
+            {
+              "number": "15.5",
+              "title": "PCB 常见翻车案例",
+              "source_heading": "15.5 PCB 常见翻车案例",
+              "status": "source-inventory",
+              "id": "I-C15-S05"
+            },
+            {
+              "number": "15.6",
+              "title": "EMC / EMI：让板子不干扰别人，也不怕别人",
+              "source_heading": "15.6 EMC / EMI：让板子不干扰别人，也不怕别人",
+              "status": "source-inventory",
+              "id": "I-C15-S06"
+            },
+            {
+              "number": "15.7",
+              "title": "动态分析：回流路径的一个开关周期（四拍拆解）",
+              "source_heading": "15.7 动态分析：回流路径的一个开关周期（四拍拆解）",
+              "status": "source-inventory",
+              "id": "I-C15-S07"
+            },
+            {
+              "number": "15.8",
+              "title": "跟做实验：画板前把寄生参数算一遍",
+              "source_heading": "15.8 跟做实验：画板前把寄生参数算一遍",
+              "status": "source-inventory",
+              "id": "I-C15-S08"
+            }
+          ],
+          "practice_sources": [
+            "15.8 跟做实验：画板前把寄生参数算一遍",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C16",
+          "number": 16,
+          "title": "排故五步法",
+          "source": "analog/docs/p4-01-ch16.md",
+          "source_sha256": "55af4de7f688c50c80564262bf158424f54007959ccae050f8f97b141872249c",
+          "previous_chapter": "I-C15",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "16.1",
+              "title": "五步法详解",
+              "source_heading": "16.1 五步法详解",
+              "status": "source-inventory",
+              "id": "I-C16-S01"
+            },
+            {
+              "number": "16.2",
+              "title": "思维工具箱：老手的四个暗器",
+              "source_heading": "16.2 思维工具箱：老手的四个暗器",
+              "status": "source-inventory",
+              "id": "I-C16-S02"
+            },
+            {
+              "number": "16.3",
+              "title": "测量本身不破坏电路（Jim Williams 铁律）",
+              "source_heading": "16.3 测量本身不破坏电路（Jim Williams 铁律）",
+              "status": "source-inventory",
+              "id": "I-C16-S03"
+            },
+            {
+              "number": "16.4",
+              "title": "一份完整的排故记录模板 + 复盘",
+              "source_heading": "16.4 一份完整的排故记录模板 + 复盘",
+              "status": "source-inventory",
+              "id": "I-C16-S04"
+            },
+            {
+              "number": "16.5",
+              "title": "排故实战演练：三个完整案例",
+              "source_heading": "16.5 排故实战演练：三个完整案例",
+              "status": "source-inventory",
+              "id": "I-C16-S05"
+            },
+            {
+              "number": "16.6",
+              "title": "探头负载与接地：工具也是电路元件",
+              "source_heading": "16.6 探头负载与接地：工具也是电路元件",
+              "status": "source-inventory",
+              "id": "I-C16-S06"
+            },
+            {
+              "number": "16.7",
+              "title": "信号注入与二分：把\"猜\"变成实验",
+              "source_heading": "16.7 信号注入与二分：把\"猜\"变成实验",
+              "status": "source-inventory",
+              "id": "I-C16-S07"
+            },
+            {
+              "number": "16.8",
+              "title": "案例复盘：把三次排故压成一张表",
+              "source_heading": "16.8 案例复盘：把三次排故压成一张表",
+              "status": "source-inventory",
+              "id": "I-C16-S08"
+            },
+            {
+              "number": "16.9",
+              "title": "一页纸排故记录表",
+              "source_heading": "16.9 一页纸排故记录表",
+              "status": "source-inventory",
+              "id": "I-C16-S09"
+            },
+            {
+              "number": "16.10",
+              "title": "跟做实验：把探头负载与二分次数算成数字",
+              "source_heading": "16.10 跟做实验：把探头负载与二分次数算成数字",
+              "status": "source-inventory",
+              "id": "I-C16-S10"
+            },
+            {
+              "number": "16.11",
+              "title": "翻车对照：排故现场的自欺清单",
+              "source_heading": "16.11 翻车对照：排故现场的自欺清单",
+              "status": "source-inventory",
+              "id": "I-C16-S11"
+            }
+          ],
+          "practice_sources": [
+            "16.10 跟做实验：把探头负载与二分次数算成数字",
+            "16.11 翻车对照：排故现场的自欺清单",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C17",
+          "number": 17,
+          "title": "故障模式速查总表",
+          "source": "analog/docs/p4-02-ch17.md",
+          "source_sha256": "2200bd31c950e248e9c15444f9aeee63904eeca135ae252c09daf7beddc1958b",
+          "previous_chapter": "I-C16",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "17.0",
+              "title": "怎么用这张表（30 秒上手）",
+              "source_heading": "17.0 怎么用这张表（30 秒上手）",
+              "status": "source-inventory",
+              "id": "I-C17-S00"
+            },
+            {
+              "number": "17.1",
+              "title": "电源类（故障占比最高的第一现场）",
+              "source_heading": "17.1 电源类（故障占比最高的第一现场）",
+              "status": "source-inventory",
+              "id": "I-C17-S01"
+            },
+            {
+              "number": "17.2",
+              "title": "放大与信号链类",
+              "source_heading": "17.2 放大与信号链类",
+              "status": "source-inventory",
+              "id": "I-C17-S02"
+            },
+            {
+              "number": "17.3",
+              "title": "数字接口与混合信号类",
+              "source_heading": "17.3 数字接口与混合信号类",
+              "status": "source-inventory",
+              "id": "I-C17-S03"
+            },
+            {
+              "number": "17.4",
+              "title": "振荡类（所有\"不该振荡却振荡\"）",
+              "source_heading": "17.4 振荡类（所有\"不该振荡却振荡\"）",
+              "status": "source-inventory",
+              "id": "I-C17-S04"
+            },
+            {
+              "number": "17.5",
+              "title": "热与器件失效类",
+              "source_heading": "17.5 热与器件失效类",
+              "status": "source-inventory",
+              "id": "I-C17-S05"
+            },
+            {
+              "number": "17.6",
+              "title": "焊接、连接与机械类（真实故障占比最高）",
+              "source_heading": "17.6 焊接、连接与机械类（真实故障占比最高）",
+              "status": "source-inventory",
+              "id": "I-C17-S06"
+            },
+            {
+              "number": "17.7",
+              "title": "上电即挂与保护类",
+              "source_heading": "17.7 上电即挂与保护类",
+              "status": "source-inventory",
+              "id": "I-C17-S07"
+            },
+            {
+              "number": "17.8",
+              "title": "分诊决策树（30 秒定方向）",
+              "source_heading": "17.8 分诊决策树（30 秒定方向）",
+              "status": "source-inventory",
+              "id": "I-C17-S08"
+            },
+            {
+              "number": "17.9",
+              "title": "跟做实验：把速查表里的判断算成数字",
+              "source_heading": "17.9 跟做实验：把速查表里的判断算成数字",
+              "status": "source-inventory",
+              "id": "I-C17-S09"
+            },
+            {
+              "number": "17.10",
+              "title": "翻车对照：把速查表用错的方式",
+              "source_heading": "17.10 翻车对照：把速查表用错的方式",
+              "status": "source-inventory",
+              "id": "I-C17-S10"
+            },
+            {
+              "number": "17.11",
+              "title": "速查表的版本与环境核对",
+              "source_heading": "17.11 速查表的版本与环境核对",
+              "status": "source-inventory",
+              "id": "I-C17-S11"
+            }
+          ],
+          "practice_sources": [
+            "17.9 跟做实验：把速查表里的判断算成数字",
+            "17.10 翻车对照：把速查表用错的方式",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "I-C18",
+          "number": 18,
+          "title": "大师的排故智慧",
+          "source": "analog/docs/p4-03-ch18.md",
+          "source_sha256": "cc63c897e659f176f3a4f53ecd40b688dd42294ca5315940a849a025e5ecf69b",
+          "previous_chapter": "I-C17",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "18.1",
+              "title": "Bob Pease：模拟排故的「老中医」",
+              "source_heading": "18.1 Bob Pease：模拟排故的「老中医」",
+              "status": "source-inventory",
+              "id": "I-C18-S01"
+            },
+            {
+              "number": "18.2",
+              "title": "Jim Williams：把示波器用成手术刀",
+              "source_heading": "18.2 Jim Williams：把示波器用成手术刀",
+              "status": "source-inventory",
+              "id": "I-C18-S02"
+            },
+            {
+              "number": "18.3",
+              "title": "共通心法",
+              "source_heading": "18.3 共通心法",
+              "status": "source-inventory",
+              "id": "I-C18-S03"
+            },
+            {
+              "number": "18.4",
+              "title": "设计评审清单：把排故经验前置成预防",
+              "source_heading": "18.4 设计评审清单：把排故经验前置成预防",
+              "status": "source-inventory",
+              "id": "I-C18-S04"
+            },
+            {
+              "number": "18.5",
+              "title": "跟做实验：预测、对账与地线电感复算",
+              "source_heading": "18.5 跟做实验：预测、对账与地线电感复算",
+              "status": "source-inventory",
+              "id": "I-C18-S05"
+            },
+            {
+              "number": "18.6",
+              "title": "翻车对照：大师心法用错的地方",
+              "source_heading": "18.6 翻车对照：大师心法用错的地方",
+              "status": "source-inventory",
+              "id": "I-C18-S06"
+            }
+          ],
+          "practice_sources": [
+            "18.5 跟做实验：预测、对账与地线电感复算",
+            "18.6 翻车对照：大师心法用错的地方",
+            "自检",
+            "验收清单"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        }
+      ],
+      "appendices": [
+        {
+          "id": "附录 A",
+          "title": "动画与图示索引",
+          "sources": [
+            "analog/analog-book/data/animations.yml"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 B",
+          "title": "公式与设计速查",
+          "sources": [
+            "analog/docs/p0-08-cheatsheet.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 C",
+          "title": "常用芯片速查",
+          "sources": [
+            "analog/docs/p6-01-s6-1.md",
+            "analog/docs/p6-02-s6-2.md",
+            "analog/docs/p6-03-s6-3.md",
+            "analog/docs/p6-04-s6-4.md",
+            "analog/docs/p6-05-s6-5.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 D",
+          "title": "视频课程与配套资源",
+          "sources": [
+            "analog/docs/p7-01-s7-1.md",
+            "analog/docs/p7-02-s7-2.md",
+            "analog/docs/p7-03-s7-3.md",
+            "analog/docs/p8-02-s8-2.md",
+            "analog/docs/p8-03-s8-3.md",
+            "analog/docs/p8-04-s8-4.md",
+            "analog/docs/p8-05-s8-5.md",
+            "analog/docs/p8-06-s8-6.md",
+            "analog/docs/p8-07-s8-7.md",
+            "analog/docs/p8-08-s8-8.md",
+            "analog/docs/p8-09-s8-9.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 E",
+          "title": "学习路线、选读与诊断",
+          "sources": [
+            "analog/docs/p0-04-by-need.md",
+            "analog/docs/p0-05-picks.md",
+            "analog/docs/p0-06-roadmap.md",
+            "analog/docs/p0-09-diagnostic.md",
+            "analog/docs/p8-01-s8-1.md",
+            "analog/docs/p8-11-s8-11.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 F",
+          "title": "习题答案与综合自测",
+          "sources": [
+            "analog/docs/p9-00-quiz.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 G",
+          "title": "术语表",
+          "sources": [
+            "analog/docs/p9-15-glossary.md",
+            "analog/docs/p8-10-s8-10.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 H",
+          "title": "模型、近似与适用边界",
+          "sources": [
+            "analog/docs/p0-10-model-limits.md"
+          ],
+          "status": "resource-planning"
+        }
+      ]
+    },
+    {
+      "id": "II",
+      "title": "BMS 实战：从一颗电芯到一套证据链",
+      "manifest": "bms-book/manifest.json",
+      "chapters": [
+        {
+          "id": "II-C01",
+          "number": 1,
+          "title": "一块电池里在发生什么",
+          "source": "bms-book/book/01-电池里在发生什么.md",
+          "source_sha256": "3f2f75b5d151d9b585283b5f5a31436a516fe54254aa74d964fd05df30162335",
+          "previous_chapter": "I-C18",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "1.1",
+              "title": "先算一笔最简单的掉压账",
+              "source_heading": "1.1 先算一笔最简单的掉压账",
+              "status": "source-inventory",
+              "id": "II-C01-S01"
+            },
+            {
+              "number": "1.2",
+              "title": "电压为什么一部分立刻变，一部分慢慢变",
+              "source_heading": "1.2 电压为什么一部分立刻变，一部分慢慢变",
+              "status": "source-inventory",
+              "id": "II-C01-S02"
+            },
+            {
+              "number": "1.3",
+              "title": "同一个低电压，可能有五种解释",
+              "source_heading": "1.3 同一个低电压，可能有五种解释",
+              "status": "source-inventory",
+              "id": "II-C01-S03"
+            },
+            {
+              "number": "1.4",
+              "title": "BMS 能直接测什么，又在猜什么",
+              "source_heading": "1.4 BMS 能直接测什么，又在猜什么",
+              "status": "source-inventory",
+              "id": "II-C01-S04"
+            },
+            {
+              "number": "1.5",
+              "title": "电芯里面有两条路",
+              "source_heading": "1.5 电芯里面有两条路",
+              "status": "source-inventory",
+              "id": "II-C01-S05"
+            },
+            {
+              "number": "1.6",
+              "title": "电压来自化学能，不是“剩余格数”",
+              "source_heading": "1.6 电压来自化学能，不是“剩余格数”",
+              "status": "source-inventory",
+              "id": "II-C01-S06"
+            },
+            {
+              "number": "1.7",
+              "title": "SOC 是库存账，不是电压表刻度",
+              "source_heading": "1.7 SOC 是库存账，不是电压表刻度",
+              "status": "source-inventory",
+              "id": "II-C01-S07"
+            },
+            {
+              "number": "1.8",
+              "title": "扩散与温度：为什么电芯需要时间",
+              "source_heading": "1.8 扩散与温度：为什么电芯需要时间",
+              "status": "source-inventory",
+              "id": "II-C01-S08"
+            },
+            {
+              "number": "1.9",
+              "title": "“内阻”和安全结论都必须带条件",
+              "source_heading": "1.9 “内阻”和安全结论都必须带条件",
+              "status": "source-inventory",
+              "id": "II-C01-S09"
+            },
+            {
+              "number": "1.10",
+              "title": "动手验证，并知道下一步去哪",
+              "source_heading": "1.10 动手验证，并知道下一步去哪",
+              "status": "source-inventory",
+              "id": "II-C01-S10"
+            },
+            {
+              "number": "1.11",
+              "title": "跟做实验：把表 1-1 的五个电压点复算一遍",
+              "source_heading": "1.11 跟做实验：把表 1-1 的五个电压点复算一遍",
+              "status": "source-inventory",
+              "id": "II-C01-S11"
+            },
+            {
+              "number": "1.12",
+              "title": "翻车对照：把端电压当成电量读数的几种翻法",
+              "source_heading": "1.12 翻车对照：把端电压当成电量读数的几种翻法",
+              "status": "source-inventory",
+              "id": "II-C01-S12"
+            }
+          ],
+          "practice_sources": [
+            "1.10 动手验证，并知道下一步去哪",
+            "1.11 跟做实验：把表 1-1 的五个电压点复算一遍",
+            "1.12 翻车对照：把端电压当成电量读数的几种翻法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C02",
+          "number": 2,
+          "title": "BMS 到底是做什么的",
+          "source": "bms-book/book/02-BMS的六件事.md",
+          "source_sha256": "ffbb3ca84a6f13e8d5a381a34a1a4cc2dde03e8ff4dfb1547561f28d60bbfc0e",
+          "previous_chapter": "II-C01",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "2.1",
+              "title": "为什么电池包需要管理系统",
+              "source_heading": "2.1 为什么电池包需要管理系统",
+              "status": "source-inventory",
+              "id": "II-C02-S01"
+            },
+            {
+              "number": "2.2",
+              "title": "六件事：看、算、保护、协调、传话、记账",
+              "source_heading": "2.2 六件事：看、算、保护、协调、传话、记账",
+              "status": "source-inventory",
+              "id": "II-C02-S02"
+            },
+            {
+              "number": "2.3",
+              "title": "木桶效应：整包听最弱的一节",
+              "source_heading": "2.3 木桶效应：整包听最弱的一节",
+              "status": "source-inventory",
+              "id": "II-C02-S03"
+            },
+            {
+              "number": "2.4",
+              "title": "均衡能帮忙，但不能返老还童",
+              "source_heading": "2.4 均衡能帮忙，但不能返老还童",
+              "status": "source-inventory",
+              "id": "II-C02-S04"
+            },
+            {
+              "number": "2.5",
+              "title": "从一个数值到动作，中间有四层",
+              "source_heading": "2.5 从一个数值到动作，中间有四层",
+              "status": "source-inventory",
+              "id": "II-C02-S05"
+            },
+            {
+              "number": "2.6",
+              "title": "三种常见硬件形态",
+              "source_heading": "2.6 三种常见硬件形态",
+              "status": "source-inventory",
+              "id": "II-C02-S06"
+            },
+            {
+              "number": "2.7",
+              "title": "保护为什么不能只依赖 SOC 算法",
+              "source_heading": "2.7 保护为什么不能只依赖 SOC 算法",
+              "status": "source-inventory",
+              "id": "II-C02-S07"
+            },
+            {
+              "number": "2.8",
+              "title": "谁负责最后一跳",
+              "source_heading": "2.8 谁负责最后一跳",
+              "status": "source-inventory",
+              "id": "II-C02-S08"
+            },
+            {
+              "number": "2.9",
+              "title": "动手验证与视频伴读",
+              "source_heading": "2.9 动手验证与视频伴读",
+              "status": "source-inventory",
+              "id": "II-C02-S09"
+            },
+            {
+              "number": "2.10",
+              "title": "跟做实验：复算 2.3 的木桶账",
+              "source_heading": "2.10 跟做实验：复算 2.3 的木桶账",
+              "status": "source-inventory",
+              "id": "II-C02-S10"
+            },
+            {
+              "number": "2.11",
+              "title": "翻车对照：六件事里最常见的七种翻法",
+              "source_heading": "2.11 翻车对照：六件事里最常见的七种翻法",
+              "status": "source-inventory",
+              "id": "II-C02-S11"
+            }
+          ],
+          "practice_sources": [
+            "2.9 动手验证与视频伴读",
+            "2.10 跟做实验：复算 2.3 的木桶账",
+            "2.11 翻车对照：六件事里最常见的七种翻法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C03",
+          "number": 3,
+          "title": "为什么不同电芯不能共用一套电压",
+          "source": "bms-book/book/03-电芯化学家族.md",
+          "source_sha256": "e67e25b4a09a3ef390b9fc199d6509ecd168d309608261a7ce1c30585c9f9e49",
+          "previous_chapter": "II-C02",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "3.1",
+              "title": "“标称电压”不是“充到这里就停”",
+              "source_heading": "3.1 “标称电压”不是“充到这里就停”",
+              "status": "source-inventory",
+              "id": "II-C03-S01"
+            },
+            {
+              "number": "3.2",
+              "title": "一张保护板为什么不能到处通用",
+              "source_heading": "3.2 一张保护板为什么不能到处通用",
+              "status": "source-inventory",
+              "id": "II-C03-S02"
+            },
+            {
+              "number": "3.3",
+              "title": "曲线形状决定电压对 SOC 的敏感度",
+              "source_heading": "3.3 曲线形状决定电压对 SOC 的敏感度",
+              "status": "source-inventory",
+              "id": "II-C03-S03"
+            },
+            {
+              "number": "3.4",
+              "title": "换电芯前，先核对四件事",
+              "source_heading": "3.4 换电芯前，先核对四件事",
+              "status": "source-inventory",
+              "id": "II-C03-S04"
+            },
+            {
+              "number": "3.5",
+              "title": "阈值必须钉在具体规格书上",
+              "source_heading": "3.5 阈值必须钉在具体规格书上",
+              "status": "source-inventory",
+              "id": "II-C03-S05"
+            },
+            {
+              "number": "3.6",
+              "title": "过充与过放为什么都要提前刹车",
+              "source_heading": "3.6 过充与过放为什么都要提前刹车",
+              "status": "source-inventory",
+              "id": "II-C03-S06"
+            },
+            {
+              "number": "3.7",
+              "title": "温度和倍率会把窗口继续收窄",
+              "source_heading": "3.7 温度和倍率会把窗口继续收窄",
+              "status": "source-inventory",
+              "id": "II-C03-S07"
+            },
+            {
+              "number": "3.8",
+              "title": "固态、结构电池和钠离子也需要管理",
+              "source_heading": "3.8 固态、结构电池和钠离子也需要管理",
+              "status": "source-inventory",
+              "id": "II-C03-S08"
+            },
+            {
+              "number": "3.9",
+              "title": "动手验证与视频伴读",
+              "source_heading": "3.9 动手验证与视频伴读",
+              "status": "source-inventory",
+              "id": "II-C03-S09"
+            },
+            {
+              "number": "3.10",
+              "title": "跟做实验：把电压窗口的四组数字复算一遍",
+              "source_heading": "3.10 跟做实验：把电压窗口的四组数字复算一遍",
+              "status": "source-inventory",
+              "id": "II-C03-S10"
+            },
+            {
+              "number": "3.11",
+              "title": "翻车对照：换电芯与读电压时的七种翻法",
+              "source_heading": "3.11 翻车对照：换电芯与读电压时的七种翻法",
+              "status": "source-inventory",
+              "id": "II-C03-S11"
+            }
+          ],
+          "practice_sources": [
+            "3.9 动手验证与视频伴读",
+            "3.10 跟做实验：把电压窗口的四组数字复算一遍",
+            "3.11 翻车对照：换电芯与读电压时的七种翻法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C04",
+          "number": 4,
+          "title": "保护板怎样把电流关掉",
+          "source": "bms-book/book/04-保护板解剖.md",
+          "source_sha256": "dac15d0d3dfba7abc476281cbd09415bd8d0414006b8c7c844592ab51fb466c9",
+          "previous_chapter": "II-C03",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "4.1",
+              "title": "保护不是一个阈值，而是四步闭环",
+              "source_heading": "4.1 保护不是一个阈值，而是四步闭环",
+              "status": "source-inventory",
+              "id": "II-C04-S01"
+            },
+            {
+              "number": "4.2",
+              "title": "MOSFET：由小信号控制的大电流开关",
+              "source_heading": "4.2 MOSFET：由小信号控制的大电流开关",
+              "status": "source-inventory",
+              "id": "II-C04-S02"
+            },
+            {
+              "number": "4.3",
+              "title": "为什么一只 MOS 关不住两个方向",
+              "source_heading": "4.3 为什么一只 MOS 关不住两个方向",
+              "status": "source-inventory",
+              "id": "II-C04-S03"
+            },
+            {
+              "number": "4.4",
+              "title": "为什么保护后还要留一条恢复路",
+              "source_heading": "4.4 为什么保护后还要留一条恢复路",
+              "status": "source-inventory",
+              "id": "II-C04-S04"
+            },
+            {
+              "number": "4.5",
+              "title": "DW01：六只脚里的判断与延时",
+              "source_heading": "4.5 DW01：六只脚里的判断与延时",
+              "status": "source-inventory",
+              "id": "II-C04-S05"
+            },
+            {
+              "number": "4.6",
+              "title": "同口、分口与接线名字",
+              "source_heading": "4.6 同口、分口与接线名字",
+              "status": "source-inventory",
+              "id": "II-C04-S06"
+            },
+            {
+              "number": "4.7",
+              "title": "高边与低边：开关放在正极还是负极",
+              "source_heading": "4.7 高边与低边：开关放在正极还是负极",
+              "status": "source-inventory",
+              "id": "II-C04-S07"
+            },
+            {
+              "number": "4.8",
+              "title": "大系统为什么还需要预充",
+              "source_heading": "4.8 大系统为什么还需要预充",
+              "status": "source-inventory",
+              "id": "II-C04-S08"
+            },
+            {
+              "number": "4.9",
+              "title": "安全动手与视频伴读",
+              "source_heading": "4.9 安全动手与视频伴读",
+              "status": "source-inventory",
+              "id": "II-C04-S09"
+            },
+            {
+              "number": "4.10",
+              "title": "跟做实验：用一段脚本复算保护板的三个数字",
+              "source_heading": "4.10 跟做实验：用一段脚本复算保护板的三个数字",
+              "status": "source-inventory",
+              "id": "II-C04-S10"
+            },
+            {
+              "number": "4.11",
+              "title": "翻车对照：保护板现场的七种翻法",
+              "source_heading": "4.11 翻车对照：保护板现场的七种翻法",
+              "status": "source-inventory",
+              "id": "II-C04-S11"
+            }
+          ],
+          "practice_sources": [
+            "4.10 跟做实验：用一段脚本复算保护板的三个数字",
+            "4.11 翻车对照：保护板现场的七种翻法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C05",
+          "number": 5,
+          "title": "测量为什么会“很稳，却不准”",
+          "source": "bms-book/book/05-测量链.md",
+          "source_sha256": "07f2ec4005a58a591b380bcafb8abcb689152f908355fa459c6d3834ab4dd890",
+          "previous_chapter": "II-C04",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "5.1",
+              "title": "一个数字要经过四个站点",
+              "source_heading": "5.1 一个数字要经过四个站点",
+              "status": "source-inventory",
+              "id": "II-C05-S01"
+            },
+            {
+              "number": "5.2",
+              "title": "分辨率、重复性和准确度不是一回事",
+              "source_heading": "5.2 分辨率、重复性和准确度不是一回事",
+              "status": "source-inventory",
+              "id": "II-C05-S02"
+            },
+            {
+              "number": "5.3",
+              "title": "先算一笔 4.5 mV 的最坏账",
+              "source_heading": "5.3 先算一笔 4.5 mV 的最坏账",
+              "status": "source-inventory",
+              "id": "II-C05-S03"
+            },
+            {
+              "number": "5.4",
+              "title": "同一误差要按三种决策换算",
+              "source_heading": "5.4 同一误差要按三种决策换算",
+              "status": "source-inventory",
+              "id": "II-C05-S04"
+            },
+            {
+              "number": "5.5",
+              "title": "绝对误差、串间差和随机噪声要分开计算",
+              "source_heading": "5.5 绝对误差、串间差和随机噪声要分开计算",
+              "status": "source-inventory",
+              "id": "II-C05-S05"
+            },
+            {
+              "number": "5.6",
+              "title": "电流零偏会持续累积，增益误差只随真实电流",
+              "source_heading": "5.6 电流零偏会持续累积，增益误差只随真实电流",
+              "status": "source-inventory",
+              "id": "II-C05-S06"
+            },
+            {
+              "number": "5.7",
+              "title": "时间错位：两个都准确的数，也可能拼成错误结论",
+              "source_heading": "5.7 时间错位：两个都准确的数，也可能拼成错误结论",
+              "status": "source-inventory",
+              "id": "II-C05-S07"
+            },
+            {
+              "number": "5.8",
+              "title": "温度与开线：先证明传感器真的看到了对象",
+              "source_heading": "5.8 温度与开线：先证明传感器真的看到了对象",
+              "status": "source-inventory",
+              "id": "II-C05-S08"
+            },
+            {
+              "number": "5.9",
+              "title": "把预算变成验收记录",
+              "source_heading": "5.9 把预算变成验收记录",
+              "status": "source-inventory",
+              "id": "II-C05-S09"
+            },
+            {
+              "number": "5.10",
+              "title": "跟做实验：把 4.5 mV 的账自己算一遍",
+              "source_heading": "5.10 跟做实验：把 4.5 mV 的账自己算一遍",
+              "status": "source-inventory",
+              "id": "II-C05-S10"
+            },
+            {
+              "number": "5.11",
+              "title": "翻车对照：测量链上最会骗人的八种翻法",
+              "source_heading": "5.11 翻车对照：测量链上最会骗人的八种翻法",
+              "status": "source-inventory",
+              "id": "II-C05-S11"
+            }
+          ],
+          "practice_sources": [
+            "5.10 跟做实验：把 4.5 mV 的账自己算一遍",
+            "5.11 翻车对照：测量链上最会骗人的八种翻法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C06",
+          "number": 6,
+          "title": "AFE 怎样轮流看十几节电芯",
+          "source": "bms-book/book/06-AFE.md",
+          "source_sha256": "7d547dac4e477e03d7c3cc3c93ad838b081da022bacc43fd41707c1790827a0c",
+          "previous_chapter": "II-C05",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "6.1",
+              "title": "AFE 先处理四类工作",
+              "source_heading": "6.1 AFE 先处理四类工作",
+              "status": "source-inventory",
+              "id": "II-C06-S01"
+            },
+            {
+              "number": "6.2",
+              "title": "一颗 ADC 怎样巡逻十六串",
+              "source_heading": "6.2 一颗 ADC 怎样巡逻十六串",
+              "status": "source-inventory",
+              "id": "II-C06-S02"
+            },
+            {
+              "number": "6.3",
+              "title": "为什么相同电芯会出现 50 mV 假压差",
+              "source_heading": "6.3 为什么相同电芯会出现 50 mV 假压差",
+              "status": "source-inventory",
+              "id": "II-C06-S03"
+            },
+            {
+              "number": "6.4",
+              "title": "先证明线还在，再相信这串电压",
+              "source_heading": "6.4 先证明线还在，再相信这串电压",
+              "status": "source-inventory",
+              "id": "II-C06-S04"
+            },
+            {
+              "number": "6.5",
+              "title": "这组 AFE 误差合计 5.5 mV",
+              "source_heading": "6.5 这组 AFE 误差合计 5.5 mV",
+              "status": "source-inventory",
+              "id": "II-C06-S05"
+            },
+            {
+              "number": "6.6",
+              "title": "RC 决定切换后要等多久",
+              "source_heading": "6.6 RC 决定切换后要等多久",
+              "status": "source-inventory",
+              "id": "II-C06-S06"
+            },
+            {
+              "number": "6.7",
+              "title": "串数超过单颗范围后，通信必须跨电位",
+              "source_heading": "6.7 串数超过单颗范围后，通信必须跨电位",
+              "status": "source-inventory",
+              "id": "II-C06-S07"
+            },
+            {
+              "number": "6.8",
+              "title": "电流必须从分流器本体取样",
+              "source_heading": "6.8 电流必须从分流器本体取样",
+              "status": "source-inventory",
+              "id": "II-C06-S08"
+            },
+            {
+              "number": "6.9",
+              "title": "10 ms 任务最多容纳两次整帧重读",
+              "source_heading": "6.9 10 ms 任务最多容纳两次整帧重读",
+              "status": "source-inventory",
+              "id": "II-C06-S09"
+            },
+            {
+              "number": "6.10",
+              "title": "安全动手与视频伴读",
+              "source_heading": "6.10 安全动手与视频伴读",
+              "status": "source-inventory",
+              "id": "II-C06-S10"
+            },
+            {
+              "number": "6.11",
+              "title": "跟做实验：把扫描与时间账复算一遍",
+              "source_heading": "6.11 跟做实验：把扫描与时间账复算一遍",
+              "status": "source-inventory",
+              "id": "II-C06-S11"
+            },
+            {
+              "number": "6.12",
+              "title": "翻车对照：AFE 现场的七种翻法",
+              "source_heading": "6.12 翻车对照：AFE 现场的七种翻法",
+              "status": "source-inventory",
+              "id": "II-C06-S12"
+            }
+          ],
+          "practice_sources": [
+            "6.11 跟做实验：把扫描与时间账复算一遍",
+            "6.12 翻车对照：AFE 现场的七种翻法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C07",
+          "number": 7,
+          "title": "保护为什么要等三拍",
+          "source": "bms-book/book/07-保护tick48.md",
+          "source_sha256": "41f009ec2afdfdade050c6f4e5257b7dc1651bf0052e98b30c75fef1463b034f",
+          "previous_chapter": "II-C06",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "7.1",
+              "title": "一次保护要留下 4 个时间点",
+              "source_heading": "7.1 一次保护要留下 4 个时间点",
+              "status": "source-inventory",
+              "id": "II-C07-S01"
+            },
+            {
+              "number": "7.2",
+              "title": "阈值、确认拍数和恢复线要成套出现",
+              "source_heading": "7.2 阈值、确认拍数和恢复线要成套出现",
+              "status": "source-inventory",
+              "id": "II-C07-S02"
+            },
+            {
+              "number": "7.3",
+              "title": "同一故障有两只时钟",
+              "source_heading": "7.3 同一故障有两只时钟",
+              "status": "source-inventory",
+              "id": "II-C07-S03"
+            },
+            {
+              "number": "7.4",
+              "title": "全部故障合并成禁充与禁放",
+              "source_heading": "7.4 全部故障合并成禁充与禁放",
+              "status": "source-inventory",
+              "id": "II-C07-S04"
+            },
+            {
+              "number": "7.5",
+              "title": "硬件、软件和接触器负责不同时间尺度",
+              "source_heading": "7.5 硬件、软件和接触器负责不同时间尺度",
+              "status": "source-inventory",
+              "id": "II-C07-S05"
+            },
+            {
+              "number": "7.6",
+              "title": "阈值表必须落成验收矩阵",
+              "source_heading": "7.6 阈值表必须落成验收矩阵",
+              "status": "source-inventory",
+              "id": "II-C07-S06"
+            },
+            {
+              "number": "7.7",
+              "title": "20 ms 任务里，哪些时间可以优化",
+              "source_heading": "7.7 20 ms 任务里，哪些时间可以优化",
+              "status": "source-inventory",
+              "id": "II-C07-S07"
+            },
+            {
+              "number": "7.8",
+              "title": "功能安全边界与视频伴读",
+              "source_heading": "7.8 功能安全边界与视频伴读",
+              "status": "source-inventory",
+              "id": "II-C07-S08"
+            },
+            {
+              "number": "7.9",
+              "title": "动手验证 tick 45–50",
+              "source_heading": "7.9 动手验证 tick 45–50",
+              "status": "source-inventory",
+              "id": "II-C07-S09"
+            },
+            {
+              "number": "7.10",
+              "title": "跟做实验：把两只时钟算成数字",
+              "source_heading": "7.10 跟做实验：把两只时钟算成数字",
+              "status": "source-inventory",
+              "id": "II-C07-S10"
+            },
+            {
+              "number": "7.11",
+              "title": "翻车对照：保护状态机现场的七种翻法",
+              "source_heading": "7.11 翻车对照：保护状态机现场的七种翻法",
+              "status": "source-inventory",
+              "id": "II-C07-S11"
+            }
+          ],
+          "practice_sources": [
+            "7.9 动手验证 tick 45–50",
+            "7.10 跟做实验：把两只时钟算成数字",
+            "7.11 翻车对照：保护状态机现场的七种翻法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C08",
+          "number": 8,
+          "title": "硬件失效与二次保护",
+          "source": "bms-book/book/08-硬件失效与二次保护.md",
+          "source_sha256": "ef25b8b700745275bdc69040c29ee61a1034730f62336beb84d62ed0262b1f34",
+          "previous_chapter": "II-C07",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "8.1",
+              "title": "采样链的三种坏法",
+              "source_heading": "8.1 采样链的三种坏法",
+              "status": "source-inventory",
+              "id": "II-C08-S01"
+            },
+            {
+              "number": "8.2",
+              "title": "接触器：吸合要狠，保持要省",
+              "source_heading": "8.2 接触器：吸合要狠，保持要省",
+              "status": "source-inventory",
+              "id": "II-C08-S02"
+            },
+            {
+              "number": "8.3",
+              "title": "粘连检测：命令断了，电断没断",
+              "source_heading": "8.3 粘连检测：命令断了，电断没断",
+              "status": "source-inventory",
+              "id": "II-C08-S03"
+            },
+            {
+              "number": "8.4",
+              "title": "主动放电：碰撞后的几秒钟",
+              "source_heading": "8.4 主动放电：碰撞后的几秒钟",
+              "status": "source-inventory",
+              "id": "II-C08-S04"
+            },
+            {
+              "number": "8.5",
+              "title": "二次保护：断电即安全",
+              "source_heading": "8.5 二次保护：断电即安全",
+              "status": "source-inventory",
+              "id": "II-C08-S05"
+            },
+            {
+              "number": "8.6",
+              "title": "上下电时序：把本章串成一张表",
+              "source_heading": "8.6 上下电时序：把本章串成一张表",
+              "status": "source-inventory",
+              "id": "II-C08-S06"
+            },
+            {
+              "number": "8.7",
+              "title": "为什么“母线仍有电”至少有四种解释",
+              "source_heading": "8.7 为什么“母线仍有电”至少有四种解释",
+              "status": "source-inventory",
+              "id": "II-C08-S07"
+            },
+            {
+              "number": "8.8",
+              "title": "主动放电的三笔账与验收矩阵",
+              "source_heading": "8.8 主动放电的三笔账与验收矩阵",
+              "status": "source-inventory",
+              "id": "II-C08-S08"
+            },
+            {
+              "number": "8.9",
+              "title": "跟做实验：把主动放电的两笔账跑一遍",
+              "source_heading": "8.9 跟做实验：把主动放电的两笔账跑一遍",
+              "status": "source-inventory",
+              "id": "II-C08-S09"
+            },
+            {
+              "number": "8.10",
+              "title": "翻车对照：失效判据里最容易踩的坑",
+              "source_heading": "8.10 翻车对照：失效判据里最容易踩的坑",
+              "status": "source-inventory",
+              "id": "II-C08-S10"
+            }
+          ],
+          "practice_sources": [
+            "8.9 跟做实验：把主动放电的两笔账跑一遍",
+            "8.10 翻车对照：失效判据里最容易踩的坑",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C09",
+          "number": 9,
+          "title": "均衡：平均是安慰值",
+          "source": "bms-book/book/09-均衡.md",
+          "source_sha256": "fbd71280f42cb3675084cf67e0d6d34e0fc876fdf60f338c7779276bae1daea0",
+          "previous_chapter": "II-C08",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "9.1",
+              "title": "均衡在均衡什么",
+              "source_heading": "9.1 均衡在均衡什么",
+              "status": "source-inventory",
+              "id": "II-C09-S01"
+            },
+            {
+              "number": "9.2",
+              "title": "被动均衡：把多的变成热",
+              "source_heading": "9.2 被动均衡：把多的变成热",
+              "status": "source-inventory",
+              "id": "II-C09-S02"
+            },
+            {
+              "number": "9.3",
+              "title": "主动均衡：搬能量，不是烧能量",
+              "source_heading": "9.3 主动均衡：搬能量，不是烧能量",
+              "status": "source-inventory",
+              "id": "II-C09-S03"
+            },
+            {
+              "number": "9.4",
+              "title": "控制策略的四个问题",
+              "source_heading": "9.4 控制策略的四个问题",
+              "status": "source-inventory",
+              "id": "II-C09-S04"
+            },
+            {
+              "number": "9.5",
+              "title": "两笔量化对比账",
+              "source_heading": "9.5 两笔量化对比账",
+              "status": "source-inventory",
+              "id": "II-C09-S05"
+            },
+            {
+              "number": "9.6",
+              "title": "均衡的验证",
+              "source_heading": "9.6 均衡的验证",
+              "status": "source-inventory",
+              "id": "II-C09-S06"
+            },
+            {
+              "number": "9.7",
+              "title": "压差在曲线上的价签",
+              "source_heading": "9.7 压差在曲线上的价签",
+              "status": "source-inventory",
+              "id": "II-C09-S07"
+            },
+            {
+              "number": "9.8",
+              "title": "均衡追得上多少：窗口账",
+              "source_heading": "9.8 均衡追得上多少：窗口账",
+              "status": "source-inventory",
+              "id": "II-C09-S08"
+            },
+            {
+              "number": "9.9",
+              "title": "关断—采样之间要等多久",
+              "source_heading": "9.9 关断—采样之间要等多久",
+              "status": "source-inventory",
+              "id": "II-C09-S09"
+            },
+            {
+              "number": "9.10",
+              "title": "跟做实验：窗口账与回弹账各跑一遍",
+              "source_heading": "9.10 跟做实验：窗口账与回弹账各跑一遍",
+              "status": "source-inventory",
+              "id": "II-C09-S10"
+            },
+            {
+              "number": "9.11",
+              "title": "翻车对照：均衡判据的七种误读",
+              "source_heading": "9.11 翻车对照：均衡判据的七种误读",
+              "status": "source-inventory",
+              "id": "II-C09-S11"
+            }
+          ],
+          "practice_sources": [
+            "9.10 跟做实验：窗口账与回弹账各跑一遍",
+            "9.11 翻车对照：均衡判据的七种误读",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C10",
+          "number": 10,
+          "title": "模型：一条 OCV 曲线的四项",
+          "source": "bms-book/book/10-模型OCV四项.md",
+          "source_sha256": "fbca2d3ac74bf3bd602ea1105e26fc448f731f8920c55e892908eee38cb0ec2c",
+          "previous_chapter": "II-C09",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "10.1",
+              "title": "四项各管一段",
+              "source_heading": "10.1 四项各管一段",
+              "status": "source-inventory",
+              "id": "II-C10-S01"
+            },
+            {
+              "number": "10.2",
+              "title": "R0：电流一加就掉的那一下",
+              "source_heading": "10.2 R0：电流一加就掉的那一下",
+              "status": "source-inventory",
+              "id": "II-C10-S02"
+            },
+            {
+              "number": "10.3",
+              "title": "RC：拖尾巴的那一段",
+              "source_heading": "10.3 RC：拖尾巴的那一段",
+              "status": "source-inventory",
+              "id": "II-C10-S03"
+            },
+            {
+              "number": "10.4",
+              "title": "参数写错，谁会当场崩",
+              "source_heading": "10.4 参数写错，谁会当场崩",
+              "status": "source-inventory",
+              "id": "II-C10-S04"
+            },
+            {
+              "number": "10.5",
+              "title": "这条曲线的三个边界",
+              "source_heading": "10.5 这条曲线的三个边界",
+              "status": "source-inventory",
+              "id": "II-C10-S05"
+            },
+            {
+              "number": "10.6",
+              "title": "跟做实验：把四项公式逐位复算一遍",
+              "source_heading": "10.6 跟做实验：把四项公式逐位复算一遍",
+              "status": "source-inventory",
+              "id": "II-C10-S06"
+            },
+            {
+              "number": "10.7",
+              "title": "翻车对照：模型参数写错后的七种症状",
+              "source_heading": "10.7 翻车对照：模型参数写错后的七种症状",
+              "status": "source-inventory",
+              "id": "II-C10-S07"
+            }
+          ],
+          "practice_sources": [
+            "10.6 跟做实验：把四项公式逐位复算一遍",
+            "10.7 翻车对照：模型参数写错后的七种症状",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C11",
+          "number": 11,
+          "title": "CC-CV：恒流恒压",
+          "source": "bms-book/book/11-CC-CV.md",
+          "source_sha256": "1c92f9a2ef677cb045136ca620e4eec13730122144133141f07e02276552da99",
+          "previous_chapter": "II-C10",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "11.1",
+              "title": "为什么不能一路大电流充到底",
+              "source_heading": "11.1 为什么不能一路大电流充到底",
+              "status": "source-inventory",
+              "id": "II-C11-S01"
+            },
+            {
+              "number": "11.2",
+              "title": "一笔示意账：恒流完成大部分，恒压完成末段",
+              "source_heading": "11.2 一笔示意账：恒流完成大部分，恒压完成末段",
+              "status": "source-inventory",
+              "id": "II-C11-S02"
+            },
+            {
+              "number": "11.3",
+              "title": "满充判据与 SOC 锚点",
+              "source_heading": "11.3 满充判据与 SOC 锚点",
+              "status": "source-inventory",
+              "id": "II-C11-S03"
+            },
+            {
+              "number": "11.4",
+              "title": "充电地图：四个约束取最小",
+              "source_heading": "11.4 充电地图：四个约束取最小",
+              "status": "source-inventory",
+              "id": "II-C11-S04"
+            },
+            {
+              "number": "11.5",
+              "title": "工程落地清单",
+              "source_heading": "11.5 工程落地清单",
+              "status": "source-inventory",
+              "id": "II-C11-S05"
+            },
+            {
+              "number": "11.6",
+              "title": "从充电到 SOC：锚点已就位",
+              "source_heading": "11.6 从充电到 SOC：锚点已就位",
+              "status": "source-inventory",
+              "id": "II-C11-S06"
+            },
+            {
+              "number": "11.7",
+              "title": "CV 电流为什么会越来越小",
+              "source_heading": "11.7 CV 电流为什么会越来越小",
+              "status": "source-inventory",
+              "id": "II-C11-S07"
+            },
+            {
+              "number": "11.8",
+              "title": "容量与能量要分两本账",
+              "source_heading": "11.8 容量与能量要分两本账",
+              "status": "source-inventory",
+              "id": "II-C11-S08"
+            },
+            {
+              "number": "11.9",
+              "title": "充电验收要主动制造“假满充”",
+              "source_heading": "11.9 充电验收要主动制造“假满充”",
+              "status": "source-inventory",
+              "id": "II-C11-S09"
+            },
+            {
+              "number": "11.10",
+              "title": "截止电流测点错误，会提前或延迟满充判定",
+              "source_heading": "11.10 截止电流测点错误，会提前或延迟满充判定",
+              "status": "source-inventory",
+              "id": "II-C11-S10"
+            },
+            {
+              "number": "11.11",
+              "title": "跟做实验：τCV 一笔账与截止倍率换算",
+              "source_heading": "11.11 跟做实验：τCV 一笔账与截止倍率换算",
+              "status": "source-inventory",
+              "id": "II-C11-S11"
+            },
+            {
+              "number": "11.12",
+              "title": "翻车对照：满充判定的七种翻车",
+              "source_heading": "11.12 翻车对照：满充判定的七种翻车",
+              "status": "source-inventory",
+              "id": "II-C11-S12"
+            }
+          ],
+          "practice_sources": [
+            "11.11 跟做实验：τCV 一笔账与截止倍率换算",
+            "11.12 翻车对照：满充判定的七种翻车",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C12",
+          "number": 12,
+          "title": "SOC：三条路与三个锚点",
+          "source": "bms-book/book/12-SOC三条路.md",
+          "source_sha256": "a5389e46ba64ba02386ba6f2ad17169cffb2fb05e745a9f8ae8dccc6f31c1324",
+          "previous_chapter": "II-C11",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "12.1",
+              "title": "库仑计数",
+              "source_heading": "12.1 库仑计数",
+              "status": "source-inventory",
+              "id": "II-C12-S01"
+            },
+            {
+              "number": "12.2",
+              "title": "三个锚点：满充、静置与初始化",
+              "source_heading": "12.2 三个锚点：满充、静置与初始化",
+              "status": "source-inventory",
+              "id": "II-C12-S02"
+            },
+            {
+              "number": "12.3",
+              "title": "EKF：用电压残差拉回",
+              "source_heading": "12.3 EKF：用电压残差拉回",
+              "status": "source-inventory",
+              "id": "II-C12-S03"
+            },
+            {
+              "number": "12.4",
+              "title": "三条路的取舍",
+              "source_heading": "12.4 三条路的取舍",
+              "status": "source-inventory",
+              "id": "II-C12-S04"
+            },
+            {
+              "number": "12.5",
+              "title": "跟做实验：增益表与漂移账各算一遍",
+              "source_heading": "12.5 跟做实验：增益表与漂移账各算一遍",
+              "status": "source-inventory",
+              "id": "II-C12-S05"
+            },
+            {
+              "number": "12.6",
+              "title": "翻车对照：SOC 对账的七种想当然",
+              "source_heading": "12.6 翻车对照：SOC 对账的七种想当然",
+              "status": "source-inventory",
+              "id": "II-C12-S06"
+            }
+          ],
+          "practice_sources": [
+            "12.5 跟做实验：增益表与漂移账各算一遍",
+            "12.6 翻车对照：SOC 对账的七种想当然",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C13",
+          "number": 13,
+          "title": "HPPC：40 秒窗为什么会骗人",
+          "source": "bms-book/book/13-HPPC参数辨识.md",
+          "source_sha256": "7255e248b4728e74a9017ec5ec847e564bd90f4d8c31fbd304c23365eb375764",
+          "previous_chapter": "II-C12",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "13.1",
+              "title": "HPPC 在测什么",
+              "source_heading": "13.1 HPPC 在测什么",
+              "status": "source-inventory",
+              "id": "II-C13-S01"
+            },
+            {
+              "number": "13.2",
+              "title": "三步辨识",
+              "source_heading": "13.2 三步辨识",
+              "status": "source-inventory",
+              "id": "II-C13-S02"
+            },
+            {
+              "number": "13.3",
+              "title": "把窗口终点当渐近线",
+              "source_heading": "13.3 把窗口终点当渐近线",
+              "status": "source-inventory",
+              "id": "II-C13-S03"
+            },
+            {
+              "number": "13.4",
+              "title": "短窗口为什么让多个答案都成立",
+              "source_heading": "13.4 短窗口为什么让多个答案都成立",
+              "status": "source-inventory",
+              "id": "II-C13-S04"
+            },
+            {
+              "number": "13.5",
+              "title": "参数表怎么落到 BMS",
+              "source_heading": "13.5 参数表怎么落到 BMS",
+              "status": "source-inventory",
+              "id": "II-C13-S05"
+            },
+            {
+              "number": "13.6",
+              "title": "跟做实验：把一条脉冲拆成三笔账",
+              "source_heading": "13.6 跟做实验：把一条脉冲拆成三笔账",
+              "status": "source-inventory",
+              "id": "II-C13-S06"
+            },
+            {
+              "number": "13.7",
+              "title": "翻车对照：脉冲辨识的七种读错",
+              "source_heading": "13.7 翻车对照：脉冲辨识的七种读错",
+              "status": "source-inventory",
+              "id": "II-C13-S07"
+            },
+            {
+              "number": "13.8",
+              "title": "再做一组：残差差不多，参数差一倍",
+              "source_heading": "13.8 再做一组：残差差不多，参数差一倍",
+              "status": "source-inventory",
+              "id": "II-C13-S08"
+            }
+          ],
+          "practice_sources": [
+            "13.6 跟做实验：把一条脉冲拆成三笔账",
+            "13.7 翻车对照：脉冲辨识的七种读错",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C14",
+          "number": 14,
+          "title": "SOP 与热：三约束取最小，温度慢半拍",
+          "source": "bms-book/book/14-SOP与热.md",
+          "source_sha256": "0a8283b93f4cbc258f6be557f92bec50f6997f667ea265d3cf6b57b2bb75e93c",
+          "previous_chapter": "II-C13",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "14.1",
+              "title": "三个约束，取最紧",
+              "source_heading": "14.1 三个约束，取最紧",
+              "status": "source-inventory",
+              "id": "II-C14-S01"
+            },
+            {
+              "number": "14.2",
+              "title": "只算电压为什么不够",
+              "source_heading": "14.2 只算电压为什么不够",
+              "status": "source-inventory",
+              "id": "II-C14-S02"
+            },
+            {
+              "number": "14.3",
+              "title": "热：温度是慢变量，但会否决一切",
+              "source_heading": "14.3 热：温度是慢变量，但会否决一切",
+              "status": "source-inventory",
+              "id": "II-C14-S03"
+            },
+            {
+              "number": "14.4",
+              "title": "第二遍：从能量守恒算热电流上限",
+              "source_heading": "14.4 第二遍：从能量守恒算热电流上限",
+              "status": "source-inventory",
+              "id": "II-C14-S04"
+            },
+            {
+              "number": "14.5",
+              "title": "第二遍：平方并不总使频率“翻倍”",
+              "source_heading": "14.5 第二遍：平方并不总使频率“翻倍”",
+              "status": "source-inventory",
+              "id": "II-C14-S05"
+            },
+            {
+              "number": "14.6",
+              "title": "第二遍：参数辨识、传感器位置与放行证据",
+              "source_heading": "14.6 第二遍：参数辨识、传感器位置与放行证据",
+              "status": "source-inventory",
+              "id": "II-C14-S06"
+            },
+            {
+              "number": "14.7",
+              "title": "工程落地",
+              "source_heading": "14.7 工程落地",
+              "status": "source-inventory",
+              "id": "II-C14-S07"
+            },
+            {
+              "number": "14.8",
+              "title": "跟做实验：热电流界闭式解逐位复算",
+              "source_heading": "14.8 跟做实验：热电流界闭式解逐位复算",
+              "status": "source-inventory",
+              "id": "II-C14-S08"
+            },
+            {
+              "number": "14.9",
+              "title": "翻车对照：SOP 放行的八种漏项",
+              "source_heading": "14.9 翻车对照：SOP 放行的八种漏项",
+              "status": "source-inventory",
+              "id": "II-C14-S09"
+            },
+            {
+              "number": "14.10",
+              "title": "从估计误差到限流：同一个窗口内一起检查",
+              "source_heading": "14.10 从估计误差到限流：同一个窗口内一起检查",
+              "status": "source-inventory",
+              "id": "II-C14-S10"
+            }
+          ],
+          "practice_sources": [
+            "14.8 跟做实验：热电流界闭式解逐位复算",
+            "14.9 翻车对照：SOP 放行的八种漏项",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C15",
+          "number": 15,
+          "title": "SOH 的两张脸",
+          "source": "bms-book/book/15-SOH的两张脸.md",
+          "source_sha256": "08bb32fedb5392c49e6082a7d6dad24e83a75af4c2c2407eaa846701a23d09c0",
+          "previous_chapter": "II-C14",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "15.1",
+              "title": "两张脸：容量下降，内阻上升",
+              "source_heading": "15.1 两张脸：容量下降，内阻上升",
+              "status": "source-inventory",
+              "id": "II-C15-S01"
+            },
+            {
+              "number": "15.2",
+              "title": "窗口容量法：一段局部充电估整包",
+              "source_heading": "15.2 窗口容量法：一段局部充电估整包",
+              "status": "source-inventory",
+              "id": "II-C15-S02"
+            },
+            {
+              "number": "15.3",
+              "title": "增量容量：峰是相变的指纹",
+              "source_heading": "15.3 增量容量：峰是相变的指纹",
+              "status": "source-inventory",
+              "id": "II-C15-S03"
+            },
+            {
+              "number": "15.4",
+              "title": "老化在峰上留下的指纹",
+              "source_heading": "15.4 老化在峰上留下的指纹",
+              "status": "source-inventory",
+              "id": "II-C15-S04"
+            },
+            {
+              "number": "15.5",
+              "title": "双卡尔曼：两张脸一起估",
+              "source_heading": "15.5 双卡尔曼：两张脸一起估",
+              "status": "source-inventory",
+              "id": "II-C15-S05"
+            },
+            {
+              "number": "15.6",
+              "title": "两张脸不和，怎么办",
+              "source_heading": "15.6 两张脸不和，怎么办",
+              "status": "source-inventory",
+              "id": "II-C15-S06"
+            },
+            {
+              "number": "15.7",
+              "title": "差了三个百分点，算不算真的老了",
+              "source_heading": "15.7 差了三个百分点，算不算真的老了",
+              "status": "source-inventory",
+              "id": "II-C15-S07"
+            },
+            {
+              "number": "15.8",
+              "title": "跟做实验：把 σ_Q 与显著性门槛算出来",
+              "source_heading": "15.8 跟做实验：把 σ_Q 与显著性门槛算出来",
+              "status": "source-inventory",
+              "id": "II-C15-S08"
+            },
+            {
+              "number": "15.9",
+              "title": "翻车对照：SOH 发布的七种翻车",
+              "source_heading": "15.9 翻车对照：SOH 发布的七种翻车",
+              "status": "source-inventory",
+              "id": "II-C15-S09"
+            }
+          ],
+          "practice_sources": [
+            "15.8 跟做实验：把 σ_Q 与显著性门槛算出来",
+            "15.9 翻车对照：SOH 发布的七种翻车",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C16",
+          "number": 16,
+          "title": "老化物理",
+          "source": "bms-book/book/16-老化物理.md",
+          "source_sha256": "291ec1350949e260074c661f549464b8d63304cb25d2fac5267630b2070c2edf",
+          "previous_chapter": "II-C15",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "16.1",
+              "title": "一条曲线，两种老法",
+              "source_heading": "16.1 一条曲线，两种老法",
+              "status": "source-inventory",
+              "id": "II-C16-S01"
+            },
+            {
+              "number": "16.2",
+              "title": "日历老化：放着不动也在老",
+              "source_heading": "16.2 日历老化：放着不动也在老",
+              "status": "source-inventory",
+              "id": "II-C16-S02"
+            },
+            {
+              "number": "16.3",
+              "title": "循环老化：按吞吐量记账",
+              "source_heading": "16.3 循环老化：按吞吐量记账",
+              "status": "source-inventory",
+              "id": "II-C16-S03"
+            },
+            {
+              "number": "16.4",
+              "title": "谁主导，看场景",
+              "source_heading": "16.4 谁主导，看场景",
+              "status": "source-inventory",
+              "id": "II-C16-S04"
+            },
+            {
+              "number": "16.5",
+              "title": "示例账：私家车的 81%",
+              "source_heading": "16.5 示例账：私家车的 81%",
+              "status": "source-inventory",
+              "id": "II-C16-S05"
+            },
+            {
+              "number": "16.6",
+              "title": "对 BMS 的要求：记账，是为了建模",
+              "source_heading": "16.6 对 BMS 的要求：记账，是为了建模",
+              "status": "source-inventory",
+              "id": "II-C16-S06"
+            },
+            {
+              "number": "16.7",
+              "title": "先把容量衰减拆成三类可疑原因",
+              "source_heading": "16.7 先把容量衰减拆成三类可疑原因",
+              "status": "source-inventory",
+              "id": "II-C16-S07"
+            },
+            {
+              "number": "16.8",
+              "title": "吞吐量、等效循环与时间都要说明口径",
+              "source_heading": "16.8 吞吐量、等效循环与时间都要说明口径",
+              "status": "source-inventory",
+              "id": "II-C16-S08"
+            },
+            {
+              "number": "16.9",
+              "title": "把寿命模型当带适用域的预测",
+              "source_heading": "16.9 把寿命模型当带适用域的预测",
+              "status": "source-inventory",
+              "id": "II-C16-S09"
+            },
+            {
+              "number": "16.10",
+              "title": "跟做实验：把老化两支的账算成数字",
+              "source_heading": "16.10 跟做实验：把老化两支的账算成数字",
+              "status": "source-inventory",
+              "id": "II-C16-S10"
+            },
+            {
+              "number": "16.11",
+              "title": "翻车对照：老化账上的典型错法",
+              "source_heading": "16.11 翻车对照：老化账上的典型错法",
+              "status": "source-inventory",
+              "id": "II-C16-S11"
+            }
+          ],
+          "practice_sources": [
+            "16.10 跟做实验：把老化两支的账算成数字",
+            "16.11 翻车对照：老化账上的典型错法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C17",
+          "number": 17,
+          "title": "无真值诊断：没有参考答案时怎么判断",
+          "source": "bms-book/book/17-无真值诊断.md",
+          "source_sha256": "2b20e4802c1f55ddafecd2450a3479b06caf40d3d9cd8936b86cf7451dc85522",
+          "previous_chapter": "II-C16",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "17.1",
+              "title": "新息：预测与测量的差",
+              "source_heading": "17.1 新息：预测与测量的差",
+              "status": "source-inventory",
+              "id": "II-C17-S01"
+            },
+            {
+              "number": "17.2",
+              "title": "三个诊断数",
+              "source_heading": "17.2 三个诊断数",
+              "status": "source-inventory",
+              "id": "II-C17-S02"
+            },
+            {
+              "number": "17.3",
+              "title": "参数错 vs 传感器坏",
+              "source_heading": "17.3 参数错 vs 传感器坏",
+              "status": "source-inventory",
+              "id": "II-C17-S03"
+            },
+            {
+              "number": "17.4",
+              "title": "诚实标注：参考值不是真值",
+              "source_heading": "17.4 诚实标注：参考值不是真值",
+              "status": "source-inventory",
+              "id": "II-C17-S04"
+            },
+            {
+              "number": "17.5",
+              "title": "把“可能是”推进到可验证结论",
+              "source_heading": "17.5 把“可能是”推进到可验证结论",
+              "status": "source-inventory",
+              "id": "II-C17-S05"
+            },
+            {
+              "number": "17.6",
+              "title": "拒绝测量以后，还要管理失去的观测",
+              "source_heading": "17.6 拒绝测量以后，还要管理失去的观测",
+              "status": "source-inventory",
+              "id": "II-C17-S06"
+            },
+            {
+              "number": "17.7",
+              "title": "三把尺子，先问各自量的是什么",
+              "source_heading": "17.7 三把尺子，先问各自量的是什么",
+              "status": "source-inventory",
+              "id": "II-C17-S07"
+            },
+            {
+              "number": "17.8",
+              "title": "跟做实验：直接复用分位数实现",
+              "source_heading": "17.8 跟做实验：直接复用分位数实现",
+              "status": "source-inventory",
+              "id": "II-C17-S08"
+            },
+            {
+              "number": "17.9",
+              "title": "翻车对照：无真值诊断的自欺清单",
+              "source_heading": "17.9 翻车对照：无真值诊断的自欺清单",
+              "status": "source-inventory",
+              "id": "II-C17-S09"
+            }
+          ],
+          "practice_sources": [
+            "17.8 跟做实验：直接复用分位数实现",
+            "17.9 翻车对照：无真值诊断的自欺清单",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C18",
+          "number": 18,
+          "title": "通信：一帧正确，不等于数据可信",
+          "source": "bms-book/book/18-通信帧状态机.md",
+          "source_sha256": "5f2b1960d7e30811efa126acad17a4ed35ccfa409177cf6642b9982d2126d131",
+          "previous_chapter": "II-C17",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "18.1",
+              "title": "通信可靠性的四个问题",
+              "source_heading": "18.1 通信可靠性的四个问题",
+              "status": "source-inventory",
+              "id": "II-C18-S01"
+            },
+            {
+              "number": "18.2",
+              "title": "一份最小端到端保护壳",
+              "source_heading": "18.2 一份最小端到端保护壳",
+              "status": "source-inventory",
+              "id": "II-C18-S02"
+            },
+            {
+              "number": "18.3",
+              "title": "新鲜度不是一个固定超时",
+              "source_heading": "18.3 新鲜度不是一个固定超时",
+              "status": "source-inventory",
+              "id": "II-C18-S03"
+            },
+            {
+              "number": "18.4",
+              "title": "启动、复位与休眠：最容易漏的生命周期",
+              "source_heading": "18.4 启动、复位与休眠：最容易漏的生命周期",
+              "status": "source-inventory",
+              "id": "II-C18-S04"
+            },
+            {
+              "number": "18.5",
+              "title": "丢数据以后，系统要明确降级",
+              "source_heading": "18.5 丢数据以后，系统要明确降级",
+              "status": "source-inventory",
+              "id": "II-C18-S05"
+            },
+            {
+              "number": "18.6",
+              "title": "把可靠性写成可注入的验收",
+              "source_heading": "18.6 把可靠性写成可注入的验收",
+              "status": "source-inventory",
+              "id": "II-C18-S06"
+            },
+            {
+              "number": "18.7",
+              "title": "跟做实验：把超时预算和计数器判定写成脚本",
+              "source_heading": "18.7 跟做实验：把超时预算和计数器判定写成脚本",
+              "status": "source-inventory",
+              "id": "II-C18-S07"
+            },
+            {
+              "number": "18.8",
+              "title": "翻车对照：链路绿灯下的常见误用",
+              "source_heading": "18.8 翻车对照：链路绿灯下的常见误用",
+              "status": "source-inventory",
+              "id": "II-C18-S08"
+            }
+          ],
+          "practice_sources": [
+            "18.7 跟做实验：把超时预算和计数器判定写成脚本",
+            "18.8 翻车对照：链路绿灯下的常见误用",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C19",
+          "number": 19,
+          "title": "总线全景",
+          "source": "bms-book/book/19-总线全景.md",
+          "source_sha256": "c0e6324511267c12dc3980db2e1c4199267c4ee60150c127dd0b6d8355773ff8",
+          "previous_chapter": "II-C18",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "19.1",
+              "title": "通信在 BMS 里的三个层级",
+              "source_heading": "19.1 通信在 BMS 里的三个层级",
+              "status": "source-inventory",
+              "id": "II-C19-S01"
+            },
+            {
+              "number": "19.2",
+              "title": "UART：商用 BMS 的私有协议",
+              "source_heading": "19.2 UART：商用 BMS 的私有协议",
+              "status": "source-inventory",
+              "id": "II-C19-S02"
+            },
+            {
+              "number": "19.3",
+              "title": "RS485 与 Modbus：储能设备的常用组合",
+              "source_heading": "19.3 RS485 与 Modbus：储能设备的常用组合",
+              "status": "source-inventory",
+              "id": "II-C19-S03"
+            },
+            {
+              "number": "19.4",
+              "title": "CAN：车辆网络的常用总线",
+              "source_heading": "19.4 CAN：车辆网络的常用总线",
+              "status": "source-inventory",
+              "id": "II-C19-S04"
+            },
+            {
+              "number": "19.5",
+              "title": "SMBus 与 BLE：笔记本的与手机的",
+              "source_heading": "19.5 SMBus 与 BLE：笔记本的与手机的",
+              "status": "source-inventory",
+              "id": "II-C19-S05"
+            },
+            {
+              "number": "19.6",
+              "title": "可靠与安全：超时账与上锁清单",
+              "source_heading": "19.6 可靠与安全：超时账与上锁清单",
+              "status": "source-inventory",
+              "id": "II-C19-S06"
+            },
+            {
+              "number": "19.7",
+              "title": "跟做实验：把三张总线的账算成数字",
+              "source_heading": "19.7 跟做实验：把三张总线的账算成数字",
+              "status": "source-inventory",
+              "id": "II-C19-S07"
+            },
+            {
+              "number": "19.8",
+              "title": "翻车对照：接上了 ≠ 读得懂",
+              "source_heading": "19.8 翻车对照：接上了 ≠ 读得懂",
+              "status": "source-inventory",
+              "id": "II-C19-S08"
+            },
+            {
+              "number": "19.9",
+              "title": "跨卷同构点",
+              "source_heading": "19.9 跨卷同构点",
+              "status": "source-inventory",
+              "id": "II-C19-S09"
+            }
+          ],
+          "practice_sources": [
+            "19.7 跟做实验：把三张总线的账算成数字",
+            "19.8 翻车对照：接上了 ≠ 读得懂",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C20",
+          "number": 20,
+          "title": "上位机与数据链",
+          "source": "bms-book/book/20-上位机与数据链.md",
+          "source_sha256": "8c89b279f0a6757a4d86ba1bbb328e9afe72bcbead55f4ae011148dffcdd0f40",
+          "previous_chapter": "II-C19",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "20.1",
+              "title": "上位机负责观察、回放与注入",
+              "source_heading": "20.1 上位机负责观察、回放与注入",
+              "status": "source-inventory",
+              "id": "II-C20-S01"
+            },
+            {
+              "number": "20.2",
+              "title": "一拍之内，谁先谁后",
+              "source_heading": "20.2 一拍之内，谁先谁后",
+              "status": "source-inventory",
+              "id": "II-C20-S02"
+            },
+            {
+              "number": "20.3",
+              "title": "五份产物，逐帧对账",
+              "source_heading": "20.3 五份产物，逐帧对账",
+              "status": "source-inventory",
+              "id": "II-C20-S03"
+            },
+            {
+              "number": "20.4",
+              "title": "上位机还用于注入与诊断",
+              "source_heading": "20.4 上位机还用于注入与诊断",
+              "status": "source-inventory",
+              "id": "II-C20-S04"
+            },
+            {
+              "number": "20.5",
+              "title": "数据链的边界：云到包外为止",
+              "source_heading": "20.5 数据链的边界：云到包外为止",
+              "status": "source-inventory",
+              "id": "II-C20-S05"
+            },
+            {
+              "number": "20.6",
+              "title": "复盘先找包内证据",
+              "source_heading": "20.6 复盘先找包内证据",
+              "status": "source-inventory",
+              "id": "II-C20-S06"
+            },
+            {
+              "number": "20.7",
+              "title": "一次事件有三种时间，不能拿晚到证明晚动作",
+              "source_heading": "20.7 一次事件有三种时间，不能拿晚到证明晚动作",
+              "status": "source-inventory",
+              "id": "II-C20-S07"
+            },
+            {
+              "number": "20.8",
+              "title": "跟做实验：把一拍的时间账和缓冲账算清",
+              "source_heading": "20.8 跟做实验：把一拍的时间账和缓冲账算清",
+              "status": "source-inventory",
+              "id": "II-C20-S08"
+            },
+            {
+              "number": "20.9",
+              "title": "翻车对照：链路把人骗走的三条路",
+              "source_heading": "20.9 翻车对照：链路把人骗走的三条路",
+              "status": "source-inventory",
+              "id": "II-C20-S09"
+            }
+          ],
+          "practice_sources": [
+            "20.8 跟做实验：把一拍的时间账和缓冲账算清",
+            "20.9 翻车对照：链路把人骗走的三条路",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C21",
+          "number": 21,
+          "title": "数据准备：先验身份，再用数据",
+          "source": "bms-book/book/21-数据准备.md",
+          "source_sha256": "63db018a31f6b5cd0d9796ebb2cc2c761d1c15cf22fb14d03c3428c17b3d4e69",
+          "previous_chapter": "II-C20",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "21.1",
+              "title": "数据的三层身份",
+              "source_heading": "21.1 数据的三层身份",
+              "status": "source-inventory",
+              "id": "II-C21-S01"
+            },
+            {
+              "number": "21.2",
+              "title": "先验身份，再谈使用",
+              "source_heading": "21.2 先验身份，再谈使用",
+              "status": "source-inventory",
+              "id": "II-C21-S02"
+            },
+            {
+              "number": "21.3",
+              "title": "行级体检：八项检查",
+              "source_heading": "21.3 行级体检：八项检查",
+              "status": "source-inventory",
+              "id": "II-C21-S03"
+            },
+            {
+              "number": "21.4",
+              "title": "切分与泄漏",
+              "source_heading": "21.4 切分与泄漏",
+              "status": "source-inventory",
+              "id": "II-C21-S04"
+            },
+            {
+              "number": "21.5",
+              "title": "无真值时的诚实标注",
+              "source_heading": "21.5 无真值时的诚实标注",
+              "status": "source-inventory",
+              "id": "II-C21-S05"
+            },
+            {
+              "number": "21.6",
+              "title": "分发边界：给程序，也给 AI",
+              "source_heading": "21.6 分发边界：给程序，也给 AI",
+              "status": "source-inventory",
+              "id": "II-C21-S06"
+            },
+            {
+              "number": "21.7",
+              "title": "三笔自检账：数据卡上的字段不是装饰",
+              "source_heading": "21.7 三笔自检账：数据卡上的字段不是装饰",
+              "status": "source-inventory",
+              "id": "II-C21-S07"
+            },
+            {
+              "number": "21.8",
+              "title": "坏值与缺口：处理账要进质量位",
+              "source_heading": "21.8 坏值与缺口：处理账要进质量位",
+              "status": "source-inventory",
+              "id": "II-C21-S08"
+            },
+            {
+              "number": "21.9",
+              "title": "跟做实验：把三笔自检账算成脚本",
+              "source_heading": "21.9 跟做实验：把三笔自检账算成脚本",
+              "status": "source-inventory",
+              "id": "II-C21-S09"
+            },
+            {
+              "number": "21.10",
+              "title": "翻车对照：数据身份的三层骗局",
+              "source_heading": "21.10 翻车对照：数据身份的三层骗局",
+              "status": "source-inventory",
+              "id": "II-C21-S10"
+            }
+          ],
+          "practice_sources": [
+            "21.7 三笔自检账：数据卡上的字段不是装饰",
+            "21.9 跟做实验：把三笔自检账算成脚本",
+            "21.10 翻车对照：数据身份的三层骗局",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C22",
+          "number": 22,
+          "title": "开源架构：沿一条信号读懂取舍",
+          "source": "bms-book/book/22-开源架构.md",
+          "source_sha256": "eaff6e3aaf70ab59099a69b3e6ba69e8897532bcb306bb02e90f7c6de96b2bac",
+          "previous_chapter": "II-C21",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "22.1",
+              "title": "先冻结证据，再谈架构",
+              "source_heading": "22.1 先冻结证据，再谈架构",
+              "status": "source-inventory",
+              "id": "II-C22-S01"
+            },
+            {
+              "number": "22.2",
+              "title": "foxBMS 2 的五道边界",
+              "source_heading": "22.2 foxBMS 2 的五道边界",
+              "status": "source-inventory",
+              "id": "II-C22-S02"
+            },
+            {
+              "number": "22.3",
+              "title": "LibreSolar：一个上下文，一台显式状态机",
+              "source_heading": "22.3 LibreSolar：一个上下文，一台显式状态机",
+              "status": "source-inventory",
+              "id": "II-C22-S03"
+            },
+            {
+              "number": "22.4",
+              "title": "同一条信号，两种架构账",
+              "source_heading": "22.4 同一条信号，两种架构账",
+              "status": "source-inventory",
+              "id": "II-C22-S04"
+            },
+            {
+              "number": "22.5",
+              "title": "小项目把边界画得更显眼",
+              "source_heading": "22.5 小项目把边界画得更显眼",
+              "status": "source-inventory",
+              "id": "II-C22-S05"
+            },
+            {
+              "number": "22.6",
+              "title": "顺着分发方式读许可证",
+              "source_heading": "22.6 顺着分发方式读许可证",
+              "status": "source-inventory",
+              "id": "II-C22-S06"
+            },
+            {
+              "number": "22.7",
+              "title": "开源准入的七道门",
+              "source_heading": "22.7 开源准入的七道门",
+              "status": "source-inventory",
+              "id": "II-C22-S07"
+            },
+            {
+              "number": "22.8",
+              "title": "五步把仓库读透",
+              "source_heading": "22.8 五步把仓库读透",
+              "status": "source-inventory",
+              "id": "II-C22-S08"
+            },
+            {
+              "number": "22.9",
+              "title": "把开源当供应商",
+              "source_heading": "22.9 把开源当供应商",
+              "status": "source-inventory",
+              "id": "II-C22-S09"
+            },
+            {
+              "number": "22.10",
+              "title": "跟做实验：把三条架构账算成脚本",
+              "source_heading": "22.10 跟做实验：把三条架构账算成脚本",
+              "status": "source-inventory",
+              "id": "II-C22-S10"
+            },
+            {
+              "number": "22.11",
+              "title": "翻车对照：把仓库当成架构图的八种读法错误",
+              "source_heading": "22.11 翻车对照：把仓库当成架构图的八种读法错误",
+              "status": "source-inventory",
+              "id": "II-C22-S11"
+            },
+            {
+              "number": "22.12",
+              "title": "跟做实验：预充命令之后，还要等什么？",
+              "source_heading": "22.12 跟做实验：预充命令之后，还要等什么？",
+              "status": "source-inventory",
+              "id": "II-C22-S12"
+            }
+          ],
+          "practice_sources": [
+            "22.10 跟做实验：把三条架构账算成脚本",
+            "22.11 翻车对照：把仓库当成架构图的八种读法错误",
+            "22.12 跟做实验：预充命令之后，还要等什么？",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C23",
+          "number": 23,
+          "title": "PyBaMM：模型不是答案",
+          "source": "bms-book/book/23-PyBaMM.md",
+          "source_sha256": "3a2d43566e75c283342429b060b6a3438b8a8c1474bc2c0f8c22d05b85c28d11",
+          "previous_chapter": "II-C22",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "23.1",
+              "title": "三档模型一句话",
+              "source_heading": "23.1 三档模型一句话",
+              "status": "source-inventory",
+              "id": "II-C23-S01"
+            },
+            {
+              "number": "23.2",
+              "title": "参数集是“某次实验”的拟合",
+              "source_heading": "23.2 参数集是“某次实验”的拟合",
+              "status": "source-inventory",
+              "id": "II-C23-S02"
+            },
+            {
+              "number": "23.3",
+              "title": "仿真到查表的六步流水线",
+              "source_heading": "23.3 仿真到查表的六步流水线",
+              "status": "source-inventory",
+              "id": "II-C23-S03"
+            },
+            {
+              "number": "23.4",
+              "title": "用仿真当裁判给 ECM 打分",
+              "source_heading": "23.4 用仿真当裁判给 ECM 打分",
+              "status": "source-inventory",
+              "id": "II-C23-S04"
+            },
+            {
+              "number": "23.5",
+              "title": "仿真进不了签字链",
+              "source_heading": "23.5 仿真进不了签字链",
+              "status": "source-inventory",
+              "id": "II-C23-S05"
+            },
+            {
+              "number": "23.6",
+              "title": "上手三件事",
+              "source_heading": "23.6 上手三件事",
+              "status": "source-inventory",
+              "id": "II-C23-S06"
+            },
+            {
+              "number": "23.7",
+              "title": "跟做实验：把时间尺度与非线性界算成脚本",
+              "source_heading": "23.7 跟做实验：把时间尺度与非线性界算成脚本",
+              "status": "source-inventory",
+              "id": "II-C23-S07"
+            },
+            {
+              "number": "23.8",
+              "title": "翻车对照：仿真给错答案的六条路",
+              "source_heading": "23.8 翻车对照：仿真给错答案的六条路",
+              "status": "source-inventory",
+              "id": "II-C23-S08"
+            }
+          ],
+          "practice_sources": [
+            "23.7 跟做实验：把时间尺度与非线性界算成脚本",
+            "23.8 翻车对照：仿真给错答案的六条路",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C24",
+          "number": 24,
+          "title": "BMS × AI：能解释，不能签字",
+          "source": "bms-book/book/24-BMS与AI.md",
+          "source_sha256": "528bd53b6d11e25862ef23d7b436aca4277a5993c53c96350a4384c1532147ab",
+          "previous_chapter": "II-C23",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "24.1",
+              "title": "三圈边界",
+              "source_heading": "24.1 三圈边界",
+              "status": "source-inventory",
+              "id": "II-C24-S01"
+            },
+            {
+              "number": "24.2",
+              "title": "证据与印象",
+              "source_heading": "24.2 证据与印象",
+              "status": "source-inventory",
+              "id": "II-C24-S02"
+            },
+            {
+              "number": "24.3",
+              "title": "五种失败模式与五个探针",
+              "source_heading": "24.3 五种失败模式与五个探针",
+              "status": "source-inventory",
+              "id": "II-C24-S03"
+            },
+            {
+              "number": "24.4",
+              "title": "数据驱动 SOH：能提特征，不能免标定",
+              "source_heading": "24.4 数据驱动 SOH：能提特征，不能免标定",
+              "status": "source-inventory",
+              "id": "II-C24-S04"
+            },
+            {
+              "number": "24.5",
+              "title": "AI 审查的对抗试验",
+              "source_heading": "24.5 AI 审查的对抗试验",
+              "status": "source-inventory",
+              "id": "II-C24-S05"
+            },
+            {
+              "number": "24.6",
+              "title": "谁签字",
+              "source_heading": "24.6 谁签字",
+              "status": "source-inventory",
+              "id": "II-C24-S06"
+            },
+            {
+              "number": "24.7",
+              "title": "验收一把 AI 写的 BMS 代码：八问清单",
+              "source_heading": "24.7 验收一把 AI 写的 BMS 代码：八问清单",
+              "status": "source-inventory",
+              "id": "II-C24-S07"
+            },
+            {
+              "number": "24.8",
+              "title": "陪练：把审查动作练成日常",
+              "source_heading": "24.8 陪练：把审查动作练成日常",
+              "status": "source-inventory",
+              "id": "II-C24-S08"
+            },
+            {
+              "number": "24.9",
+              "title": "跟做实验：把八问里的四笔账与夹具红灯复算一遍",
+              "source_heading": "24.9 跟做实验：把八问里的四笔账与夹具红灯复算一遍",
+              "status": "source-inventory",
+              "id": "II-C24-S09"
+            },
+            {
+              "number": "24.10",
+              "title": "跨卷同构点",
+              "source_heading": "24.10 跨卷同构点",
+              "status": "source-inventory",
+              "id": "II-C24-S10"
+            }
+          ],
+          "practice_sources": [
+            "24.9 跟做实验：把八问里的四笔账与夹具红灯复算一遍",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C25",
+          "number": 25,
+          "title": "功能安全与量产",
+          "source": "bms-book/book/25-功能安全与量产.md",
+          "source_sha256": "53fe758a7b35e3808799cd05f435fc1b12dd7d948ae5c5664a463b4464136288",
+          "previous_chapter": "II-C24",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "25.1",
+              "title": "功能安全落地：从 HARA 到技术方案",
+              "source_heading": "25.1 功能安全落地：从 HARA 到技术方案",
+              "status": "source-inventory",
+              "id": "II-C25-S01"
+            },
+            {
+              "number": "25.2",
+              "title": "安全状态与三层监控",
+              "source_heading": "25.2 安全状态与三层监控",
+              "status": "source-inventory",
+              "id": "II-C25-S02"
+            },
+            {
+              "number": "25.3",
+              "title": "FTTI 内的检测、去抖与反应时间分配",
+              "source_heading": "25.3 FTTI 内的检测、去抖与反应时间分配",
+              "status": "source-inventory",
+              "id": "II-C25-S03"
+            },
+            {
+              "number": "25.4",
+              "title": "DTC 五要素与快照回放",
+              "source_heading": "25.4 DTC 五要素与快照回放",
+              "status": "source-inventory",
+              "id": "II-C25-S04"
+            },
+            {
+              "number": "25.5",
+              "title": "EOL 与 HIL：出厂前的最后一道筛",
+              "source_heading": "25.5 EOL 与 HIL：出厂前的最后一道筛",
+              "status": "source-inventory",
+              "id": "II-C25-S05"
+            },
+            {
+              "number": "25.6",
+              "title": "电芯筛选与追溯",
+              "source_heading": "25.6 电芯筛选与追溯",
+              "status": "source-inventory",
+              "id": "II-C25-S06"
+            },
+            {
+              "number": "25.7",
+              "title": "注入命中率不是诊断覆盖率",
+              "source_heading": "25.7 注入命中率不是诊断覆盖率",
+              "status": "source-inventory",
+              "id": "II-C25-S07"
+            },
+            {
+              "number": "25.8",
+              "title": "跟做实验：把 FTTI 预算、K 值与静态功耗三笔账跑一遍",
+              "source_heading": "25.8 跟做实验：把 FTTI 预算、K 值与静态功耗三笔账跑一遍",
+              "status": "source-inventory",
+              "id": "II-C25-S08"
+            },
+            {
+              "number": "25.9",
+              "title": "翻车对照：功能安全落地里最容易踩的坑",
+              "source_heading": "25.9 翻车对照：功能安全落地里最容易踩的坑",
+              "status": "source-inventory",
+              "id": "II-C25-S09"
+            },
+            {
+              "number": "25.10",
+              "title": "跨卷同构点",
+              "source_heading": "25.10 跨卷同构点",
+              "status": "source-inventory",
+              "id": "II-C25-S10"
+            }
+          ],
+          "practice_sources": [
+            "25.8 跟做实验：把 FTTI 预算、K 值与静态功耗三笔账跑一遍",
+            "25.9 翻车对照：功能安全落地里最容易踩的坑",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C26",
+          "number": 26,
+          "title": "从原型到产品：证据链与三道门",
+          "source": "bms-book/book/26-从原型到产品.md",
+          "source_sha256": "8624b720b3bf06de01a2ab18b40e681aeef489b7186b6b2731ce5ceba60d5268",
+          "previous_chapter": "II-C25",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "26.1",
+              "title": "需求先于代码",
+              "source_heading": "26.1 需求先于代码",
+              "status": "source-inventory",
+              "id": "II-C26-S01"
+            },
+            {
+              "number": "26.2",
+              "title": "V 模型四层，每层交出证据产物",
+              "source_heading": "26.2 V 模型四层，每层交出证据产物",
+              "status": "source-inventory",
+              "id": "II-C26-S02"
+            },
+            {
+              "number": "26.3",
+              "title": "测试清单九类，每类一句判据",
+              "source_heading": "26.3 测试清单九类，每类一句判据",
+              "status": "source-inventory",
+              "id": "II-C26-S03"
+            },
+            {
+              "number": "26.4",
+              "title": "十二周三道门：走到可审厂原型",
+              "source_heading": "26.4 十二周三道门：走到可审厂原型",
+              "status": "source-inventory",
+              "id": "II-C26-S04"
+            },
+            {
+              "number": "26.5",
+              "title": "认证预检：条款级对照表",
+              "source_heading": "26.5 认证预检：条款级对照表",
+              "status": "source-inventory",
+              "id": "II-C26-S05"
+            },
+            {
+              "number": "26.6",
+              "title": "签字前的五问",
+              "source_heading": "26.6 签字前的五问",
+              "status": "source-inventory",
+              "id": "II-C26-S06"
+            },
+            {
+              "number": "26.7",
+              "title": "改一个阈值，要重跑哪些东西（影响面闭包）",
+              "source_heading": "26.7 改一个阈值，要重跑哪些东西（影响面闭包）",
+              "status": "source-inventory",
+              "id": "II-C26-S07"
+            },
+            {
+              "number": "26.8",
+              "title": "证据三件套的哈希账：为什么只锁报告锁不住数据",
+              "source_heading": "26.8 证据三件套的哈希账：为什么只锁报告锁不住数据",
+              "status": "source-inventory",
+              "id": "II-C26-S08"
+            },
+            {
+              "number": "26.9",
+              "title": "跟做实验：跑一遍 PC 综合实验，再把哈希账与返工账复算一遍",
+              "source_heading": "26.9 跟做实验：跑一遍 PC 综合实验，再把哈希账与返工账复算一遍",
+              "status": "source-inventory",
+              "id": "II-C26-S09"
+            },
+            {
+              "number": "26.10",
+              "title": "翻车对照：证据链上最常见的六种翻法",
+              "source_heading": "26.10 翻车对照：证据链上最常见的六种翻法",
+              "status": "source-inventory",
+              "id": "II-C26-S10"
+            },
+            {
+              "number": "26.11",
+              "title": "跨卷同构点",
+              "source_heading": "26.11 跨卷同构点",
+              "status": "source-inventory",
+              "id": "II-C26-S11"
+            }
+          ],
+          "practice_sources": [
+            "26.9 跟做实验：跑一遍 PC 综合实验，再把哈希账与返工账复算一遍",
+            "26.10 翻车对照：证据链上最常见的六种翻法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C27",
+          "number": 27,
+          "title": "EKF 的六个矩阵：电流往前推，电压把它拉回来",
+          "source": "bms-book/book/27-EKF的六个矩阵.md",
+          "source_sha256": "9168ba3a82bbb553af99104a2fcddfd11945bf0a3494eb4e22b821f6b7a5149f",
+          "previous_chapter": "II-C26",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "27.1",
+              "title": "两个状态，两句话",
+              "source_heading": "27.1 两个状态，两句话",
+              "status": "source-inventory",
+              "id": "II-C27-S01"
+            },
+            {
+              "number": "27.2",
+              "title": "BMS-Z 的六个矩阵",
+              "source_heading": "27.2 BMS-Z 的六个矩阵",
+              "status": "source-inventory",
+              "id": "II-C27-S02"
+            },
+            {
+              "number": "27.3",
+              "title": "增益自己会走到一个平台",
+              "source_heading": "27.3 增益自己会走到一个平台",
+              "status": "source-inventory",
+              "id": "II-C27-S03"
+            },
+            {
+              "number": "27.4",
+              "title": "自己跑一遍",
+              "source_heading": "27.4 自己跑一遍",
+              "status": "source-inventory",
+              "id": "II-C27-S04"
+            },
+            {
+              "number": "27.5",
+              "title": "数值稳定：协方差不是装饰",
+              "source_heading": "27.5 数值稳定：协方差不是装饰",
+              "status": "source-inventory",
+              "id": "II-C27-S05"
+            },
+            {
+              "number": "27.6",
+              "title": "哪些状态看不见，滤波就救不了",
+              "source_heading": "27.6 哪些状态看不见，滤波就救不了",
+              "status": "source-inventory",
+              "id": "II-C27-S06"
+            },
+            {
+              "number": "27.7",
+              "title": "跟做实验：把增益平台、单位账与 NIS 三笔账跑一遍",
+              "source_heading": "27.7 跟做实验：把增益平台、单位账与 NIS 三笔账跑一遍",
+              "status": "source-inventory",
+              "id": "II-C27-S07"
+            },
+            {
+              "number": "27.8",
+              "title": "翻车对照：调滤波器时最容易踩的坑",
+              "source_heading": "27.8 翻车对照：调滤波器时最容易踩的坑",
+              "status": "source-inventory",
+              "id": "II-C27-S08"
+            },
+            {
+              "number": "27.9",
+              "title": "跨卷同构点",
+              "source_heading": "27.9 跨卷同构点",
+              "status": "source-inventory",
+              "id": "II-C27-S09"
+            }
+          ],
+          "practice_sources": [
+            "27.7 跟做实验：把增益平台、单位账与 NIS 三笔账跑一遍",
+            "27.8 翻车对照：调滤波器时最容易踩的坑",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C28",
+          "number": 28,
+          "title": "一条 HPPC 曲线的解剖",
+          "source": "bms-book/book/28-HPPC曲线解剖.md",
+          "source_sha256": "b5c97a498071aae0ca5605406339bd92a5d875b22c2bb9917c258b33e7dc731b",
+          "previous_chapter": "II-C27",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "28.1",
+              "title": "三段电压",
+              "source_heading": "28.1 三段电压",
+              "status": "source-inventory",
+              "id": "II-C28-S01"
+            },
+            {
+              "number": "28.2",
+              "title": "R0：只看“立刻”",
+              "source_heading": "28.2 R0：只看“立刻”",
+              "status": "source-inventory",
+              "id": "II-C28-S02"
+            },
+            {
+              "number": "28.3",
+              "title": "τ 与 R1：渐近线也要一起辨识",
+              "source_heading": "28.3 τ 与 R1：渐近线也要一起辨识",
+              "status": "source-inventory",
+              "id": "II-C28-S03"
+            },
+            {
+              "number": "28.4",
+              "title": "自己跑一遍",
+              "source_heading": "28.4 自己跑一遍",
+              "status": "source-inventory",
+              "id": "II-C28-S04"
+            },
+            {
+              "number": "28.5",
+              "title": "脉冲时长决定 DCR：10 s 与 30 s 不是同一个数",
+              "source_heading": "28.5 脉冲时长决定 DCR：10 s 与 30 s 不是同一个数",
+              "status": "source-inventory",
+              "id": "II-C28-S05"
+            },
+            {
+              "number": "28.6",
+              "title": "SOC 网格与插值账",
+              "source_heading": "28.6 SOC 网格与插值账",
+              "status": "source-inventory",
+              "id": "II-C28-S06"
+            },
+            {
+              "number": "28.7",
+              "title": "跟做实验：把修正系数、DCR 口径与取点误差三笔账跑一遍",
+              "source_heading": "28.7 跟做实验：把修正系数、DCR 口径与取点误差三笔账跑一遍",
+              "status": "source-inventory",
+              "id": "II-C28-S07"
+            },
+            {
+              "number": "28.8",
+              "title": "翻车对照：读 HPPC 曲线时最容易踩的坑",
+              "source_heading": "28.8 翻车对照：读 HPPC 曲线时最容易踩的坑",
+              "status": "source-inventory",
+              "id": "II-C28-S08"
+            },
+            {
+              "number": "28.9",
+              "title": "跨卷同构点",
+              "source_heading": "28.9 跨卷同构点",
+              "status": "source-inventory",
+              "id": "II-C28-S09"
+            }
+          ],
+          "practice_sources": [
+            "28.7 跟做实验：把修正系数、DCR 口径与取点误差三笔账跑一遍",
+            "28.8 翻车对照：读 HPPC 曲线时最容易踩的坑",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C29",
+          "number": 29,
+          "title": "帧状态机的八个边界",
+          "source": "bms-book/book/29-帧状态机边界.md",
+          "source_sha256": "c73adf4f890a5a9779f1122354ca8be31063a12cfe922a4bbd498fe9da80c97d",
+          "previous_chapter": "II-C28",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "29.1",
+              "title": "字节布局",
+              "source_heading": "29.1 字节布局",
+              "status": "source-inventory",
+              "id": "II-C29-S01"
+            },
+            {
+              "number": "29.2",
+              "title": "八个边界",
+              "source_heading": "29.2 八个边界",
+              "status": "source-inventory",
+              "id": "II-C29-S02"
+            },
+            {
+              "number": "29.3",
+              "title": "自己跑一遍",
+              "source_heading": "29.3 自己跑一遍",
+              "status": "source-inventory",
+              "id": "II-C29-S03"
+            },
+            {
+              "number": "29.4",
+              "title": "真实协议",
+              "source_heading": "29.4 真实协议",
+              "status": "source-inventory",
+              "id": "II-C29-S04"
+            },
+            {
+              "number": "29.5",
+              "title": "有界缓冲与单调进展",
+              "source_heading": "29.5 有界缓冲与单调进展",
+              "status": "source-inventory",
+              "id": "II-C29-S05"
+            },
+            {
+              "number": "29.6",
+              "title": "验收矩阵：计数器必须能解释现场",
+              "source_heading": "29.6 验收矩阵：计数器必须能解释现场",
+              "status": "source-inventory",
+              "id": "II-C29-S06"
+            },
+            {
+              "number": "29.7",
+              "title": "翻车对照：帧解析器最容易踩的坑",
+              "source_heading": "29.7 翻车对照：帧解析器最容易踩的坑",
+              "status": "source-inventory",
+              "id": "II-C29-S07"
+            },
+            {
+              "number": "29.8",
+              "title": "跨卷同构点",
+              "source_heading": "29.8 跨卷同构点",
+              "status": "source-inventory",
+              "id": "II-C29-S08"
+            }
+          ],
+          "practice_sources": [
+            "29.7 翻车对照：帧解析器最容易踩的坑",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C30",
+          "number": 30,
+          "title": "热的一阶账本",
+          "source": "bms-book/book/30-热的一阶账本.md",
+          "source_sha256": "ee12d5abe84fe7077a92ca6f7c503ea00ea7d14128af5d1753525a8e4deaa94e",
+          "previous_chapter": "II-C29",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "30.1",
+              "title": "集总：一格温度，两笔热",
+              "source_heading": "30.1 集总：一格温度，两笔热",
+              "status": "source-inventory",
+              "id": "II-C30-S01"
+            },
+            {
+              "number": "30.2",
+              "title": "热惯性与时间常数 τ",
+              "source_heading": "30.2 热惯性与时间常数 τ",
+              "status": "source-inventory",
+              "id": "II-C30-S02"
+            },
+            {
+              "number": "30.3",
+              "title": "欧姆热不分方向，熵热随方向变化",
+              "source_heading": "30.3 欧姆热不分方向，熵热随方向变化",
+              "status": "source-inventory",
+              "id": "II-C30-S03"
+            },
+            {
+              "number": "30.4",
+              "title": "正弦生热的低通",
+              "source_heading": "30.4 正弦生热的低通",
+              "status": "source-inventory",
+              "id": "II-C30-S04"
+            },
+            {
+              "number": "30.5",
+              "title": "哪些情况不能只用一阶模型",
+              "source_heading": "30.5 哪些情况不能只用一阶模型",
+              "status": "source-inventory",
+              "id": "II-C30-S05"
+            },
+            {
+              "number": "30.6",
+              "title": "一颗 NTC 看见的是测点，不是整颗电芯",
+              "source_heading": "30.6 一颗 NTC 看见的是测点，不是整颗电芯",
+              "status": "source-inventory",
+              "id": "II-C30-S06"
+            },
+            {
+              "number": "30.7",
+              "title": "跟做实验：把三笔热、τ 节拍与测点滞后四笔账跑一遍",
+              "source_heading": "30.7 跟做实验：把三笔热、τ 节拍与测点滞后四笔账跑一遍",
+              "status": "source-inventory",
+              "id": "II-C30-S07"
+            },
+            {
+              "number": "30.8",
+              "title": "翻车对照：热的一阶账最容易踩的坑",
+              "source_heading": "30.8 翻车对照：热的一阶账最容易踩的坑",
+              "status": "source-inventory",
+              "id": "II-C30-S08"
+            },
+            {
+              "number": "30.9",
+              "title": "跨卷同构点",
+              "source_heading": "30.9 跨卷同构点",
+              "status": "source-inventory",
+              "id": "II-C30-S09"
+            }
+          ],
+          "practice_sources": [
+            "30.7 跟做实验：把三笔热、τ 节拍与测点滞后四笔账跑一遍",
+            "30.8 翻车对照：热的一阶账最容易踩的坑",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C31",
+          "number": 31,
+          "title": "UDS 诊断与刷写",
+          "source": "bms-book/book/31-UDS诊断与刷写.md",
+          "source_sha256": "d657460fa2e99b4bae4d80e896a6c07ba1445c6af03097f1db8d090f7af9141d",
+          "previous_chapter": "II-C30",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "31.1",
+              "title": "为什么需要诊断协议",
+              "source_heading": "31.1 为什么需要诊断协议",
+              "status": "source-inventory",
+              "id": "II-C31-S01"
+            },
+            {
+              "number": "31.2",
+              "title": "诊断会话与安全访问",
+              "source_heading": "31.2 诊断会话与安全访问",
+              "status": "source-inventory",
+              "id": "II-C31-S02"
+            },
+            {
+              "number": "31.3",
+              "title": "读写数据与例程控制",
+              "source_heading": "31.3 读写数据与例程控制",
+              "status": "source-inventory",
+              "id": "II-C31-S03"
+            },
+            {
+              "number": "31.4",
+              "title": "DTC 与快照",
+              "source_heading": "31.4 DTC 与快照",
+              "status": "source-inventory",
+              "id": "II-C31-S04"
+            },
+            {
+              "number": "31.5",
+              "title": "刷写",
+              "source_heading": "31.5 刷写",
+              "status": "source-inventory",
+              "id": "II-C31-S05"
+            },
+            {
+              "number": "31.6",
+              "title": "边界",
+              "source_heading": "31.6 边界",
+              "status": "source-inventory",
+              "id": "II-C31-S06"
+            },
+            {
+              "number": "31.7",
+              "title": "断电恢复判决表：传完、可信、启用是三件事",
+              "source_heading": "31.7 断电恢复判决表：传完、可信、启用是三件事",
+              "status": "source-inventory",
+              "id": "II-C31-S07"
+            },
+            {
+              "number": "31.8",
+              "title": "跟做实验：把暴力账、key 算法与 DTC 拆解三笔账跑一遍",
+              "source_heading": "31.8 跟做实验：把暴力账、key 算法与 DTC 拆解三笔账跑一遍",
+              "status": "source-inventory",
+              "id": "II-C31-S08"
+            },
+            {
+              "number": "31.9",
+              "title": "翻车对照：诊断与刷写最容易踩的坑",
+              "source_heading": "31.9 翻车对照：诊断与刷写最容易踩的坑",
+              "status": "source-inventory",
+              "id": "II-C31-S09"
+            },
+            {
+              "number": "31.10",
+              "title": "跨卷同构点",
+              "source_heading": "31.10 跨卷同构点",
+              "status": "source-inventory",
+              "id": "II-C31-S10"
+            }
+          ],
+          "practice_sources": [
+            "31.8 跟做实验：把暴力账、key 算法与 DTC 拆解三笔账跑一遍",
+            "31.9 翻车对照：诊断与刷写最容易踩的坑",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        },
+        {
+          "id": "II-C32",
+          "number": 32,
+          "title": "高压安全与绝缘检测",
+          "source": "bms-book/book/32-高压安全与绝缘检测.md",
+          "source_sha256": "aa73013608b676c44306c7ebb6a7d3a928c03771499d1952df5bd05d198e1fdb",
+          "previous_chapter": "II-C31",
+          "status": "outline-pending",
+          "sections": [
+            {
+              "number": "32.1",
+              "title": "高压系统地图：每个器件一站",
+              "source_heading": "32.1 高压系统地图：每个器件一站",
+              "status": "source-inventory",
+              "id": "II-C32-S01"
+            },
+            {
+              "number": "32.2",
+              "title": "绝缘检测：对地电阻是看不见的护栏",
+              "source_heading": "32.2 绝缘检测：对地电阻是看不见的护栏",
+              "status": "source-inventory",
+              "id": "II-C32-S02"
+            },
+            {
+              "number": "32.3",
+              "title": "高压互锁 HVIL：一串小电流看守所有接插件",
+              "source_heading": "32.3 高压互锁 HVIL：一串小电流看守所有接插件",
+              "status": "source-inventory",
+              "id": "II-C32-S03"
+            },
+            {
+              "number": "32.4",
+              "title": "预充与浪涌账：没有预充的合闸是短路",
+              "source_heading": "32.4 预充与浪涌账：没有预充的合闸是短路",
+              "status": "source-inventory",
+              "id": "II-C32-S04"
+            },
+            {
+              "number": "32.5",
+              "title": "主动放电与上下电时序",
+              "source_heading": "32.5 主动放电与上下电时序",
+              "status": "source-inventory",
+              "id": "II-C32-S05"
+            },
+            {
+              "number": "32.6",
+              "title": "IMD 与 BMS 的分工：测量归 IMD，判决归 BMS",
+              "source_heading": "32.6 IMD 与 BMS 的分工：测量归 IMD，判决归 BMS",
+              "status": "source-inventory",
+              "id": "II-C32-S06"
+            },
+            {
+              "number": "32.7",
+              "title": "测量窗口账：切换、等待、判定各付多久",
+              "source_heading": "32.7 测量窗口账：切换、等待、判定各付多久",
+              "status": "source-inventory",
+              "id": "II-C32-S07"
+            }
+          ],
+          "practice_sources": [
+            "跟做实验：把绝缘电桥的三案例跑一遍",
+            "翻车对照：高压现场的七种翻法",
+            "练习"
+          ],
+          "production_stages": [
+            "章节导入与先修",
+            "按知识节拆分精讲",
+            "例题逐步演算",
+            "实验与故障对照",
+            "章末练习讲评"
+          ],
+          "completed_lessons": []
+        }
+      ],
+      "appendices": [
+        {
+          "id": "附录 A",
+          "title": "BMS-Z 使用地图",
+          "sources": [
+            "bms-book/book/附录A-BMS-Z地图.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 B",
+          "title": "项目与资料清单",
+          "sources": [
+            "bms-book/book/附录B-项目清单.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 C",
+          "title": "术语表",
+          "sources": [
+            "bms-book/book/附录C-术语表.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 D",
+          "title": "参考资料",
+          "sources": [
+            "bms-book/book/附录D-参考资料.md"
+          ],
+          "status": "resource-planning"
+        },
+        {
+          "id": "附录 E",
+          "title": "习题参考答案",
+          "sources": [
+            "bms-book/book/附录E-习题参考答案.md"
+          ],
+          "status": "resource-planning"
+        }
+      ]
+    }
+  ],
+  "existing_topic_candidates": [
+    {
+      "spec": "tools/video/microcourses/m04-precharge-gate.json",
+      "target": "II-C32-S04",
+      "also_supports": [
+        "II-C32-S07"
+      ],
+      "status": "published",
+      "publication": {
+        "platform": "bilibili",
+        "bvid": "BV1RK1YzjE5o",
+        "season_id": 9695566,
+        "section_id": 10874842,
+        "verified_at": "2026-12-01T06:40:57.621673+00:00",
+        "receipt": "tools/video/lessons/m04-publication.json"
+      },
+      "boundary": "预充专题，仅支持第32章部分内容；不记整章或整卷完成"
+    }
+  ],
+  "lesson_productions": [
+    {
+      "id": "I-C00-L01",
+      "slug": "I-C00-L01-current-loop",
+      "title": "电流经过电阻，会变少吗？",
+      "primary_section": "0.1",
+      "target": "I-C00-S01",
+      "voice": "zm_yunjian",
+      "status": "published",
+      "review": "media/video/review/I-C00-L01-current-loop-20261201/index.html",
+      "package": "media/video/out/publish/I-C00-L01-current-loop-20261201-bilibili",
+      "seconds": 510.7807,
+      "finished_video_approved": true,
+      "publication": {
+        "platform": "bilibili",
+        "bvid": "BV14T1izVESQ",
+        "aid": 117711749256649,
+        "cid": 44083645761,
+        "title": "电流经过电阻，会变少吗？｜卷一第0章第1讲｜小电讲电路",
+        "url": "https://www.bilibili.com/video/BV14T1izVESQ/",
+        "duration_seconds": 511,
+        "account": "小电讲电路",
+        "mid": 409227896,
+        "state": "published",
+        "anonymous_access": true,
+        "parts": 1,
+        "metadata_checks": {
+          "title": true,
+          "description": true,
+          "tags": true,
+          "category": true,
+          "cover": true
+        },
+        "video_sha256": "8c401271b1788a9f38b3c6a8b73ca4d1f7be50602eddb9040b49bbd651adf1b5",
+        "cover_sha256": "0043de169f066cc76707c6992a4d67c9801f6d4e614815722dea23d71602ca0f",
+        "season_id": 9695566,
+        "season_title": "小电讲电路",
+        "section_id": 10874842,
+        "section_title": "正片",
+        "collection_position": 1,
+        "verified_at": "2026-12-01T16:10:43.922004+00:00",
+        "source_receipt": "media/video/out/publish/I-C00-L01-current-loop-20261201-bilibili-submission/publication-result.json",
+        "receipt": "tools/video/lessons/i-c00-l01-publication.json"
+      }
+    },
+    {
+      "id": "I-C00-L02",
+      "slug": "I-C00-L02-series-drop",
+      "title": "欧姆定律与串联电压降",
+      "primary_section": "0.2",
+      "target": "I-C00-S02",
+      "voice": "zm_yunjian",
+      "status": "published",
+      "review": "media/video/review/I-C00-L02-series-drop-20261202/index.html",
+      "package": "media/video/out/publish/I-C00-L02-series-drop-20261202-bilibili",
+      "seconds": 500.4651,
+      "finished_video_approved": true,
+      "publication": {
+        "platform": "bilibili",
+        "bvid": "BV1FQ1rzUEGp",
+        "aid": 117714416901789,
+        "cid": 44092821311,
+        "title": "欧姆定律与串联电压降｜卷一第0章第2讲｜小电讲电路",
+        "url": "https://www.bilibili.com/video/BV1FQ1rzUEGp/",
+        "duration_seconds": 501,
+        "account": "小电讲电路",
+        "mid": 409227896,
+        "state": "published",
+        "anonymous_access": true,
+        "parts": 1,
+        "metadata_checks": {
+          "title": true,
+          "description": true,
+          "tags": true,
+          "category": true,
+          "cover": true
+        },
+        "video_sha256": "704bf1d71f89594b9c1e8b6a855bf4a92c67da4552b2aff69d5b756f506eb400",
+        "cover_sha256": "e38171e012d5d5974f4a69ad274a95444d21508bf2555977a398dd85812e846c",
+        "season_id": 9695566,
+        "season_title": "小电讲电路",
+        "section_id": 10874842,
+        "section_title": "正片",
+        "collection_position": 2,
+        "verified_at": "2026-12-02T03:00:06.476950+00:00",
+        "source_receipt": "media/video/out/publish/I-C00-L02-series-drop-20261202-bilibili-submission/publication-result.json",
+        "public_readback": "media/video/out/publish/I-C00-L02-series-drop-20261202-bilibili-submission/public-view.json",
+        "receipt": "tools/video/lessons/i-c00-l02-publication.json"
+      }
+    },
+    {
+      "id": "I-C00-L03",
+      "slug": "I-C00-L03-open-divider",
+      "title": "空载分压公式怎么来",
+      "primary_section": "0.3",
+      "target": "I-C00-S03",
+      "voice": "zm_yunjian",
+      "status": "published",
+      "review": "media/video/review/I-C00-L03-open-divider-20261202/index.html",
+      "package": "media/video/out/publish/I-C00-L03-open-divider-20261202-bilibili",
+      "seconds": 551.3864,
+      "finished_video_approved": true,
+      "publication": {
+        "platform": "bilibili",
+        "bvid": "BV1jB16zBEwG",
+        "aid": 117715222139363,
+        "cid": 44098652108,
+        "title": "空载分压公式怎么来｜卷一第0章第3讲｜小电讲电路",
+        "url": "https://www.bilibili.com/video/BV1jB16zBEwG/",
+        "duration_seconds": 552,
+        "account": "小电讲电路",
+        "mid": 409227896,
+        "state": "published",
+        "anonymous_access": true,
+        "parts": 1,
+        "metadata_checks": {
+          "title": true,
+          "description": true,
+          "tags": true,
+          "category": true,
+          "cover": true
+        },
+        "video_sha256": "6e1dca03608d4f6ad1b1569127a19e187ec3e80c479cc5b4a36cbe0e99d19320",
+        "cover_sha256": "458cb1d63527b7127a3d6d04469c793d4f00d5de4249f63c2cb961fe355f3d8f",
+        "season_id": 9695566,
+        "season_title": "小电讲电路",
+        "section_id": 10874842,
+        "section_title": "正片",
+        "collection_position": 3,
+        "verified_at": "2026-12-02T06:23:19.425967+00:00",
+        "source_receipt": "media/video/out/publish/I-C00-L03-open-divider-20261202-bilibili-submission/publication-result.json",
+        "public_readback": "media/video/out/publish/I-C00-L03-open-divider-20261202-bilibili-submission/public-view.json",
+        "receipt": "tools/video/lessons/i-c00-l03-publication.json"
+      }
+    },
+    {
+      "id": "I-C00-L04",
+      "slug": "I-C00-L04-loaded-divider",
+      "title": "接上负载，6 V 为何变 4 V？",
+      "primary_section": "0.3",
+      "target": "I-C00-S03",
+      "voice": "zm_yunjian",
+      "status": "published",
+      "review": "media/video/review/I-C00-L04-loaded-divider-20261202/index.html",
+      "package": "media/video/out/publish/I-C00-L04-loaded-divider-20261202-bilibili",
+      "seconds": 538.683,
+      "finished_video_approved": true,
+      "publication": {
+        "platform": "bilibili",
+        "bvid": "BV1Ym1kzgERw",
+        "aid": 117715960403279,
+        "cid": 44103958989,
+        "title": "接上负载，6 V 为何变 4 V？｜卷一第0章第4讲｜小电讲电路",
+        "url": "https://www.bilibili.com/video/BV1Ym1kzgERw/",
+        "duration_seconds": 539,
+        "account": "小电讲电路",
+        "mid": 409227896,
+        "state": "published",
+        "anonymous_access": true,
+        "parts": 1,
+        "metadata_checks": {
+          "title": true,
+          "description": true,
+          "tags": true,
+          "category": true,
+          "cover": true
+        },
+        "video_sha256": "2ea2709701dfd49f427c6ccf118a545021d85494dc0f13bb7731dbdbf7d78709",
+        "cover_sha256": "94e1353612f78cf96a0760612cb8ca187f84f813a64d419bdc8c0038e71c2bb0",
+        "season_id": 9695566,
+        "season_title": "小电讲电路",
+        "section_id": 10874842,
+        "section_title": "正片",
+        "collection_position": 4,
+        "verified_at": "2026-12-02T09:43:21.013752+00:00",
+        "source_receipt": "media/video/out/publish/I-C00-L04-loaded-divider-20261202-bilibili-submission/publication-result.json",
+        "public_readback": "media/video/out/publish/I-C00-L04-loaded-divider-20261202-bilibili-submission/public-view.json",
+        "receipt": "tools/video/lessons/i-c00-l04-publication.json"
+      }
+    },
+    {
+      "id": "I-C00-L05",
+      "slug": "I-C00-L05-reference-ground",
+      "title": "挪动黑表笔，重新认识参考地",
+      "primary_section": "0.4",
+      "target": "I-C00-S04",
+      "voice": "zm_yunjian",
+      "status": "ready-for-submission",
+      "review": "media/video/review/I-C00-L05-reference-ground-20261202/index.html",
+      "package": "media/video/out/publish/I-C00-L05-reference-ground-20261202-bilibili",
+      "seconds": 505.4672,
+      "finished_video_approved": true
+    }
+  ]
+}

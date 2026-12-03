@@ -1,0 +1,666 @@
+{
+  "schema": 1,
+  "kind": "chapter-lesson-authoring",
+  "slug": "I-C00-L01-current-loop",
+  "lesson_id": "I-C00-L01",
+  "title": "电流经过电阻，会变少吗？",
+  "owner": "小电讲电路",
+  "series": "从模拟电路到BMS · 两卷逐章精讲",
+  "source_book": "analog/docs/p1-01-ch0.md",
+  "source_sha256": "27bbe3302efda2e9861f773581c46e526dd60abcb3d824787fe9ce69241f4b80",
+  "collection_position": {
+    "volume": "I",
+    "chapter": 0,
+    "lesson": 1,
+    "primary_sections": [
+      "0.1"
+    ],
+    "supporting_sections": [
+      "0.2",
+      "0.9",
+      "0.10"
+    ],
+    "next_lesson": "I-C00-L02",
+    "chapter_complete": false
+  },
+  "approval": {
+    "topic": {
+      "confirmed": true,
+      "date": "2026-12-01",
+      "user_text": "采用推荐：电流会变少吗"
+    },
+    "content": {
+      "confirmed": true,
+      "user_reply": "同意继续",
+      "confirmed_at": "2026-12-01T07:47:40.174840+00:00",
+      "scope": "approved narration, facts, storyboard; proceed with existing Huihui voice/rate"
+    },
+    "finished_video": {
+      "confirmed": true,
+      "user_reply": "同意继续",
+      "recorded_at": "2026-12-01T15:09:37.475320+00:00",
+      "scope": "approved finished video; prepare local publishing package",
+      "video_sha256": {
+        "16x9": "8c401271b1788a9f38b3c6a8b73ca4d1f7be50602eddb9040b49bbd651adf1b5",
+        "9x16": "fd81fbe492e6210370de15cfb92367d51b41ee783d18c11284e79c41a876c641"
+      }
+    },
+    "voice": {
+      "confirmed": true,
+      "date": "2026-12-01",
+      "user_reply": "- B：云健",
+      "scope": "Use stock Mandarin male zm_yunjian at audition speed 1.0 for narration; revised final videos still require review"
+    },
+    "previous_voice": {
+      "confirmed": true,
+      "user_reply": "候选女声 · zf_xiaoxiao",
+      "confirmed_at": "2026-12-01T08:35:56.646656+00:00",
+      "scope": "stock Mandarin female voice and audition speed 1.0; m04 and I-C00-L01"
+    }
+  },
+  "delivery": {
+    "target_minutes": [
+      7,
+      9
+    ],
+    "aspects": [
+      "16x9",
+      "9x16"
+    ],
+    "voice": "zm_yunjian",
+    "voice_rate": "1.0",
+    "fps": 30,
+    "enhanced_motion": true,
+    "render_ready": true,
+    "timing": "recorded-kokoro-synthesis-alignment",
+    "voice_engine": "kokoro",
+    "narration_status": "27 Yunjian beats recorded; both videos audited",
+    "voice_label": "云健男声",
+    "cloning": false,
+    "measured_seconds": 510.7807,
+    "narration_path": "media\\video\\work\\episodes\\I-C00-L01-current-loop\\narrate.json",
+    "narration_review_file": "narration-yunjian.wav",
+    "mix_note": "Six peak-heavy beats attenuated by a fixed 1 dB before global gain; no time stretch, pitch change or dynamic compression.",
+    "review_status": "published",
+    "publication_receipt": "tools/video/lessons/i-c00-l01-publication.json",
+    "review_path": "media/video/review/I-C00-L01-current-loop-20261201/index.html",
+    "publish_package": "media/video/out/publish/I-C00-L01-current-loop-20261201-bilibili"
+  },
+  "facts_file": "tools/video/lessons/I-C00-L01-current-loop.FACTS.json",
+  "model_file": "tools/video/current_loop_model.py",
+  "model_evidence": "tools/video/lessons/I-C00-L01-current-loop.CALCULATIONS.json",
+  "checklist": [
+    "标出完整回路及约定电流方向",
+    "复算三处电流与两段电压降",
+    "解释交换位置时电流不变而中点电压改变",
+    "区分电荷流量与能量转化，并写明直流稳态与无分支条件"
+  ],
+  "segments": [
+    {
+      "id": "s00",
+      "title": "先猜一猜，再认图",
+      "beats": [
+        {
+          "id": "b01",
+          "title": "电流会被用掉吗",
+          "vo": "你看，两只电阻首尾相接。电流先经过第一只，再经过第二只。到了后面，它会不会变少？我把三个位置的读数遮住：电阻前面、中间，还有回来的那段线。先在心里给它们排个大小，再一起揭开。",
+          "facts": [
+            "F01",
+            "F03"
+          ],
+          "model_case": "base",
+          "focus": "question",
+          "on_screen": [
+            "三处电流，谁大谁小？",
+            "先预测，再看读数"
+          ],
+          "landscape": "完整回路定格；三个观察窗显示问号；笔依次圈出P、Q、T，推近中间观察窗后退回全图。",
+          "portrait": "回路居中，三个观察窗纵排；只突出当前圈出的一个。",
+          "pause_after_seconds_planned": 3,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b02",
+          "hide_readouts": true,
+          "title": "这节只解决一件事",
+          "vo": "第一次看电路图也没关系。咱们用一个五伏电源和两只电阻，看看电流走过电阻，什么保持一样，什么发生变化。不必先背公式，等读数摆出来，再解释它们。",
+          "facts": [
+            "F01",
+            "F03",
+            "F05"
+          ],
+          "model_case": "base",
+          "focus": "parts",
+          "on_screen": [
+            "先看连接，再看读数",
+            "5 V · 无分支 · 直流稳态"
+          ],
+          "landscape": "旁边滑入卷一第0章第1讲标签；电源、两只电阻依次高亮，背景观察窗淡化。",
+          "portrait": "课程位置放顶端；器件在完整电路中轮流点亮，不另摆八种元件。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.0
+        },
+        {
+          "id": "b03",
+          "hide_readouts": true,
+          "title": "认清每个符号",
+          "vo": "左边是五伏电源，上方的小缺口是开关。两个长方框是电阻，编号叫R一和R二。R一是一千欧，R二是四千欧；图上用千欧作单位，写成一k和四k。线把它们接在一起，拐弯处不会凭空多出一只元件。",
+          "facts": [
+            "F01",
+            "F04"
+          ],
+          "model_case": "base",
+          "focus": "parts",
+          "on_screen": [
+            "R1 = 1 kΩ",
+            "R2 = 4 kΩ"
+          ],
+          "landscape": "笔写V1、S1、R1、R2与数值，写一个亮一个；保留正负端标记。",
+          "portrait": "器件放大依次出现，旁侧常驻小幅回路定位图。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "先把路追完整",
+      "beats": [
+        {
+          "id": "b04",
+          "hide_readouts": true,
+          "title": "一圈从哪里走",
+          "vo": "合上开关。沿黄色箭头，从电源正端出发，经过开关、两只电阻，再沿下面这根线回到负端。一路没有岔口，这就是眼前的回路。下面那根回线也属于电路，读图时别把它漏掉了。",
+          "facts": [
+            "F01",
+            "F10"
+          ],
+          "model_case": "base",
+          "focus": "path",
+          "on_screen": [
+            "完整回路",
+            "约定电流方向"
+          ],
+          "landscape": "路径描线沿外部回路推进；回线单独推近；小点已分布在导线上，不从电源灌入空管。",
+          "portrait": "回路竖向布置，逐段点亮；回线也保持可见。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b05",
+          "hide_readouts": true,
+          "title": "电流到底在数什么",
+          "vo": "电流有多大，是在问：每秒钟有多少电荷通过这个位置。单位叫安培，简称安；毫安是千分之一安。一毫安表示每秒通过一毫库的电荷，库仑是电荷量的单位。先抓住“每秒通过多少”。",
+          "facts": [
+            "F02"
+          ],
+          "model_case": "base",
+          "focus": "flow",
+          "on_screen": [
+            "I：每秒通过的电荷量",
+            "1 mA = 1 mC/s"
+          ],
+          "landscape": "P处画计数截面，1秒示意窗口与1mC标签配对；不画成一次真实计数实验。",
+          "portrait": "上部截面图，下部单位展开；完整回路缩小留在角落。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b06",
+          "hide_readouts": true,
+          "title": "借水路想一下",
+          "vo": "借一圈水管来想：水泵让水循环，窄管让水更难流过。如果没有旁路漏水，管里也没有一直积水，窄管前后每秒通过的水量就相同。窄管可以让整圈流量变小，可不能让水每经过一段就凭空少一些。",
+          "facts": [
+            "F03",
+            "F10"
+          ],
+          "model_case": "base",
+          "focus": "analogy",
+          "on_screen": [
+            "闭环水路：比较流量",
+            "无旁路，无持续积累"
+          ],
+          "landscape": "水路与电路短暂并排；匹配两处观察位置；水路只保留泵和窄管。",
+          "portrait": "先显示水路，滑动匹配到同拓扑电路；底部保留“类比”标签。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b07",
+          "hide_readouts": true,
+          "title": "比喻用到这里就够了",
+          "vo": "导线里本来就有载流子，不是一根等着灌满的空水管。小点只帮我们看方向和流量，不表示电子的真实速度。这里用约定电流方向，金属中的电子漂移方向与它相反。水路类比帮到这里就够了。",
+          "facts": [
+            "F02",
+            "F10"
+          ],
+          "model_case": "base",
+          "focus": "boundary",
+          "on_screen": [
+            "粒子是教学示意",
+            "约定方向与电子漂移分开"
+          ],
+          "landscape": "冻结粒子，旁边并列两个相反方向箭头并写清名称；保留“非真实速度”。",
+          "portrait": "箭头上下分区，避免与主回路方向混淆；这一拍不同时播粒子。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "揭开三处电流",
+      "beats": [
+        {
+          "id": "b08",
+          "title": "三个读数一起揭开",
+          "vo": "揭开读数：前面一毫安，中间一毫安，回线上也是一毫安。你刚才如果猜后面会小一点，很容易理解：电阻会发热，直觉上像是用了点什么。可三处读数为什么必须对得上？",
+          "facts": [
+            "F03",
+            "F04"
+          ],
+          "model_case": "base",
+          "focus": "current",
+          "on_screen": [
+            "P = Q = T = 1 mA",
+            "先解释为什么相等"
+          ],
+          "landscape": "三个观察窗按旁白依次翻出1mA；最后同色连线，不改变线路中的粒子密度。",
+          "portrait": "三处读数依次滑入并锁定；画面不出现真假混杂的错误数字。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.0
+        },
+        {
+          "id": "b09",
+          "title": "假如后面一直少一点",
+          "vo": "假设前面每秒进来的电荷，始终比后面出去的多。多出来的要去哪儿？如果一直留下来，这一段就会持续积累电荷，状态也会改变。我们讨论的是稳定下来的直流回路，流入和流出对得上，才能维持稳态。",
+          "facts": [
+            "F03"
+          ],
+          "model_case": "base",
+          "focus": "charge",
+          "on_screen": [
+            "流入 − 流出 = 积累",
+            "稳态：无持续净积累"
+          ],
+          "landscape": "用虚线框圈一段导线；仅在“假设”小窗演示进多出少及积累，随后收回；不把假设覆盖真实读数。",
+          "portrait": "主图保留三处1mA；下方单独的假设框演示积累。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b10",
+          "title": "电阻管的是整圈电流",
+          "vo": "两只电阻共同限制整圈电流。电流不会经过第一只少一份，到第二只又少一份。等会儿把两只电阻一起调大，你会看到，三个位置的读数一起变小。",
+          "facts": [
+            "F03",
+            "F04",
+            "F07"
+          ],
+          "model_case": "base",
+          "focus": "current",
+          "on_screen": [
+            "共同限制整圈电流",
+            "三处读数一起变化"
+          ],
+          "landscape": "框住R1和R2作为总阻值，三处观察窗同时轻推近；只预告变化，不提前显示0.5mA。",
+          "portrait": "中部两电阻成组，下面三读数并列，宽度按手机可读字号排。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.0
+        },
+        {
+          "id": "b11",
+          "title": "这些表是怎样看的",
+          "vo": "这三个读数是模型观察窗，没有真的接入三台仪表。动手测量时，电流表要串进路径，电压表接在两个测量点之间；真实仪表也会影响电路。今天先用理想读数讲清关系，接法另开一讲细做。",
+          "facts": [
+            "F11"
+          ],
+          "model_case": "base",
+          "focus": "meter",
+          "on_screen": [
+            "模型观察窗 · 非实测",
+            "电流串联测，电压两点测"
+          ],
+          "landscape": "观察窗标“计算”；小插图仅示正确串联电流表、并联电压表，无危险错误接法演示。",
+          "portrait": "测量插图上下排；注明该图不作为硬件操作步骤。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "再看电压，别和电流混着数",
+      "beats": [
+        {
+          "id": "b12",
+          "title": "量电压先说相对谁",
+          "vo": "两只电阻的电压也一样吗？量电压得选两个点。把电源负端当作零伏参考，记作C；电阻前叫A，中间叫B。每次报电压，我都把表笔落点画出来。先看相对谁，再看数字，读数就不会悬在空中。",
+          "facts": [
+            "F05"
+          ],
+          "model_case": "base",
+          "focus": "voltage",
+          "on_screen": [
+            "电压要指定两个点",
+            "参考：C = 0 V"
+          ],
+          "landscape": "笔写节点A/B/C；黑表笔先固定C，再接红表笔；标号避开P/Q/T电流观察窗。",
+          "portrait": "回路上保留节点，表笔特写在下方，电流观察窗降为次要信息。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b13",
+          "title": "五伏、四伏、零伏",
+          "vo": "黑表笔留在C，红表笔放到A，读五伏；移到B，读四伏；再到C，就是零伏。三处电流相同，三个节点相对C的电压却不同。把“每秒通过多少”和“两点相差多少”分开，数字就不打架了。",
+          "facts": [
+            "F04",
+            "F05"
+          ],
+          "model_case": "base",
+          "focus": "nodes",
+          "on_screen": [
+            "A：5 V · B：4 V · C：0 V",
+            "均相对C点"
+          ],
+          "landscape": "红表笔按A→B→C移动，数字阶梯5/4/0同步出现；标“电位示意，非物理高度”。",
+          "portrait": "只展示当前节点的大读数，前两个读数缩小保留作对照。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.0
+        },
+        {
+          "id": "b14",
+          "title": "哪一只上面是一伏",
+          "vo": "R一两端，A是五伏，B是四伏，沿电流方向相减，压降一伏。R二从四伏到零伏，压降四伏。同一毫安通过两只电阻，压降分成了一伏和四伏。注意看，表笔跨的是哪两个点。",
+          "facts": [
+            "F04",
+            "F05"
+          ],
+          "model_case": "base",
+          "focus": "drops",
+          "on_screen": [
+            "R1：5 − 4 = 1 V",
+            "R2：4 − 0 = 4 V"
+          ],
+          "landscape": "表笔跨R1再跨R2；写清＋/−，同一颜色跟随同一元件；下方一笔写出差值。",
+          "portrait": "逐个放大电阻两端，再回全图；不同时显示两套大表笔。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b15",
+          "title": "一毫安怎么核对",
+          "vo": "这时再请出公式。总阻值是一千欧加四千欧，合起来五千欧。五伏除以五千欧，得零点零零一安，也就是一毫安。这是整圈电流，和三个观察窗的读数一致。",
+          "facts": [
+            "F01",
+            "F04"
+          ],
+          "model_case": "base",
+          "focus": "formula",
+          "on_screen": [
+            "I = 5 V ÷ 5 kΩ",
+            "I = 0.001 A = 1 mA"
+          ],
+          "landscape": "先框出总阻值，再手写除法与单位换算；公式分步出现，最后回指三处读数。",
+          "portrait": "电路占上半部，公式两步写在下半部；字幕留底部独立区域。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b16",
+          "title": "电压也要算同一个元件",
+          "vo": "一毫安乘一千欧，得一伏；乘四千欧，得四伏，两段加起来正好五伏。算R一时，要用它两端的电压。直接拿电源五伏除以一千欧，就漏掉了另一只串联电阻对电流的限制。",
+          "facts": [
+            "F04",
+            "F05"
+          ],
+          "model_case": "base",
+          "focus": "formula",
+          "on_screen": [
+            "1 mA × 1 kΩ = 1 V",
+            "1 mA × 4 kΩ = 4 V"
+          ],
+          "landscape": "算式与元件之间画短引线；错误做法只显示“漏掉R2”标记，避免错误数字抢眼。",
+          "portrait": "两张元件算式上下排，同色边框和主图对应。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "电阻发热，用掉了什么",
+      "beats": [
+        {
+          "id": "b17",
+          "title": "把能量单独记一笔",
+          "vo": "电阻发热，用掉了什么？这里另记一笔能量账：电源提供能量，电阻把电能转成热。电荷经过电阻，没有因此被消耗。电荷流量要对得上，能量可以转化；不要用一笔账，代替另一笔。",
+          "facts": [
+            "F03",
+            "F09",
+            "F10"
+          ],
+          "model_case": "base",
+          "focus": "energy",
+          "on_screen": [
+            "电荷流量保持一致",
+            "电能转化为热"
+          ],
+          "landscape": "电流观察窗留在上方；另画能量供给和两处耗能标记，不让粒子消失或冒火。",
+          "portrait": "上部三处相同电流，下部单独能量账；分区清楚。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b18",
+          "title": "一毫瓦和四毫瓦",
+          "vo": "算一下功率：R一是一伏乘一毫安，得一毫瓦；R二得四毫瓦。加起来五毫瓦，正好等于电源五伏乘一毫安。暖色标记只表示功率，不代表温度；实际温升还要看元件和散热。",
+          "facts": [
+            "F09"
+          ],
+          "model_case": "base",
+          "focus": "power",
+          "on_screen": [
+            "R1：1 mW · R2：4 mW",
+            "供给5 mW = 耗散1 + 4 mW"
+          ],
+          "landscape": "两功率条用同刻度从0增长到1与4；左侧电源条5；注明非温度计。",
+          "portrait": "三条横向功率条上下排，读数与器件标号常驻。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b19",
+          "title": "留一秒钟算能量",
+          "vo": "保持一秒钟，电源给出五毫焦能量，两只电阻分别转成一毫焦和四毫焦的热。毫瓦说快慢，毫焦说这段时间的总量。单位不必一次背熟，先看见电流相等和耗能不同能够同时成立。",
+          "facts": [
+            "F09"
+          ],
+          "model_case": "base",
+          "focus": "energy",
+          "on_screen": [
+            "1 s：5 mJ = 1 mJ + 4 mJ",
+            "功率乘时间得到能量"
+          ],
+          "landscape": "1秒是计算窗口而非影片时间；在功率条旁写×1s，再落到能量数值。",
+          "portrait": "功率和能量分上下两行，保留单位，不用粒子数量代表焦耳。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "改一个条件，看结论还在不在",
+      "beats": [
+        {
+          "id": "b20",
+          "title": "交换位置之前先猜",
+          "vo": "试着交换位置：五伏电源不动，让四千欧的R二在前，一千欧的R一在后。先猜两个问题：总电流会变吗？中点B相对C的电压会变吗？可以暂停，把这两个问题分开作答。",
+          "facts": [
+            "F06"
+          ],
+          "model_case": "swapped",
+          "focus": "question",
+          "on_screen": [
+            "交换位置，总电流会变吗？",
+            "中点电压会变吗？"
+          ],
+          "landscape": "R1/R2连同编号和阻值整体移动；移动时停止粒子并标“重接示意”；结果观察窗遮住。",
+          "portrait": "元件上下换位，编号随元件走；右侧保留原来的缩略图。",
+          "pause_after_seconds_planned": 4,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b21",
+          "title": "交换以后核对答案",
+          "vo": "总阻值没变，电流仍是一毫安。R二仍降四伏，R一仍降一伏，只是顺序换了。B点下方现在是一千欧，所以B相对C从四伏变成一伏。在这条回路里，换位置改变了中点电压，总电流保持不变。",
+          "facts": [
+            "F06"
+          ],
+          "model_case": "swapped",
+          "focus": "swap",
+          "on_screen": [
+            "总电流仍为1 mA",
+            "中点B：4 V → 1 V"
+          ],
+          "landscape": "原图与交换图同尺度对照；三处1mA一起恢复；中点读数4→1，同一元件颜色不变。",
+          "portrait": "两张图分上下，上原下新；只在新图显示大中点读数。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b22",
+          "title": "两只电阻一起变大",
+          "vo": "回到原顺序，把电阻一起加倍，变成两千欧和八千欧，电源仍五伏。总阻值一万欧，三处电流一起变成零点五毫安。比例没变，压降仍是一伏和四伏。电阻限制整圈流量，没有沿途把电流一截截扣掉。",
+          "facts": [
+            "F07"
+          ],
+          "model_case": "both_doubled",
+          "focus": "current",
+          "on_screen": [
+            "两电阻加倍：I = 0.5 mA",
+            "压降仍为1 V和4 V"
+          ],
+          "landscape": "阻值一起更新；三处电流窗同步减半；电压读数保持；点速度只作流量示意。",
+          "portrait": "先突出阻值变化，再突出三处0.5mA，最后恢复全图。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.0
+        },
+        {
+          "id": "b23",
+          "title": "开关断开之后",
+          "vo": "断开开关，等变化过程过去。这个理想直流模型中，电流为零，两只电阻的压降也为零，开关两端却仍有五伏。有电压，不等于有持续电流。断开瞬间的细节，等学到电容和电感再补上。",
+          "facts": [
+            "F08",
+            "F10"
+          ],
+          "model_case": "open_switch",
+          "focus": "open",
+          "on_screen": [
+            "断开后的稳态：I = 0",
+            "开关两端仍有5 V"
+          ],
+          "landscape": "开关在电源正端断开；全回路观察窗同步归零；表笔移到开关两端显示5V。",
+          "portrait": "开关特写与完整回路同时显示，避免误以为只后半段电流归零。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "自己把图讲一遍",
+      "beats": [
+        {
+          "id": "b24",
+          "title": "结论有条件",
+          "vo": "今天的条件是无分支、直流稳态、理想元件。中间接出支路，电流可以分流，不能要求每条支路都一样；节点仍要核对流入和流出。电容正在充电时，也要算它的支路电流。换了电路，先查条件。",
+          "facts": [
+            "F01",
+            "F03",
+            "F10",
+            "F12"
+          ],
+          "model_case": "base",
+          "focus": "boundary",
+          "on_screen": [
+            "无分支 · 直流稳态",
+            "有支路时分别列电流"
+          ],
+          "landscape": "主图淡化，新增支路仅用符号I总=I左+I右；不塞入12V完整算例或新数值。",
+          "portrait": "条件逐条出现；分支小图单独占中部，标“后续分压课”。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.0
+        },
+        {
+          "id": "b25",
+          "title": "留给你一张空图",
+          "vo": "擦掉读数，留一张空图给你。画箭头追完整回路，填三处电流，再写两只电阻的压降。最后回答：R二发热更多，为什么后面电流没有变少？不必说得像教科书，能把电荷和能量分开讲，就抓住了要点。",
+          "facts": [
+            "F03",
+            "F04",
+            "F09"
+          ],
+          "model_case": "base",
+          "focus": "exercise",
+          "on_screen": [
+            "画回路，填读数",
+            "解释：耗能更多，电流为何不更少？"
+          ],
+          "landscape": "空白电路和三个填空保留；笔写问题，最后停止所有装饰动作给观众作答。",
+          "portrait": "回路、填空、问题从上到下排列；暂停提示不盖住图。",
+          "pause_after_seconds_planned": 6,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b26",
+          "title": "一起对一下",
+          "vo": "对一下：三处都是一毫安，R一降一伏，R二降四伏。R二每秒转成的热更多，但在稳态串联路径中，它不会把电荷吃掉。电荷流量要连续，供给和耗散的能量也要对账。",
+          "facts": [
+            "F03",
+            "F04",
+            "F09"
+          ],
+          "model_case": "base",
+          "focus": "recap",
+          "on_screen": [
+            "三处1 mA；两段1 V、4 V",
+            "电荷与能量分开核对"
+          ],
+          "landscape": "答案依次手写出现，复用开场三处问号的位置，形成首尾对应。",
+          "portrait": "答案和空图使用同一排版，避免重新找位置。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b27",
+          "title": "接到下一讲",
+          "vo": "下一讲，继续用这五伏和两只电阻，把欧姆定律、电压降和串联计算一步步写完整。你可以先带着这张图，读读书的第零章第二节。我是小电讲电路，下讲接着算。",
+          "facts": [
+            "F01",
+            "F04",
+            "F05"
+          ],
+          "model_case": "base",
+          "focus": "next",
+          "on_screen": [
+            "下一讲：欧姆定律与电压降",
+            "卷一 · 第0章 · 0.2"
+          ],
+          "landscape": "完整回路留屏，卷章导航滑入；笔杆“小电讲电路”停在下一讲入口。",
+          "portrait": "图缩至上部，下一讲导航与书节写在下部。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        }
+      ]
+    }
+  ]
+}
