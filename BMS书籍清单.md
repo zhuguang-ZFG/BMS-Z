@@ -76,7 +76,7 @@
 11. **Battery Systems Engineering**
     - Christopher D. Rahn, Chao-Yang Wang（王朝阳），Wiley，2013，ISBN 978-1-119-97950-0
     - 电化学—降阶模型—估计与控制—热管理的完整链条，学术与工程兼顾。
-    - 来源：[Wiley](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118517048) / [MRS Bulletin 书评](https://www.cambridge.org/core/journals/mrs-bulletin/article/battery-systems-engineering-christopher-d-rahn-and-chaoyang-wang/E673F69CEF437374103CA4D8F6870BE0)
+    - 来源：[Wiley](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118517048) / [MRS Bulletin 书评](https://doi.org/10.1557/mrs.2014.234)
 
 12. **Design and Analysis of Large Lithium-Ion Battery Systems**
     - Shriram Santhanagopalan, Matthew Keyser, Gi-Heon Kim, Jeremy Neubauer, Ahmad Pesaran, Kandler Smith（NREL），Artech House，2015，ISBN 978-1-60807-713-7
