@@ -798,7 +798,130 @@ static void test_invalid_runtime_cell_count_never_reads_samples(void) {
     puts("ok invalid runtime cell count stops before indexing");
 }
 
+static void test_invalid_voltage_stops_balance_and_recovers(void) {
+    const int32_t invalid_voltages[] = {-1, 65536, INT32_MIN, INT32_MAX};
+    for (unsigned sample = 0; sample < sizeof(invalid_voltages) / sizeof(invalid_voltages[0]); sample++) {
+        for (uint8_t cell = 0; cell < BMS_MAX_CELLS; cell++) {
+            Bms bms;
+            BmsInputs input = nominal();
+            bms_init(&bms, &CFG, BMS_MAX_CELLS, 50);
+            for (uint8_t index = 0; index < BMS_MAX_CELLS; index++) input.cell_mv[index] = 3700;
+            input.cell_mv[BMS_MAX_CELLS - 1] = 3640;
+            input.charger_present = true;
+            input.current_ma = 2000;
+            for (unsigned tick = 0; tick < 4; tick++) bms_tick(&bms, &input);
+            assert(bms.state == ST_BALANCE && bms.balance_on[0]);
+
+            int32_t original_voltage = input.cell_mv[cell];
+            input.cell_mv[cell] = invalid_voltages[sample];
+            bms_tick(&bms, &input);
+            assert(bms.state == ST_FAULT && bms.fault_mask == FM_INPUT);
+            assert(bms.active_fault == FC_INPUT && bms.level == FL_TRIP);
+            assert(!bms.charge_mos_on && !bms.discharge_mos_on);
+            for (uint8_t index = 0; index < BMS_MAX_CELLS; index++) assert(!bms.balance_on[index]);
+            assert(bms.snapshot_valid && bms.snapshot.code == FC_INPUT);
+            assert(!bms.snapshot.measurements_valid && bms.snapshot.tick == 5);
+
+            input.cell_mv[cell] = original_voltage;
+            bms_tick(&bms, &input);
+            assert(bms.state == ST_STANDBY && bms.fault_mask == FM_NONE);
+            assert(!bms.charge_mos_on && !bms.discharge_mos_on);
+            bms_tick(&bms, &input);
+            assert(bms.state == ST_CHARGE);
+            assert(bms.charge_mos_on && bms.discharge_mos_on);
+            assert(!bms.snapshot.measurements_valid && bms.snapshot.tick == 5);
+        }
+    }
+    puts("ok invalid voltage in every cell stops balance and recovers safely");
+}
+
+static void test_invalid_voltage_preserves_short_circuit_evidence(void) {
+    Bms bms = make_bms();
+    BmsInputs input = nominal();
+    input.current_ma = -50000;
+    bms_tick(&bms, &input);
+    assert(bms.fault_mask == FM_SCD && bms.fault_latched);
+    FaultSnapshot first = bms.snapshot;
+
+    input.current_ma = 0;
+    input.cell_mv[0] = -1;
+    bms_tick(&bms, &input);
+    assert(bms.fault_mask == (FM_SCD | FM_INPUT));
+    assert(bms.active_fault == FC_SCD && bms.fault_latched);
+    assert(!bms.charge_mos_on && !bms.discharge_mos_on);
+    assert_snapshot_equal(&first, &bms.snapshot);
+
+    input.cell_mv[0] = 3700;
+    bms_tick(&bms, &input);
+    assert(bms.state == ST_STANDBY && bms.fault_mask == FM_NONE);
+    assert(!bms.fault_latched);
+    assert_snapshot_equal(&first, &bms.snapshot);
+    puts("ok invalid voltage cannot clear short circuit or replace first evidence");
+}
+
+static void test_invalid_voltage_breaks_all_debounce_runs(void) {
+    Bms bms = make_bms();
+    BmsInputs input = nominal();
+    input.cell_mv[0] = 4300;
+    input.cell_mv[1] = 2700;
+    input.current_ma = -20000;
+    bms_tick(&bms, &input);
+    bms_tick(&bms, &input);
+    assert(bms.fault_mask == FM_NONE);
+
+    input.cell_mv[2] = 65536;
+    bms_tick(&bms, &input);
+    assert(bms.fault_mask == FM_INPUT);
+    assert(bms.cnt_ovp == 0 && bms.cnt_uvp == 0 && bms.cnt_ocd == 0);
+
+    input.cell_mv[2] = 3700;
+    bms_tick(&bms, &input);
+    bms_tick(&bms, &input);
+    assert(bms.fault_mask == FM_NONE);
+    bms_tick(&bms, &input);
+    assert(bms.fault_mask == (FM_OVP | FM_UVP));
+    bms_tick(&bms, &input);
+    assert((bms.fault_mask & FM_OCD) == 0);
+    bms_tick(&bms, &input);
+    assert(bms.fault_mask == (FM_OVP | FM_UVP | FM_OCD));
+    assert(!bms.charge_mos_on && !bms.discharge_mos_on);
+    puts("ok invalid voltage breaks OVP, UVP and OCD consecutive samples");
+}
+
+static void test_voltage_storage_boundaries_keep_physical_protections(void) {
+    const struct {
+        int32_t voltage;
+        uint32_t fault_mask;
+    } cases[] = {{0, FM_UVP}, {65535, FM_OVP}};
+    for (unsigned sample = 0; sample < sizeof(cases) / sizeof(cases[0]); sample++) {
+        Bms bms = make_bms();
+        BmsInputs input = nominal();
+        input.cell_mv[0] = cases[sample].voltage;
+        bms_tick(&bms, &input);
+        bms_tick(&bms, &input);
+        assert(bms.fault_mask == FM_NONE);
+        bms_tick(&bms, &input);
+        assert(bms.fault_mask == cases[sample].fault_mask);
+        assert(bms.snapshot.measurements_valid);
+        assert(bms.snapshot.cell_mv[0] == cases[sample].voltage);
+    }
+
+    Bms bms;
+    BmsInputs input = nominal();
+    bms_init(&bms, &CFG, 1, 50);
+    for (uint8_t cell = 1; cell < BMS_MAX_CELLS; cell++) input.cell_mv[cell] = INT32_MIN;
+    bms_tick(&bms, &input);
+    bms_tick(&bms, &input);
+    assert(bms.fault_mask == FM_NONE && !bms.snapshot_valid);
+    assert(bms.charge_mos_on && bms.discharge_mos_on);
+    puts("ok voltage encoding limits retain OVP/UVP and ignore unused cells");
+}
+
 int main(void) {
+    test_invalid_voltage_stops_balance_and_recovers();
+    test_invalid_voltage_preserves_short_circuit_evidence();
+    test_invalid_voltage_breaks_all_debounce_runs();
+    test_voltage_storage_boundaries_keep_physical_protections();
     test_zero_cell_configuration_stays_disabled();
     test_invalid_sample_fails_safe();
     test_missing_sample_stops_balance_and_preserves_protections();

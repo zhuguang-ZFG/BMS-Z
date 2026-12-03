@@ -2,6 +2,15 @@
 
 #include <string.h>
 
+static bool inputs_valid(const Bms *bms, const BmsInputs *input) {
+    if (input == NULL || bms->cell_count == 0 || bms->cell_count > BMS_MAX_CELLS)
+        return false;
+    for (uint8_t cell = 0; cell < bms->cell_count; cell++)
+        if (input->cell_mv[cell] < 0 || input->cell_mv[cell] > UINT16_MAX)
+            return false;
+    return true;
+}
+
 static int32_t cell_max(const Bms *b, const BmsInputs *in) {
     int32_t m = in->cell_mv[0];
     for (uint8_t i = 1; i < b->cell_count; i++)
@@ -43,6 +52,7 @@ static void take_snapshot(Bms *b, const BmsInputs *in, FaultCode code) {
  * active_fault 只选显示主因，不能拿它代替 fault_mask 决定断口。 */
 static void enter_fault(Bms *b, const BmsInputs *in) {
     uint32_t mask = b->fault_mask;
+    b->idle_ticks = 0;
     if (mask & FM_SCD)      b->active_fault = FC_SCD;
     else if (mask & FM_INPUT) b->active_fault = FC_INPUT;
     else if (mask & FM_OT)  b->active_fault = FC_OT;
@@ -108,16 +118,15 @@ void bms_tick(Bms *b, const BmsInputs *in) {
     const BmsConfig *c = &b->cfg;
     b->tick++;
 
-    /* 必须先查输入再读电芯。缺测不能当成正常值，不能解除既有故障或伪造快照。 */
-    if (in == NULL || b->cell_count == 0 || b->cell_count > BMS_MAX_CELLS) {
-        /* 缺测打断连续观测，清除尚未确认的去抖计数。 */
+    /* 必须先查输入再做保护和压差计算。无效输入不能解除既有故障或伪造快照。 */
+    if (!inputs_valid(b, in)) {
+        /* 无效输入打断连续观测，清除尚未确认的去抖计数。 */
         b->cnt_ovp = 0;
         b->cnt_uvp = 0;
         b->cnt_ocd = 0;
         b->fault_mask |= FM_INPUT;
         enter_fault(b, NULL);
         b->state = ST_FAULT;
-        b->idle_ticks = 0;
         return;
     }
     b->fault_mask &= ~(uint32_t)FM_INPUT;
@@ -149,11 +158,12 @@ void bms_tick(Bms *b, const BmsInputs *in) {
     case ST_STANDBY:
         b->charge_mos_on = true;
         b->discharge_mos_on = true;
+        if (in->current_ma != 0) b->idle_ticks = 0;
         if (in->charger_present && in->current_ma > 0) {
             b->state = ST_CHARGE;
         } else if (in->current_ma < 0) {
             b->state = ST_DISCHARGE;
-        } else if (++b->idle_ticks >= c->sleep_idle_ticks) {
+        } else if (in->current_ma == 0 && ++b->idle_ticks >= c->sleep_idle_ticks) {
             /* 进入动作与迁移同拍：休眠断开充放（勿等到下一拍才执行） */
             b->charge_mos_on = false;
             b->discharge_mos_on = false;

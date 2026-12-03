@@ -60,7 +60,7 @@ typedef enum {
     FC_OCD,        /* 放电过流 */
     FC_SCD,        /* 短路 */
     FC_OT,         /* 过温 */
-    FC_INPUT       /* 本拍缺采样，或电芯数量不在有效范围内 */
+    FC_INPUT       /* 本拍缺采样、串数无效，或电芯电压超出 0..UINT16_MAX mV */
 } FaultCode;
 
 /* 独立记录尚未恢复的各项保护；FaultCode 仅用于显示主故障与第一现场。 */
@@ -96,7 +96,7 @@ typedef struct {
     uint16_t balance_delta_mv;   /* 且与最低串压差超过此值 */
     uint16_t full_mv;            /* 满充判据：电压高位 */
     uint32_t full_cutoff_ma;     /* 且 CV 电流衰减到截止值以下 */
-    uint32_t sleep_idle_ticks;   /* 待机多少拍无活动进休眠 */
+    uint32_t sleep_idle_ticks;   /* 待机连续零电流拍数；电流活动或故障重新计时 */
 } BmsConfig;
 
 /* 故障快照：触发瞬间冻结现场（教程 6.2.2"快照是灵魂"）。
@@ -105,7 +105,7 @@ typedef struct {
  * 因此实际含义是**上电以来第一次故障**，而不是"每次故障事件的第一现场"。
  * 量产固件要的是后者——故障恢复或主机读走后清掉，下一次故障重新冻结；
  * 且通常保留多份（NVM 里滚动存最近几条），因为现场可能几天后才被调取。
- * INPUT 也记录首次事件，但缺采样/串数无效时 measurements_valid=false；
+ * INPUT 也记录首次事件，但缺采样/串数无效/电压越界时 measurements_valid=false；
  * 这时电压、电流、温度字段的零值只是占位，不能解释成真实测量。
  * 本骨架刻意不做读写接口：快照的存储介质与生命周期属于产品定义。 */
 typedef struct {
@@ -146,8 +146,9 @@ typedef struct {
 void bms_init(Bms *bms, const BmsConfig *cfg, uint8_t cell_count, uint8_t soc_pct);
 /* bms/cfg 必须有效；init 保留超大串数钳至 16 的兼容行为。
  * bms_tick 的 b 必须已初始化。in=NULL 表示调用方明确报告本拍没有可用采样；
- * 或 cell_count 不在 [1,16] 时，置 INPUT、双断并关均衡，不评估物理保护。
- * 缺测期间保留已确认故障位和短路锁存，并清零未确认的连续去抖计数；有效输入恢复后才继续评估。
+ * 或 cell_count 不在 [1,16]、任一已配置电芯电压不在 [0,UINT16_MAX] mV 时，
+ * 置 INPUT、双断并关均衡，不评估物理保护。电压范围仅为数值表示约束。
+ * 无效输入期间保留已确认故障位和短路锁存，并清零未确认的连续去抖计数；有效输入恢复后才继续评估。
  * 全部故障清除时先回待机，下拍才能合闸。INPUT 不代表开线检测或采样超时检测。 */
 void bms_tick(Bms *bms, const BmsInputs *in);
 const char *bms_state_name(BmsState s);

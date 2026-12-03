@@ -84,6 +84,51 @@ def test_bridge_rejects_malformed_input_before_deciding(executable, line):
     assert "invalid input" in result.stderr
 
 
+@pytest.mark.parametrize("fault_sample, duration, fault", [
+    ("4300 3700 3700 3700 0 250 0 50\n", 3, "OVP"),
+    ("2700 3700 3700 3700 0 250 0 50\n", 3, "UVP"),
+    ("3700 3700 3700 3700 -20000 250 0 50\n", 5, "OCD"),
+    ("3700 3700 3700 3700 -50000 250 0 50\n", 1, "SCD"),
+    ("3700 3700 3700 3700 0 650 0 50\n", 1, "OT"),
+])
+def test_bridge_fault_recovery_restarts_idle_period(executable, fault_sample, duration, fault):
+    idle_sample = "3700 3700 3700 3700 0 250 0 50\n"
+    recovery_sample = "3700 3700 3700 3700 0 250 1 50\n"
+    result = subprocess.run(
+        [str(executable)],
+        input=idle_sample * 10 + fault_sample * duration + recovery_sample + idle_sample * 10,
+        text=True, capture_output=True, timeout=5,
+    )
+    assert result.returncode == 0, result.stderr
+    rows = [json.loads(line) for line in result.stdout.splitlines()]
+    assert len(rows) == 21 + duration
+    assert rows[9]["state"] == "STANDBY"
+    assert rows[9 + duration]["state"] == "FAULT"
+    assert rows[9 + duration]["fault"] == fault
+    assert rows[10 + duration]["state"] == "STANDBY"
+    assert rows[10 + duration]["fault_mask"] == 0
+    assert all(row["state"] == "STANDBY" for row in rows[-10:-1])
+    assert all(row["charge_on"] == row["discharge_on"] == 1 for row in rows[-10:-1])
+    assert rows[-1]["state"] == "SLEEP"
+    assert rows[-1]["charge_on"] == rows[-1]["discharge_on"] == 0
+
+
+def test_bridge_positive_current_without_charger_prevents_sleep(executable):
+    idle_sample = "3700 3700 3700 3700 0 250 0 50\n"
+    active_sample = "3700 3700 3700 3700 200 250 0 50\n"
+    result = subprocess.run(
+        [str(executable)], input=idle_sample * 10 + active_sample * 12 + idle_sample * 10,
+        text=True, capture_output=True, timeout=5,
+    )
+    assert result.returncode == 0, result.stderr
+    rows = [json.loads(line) for line in result.stdout.splitlines()]
+    assert len(rows) == 32
+    assert all(row["state"] == "STANDBY" for row in rows[10:-1])
+    assert all(row["charge_on"] == row["discharge_on"] == 1 for row in rows[10:-1])
+    assert rows[-1]["state"] == "SLEEP"
+    assert rows[-1]["charge_on"] == rows[-1]["discharge_on"] == 0
+
+
 def test_decode_accepts_input_fault_and_rejects_reserved_bits():
     def frame_with_fault_mask(fault_mask):
         payload = pc_demo.TELEMETRY.pack(
