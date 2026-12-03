@@ -115,9 +115,20 @@ if (-not $pyExe) {
         Push-Location $root
         Invoke-Py -m pytest -p no:cacheprovider --basetemp (Join-Path $gatePytestRoot 'arena') challenges/01-soc/test_arena.py challenges/02-frames/test_rescue.py -q
         Add-Result 'pytest 擂台基线' $(if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL' })
-        # 书稿数值、证据链与微课事实台账自检（site-build job；tests.yml）。
-        Invoke-Py -m pytest -p no:cacheprovider --basetemp (Join-Path $gatePytestRoot 'book') bms-book/tests book/tests tools/video/tests tools/tests code/course/test_course.py -q
-        Add-Result 'pytest 书稿+视频' $(if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL' })
+        # 跟 CI 一样分进程运行这些套件。它们含有同名顶层模块 assemble，放进
+        # 同一 pytest 进程会让后续目录复用先前导入的模块并产生环境性误报。
+        $docSuitesPassed = $true
+        foreach ($suite in @(
+            @{ Name = 'bms-book'; Path = 'bms-book/tests' },
+            @{ Name = 'book'; Path = 'book/tests' },
+            @{ Name = 'video'; Path = 'tools/video/tests' },
+            @{ Name = 'tools'; Path = 'tools/tests' },
+            @{ Name = 'course'; Path = 'code/course/test_course.py' }
+        )) {
+            Invoke-Py -m pytest -p no:cacheprovider --basetemp (Join-Path $gatePytestRoot $suite.Name) $suite.Path -q
+            if ($LASTEXITCODE -ne 0) { $docSuitesPassed = $false }
+        }
+        Add-Result 'pytest 书稿+视频' $(if ($docSuitesPassed) { 'PASS' } else { 'FAIL' })
         Pop-Location
     }
 }

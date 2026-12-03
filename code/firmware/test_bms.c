@@ -47,6 +47,16 @@ static Bms make_bms_cfg(const BmsConfig *cfg) {
     return b;
 }
 
+static void assert_snapshot_equal(const FaultSnapshot *a, const FaultSnapshot *b) {
+    assert(a->tick == b->tick);
+    assert(a->code == b->code);
+    for (int i = 0; i < BMS_MAX_CELLS; i++) assert(a->cell_mv[i] == b->cell_mv[i]);
+    assert(a->current_ma == b->current_ma);
+    assert(a->temp_c10 == b->temp_c10);
+    assert(a->soc_pct == b->soc_pct);
+    assert(a->measurements_valid == b->measurements_valid);
+}
+
 static void test_init_goes_standby(void) {
     Bms b = make_bms();
     BmsInputs in = nominal();
@@ -735,18 +745,17 @@ static void test_missing_sample_keeps_existing_fault_evidence(void) {
     for (int i = 0; i < CFG.ovp_debounce; i++) bms_tick(&b, &in);
     assert(b.fault_mask == FM_OVP && b.snapshot.measurements_valid);
     FaultSnapshot first = b.snapshot;
-    uint8_t count = b.cnt_ovp;
     bms_tick(&b, NULL);
     assert(b.fault_mask == (FM_OVP | FM_INPUT));
-    assert(b.cnt_ovp == count);
+    assert(b.cnt_ovp == 0 && b.cnt_uvp == 0 && b.cnt_ocd == 0);
     assert(!b.charge_mos_on && !b.discharge_mos_on);
-    assert(memcmp(&first, &b.snapshot, sizeof(first)) == 0);
+    assert_snapshot_equal(&first, &b.snapshot);
 
     in.cell_mv[0] = 4200;    /* 回差区内，OVP 不能随 INPUT 消失。 */
     bms_tick(&b, &in);
     assert(b.fault_mask == FM_OVP && b.active_fault == FC_OVP);
     assert(!b.charge_mos_on && b.discharge_mos_on);
-    assert(memcmp(&first, &b.snapshot, sizeof(first)) == 0);
+    assert_snapshot_equal(&first, &b.snapshot);
 
     in.current_ma = -50000;
     bms_tick(&b, &in);
@@ -758,6 +767,24 @@ static void test_missing_sample_keeps_existing_fault_evidence(void) {
     assert(b.fault_latched && b.active_fault == FC_SCD);
     assert(!b.charge_mos_on && !b.discharge_mos_on);
     puts("ok missing input preserves independent faults, latch and first evidence");
+}
+
+static void test_missing_sample_breaks_consecutive_debounce(void) {
+    Bms b = make_bms();
+    BmsInputs in = nominal();
+    in.cell_mv[0] = 4300;
+    for (int i = 0; i < CFG.ovp_debounce - 1; i++) bms_tick(&b, &in);
+    assert(b.cnt_ovp == CFG.ovp_debounce - 1);
+    assert((b.fault_mask & FM_OVP) == 0);
+
+    bms_tick(&b, NULL);
+    assert(b.cnt_ovp == 0);
+    in.cell_mv[0] = 4300;
+    for (int i = 0; i < CFG.ovp_debounce - 1; i++) bms_tick(&b, &in);
+    assert((b.fault_mask & FM_OVP) == 0);
+    bms_tick(&b, &in);
+    assert((b.fault_mask & FM_OVP) != 0);
+    puts("ok missing sample breaks consecutive debounce run");
 }
 
 static void test_invalid_runtime_cell_count_never_reads_samples(void) {
@@ -776,6 +803,7 @@ int main(void) {
     test_invalid_sample_fails_safe();
     test_missing_sample_stops_balance_and_preserves_protections();
     test_missing_sample_keeps_existing_fault_evidence();
+    test_missing_sample_breaks_consecutive_debounce();
     test_invalid_runtime_cell_count_never_reads_samples();
     test_charge_activity_takes_priority_over_balance();
     test_balance_rechecks_activity_and_voltage_floor();

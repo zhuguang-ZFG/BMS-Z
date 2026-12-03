@@ -147,7 +147,7 @@ void bms_init(Bms *bms, const BmsConfig *cfg, uint8_t cell_count, uint8_t soc_pc
 /* bms/cfg 必须有效；init 保留超大串数钳至 16 的兼容行为。
  * bms_tick 的 b 必须已初始化。in=NULL 表示调用方明确报告本拍没有可用采样；
  * 或 cell_count 不在 [1,16] 时，置 INPUT、双断并关均衡，不评估物理保护。
- * 缺测期间保留故障位、锁存和去抖计数；有效输入恢复后才继续评估。
+ * 缺测期间保留已确认故障位和短路锁存，并清零未确认的连续去抖计数；有效输入恢复后才继续评估。
  * 全部故障清除时先回待机，下拍才能合闸。INPUT 不代表开线检测或采样超时检测。 */
 void bms_tick(Bms *bms, const BmsInputs *in);
 const char *bms_state_name(BmsState s);

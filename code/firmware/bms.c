@@ -110,6 +110,10 @@ void bms_tick(Bms *b, const BmsInputs *in) {
 
     /* 必须先查输入再读电芯。缺测不能当成正常值，不能解除既有故障或伪造快照。 */
     if (in == NULL || b->cell_count == 0 || b->cell_count > BMS_MAX_CELLS) {
+        /* 缺测打断连续观测，清除尚未确认的去抖计数。 */
+        b->cnt_ovp = 0;
+        b->cnt_uvp = 0;
+        b->cnt_ocd = 0;
         b->fault_mask |= FM_INPUT;
         enter_fault(b, NULL);
         b->state = ST_FAULT;
