@@ -653,6 +653,59 @@ def verdict_ticket(p):
     p.take("判定回仓库对原句，不记「它说过」")
 
 
+def residual_energy(p):
+    """Show why opening the pack contactor does not discharge the bus capacitor."""
+    p.head(235, HEAD_Y, "① 电池包已经断开")
+    p.rect(80, 262, 190, 112, PAPER)
+    p.text(175, 310, "电池包", T_HEAD)
+    p.text(175, 345, "400 V", T_LABEL)
+    p.path([(270, 318), (337, 318)])
+    p.circle(348, 318, 8, PAPER)
+    p.circle(392, 318, 8, PAPER)
+    p.path([(356, 312), (384, 285)], RED, 4)
+    p.path([(400, 318), (454, 318)])
+    p.head(710, HEAD_Y, "② 电容仍留有能量")
+    p.path([(454, 318), (540, 318)])
+    p.path([(540, 272), (540, 364)], width=4)
+    p.path([(565, 272), (565, 364)], width=4)
+    p.path([(565, 318), (650, 318)])
+    p.text(705, 302, "母线电容", T_LABEL)
+    p.text(705, 342, "400 V · 1 mF · 80 J", T_SMALL)
+    steps = [(170, "主动放电"), (480, "测量母线电压"), (790, "确认后放行")]
+    for x, label in steps:
+        p.rect(x - 116, 432, 232, 64, PAPER)
+        p.text(x, 473, label, T_LABEL)
+    p.arrow(289, 464, 356, 464)
+    p.arrow(599, 464, 666, 464)
+    p.take("断开是命令，实测安全电压才是放行证据")
+
+
+def shared_reference(p):
+    """Contrast shared measurement error with an independent reference path."""
+    p.head(240, HEAD_Y, "① 共用输入，误差也共用")
+    p.rect(90, 238, 300, 68, PAPER)
+    p.text(240, 281, "同一电流测量", T_LABEL)
+    p.arrow(190, 307, 150, 344)
+    p.arrow(290, 307, 330, 344)
+    p.rect(75, 350, 150, 64, PAPER)
+    p.text(150, 391, "SOC 估算", T_LABEL)
+    p.rect(255, 350, 150, 64, PAPER)
+    p.text(330, 391, "库仑参考", T_LABEL)
+    p.text(240, 476, "两边一致，偏差仍可能共存", T_NOTE, color=RED)
+    p.head(720, HEAD_Y, "② 再引入独立锚点")
+    p.rect(520, 258, 170, 66, PAPER)
+    p.text(605, 300, "SOC 估算", T_LABEL)
+    p.rect(750, 258, 170, 66, PAPER)
+    p.text(835, 287, "独立容量", T_SMALL)
+    p.text(835, 310, "或物理事件", T_SMALL)
+    p.arrow(605, 328, 660, 372)
+    p.arrow(835, 328, 780, 372)
+    p.rect(610, 380, 220, 62, PAPER)
+    p.text(720, 420, "交叉对账", T_LABEL)
+    p.text(720, 478, "误差来源分开，偏差才会显形", T_NOTE)
+    p.take("参考值只有独立于被测链，才增加证据")
+
+
 DRAWINGS = {
     "rc": rc,
     "gate": gate,
@@ -675,6 +728,8 @@ DRAWINGS = {
     "hppc": hppc,
     "cccv": cccv,
     "heat": heat,
+    "residual_energy": residual_energy,
+    "shared_reference": shared_reference,
     "sop_walls": sop_walls,
     "verdict_ticket": verdict_ticket,
 }

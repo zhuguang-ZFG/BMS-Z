@@ -59,35 +59,52 @@ def ichg_map(t_c: float, soc: float) -> float:
 
 
 def simulate_cccv(t_max_s: float = 7200.0) -> dict:
-    """前向欧拉跑一次 CC-CV，返回切换/截止事件与安时账。"""
+    """前向欧拉跑一次 CC-CV，窗口含末点，最后一步按剩余时间积分。
+
+    t_max_s 须有限且非负，DT 须有限且为正。i_cut 对应返回的末点；
+    t_sw_s / t_cut_s 仅在 switched / completed 为真时表示事件时刻。
+    """
+    if not math.isfinite(t_max_s) or t_max_s < 0:
+        raise ValueError("t_max_s 必须是有限非负秒数")
+    if not math.isfinite(DT) or DT <= 0:
+        raise ValueError("DT 必须是有限正秒数")
     s = 0.0
     v_pol = 0.0
     ah = 0.0
     t = 0.0
     # --- CC 段：恒流，直到端电压碰 4.20 V ---
     switched = False
-    while t < t_max_s:
+    while True:
+        # 先判定当前点，再检查窗口：恰在末点发生的切换也应记录。
         if ocv(s) + I_CC * R0 + v_pol >= V_CV:
             switched = True
             break
-        s += I_CC * DT / (Q_AH * 3600.0)
-        v_pol += (I_CC * R1 - v_pol) / TAU * DT
-        ah += I_CC * DT / 3600.0
-        t += DT
+        if t >= t_max_s:
+            break
+        t_next = min(t + DT, t_max_s)
+        step = t_next - t
+        s += I_CC * step / (Q_AH * 3600.0)
+        v_pol += (I_CC * R1 - v_pol) / TAU * step
+        ah += I_CC * step / 3600.0
+        t = t_next
     t_sw, s_sw, ah_cc = t, s, ah
     # --- CV 段：钳 V_CV，电流自衰减，直到 <= I_CUT ---
     completed = False
     i = I_CC
     if switched:
-        while t < t_max_s:
+        while True:
             i = max(0.0, (V_CV - ocv(s) - v_pol) / R0)
             if i <= I_CUT:
                 completed = True
                 break
-            s += i * DT / (Q_AH * 3600.0)
-            v_pol += (i * R1 - v_pol) / TAU * DT
-            ah += i * DT / 3600.0
-            t += DT
+            if t >= t_max_s:
+                break
+            t_next = min(t + DT, t_max_s)
+            step = t_next - t
+            s += i * step / (Q_AH * 3600.0)
+            v_pol += (i * R1 - v_pol) / TAU * step
+            ah += i * step / 3600.0
+            t = t_next
     return {
         "t_sw_s": t_sw, "s_sw": s_sw, "ah_cc": ah_cc,
         "t_cut_s": t, "s_cut": s, "ah_cv": ah - ah_cc, "i_cut": i,
@@ -103,7 +120,7 @@ def main(t_max_s: float | None = None) -> int:
     r = simulate_cccv(t_max_s=t_max_s)
     t_sw_min = r["t_sw_s"] / 60.0
     t_cv_min = (r["t_cut_s"] - r["t_sw_s"]) / 60.0
-    frac_cv_time = t_cv_min / (r["t_cut_s"] / 60.0)
+    frac_cv_time = t_cv_min / (r["t_cut_s"] / 60.0) if r["t_cut_s"] else 0.0
     total_ah = r["ah_cc"] + r["ah_cv"]
     frac_cv_ah = r["ah_cv"] / total_ah if total_ah else 0.0
     print("== CC-CV：恒流恒压充电（合成教学值）==")

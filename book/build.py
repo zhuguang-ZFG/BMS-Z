@@ -54,6 +54,16 @@ def git_commit() -> str:
         return "unknown"
 
 
+def capture_check(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
+    """Use one encoding for Python audits and their nested Python processes."""
+    env = os.environ.copy()
+    env.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    return subprocess.run(
+        cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
+        errors="replace", env=env,
+    )
+
+
 def check_manifest() -> list[dict]:
     root = json.loads((BOOK / "manifest.json").read_text(encoding="utf-8"))
     checks: list[dict] = []
@@ -106,6 +116,17 @@ def check_manifest() -> list[dict]:
     problems = shared_front_issues()
     record("共享卷首", not problems,
            f"{len(problems)} 个问题" + (f"；首个：{problems[0]}" if problems else ""))
+    for name, script in [
+        ("参考深化数值证据同步", "tools/sync_reference_evidence.py"),
+        ("卷 I 非理想实验数值同步", "analog/scripts/build_nonideal_labs.py"),
+    ]:
+        result = capture_check([PY, "-X", "utf8", script, "--check"], cwd=ROOT)
+        record(name, result.returncode == 0,
+               (result.stdout + result.stderr).strip() or f"exit {result.returncode}")
+    result = capture_check(
+        ["node", "docs/.vitepress/whiteboard-media.mjs", "--check"], cwd=ROOT)
+    record("白板视频与静态出版副本同步", result.returncode == 0,
+           (result.stdout + result.stderr).strip() or f"exit {result.returncode}")
     # Source edits also change the generated reading copy and required font
     # glyphs. Check these before a full render as well as in the final audit.
     for name, script in [
@@ -114,9 +135,9 @@ def check_manifest() -> list[dict]:
         ("卷 I 实验包同步", "build_lab_packages.py"),
         ("卷 I 字体字形覆盖", "subset_fonts.py"),
     ]:
-        result = subprocess.run(
+        result = capture_check(
             [PY, "-X", "utf8", f"scripts/{script}", "--check"],
-            cwd=ROOT / "analog", capture_output=True, text=True, encoding="utf-8",
+            cwd=ROOT / "analog",
         )
         details = (result.stdout + result.stderr).strip()
         record(name, result.returncode == 0, details or f"exit {result.returncode}")
@@ -161,6 +182,8 @@ _VOLUME_SOURCE_FILES = {
         "analog/scripts/build_epub.py",
         "analog/scripts/build_site.py",
         "analog/scripts/visual_player.py",
+        # Rendered fallbacks and player metadata live beside ignored planning notes.
+        "analog/docs/superpowers/visual/visual-manifest.yml",
         "book/manifest.json",
         "book/shared_front.py",
         "book/shared_glossary.py",
@@ -288,7 +311,7 @@ def check_external() -> list[dict]:
         if not required.exists():
             checks.append({"name": name, "status": "skip", "detail": f"缺 {required}"})
             return
-        result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+        result = capture_check(cmd, cwd=cwd)
         ok = result.returncode == 0
         tail = (result.stdout or result.stderr).strip().splitlines()
         checks.append({"name": name, "status": "ok" if ok else "fail",

@@ -290,6 +290,7 @@
     "thermal_lump.py",
     "cccv_charge.py",
     "ic_dv.py",
+    "ic_sampling_evidence.py",
     "balancing_energy.py",
     "data_audit.py",
     "insulation_bridge.py",
@@ -370,9 +371,26 @@
     "soh_window_and_dqdv.py",
     "temp_derate_charge.py",
     "terminal_port_topology.py",
-    "trace_chain_identity.py"
+    "trace_chain_identity.py",
+    "sop_uncertainty.py",
+    "identifiability_evidence.py",
+    "precharge_replay.py"
   ],
   "sources": {
+    "cellpy-ica-pinned": {
+      "title": "cellpy · 半循环增量容量、区间中点与处理配方",
+      "url": "https://github.com/jepegit/cellpy/blob/98863cb88251ead972099eefdc511f95aa1d1487/src/cellpy/ica.py",
+      "authority": "开源实现，固定提交",
+      "accessed": "2026-11-29",
+      "scope": "MIT；源码阅读，未运行其真实电芯流程；借鉴分段、中点、配置与面积核对"
+    },
+    "scipy-savgol-pinned": {
+      "title": "SciPy 1.18.1 · Savitzky–Golay 滤波器",
+      "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/signal/_savitzky_golay.py",
+      "authority": "开源数值库，固定提交",
+      "accessed": "2026-11-29",
+      "scope": "BSD-3-Clause；实际调用公开 API，以独立最小二乘核对内部窗口；合成数据不代表真实电芯精度"
+    },
     "pybamm-interpolation-5306": {
       "title": "PyBaMM issue #5306 · 插值边界问题报告",
       "url": "https://github.com/pybamm-team/PyBaMM/issues/5306",
@@ -931,6 +949,21 @@
       "accessed": "2026-10-22",
       "snapshot": "v26.10.1.1"
     },
+    "pybamm-coupled-degradation-26-10-1-1": {
+      "title": "PyBaMM v26.10.1.1 · 耦合老化示例",
+      "authority": "官方示例，固定 tag",
+      "url": "https://github.com/pybamm-team/PyBaMM/blob/pybamm-v26.10.1.1/docs/source/examples/notebooks/models/coupled-degradation.ipynb",
+      "accessed": "2026-12-03",
+      "snapshot": "pybamm-v26.10.1.1",
+      "scope": "对读 SEI、裂纹 SEI、析锂与应力驱动 LAM 的耦合配置；示例 10 圈，原协议 1000 圈，不是寿命验证。"
+    },
+    "pybamm-discussion-second-life-3155": {
+      "title": "PyBaMM 社区问答 · Second life battery #3155",
+      "authority": "社区原始问答",
+      "url": "https://github.com/pybamm-team/PyBaMM/discussions/3155",
+      "accessed": "2026-12-03",
+      "scope": "2023 年关于二次利用电池初始状态与参数的历史讨论；不代表当前参数集或产品验证结论。"
+    },
     "uccs-ece5710": {
       "title": "UCCS ECE5710 Modeling, Simulation, and Identification（Plett）",
       "authority": "开放课程",
@@ -1436,7 +1469,9 @@
       "boyd-vmls-validation",
       "bmsz-gongxue-07",
       "bmsz-hppc-demo",
-      "bmsz-cheatsheet"
+      "bmsz-cheatsheet",
+      "pybop-identifiability-pinned",
+      "pybop-hessian-pinned"
     ],
     "14-SOP与热.md": [
       "bmsz-gongxue-05",
@@ -1449,14 +1484,18 @@
     "15-SOH的两张脸.md": [
       "bmsz-stage-4",
       "bmsz-ece5720-notes04",
-      "battery-archive"
+      "battery-archive",
+      "cellpy-ica-pinned",
+      "scipy-savgol-pinned"
     ],
     "16-老化物理.md": [
       "bmsz-stage-4",
       "paper-vetter-2005",
       "paper-keil-2016",
       "paper-keil-2017-diss",
-      "battery-archive"
+      "battery-archive",
+      "pybamm-coupled-degradation-26-10-1-1",
+      "pybamm-discussion-second-life-3155"
     ],
     "17-无真值诊断.md": [
       "bmsz-gongxue-10",
@@ -1507,7 +1546,8 @@
       "license-cc-faq",
       "smartbms",
       "diybms",
-      "esphome-jk-bms"
+      "esphome-jk-bms",
+      "foxbms-precharge-tests-pinned"
     ],
     "23-PyBaMM.md": [
       "paper-pybamm-jors-2021",

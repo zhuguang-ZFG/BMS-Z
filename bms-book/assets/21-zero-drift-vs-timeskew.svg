@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="两笔账的分工：静置段与带流段时间轴上，电流零漂全程累积，时基电荷误差只在带流段累积，下沿给出两条查法判据">
   <rect x="0" y="0" width="960" height="430" fill="#fffdf5"/>
   <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a" letter-spacing="0.5px">两笔账的分工：零漂一直在走，时基只在带流时走</text>
-  <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">两类记账误差（教学算例，与 §21.7 对账一致）：零漂按 b·T 一直累积；时基电荷误差按 ε·∫I dt 只在带流时累积。</text>
+  <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">两类记账误差（教学算例，与 §21.7 对账一致）：零漂上界 |b|·T 一直累积；时基电荷误差上界 |ε|·∫|I|dt 只在带流时累积。</text>
 
   <!-- 时间轴分区 -->
   <rect x="60" y="84" width="400" height="52" rx="8" fill="#eee6d5" stroke="#cfc6b2"/>
@@ -21,10 +21,10 @@
   <text x="480" y="251" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="800" fill="#b84745" letter-spacing="0.3px">静置一夜照样把电量记歪：2 mA × 16 920 s ÷ 3 600 = 9.4 mAh（0.094%／10 Ah）</text>
 
   <!-- 时基带：只在带流段累积 -->
-  <text x="60" y="292" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="800" fill="#176b73" letter-spacing="0.3px">时基电荷误差 ε·∫I dt</text>
+  <text x="60" y="292" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="800" fill="#176b73" letter-spacing="0.3px">时基误差上界 |ε|·∫|I|dt</text>
   <text x="60" y="310" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#626d65" letter-spacing="0.3px">标称 1 s，实际 1.01 s／拍（+1%）</text>
   <rect x="60" y="320" width="400" height="22" rx="6" fill="#fffdf5" stroke="#cfc6b2" stroke-dasharray="4 3"/>
-  <text x="260" y="335" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#626d65" letter-spacing="0.3px">静置段不进账（I = 0，ε·∫I dt = 0）</text>
+  <text x="260" y="335" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#626d65" letter-spacing="0.3px">静置段不进账（I = 0，|ε|·∫|I|dt = 0）</text>
   <rect x="460" y="320" width="440" height="22" rx="6" fill="#e4f0df" stroke="#176b73"/>
   <text x="680" y="335" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="800" fill="#176b73" letter-spacing="0.3px">600 拍 +6 s；3 600 拍 +36 s（漂 36 s/h）</text>
 

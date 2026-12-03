@@ -1,5 +1,135 @@
 # Book Evidence Assets
 
+## Whiteboard video publication
+
+- Batch two uses `assets/whiteboard/reference-labs-02/` and adds two scenes,
+  a 60-second collection and independent fixed-caption/audio downloads. Keep
+  its stage-six narration and stage-seven merge receipts separate from batch one.
+  Publish through the explicit allowlist to `batch-02.html` / `batch-02-scenes.html`;
+  the five-scene registry must route each scene to its own accepted collection.
+  Full merged subtitles have 1 ms gaps between adjacent cues to avoid simultaneous
+  captions on exact Edge seeks. Preserve cue onsets and approved single-scene files.
+  Source geometry/scales and separate clipping illustration belong in native captions.
+
+- Source PNG/annotations/MP4/subtitles live in `assets/whiteboard/reference-labs/`
+  and `assets/whiteboard/reference-labs-02/`.
+  Published videos require the stage-six and stage-seven hash receipts. Normal
+  builds must not depend on the cloned skill, its Python environment or video rendering.
+- `docs/.vitepress/whiteboard-media.mjs` verifies accepted hashes and synchronizes
+  the explicit delivery allowlist into `docs/public/whiteboard-media/`, plus five
+  static PNGs into the volume asset directories. Do not publish review screenshots,
+  editor files, source generators or intermediate videos.
+- Manuscripts use a native static `figure data-whiteboard="scene-*"`, explanatory
+  alt/caption and retrieval question. Only the website transformation injects
+  a native details/video player with `controls`, `playsinline`, `preload="none"`
+  and Chinese VTT. Never autoplay or hide the static explanation behind JavaScript.
+  PDF, EPUB and standalone book HTML retain the static figure and online link.
+- Check source/copy equality, stage receipt hashes, both volume transformations,
+  actual subpath playback and captions, no-JS/narrow/print layouts and EPUB/PDF
+  stills. Stage reviewers are not publication reviewers; report actual validation.
+- Narrated derivatives use `review/voice/render.json` hashes and retain the
+  accepted silent originals. Verify narration text/cue hashes before publishing;
+  require an explicit six-file narrated allowlist. Keep Mandarin voice disclosure,
+  Chinese VTT and a downloadable burned-caption version. Voice windows must fit
+  the original cue timing without truncating speech; verify AAC presence, original
+  visual packet equality for soft-caption derivatives, and playback with audio.
+
+## Reference-driven runnable experiments
+
+- `tools/sync_reference_evidence.py --write` derives three BMS JSON reports,
+  chapter evidence blocks (tables and answers), and the identifiability SVG.
+  `--check` is non-mutating and fails on stale output or missing/duplicate/reversed
+  markers. Both BMS checks and unified book preflight enforce it. Runtime library
+  versions do not belong in canonical artifact comparisons; numeric serialization
+  removes insignificant platform math differences while computations keep precision.
+- SOP uses a stated linear OCV, fixed positive RC parameters, discharge magnitude
+  d >= 0 and initial polarization <= 0. It checks t=0 and the full continuous
+  window, uses an upper bound on RC resistor heat, and enumerates 32 scenarios.
+  A temperature upper-bound failure is not a measured violation. Zero-current
+  infeasibility is distinct from a certified 0 A; constant current is not constant
+  power. Do not generalize corner samples to continuous uncertainty certification.
+- Identifiability freezes candidates before independent holdout scoring. Short
+  pulses hide R1 differences at the declared noise scale; a local normalized
+  sensitivity or profile is neither global uniqueness nor a confidence region.
+  Keep the original HPPC experiment's different parameters separate.
+- Precharge replay is an independent synthetic module, not production firmware.
+  Threshold equality fails closing permission; deadline equality means timeout.
+  Feedback must postdate its command; resetting a fault requires a post-fault
+  snapshot, request off and open feedback. Malformed measurements de-energize
+  commands. First fault evidence is frozen; a live bus does not identify a weld.
+- The two nonideal analog labs use shared JSON configs and standalone stdlib
+  behavioral models, not vendor macro models. Generate/check with
+  `analog/scripts/build_nonideal_labs.py`, then rebuild the five lab packages.
+  Separate probe indication error from loading, small-signal gain from slew
+  limitation, and simulation from the blank hardware measurement records.
+
+## Circuit and answer consistency
+
+- At 2.048 V full scale, a 16-bit half LSB is 15.625 uV. For 150 nF and
+  1 ms hold, the droop-only leakage ceiling is 2.34375 nA; full-scale acquisition
+  needs ln(2^17) time constants, or 2.2094 ms at 1.25 kohm. Separate each
+  contribution from the combined guaranteed error budget.
+- Capacity mismatch alone is not a per-cycle charge loss. Unity-efficiency
+  10/9.9 Ah cells discharged and recharged by the same 9.9 Ah return to their
+  initial top balance. Budget measured efficiency, self-discharge and parasitic
+  differences, plus initial imbalance recovery over a stated deadline.
+- With balancing current 180 mA and R1=15 mohm, the equilibrated incremental
+  polarization is 2.7 mV. The 18 mV ohmic path drop disappears on switch-off;
+  it must not become a 45 s RC tail. Keep previous pack-current polarization,
+  input filtering and switch settling separate. Update curriculum, figure source,
+  animation, stills, print copy, captions, demo and answer together.
+- With an ideal pack voltage source suppressed, insulation paths Rb, R+ and
+  R- are parallel. C_Y is the total rail-to-chassis capacitance. For Rb=100 kohm,
+  C_Y=1 uF, 5 tau is 0.416667/0.142857/0.166667 s for the published A/B/C cases;
+  0.5 s is an envelope, not those exact case values. Five time constants leave
+  exp(-5) of the step, which still needs an error budget.
+- Precharge answers must retain all closing permissions and independent feedback;
+  90/95 percent alone is insufficient. Unconfirmed isolation is not a proven weld.
+  Multistate EKF gains depend on cross covariance; adding polarization need not
+  reduce K_SOC. Fixed jump samples preserve HPPC R0 only when changing later
+  relaxation data, not when changing the jump measurement window.
+- Book audit subprocesses and their Python children use explicit UTF-8 output;
+  preserve nonzero exit status and stderr. Rebuild both volumes and derived
+  collections after shared content changes, then verify artifact freshness.
+
+## Search transfer budget
+
+- The 1200 KiB gzip budget is a real failure gate, evaluated with recall and
+  coverage failures before reporting success. Test the budget-only failure path.
+- VitePress 1.6.4 / MiniSearch 7.2.0 search JSON uses a lossless transfer codec:
+  preserve metadata, term order, every field/posting/frequency and query ranking.
+  The build roundtrips the entire index, failing on format drift. No documents
+  are excluded to achieve the budget; the tokenizer remains shared and unchanged.
+- The deferred locale import awaits native gzip DecompressionStream decoding.
+  Verify a fresh browser's real search UI as well as Node decoding, malformed
+  payloads, Unicode, an empty index and full-query-result equality. This path
+  requires browsers with DecompressionStream; it does not silently fall back to
+  an incomplete index. Recheck the virtual module adapter on dependency upgrades.
+
+## Incremental-capacity sampling evidence
+
+- Chapter 15's `ic_sampling_evidence.py` separates Gaussian voltage-denominator
+  risk from additive capacity noise at exact voltage knots. The 71% linearized
+  scale at 2mV/1mV is not an exact ratio standard deviation; P(delta V <= 0)
+  is about 7.865% under the stated independent Gaussian model.
+- `reconstruct_ic(voltage_v, charge_ah, grid_v, smoothing_points=0)` accepts one
+  preselected increasing-voltage charging branch and a uniform in-domain grid.
+  Reject duplicate/reversed/nonfinite voltage, shape mismatch, extrapolation and
+  invalid smoothing windows. Preserve noisy capacity values, negative derivatives
+  and area errors; do not sort, clip or normalize to manufacture agreement.
+- Differences belong to interval midpoints. Raw segment area telescopes to the
+  selected charge difference. Optional cubic SciPy Savitzky-Golay filtering uses
+  `mode='interp'`; record span in volts, not just point count.
+- Seed1515,2000 paired trials,5mV grid,0.0002Ah independent endpoint noise:
+  windows0/11/41 have peak-position SD5.940/2.081/1.058mV and noiseless peak-height
+  errors-0.260/-0.460/-16.672%. Report bias/RMSE and rejected boundary peaks too.
+  These are synthetic cases, not real-cell performance or a universal window.
+- cellpy98863cb is source-reading only; SciPy1.18.1 is actually called. Record
+  both pins/licenses in the manifest and research note. The new figure is rendered
+  from the report using `tools/gen_ic_sampling_evidence.py`. Preserve old `ic_dv`
+  point/segment-mean values, synchronize generated figure numbers, and verify
+  independent local-polynomial fits, endpoint charge, invalid inputs and exports.
+
 ## Authoring contracts
 
 - In BMS chapter HTML, write image attributes as `src`, `alt`, then optional
@@ -84,6 +214,15 @@ does not establish compatibility with a physical e-reader.
 7. **Wrong / correct:** Q positive semidefinite does not imply P-minus-P is positive semidefinite. A covariance recurrence without explicit I/z can still depend on them through the EKF Jacobian. Two small NIS samples do not isolate R; deterministic sinusoidal noise is not an independent Gaussian sequence. FilterPy adds the caller-supplied Q once per predict; changing dt requires rediscretizing Q, not copying the old per-step value.
 
 ## CC-CV parameter evidence
+
+The explicit simulation window is closed at its endpoint. Integrate a fractional
+last step only for the remaining time, then evaluate CC/CV events at that point;
+`i_cut` describes the returned endpoint even on timeout. A zero-second window is
+valid and `main(0.0)` reports incomplete evidence without dividing by zero.
+Reject negative/nonfinite `t_max_s` and nonpositive/nonfinite `DT` with `ValueError`.
+Regression cases include fractional CC/CV windows, the default 2880s transition,
+cutoff exactly at the window end, endpoint-current/charge consistency and invalid
+time inputs. These sampled events do not interpolate a continuous crossing time.
 
 1. **Scope / trigger:** chapter 11 CC-CV demos, edited charge current, resistance or cutoff, and simulation-window reporting.
 2. **Signatures:** `simulate_cccv(t_max_s: float = 7200.0) -> dict` and `main(t_max_s: float | None = None) -> int` in `bms-book/code/cccv_charge.py`.

@@ -112,3 +112,106 @@ def test_cv_timeout_does_not_claim_cutoff_or_soc_calibration():
     assert "触发时真值" not in output
     assert "BMS 才把 SOC 校准到 100%" not in output
 
+
+@pytest.mark.parametrize("horizon", [0.5, 1.25])
+def test_fractional_cc_horizon_preserves_time_and_charge(horizon):
+    module = load()
+
+    result = module.simulate_cccv(horizon)
+
+    assert result["t_cut_s"] == horizon
+    assert result["t_sw_s"] == horizon
+    assert result["ah_cc"] == pytest.approx(module.I_CC * horizon / 3600.0)
+    assert result["s_sw"] == pytest.approx(result["ah_cc"] / module.Q_AH)
+    assert result["ah_cv"] == 0.0
+    assert result["switched"] is False
+    assert result["completed"] is False
+
+
+def test_fractional_cv_horizon_integrates_only_remaining_time():
+    module = load()
+    start = module.simulate_cccv(3000.0)
+    following = module.simulate_cccv(3001.0)
+
+    halfway = module.simulate_cccv(3000.5)
+
+    assert halfway["t_cut_s"] == 3000.5
+    assert halfway["s_cut"] == pytest.approx((start["s_cut"] + following["s_cut"]) / 2)
+    assert halfway["ah_cv"] == pytest.approx((start["ah_cv"] + following["ah_cv"]) / 2)
+    assert halfway["switched"] is True
+    assert halfway["completed"] is False
+
+
+def test_voltage_transition_is_detected_at_horizon():
+    module = load()
+
+    before = module.simulate_cccv(2879.0)
+    at_event = module.simulate_cccv(2880.0)
+
+    assert before["switched"] is False
+    assert at_event["switched"] is True
+    assert at_event["completed"] is False
+    assert at_event["t_sw_s"] == at_event["t_cut_s"] == 2880.0
+    assert at_event["ah_cv"] == 0.0
+
+
+def test_cutoff_at_horizon_matches_longer_observation():
+    module = load()
+    full = module.simulate_cccv()
+
+    before = module.simulate_cccv(full["t_cut_s"] - module.DT)
+    at_event = module.simulate_cccv(full["t_cut_s"])
+
+    assert before["completed"] is False
+    assert before["i_cut"] > module.I_CUT
+    assert at_event == full
+    status, output = run_main(module, t_max_s=full["t_cut_s"])
+    assert status == 0
+    assert "触发时物理 SOC 真值 0.95" in output
+
+
+def test_timeout_current_describes_the_returned_endpoint():
+    module = load()
+    # In one second of CV, the Euler charge increment uses the current at
+    # the start of that interval. It independently exposes the preceding
+    # endpoint's current, without copying the RC update equations here.
+    start = module.simulate_cccv(3000.0)
+    following = module.simulate_cccv(3001.0)
+
+    assert start["i_cut"] == pytest.approx(
+        (following["ah_cv"] - start["ah_cv"]) * 3600.0, abs=1e-9,
+    )
+
+
+def test_zero_horizon_reports_incomplete_without_crashing():
+    module = load()
+
+    result = module.simulate_cccv(0.0)
+    status, output = run_main(module, t_max_s=0.0)
+
+    assert result["t_cut_s"] == 0.0
+    assert result["ah_cc"] == result["ah_cv"] == 0.0
+    assert result["switched"] is result["completed"] is False
+    assert status == 1
+    assert "0 min 内未到 4.20 V" in output
+    assert "[E2 恒压段]" not in output
+    assert "[FAIL] 事件完整" in output
+
+
+@pytest.mark.parametrize("horizon", [-1.0, float("nan"), float("inf"), -float("inf")])
+def test_invalid_horizon_is_rejected(horizon):
+    module = load()
+
+    with pytest.raises(ValueError, match="t_max_s"):
+        module.simulate_cccv(horizon)
+
+
+@pytest.mark.parametrize("step", [0.0, -1.0, float("nan"), float("inf"), -float("inf")])
+def test_invalid_step_is_rejected_before_simulation(step):
+    module = load()
+    module.DT = step
+
+    # No elapsed time keeps a missing guard from hanging the test itself.
+    with pytest.raises(ValueError, match="DT"):
+        module.simulate_cccv(0.0)
+
