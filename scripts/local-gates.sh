@@ -83,7 +83,7 @@ else
     # 与 CI 和 PowerShell 门一致，分进程隔离同名顶层模块（如 assemble）。
     doc_suites_passed=1
     for suite in bms-book/tests book/tests tools/video/tests tools/tests code/course/test_course.py; do
-      if ! "$PY" -m pytest -p no:cacheprovider --basetemp "$gate_pytest_root/$suite" "$suite" -q; then
+      if ! "$PY" -m pytest -p no:cacheprovider --basetemp "$gate_pytest_root/${suite//\//-}" "$suite" -q; then
         doc_suites_passed=0
       fi
     done
