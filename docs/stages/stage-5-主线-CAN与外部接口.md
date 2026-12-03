@@ -61,6 +61,8 @@ next: false
 
 **电脑上跟做**：[CAN 实验](../../code/protocol/README.md#can-实验)提供一份真实可解析的教学 DBC，先手算 `3E 96 00 A0 0F 4B 00 07`，再用 cantools 和 python-can 交叉核对。基础命令为 `python bms-book/code/can_arbitration_dbc.py`。实验显式约定正电流为放电、负电流为充电，温度改为 `raw − 40`，因此本节图中直接温度字节不能照搬。虚拟收发不模拟物理仲裁或 ACK。
 
+跟着实验说明用 `--encode` 填入六个物理量，再用 `--decode` 核对手算字节，两者均无需第三方库。把电流改成 0.15 A 或把 SOC 字节改成 `65`，分别观察量化精度和范围错误；成功示例与失败输入都保留原始输出。
+
 工具版本、固定源码与验证范围见[本轮 GitHub 项目对照](../research/2026-12-03-can-dbc-lab.md)。
 
 - **典型交互**：BMS 周期广播单体极值/SOC/故障；充电时与充电机握手（见下节）；

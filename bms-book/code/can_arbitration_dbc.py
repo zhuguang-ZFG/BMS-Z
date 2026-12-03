@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 import argparse
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from importlib.metadata import version
 import math
 from pathlib import Path
@@ -39,20 +39,21 @@ def winner(ids: list[int]) -> int:
     return min(ids)
 
 
-def encode_status(signals: dict[str, int | float]) -> bytes:
+def encode_status(signals: dict[str, int | float | Decimal]) -> bytes:
     """显式拒绝越界、非有限数和不在量化网格上的输入，不暗中舍入。"""
     if signals.keys() != SIGNALS.keys():
         raise ValueError(f"字段必须恰好为 {', '.join(SIGNALS)}")
     raw_values = []
     for name, (factor, offset, low, high) in SIGNALS.items():
         value = signals[name]
-        if type(value) not in (int, float):
+        if type(value) not in (int, float, Decimal):
             raise ValueError(f"{name}: 必须是有限数值，不能是布尔或字符串")
         number = Decimal(str(value))
         if not number.is_finite() or not Decimal(str(low)) <= number <= Decimal(str(high)):
             raise ValueError(f"{name}: 必须在 [{low}, {high}] 内")
         raw = (number - Decimal(str(offset))) / Decimal(str(factor))
-        if raw != raw.to_integral_value():
+        # 回算后必须与原输入完全相等，防止长小数被 Decimal 运算精度舍入到网格。
+        if raw != raw.to_integral_value() or number != raw * Decimal(str(factor)) + Decimal(str(offset)):
             raise ValueError(f"{name}: 必须落在分辨率 {factor}、偏移 {offset} 的网格上")
         raw_values.append(int(raw))
     return PAYLOAD.pack(*raw_values)
@@ -127,8 +128,54 @@ def cross_check() -> dict[str, str | int]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cross-check", action="store_true", help="用 cantools 和 python-can 实际交叉验证")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cross-check", action="store_true", help="用 cantools 和 python-can 实际交叉验证")
+    mode.add_argument("--decode", nargs=2, metavar=("ID", "HEX"),
+                      help="解码一帧教学数据。ID 用十进制或 0x 前缀，HEX 是一串十六进制字节")
+    mode.add_argument("--encode", nargs="+", metavar="字段=数值",
+                      help=f"编码教学数据，必须各填一次：{', '.join(SIGNALS)}；数值不带单位")
     args = parser.parse_args(argv)
+    if args.encode is not None:
+        signals = {}
+        for assignment in args.encode:
+            name, separator, value = assignment.partition("=")
+            if not separator or not name:
+                parser.error(f"应写成 字段=数值：{assignment}")
+            if name not in SIGNALS:
+                parser.error(f"未知字段 {name}；可用字段：{', '.join(SIGNALS)}")
+            if name in signals:
+                parser.error(f"{name}: 字段重复，每个字段只能填写一次")
+            try:
+                # 从文本直接保留十进制精度，不先转 float 再检查量化网格。
+                signals[name] = Decimal(value)
+            except InvalidOperation:
+                parser.error(f"{name}: 必须是十进制数值，不带单位")
+        try:
+            data = encode_status(signals)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(f"0x{FRAME_ID:X} [{len(data)}] {data.hex(' ').upper()}")
+        print(f"decoded: {decode_status(FRAME_ID, data)}")
+        return 0
+
+    if args.decode is not None:
+        id_text, hex_payload = args.decode
+        try:
+            frame_id = int(id_text, 16 if id_text.lower().startswith("0x") else 10)
+        except ValueError:
+            parser.error("ID 必须是十进制整数或以 0x 开头的十六进制整数")
+        try:
+            data = bytes.fromhex(hex_payload)
+        except ValueError:
+            parser.error("载荷必须由成对的十六进制数字组成，字节之间可用空格分隔")
+        try:
+            signals = decode_status(frame_id, data)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(f"0x{frame_id:X} [{len(data)}] {data.hex(' ').upper()}")
+        print(f"decoded: {signals}")
+        return 0
+
     print(f"arbitration winner among [0x100,0x200,0x50] = 0x{winner([0x100,0x200,0x50]):X}")
     for current in (15.0, -15.0):
         data = encode_status(EXAMPLE | {"current": current})

@@ -46,6 +46,25 @@ python bms-book/code/can_arbitration_dbc.py
 
 第二帧中 `−150` 的 16 位补码是 `65536 − 150 = 65386 = 0xFF6A`。若误按无符号读，会得到 6538.6 A；若把两个字节颠倒，也会错。要对照手算字节，不能只让自己的编码器和解码器互相证明。
 
+用 `--encode` 输入自己选择的六个物理量，无需修改源码。每个字段必须填一次，顺序不限，数值不带单位；负电流写成 `current=-15.0`。
+
+```bash
+python bms-book/code/can_arbitration_dbc.py --encode soc=62 current=-15.0 voltage=400.0 temperature=35 fault=0 counter=7
+```
+
+这条命令输出 `0x180 [8] 3E 6A FF A0 0F 4B 00 07`，下一行列出解码后的六个物理量。把 `temperature=35` 改成 `temperature=-10` 前，先预测温度字节：`−10 + 40 = 30 = 0x1E`。把 `current=-15.0` 改成 `current=0.15`，则应得到量化网格错误。输入按十进制文本检查，连 `0.10000000000000001` 也不会被悄悄舍入成 `0.1`。
+
+用 `--decode` 把手算的载荷交给解码器。ID 可以写成 `0x180` 或 `384`。字节连写或用空格分开均可，带空格时用引号包住整段载荷。
+
+```bash
+python bms-book/code/can_arbitration_dbc.py --decode 0x180 "3E 6A FF A0 0F 4B 00 07"
+python bms-book/code/can_arbitration_dbc.py --decode 0x180 "65 6A FF A0 0F 4B 00 07"
+```
+
+第一条命令解出 −15.0 A 和 35 °C。第二条只改了首字节，`0x65` 表示 101% SOC，命令会给出字段错误并以状态码 `2` 退出。也可删去末字节或改用 `0x181`，分别观察载荷长度和 ID 错误。
+
+两个方向均只用标准库。漏填、重复或未知字段、非数值、非有限数、越界值和网格外输入都会报错；错误写入标准错误，标准输出留空。`--encode`、`--decode` 和 `--cross-check` 每次只能选一个；不带参数仍运行原来的演示，`--help` 可查看用法。
+
 **用真实工具复核**：在同一 Python 环境安装固定版本，然后运行可选对照：
 
 ```bash
