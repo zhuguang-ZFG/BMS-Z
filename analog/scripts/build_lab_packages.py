@@ -7,7 +7,15 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LABS = ROOT / 'assets/labs'
-IDS = ('rc', 'mosfet', 'lm358')
+SPICE_IDS = ('rc', 'mosfet', 'lm358')
+MODEL_IDS = ('probe-loading', 'opamp-limits')
+IDS = SPICE_IDS + MODEL_IDS
+
+
+def files_for(lab):
+    common = ('bom.csv', 'reference.csv', 'measurements.csv')
+    return (('circuit.cir',) + common if lab in SPICE_IDS else
+            ('simulate.py', 'config.json', 'report.json') + common)
 
 
 def section(text, marker):
@@ -21,12 +29,13 @@ def build_packages():
     text = (ROOT / 'docs/p8-03-s8-3.md').read_text(encoding='utf-8')
     common = section(text, 'labs:common')
     for lab in IDS:
-        instructions = '# ' + lab.upper() + ' 实验包\n\n' + common + '\n\n' + section(text, f'lab:{lab}') + '\n'
+        intro = common if lab in SPICE_IDS else section(text, 'labs:nonideal-common')
+        instructions = '# ' + lab.upper() + ' 实验包\n\n' + intro + '\n\n' + section(text, f'lab:{lab}') + '\n'
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_STORED) as archive:
             entries = {'README.md': instructions.encode('utf-8'),
                        'LICENSE': (ROOT / 'LICENSE').read_text(encoding='utf-8').encode('utf-8')}
-            for filename in ('circuit.cir', 'bom.csv', 'reference.csv', 'measurements.csv'):
+            for filename in files_for(lab):
                 entries[filename] = (LABS / lab / filename).read_text(encoding='utf-8').replace('\r\n', '\n').encode('utf-8')
             for filename, content in sorted(entries.items()):
                 info = zipfile.ZipInfo(filename, date_time=(1980, 1, 1, 0, 0, 0))
@@ -47,7 +56,7 @@ def main():
                 raise SystemExit(f'{path.name} is stale; run python scripts/build_lab_packages.py')
         else:
             path.write_bytes(data)
-    print('Three lab packages are reproducible.' if args.check else 'Built three lab packages.')
+    print(f'{len(IDS)} lab packages are reproducible.' if args.check else f'Built {len(IDS)} lab packages.')
 
 
 if __name__ == '__main__':

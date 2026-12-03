@@ -1,0 +1,189 @@
+{
+  "slug": "I-C00-L01-current-loop",
+  "source_sha256": {
+    "analog/docs/p1-01-ch0.md": "27bbe3302efda2e9861f773581c46e526dd60abcb3d824787fe9ce69241f4b80"
+  },
+  "facts": [
+    {
+      "id": "F01",
+      "level": "demo",
+      "claim": "本例是5 V理想直流恒压源、理想导线和开关、R1=1 kΩ与R2=4 kΩ线性电阻的无分支稳态回路；忽略寄生和仪表负载。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.1、0.2、0.5、0.9、0.10；2026-12-01校正后的直流稳态限定"
+        },
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "series_loop、loaded_divider、evidence；解析计算，不是实测"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "level": "T2",
+      "claim": "电流表示单位时间通过截面的有符号净电荷量；1 A=1 C/s，1 mA=1 mC/s。本片箭头用约定电流方向；金属中的电子漂移方向相反。",
+      "sources": [
+        {
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+          "locator": "9.1 Electrical Current；式9.1–9.3定义电流与安培，图9.6区分约定电流方向和负电荷运动方向；2026-12-01读取正文"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.1、0.2、0.5、0.9、0.10；2026-12-01校正后的直流稳态限定"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.7单位与工程记号；本片电流单位按I=dQ/dt定义"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "level": "T2",
+      "claim": "电荷守恒给出区域的流入与流出电流之差等于净电荷积累率。本例直流稳态无持续净积累，无分支串联路径三处电流相等。",
+      "sources": [
+        {
+          "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l1/",
+          "locator": "Lecture 1 PDF，第11页电阻模型，第21–23页KVL、KCL和电荷守恒"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.1、0.2、0.5、0.9、0.10；2026-12-01校正后的直流稳态限定"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "level": "demo",
+      "claim": "闭合时I=5/(1000+4000) A=1 mA；R1压降1 V，R2压降4 V。以负端为0 V，电阻前、中点、末端分别为5 V、4 V、0 V。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "series_loop、loaded_divider、evidence；解析计算，不是实测"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.1、0.2、0.5、0.9、0.10；2026-12-01校正后的直流稳态限定"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "level": "T2",
+      "claim": "电压是两点电势差；同一电阻的欧姆定律必须使用该电阻两端电压及通过它的电流。本例1 V与4 V相加为5 V。",
+      "sources": [
+        {
+          "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l1/",
+          "locator": "Lecture 1 PDF，第11页电阻模型，第21–23页KVL、KCL和电荷守恒"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.1、0.2、0.5、0.9、0.10；2026-12-01校正后的直流稳态限定"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "level": "demo",
+      "claim": "交换两只电阻的物理位置后总阻值仍为5 kΩ，电流仍为1 mA；4 kΩ元件仍降4 V，1 kΩ元件仍降1 V，中点对电源负端电压从4 V变为1 V。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "series_loop、loaded_divider、evidence；解析计算，不是实测"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.1、0.2、0.5、0.9、0.10；2026-12-01校正后的直流稳态限定"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "level": "demo",
+      "claim": "两只电阻同时增至2 kΩ和8 kΩ，总电流变成0.5 mA；压降仍是1 V、4 V。本对照保持电源5 V。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "series_loop、loaded_divider、evidence；解析计算，不是实测"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "level": "demo",
+      "claim": "开关放在电源正端与串联电阻之间；理想断开后的直流稳态电流为0，两电阻压降均为0，断开的开关两端仍有5 V。该模型不描述开关瞬态。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "series_loop、loaded_divider、evidence；解析计算，不是实测"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "level": "demo",
+      "claim": "基准算例电源输出功率5 mW，两电阻分别消耗1 mW、4 mW；稳定工作1 s时对应供能5 mJ、耗能1 mJ与4 mJ。热标记只表达功率，不能由此确定温升。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "series_loop、loaded_divider、evidence；解析计算，不是实测"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.9功率、能量与符号约定；P=UI，E=Pt"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "level": "T2",
+      "claim": "水路只帮助区分压差和流量；导体已有载流子。流动小点不表示电子真实速度或能量传递路径；本片不把直流稳态结论用于充放电或高速瞬态。",
+      "sources": [
+        {
+          "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l1/",
+          "locator": "Lecture 1 PDF，第11页电阻模型，第21–23页KVL、KCL和电荷守恒"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.1、0.2、0.5、0.9、0.10；2026-12-01校正后的直流稳态限定"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "level": "T2",
+      "claim": "理想电流表应串联，理想电压表应并联；实际仪表有输入特性，读数必须写清接点和量程。本片三处电流读数是模型观察窗，不代表三台真实仪表同时接入。",
+      "sources": [
+        {
+          "path": "analog/docs/p4-03-ch18.md",
+          "locator": "测量与仪表章节；电压表、电流表和测量接法"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.1、0.2、0.5、0.9、0.10；2026-12-01校正后的直流稳态限定"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "level": "demo",
+      "claim": "分支回路电流可分流。书稿12 V、10 kΩ上臂、10 kΩ下臂并10 kΩ负载时，电源总电流0.8 mA，两个下支路各0.4 mA。此例仅作本讲边界证据，完整计算留给分压课。",
+      "sources": [
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "series_loop、loaded_divider、evidence；解析计算，不是实测"
+        },
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3及跟做实验：分压器带载的两笔账"
+        }
+      ]
+    }
+  ],
+  "model": {
+    "source": "tools/video/current_loop_model.py",
+    "evidence_file": "tools/video/lessons/I-C00-L01-current-loop.CALCULATIONS.json",
+    "resistor_identity": "原回路与交换场景中R1为1 kΩ、R2为4 kΩ；交换时编号随元件移动，加倍场景中阻值明确改为2 kΩ和8 kΩ。模型swapped中的r1/r2字段只表示串联位置参数。"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "video_frames_compared": 3600,
+  "captioned_frames_decoded": 3600,
+  "caption_safe_frames": 3600,
+  "caption_boxes": [
+    {
+      "cue": 1,
+      "bbox": [
+        460,
+        984,
+        1459,
+        1057
+      ]
+    },
+    {
+      "cue": 2,
+      "bbox": [
+        460,
+        984,
+        1459,
+        1057
+      ]
+    },
+    {
+      "cue": 3,
+      "bbox": [
+        484,
+        984,
+        1435,
+        1057
+      ]
+    },
+    {
+      "cue": 4,
+      "bbox": [
+        484,
+        984,
+        1435,
+        1057
+      ]
+    },
+    {
+      "cue": 5,
+      "bbox": [
+        413,
+        984,
+        1506,
+        1057
+      ]
+    },
+    {
+      "cue": 6,
+      "bbox": [
+        460,
+        984,
+        1459,
+        1057
+      ]
+    },
+    {
+      "cue": 7,
+      "bbox": [
+        437,
+        984,
+        1482,
+        1057
+      ]
+    },
+    {
+      "cue": 8,
+      "bbox": [
+        390,
+        984,
+        1529,
+        1057
+      ]
+    },
+    {
+      "cue": 9,
+      "bbox": [
+        460,
+        984,
+        1459,
+        1057
+      ]
+    },
+    {
+      "cue": 10,
+      "bbox": [
+        578,
+        922,
+        1341,
+        1057
+      ]
+    }
+  ],
+  "final_frame_checks": [
+    {
+      "scene": "scene-01-identifiability",
+      "mean_absolute_rgb_error": 1.7751,
+      "original_artwork_error": 1.7319
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "mean_absolute_rgb_error": 1.9526,
+      "original_artwork_error": 1.7903
+    }
+  ],
+  "minimum_audio_correlation": 0.9999706222471596,
+  "delivery_hashes": {
+    "reference-labs-02-polished.mp4": "ea433e347e228c83e76b980758b437b36e58e76806d787dc64a157ca76785214",
+    "reference-labs-02-polished-captioned.mp4": "635044e532a513ee09fdb08951d17e082837533eb4359d97cda364691a447dd4",
+    "reference-labs-02-polished.srt": "c9b1d7c588c27f697140c25a53f14cade371325f51b3f42f6c92f77227c7c439",
+    "reference-labs-02-polished.vtt": "548fc440f2fe900bf98231b85067f4727d3604b84182447b36eb869c8b2a06cc"
+  },
+  "limitations": [
+    "关键帧与像素检查，不是完整人工听审",
+    "375 像素缩略图，不是实体手机测试"
+  ]
+}

@@ -576,6 +576,22 @@ figcaption { margin-top:.8rem; padding:.75rem .15rem .05rem; border-top:1px soli
 .reader-tools button:disabled { opacity:.35; cursor:default; }
 .reader-tools__divider { width:1px; height:1.15rem; background:var(--border); }
 .reader-tools output { min-width:4.8rem; text-align:center; font-variant-numeric:tabular-nums; }
+/* 屏幕阅读时工具条不压正文：宽屏纵排进左侧空白，窄屏改成底部停靠条。
+   打印样式在下方单独隐藏工具条，不受这两条影响。 */
+@media screen and (min-width:1040px) {
+  .reader-tools { left:1rem; bottom:1rem; width:3rem; flex-direction:column; gap:.15rem;
+                  border-radius:14px; }
+  .reader-tools__divider, .reader-tools output { display:none; }
+  .reader-tools button { width:2.2rem; min-width:2.2rem; padding:0; }
+}
+@media screen and (max-width:1039px) {
+  body { padding-bottom:160px; }
+  .reader-tools { left:0; right:0; bottom:0; width:100%; max-width:none; justify-content:center;
+                  padding:.3rem .6rem calc(.3rem + env(safe-area-inset-bottom));
+                  border-left:0; border-right:0; border-bottom:0; border-radius:12px 12px 0 0;
+                  opacity:1; }
+  .back-to-toc { bottom:4.2rem; }
+}
 /* 静读：把装饰收到最低——只剩纸、字和一条发丝线。行宽再收两字，专治「读到一半
    被侧栏、水印、色块拽走注意力」。开关与字号存在浏览器本地，不进正文。 */
 html.book-calm body { line-height:2; }
@@ -593,7 +609,7 @@ mjx-container { display:inline-block; max-width:100%; overflow-x:auto; overflow-
                 vertical-align:middle; }
 mjx-container[display="true"] { display:block; }
 @media (max-width:600px) {
-  body { padding:20px 16px 80px; }
+  body { padding:20px 16px 140px; }
   .cover { margin:-20px -16px 0; padding:2rem 1rem; min-height:75vh; }
   .cover h1 { font-size:2rem; }
   .part-divider { min-height:35vh; padding:1.2rem; }
@@ -609,8 +625,8 @@ mjx-container[display="true"] { display:block; }
   .book-photo-pair__images { grid-template-columns:1fr; }
   .reading-bet ol { grid-template-columns:1fr; }
   .chapter-route li { grid-template-columns:1fr; gap:.1rem; }
-  .back-to-toc { right:.65rem; bottom:.65rem; width:2.75rem; height:2.75rem; }
-  .reader-tools { left:.65rem; bottom:.65rem; max-width:calc(100vw - 4.4rem); }
+  .back-to-toc { right:.65rem; bottom:4.2rem; width:2.75rem; height:2.75rem; }
+  .reader-tools { left:0; right:0; bottom:0; max-width:none; border-radius:12px 12px 0 0; }
   .reader-tools output { display:none; }
 }
 @media (prefers-reduced-motion:reduce) {

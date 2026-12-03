@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-11-30T09:27:32.406950+00:00",
+  "scope": "second batch, chapter/site/offline/PDF/EPUB/local downloads",
+  "user_approved_final_merge_and_integration": true,
+  "deployed": false,
+  "book_unittest": {
+    "tests": 56,
+    "failures": 0,
+    "execution": "outside sandbox after Playwright EPERM; tool session 82201"
+  },
+  "site_node_tests": {
+    "tests": 89,
+    "failures": 0
+  },
+  "unified_build_checks": 28,
+  "download_entries": 8,
+  "download_mirrors_match": true,
+  "test_server_note": "Python SimpleHTTPRequestHandler needed HTTP Range support for seeking; product media unchanged.",
+  "limitations": [
+    "Desktop Edge with simulated narrow viewport; no physical phone or e-reader test.",
+    "No new human listening conclusion; approved AI Mandarin narration reused."
+  ],
+  "evidence_sha256": {
+    "browser-validation.json": "1ace04c6ee299a9ef87e69eb430e6ce1195180e96575eeed0242448fe3586732",
+    "build-all.log": "d3136219d68f2961efc6bab85f89802775a8163afb34d02a5c9526912fefb461",
+    "build-report.json": "c19753c3bfbc9bcc45236e22f44b2ac8e0c6633ce29dfbd4c004f3d8ebc60fb9",
+    "build-resume.log": "817d85a9b7576f3f12f20f14dac14a8774bcf4591c5bd82626f0d2e8d11af9d1",
+    "combined-build-report.json": "76daae589c2e5d0dfe691f4598e00fff592ef5b3f8541c6f2c4fae9fcc04aa3b",
+    "downloads.json": "fd356943c354d99b52de58ef1c16a008f0b912bc51767e5434de48ef12225c82",
+    "epub-browser-validation.json": "6015c4d04d46e43a7433b3b10e0ed0ebcbb05153b4b57b2f1f3761b00cf46d72",
+    "export-validation.json": "5a67151d7d3f51a3c59fecad2d983a81209d305af3be547995f3958fecefeb86",
+    "identifiability-book-16k-1-p234.png": "ed119381bdaf402c882eefb51c4658e5c8a270cd990ece62293cbd6660cc6f5d",
+    "identifiability-book-a4-p208.png": "c91769a410dbf7fc293585efb9d0c9f212e791fa38beaf998283668daa32359e",
+    "offline-browser-validation.json": "ea61241a7ec5c7febd67422977aa453ed01bd11213f8a78814e4ccb1caac64db",
+    "opamp-a4-preview.png": "cc8d259bf70b46f07f6f8abd65910b28c4ce74e1404b3b6edd8425457ffd3c5f",
+    "opamp-book-16k-2-p516.png": "36135fabf07492b0a10ac7e20d81500e0bb40ce0b22aa6c4fd9186d9299e3cec",
+    "opamp-book-a4-p885.png": "cc8d259bf70b46f07f6f8abd65910b28c4ce74e1404b3b6edd8425457ffd3c5f",
+    "regressions-visual.log": "c4d231775c372a3ab65cc33691ea4ee15f91f75a6119e1d4f0ee9a9add1d785a",
+    "regressions.log": "8a26795a11eab9217dc887e7216cb647327bfdd158a8708f61ef0142119d542d",
+    "scene-01-identifiability-1280-jsTrue.png": "f2270ca7c586c264281f4af328de70aa66c16a3f0d5299738e506575413c31b7",
+    "scene-01-identifiability-375-jsFalse.png": "01f1f80845ade1da83c98add059ad0cee535cea076ad3716abd8b9bf26921697",
+    "scene-01-identifiability-375-jsTrue.png": "6deeffe74fc094a9677ee87cd17b31815314f1643c7e1ddff03636be27cb86cd",
+    "scene-01-identifiability-offline.png": "e8c67b78c347cdd633f3f783bb5ce32535f959c0cb59aa39e7b4b5f38721a47f",
+    "scene-02-opamp-limits-1280-jsTrue.png": "648d424f8c2f57cc853896c6685073ead3700a549744da55d2982eeab02abd60",
+    "scene-02-opamp-limits-375-jsFalse.png": "dfb98f0425c178198fe05f1d099d5770e1f6526faf9a0235002d93bd98c0f27c",
+    "scene-02-opamp-limits-375-jsTrue.png": "395d36d9207c9670adcb52951b5f982f287c93f3f5ca50cad8f3d29c5735cbe0",
+    "scene-02-opamp-limits-epub-1280-light-grayFalse.png": "09cce9ac714e8cf5444ed58c5b5d303f2b6dba9725778744f25c9d4be4479e20",
+    "scene-02-opamp-limits-epub-375-dark-grayFalse.png": "0a7df10514a306d277b8823ceb74f27a0eba09a3bd32390583c050eaedc48e86",
+    "scene-02-opamp-limits-epub-375-grayscale.png": "c64cf09be45f80afd6fab53a63952c0ef50de9cb5b8cba1fbd2c62c62ed15a1d",
+    "scene-02-opamp-limits-offline.png": "c2e0a506b91a694a8b5da7838e1d3e11c9e1ccf30cbc1830e3d9d5087a8af37b"
+  }
+}

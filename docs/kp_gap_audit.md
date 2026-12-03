@@ -231,7 +231,7 @@ W2 已按主线小节逐条核对完；下表补齐当时留白的 6 条，草�
 | [`soh-window-and-dqdv`](核心问题地图.md#kp-soh-window-and-dqdv) | 4 | 局部窗口与dQdV | [`stage-4-主线-SOH与SOP.md`](stages/stage-4-主线-SOH与SOP.md#46-soh-与联合估计同时跟踪容量和内阻-分析) | 无 | 无 | P2 | active | draft s4-06 |
 | [`temp-derate-charge`](核心问题地图.md#kp-temp-derate-charge) | 4 | 低温降额不硬充 | [`stage-4-主线-SOH与SOP.md`](stages/stage-4-主线-SOH与SOP.md#47-sop计算此刻允许的功率-分析) | 无 | 无 | P2 | active | draft s4-07 |
 | [`soc-engineering-landing`](核心问题地图.md#kp-soc-engineering-landing) | 4 | 落地要点与验收 | [`stage-4-主线-SOH与SOP.md`](stages/stage-4-主线-SOH与SOP.md#410-动手任务-应用) | 无 | 无 | P1 | active | draft s4-08 |
-| [`sim-referee-not-signoff`](核心问题地图.md#kp-sim-referee-not-signoff) | 4 | 仿真当裁判，不当签字 | [`stage-4-主线-模型与校正.md`](stages/stage-4-主线-模型与校正.md#45-卡尔曼滤波用电压校正积分-分析) | 无 | 无 | P1 | active | draft — |
+| [`sim-referee-not-signoff`](核心问题地图.md#kp-sim-referee-not-signoff) | 4 | 仿真当裁判，不当签字 | [`stage-4-主线-模型与校正.md`](stages/stage-4-主线-模型与校正.md#44-等效电路从端电压中分离动态压降-分析) | 无 | 无 | P1 | active | draft — |
 | [`param-window-reporting`](核心问题地图.md#kp-param-window-reporting) | 4 | 参数要带窗口 | [`stage-4-主线-SOH与SOP.md`](stages/stage-4-主线-SOH与SOP.md#410-动手任务-应用) | 无 | 无 | P1 | active | draft — |
 | [`comm-three-layers`](核心问题地图.md#kp-comm-three-layers) | 5 | 通信分三层 | [`stage-5-主线-串口与Modbus.md`](stages/stage-5-主线-串口与Modbus.md#51-通信在-bms-里的三个层级-理解) | 无 | 无 | P2 | active | draft s5-01 |
 | [`frame-structure-vs-trust`](核心问题地图.md#kp-frame-structure-vs-trust) | 5 | 结构合法不等于可信 | [`stage-5-主线-串口与Modbus.md`](stages/stage-5-主线-串口与Modbus.md#52-uart帧结构与状态机-应用) | 无 | 无 | P2 | active | draft s5-02 |

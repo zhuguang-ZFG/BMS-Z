@@ -65,7 +65,7 @@ def synth_edge(text: str, voice: str, rate: str, dst: Path) -> None:
         mp3.unlink(missing_ok=True)
 
 
-def synth_sapi(text: str, dst: Path) -> None:
+def synth_sapi(text: str, dst: Path, voice_key: str = "teacher") -> None:
     """离线兜底：Windows System.Speech。音色与语速都不如神经语音，只是保证断网也能出片。
 
     文本走 UTF-8 文件而不是 stdin：PowerShell 的 stdin 按控制台代码页解码，中文在这台
@@ -76,10 +76,12 @@ def synth_sapi(text: str, dst: Path) -> None:
     raw = dst.with_suffix(".raw.wav")
     txt.write_text(text, encoding="utf-8")
     code = """
-param([string]$InputPath, [string]$OutputPath)
+param([string]$InputPath, [string]$OutputPath, [string]$VoiceName)
+$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Speech
 $in = [IO.File]::ReadAllText($InputPath, [Text.Encoding]::UTF8)
 $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$s.SelectVoice($VoiceName)
 $s.Rate = 1
 $s.SetOutputToWaveFile($OutputPath)
 $s.Speak($in)
@@ -88,7 +90,7 @@ $s.Dispose()
     script.write_text(code, encoding="utf-8-sig")
     try:
         r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
-                            "-File", str(script), str(txt), str(raw)],
+                            "-File", str(script), str(txt), str(raw), common.SAPI_NAMES[voice_key]],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode != 0:
             raise RuntimeError(f"SAPI 合成失败：{r.stderr[-400:]}")
@@ -105,6 +107,12 @@ $s.Dispose()
 
 
 def synth_one(text: str, voice_key: str, rate: str, dst: Path, engine: str, tries: int = 3) -> None:
+    if engine == 'kokoro':
+        import kokoro_voice
+        kokoro_voice.synth(text, voice_key, rate, dst)
+        return
+    if engine not in {'edge', 'sapi'}:
+        raise ValueError(f'Unknown narration engine: {engine}')
     name = common.VOICE_NAMES[voice_key]
     last: Exception | None = None
     for attempt in range(1, tries + 1):
@@ -112,7 +120,7 @@ def synth_one(text: str, voice_key: str, rate: str, dst: Path, engine: str, trie
             if engine == "edge":
                 synth_edge(text, name, rate, dst)
             else:
-                synth_sapi(text, dst)
+                synth_sapi(text, dst, voice_key)
             return
         except Exception as e:  # noqa: BLE001 - 网络服务的失败形态太多，逐条列不出来
             last = e
@@ -123,6 +131,8 @@ def synth_one(text: str, voice_key: str, rate: str, dst: Path, engine: str, trie
 
 def run(slug: str, engine: str) -> dict:
     spec = spec_mod.load_spec(slug)
+    if spec.get('speech_timing') == 'kokoro' and engine != 'kokoro':
+        raise ValueError('This episode requires the approved Kokoro engine')
     tl_dir = common.EPISODES / spec["slug"]
     tl_dir.mkdir(parents=True, exist_ok=True)
     durations: dict[str, float] = {}
@@ -133,10 +143,15 @@ def run(slug: str, engine: str) -> dict:
         bid = spec_mod.beat_id(seg, beat, idx)
         v = beat.get("voice", "teacher")
         r = beat.get("rate", spec.get("rate", "+6%"))
-        key = common.sha(beat["vo"], v, r, engine)
+        key = common.voice_cache_key(beat["vo"], v, r, engine)
         dst = beat_wav(key)
-        if dst.exists() and dst.stat().st_size > 1024:
-            trimmed += common.trim_silence(dst)
+        valid = dst.exists() and dst.stat().st_size > 1024
+        if engine == 'kokoro':
+            import kokoro_voice
+            valid = valid and kokoro_voice.cache_valid(dst, beat['vo'])
+        if valid:
+            if engine != 'kokoro':
+                trimmed += common.trim_silence(dst)
             durations[bid] = common.wav_duration(dst)
             rows.append((bid, v, len(beat["vo"]), round(durations[bid], 2), "cache"))
         else:
@@ -158,12 +173,15 @@ def run(slug: str, engine: str) -> dict:
         tmp = dst.with_name(dst.stem + ".part.wav")
         synth_one(vo, v, r, tmp, engine)
         tmp.replace(dst)
-        trimmed += common.trim_silence(dst)
+        if engine == 'kokoro':
+            tmp.with_suffix('.timing.json').replace(dst.with_suffix('.timing.json'))
+        else:
+            trimmed += common.trim_silence(dst)
         durations[bid] = common.wav_duration(dst)
         rows.append((bid, v, len(vo), round(durations[bid], 2), "new"))
         done += 1
         cps = len(vo) / max(durations[bid], 0.001)
-        print(f"  [{done}/{len(todo)}] {bid} {v:9s} {len(vo):3d} 字 / {durations[bid]:5.2f} s = {cps:4.1f} 字/秒")
+        print(f"  [{done}/{len(todo)}] {bid} {v:9s} {len(vo):3d} 字 / {durations[bid]:5.2f} s = {cps:4.1f} 字/秒", flush=True)
         save_durations()
 
     # 全命中那一轮也得写：削静音改的就是时长，只测不写的话 durations.json 停在旧值、
@@ -208,7 +226,7 @@ def main() -> int:
     common.ensure_dirs()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--episode")
-    ap.add_argument("--engine", choices=["edge", "sapi"], default="edge")
+    ap.add_argument("--engine", choices=["edge", "sapi", "kokoro"], default="edge")
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
     if a.report and a.episode:

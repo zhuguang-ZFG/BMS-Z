@@ -43,9 +43,9 @@ export function extractSegment(source, [start, end]) {
 }
 
 const pageSpecs = [
-  { file: 'stage-3-主线-AFE与采样.md', title: '阶段 3 主线：AFE 与采样', description: '从固定保护走到多通道 AFE，理解扫描、CRC、时间预算和高压隔离菊花链。', intro: '先回答采样为什么不能只靠 MCU ADC，再沿 BQ769 系列的扫描与通信路径走到高压从板。', segments: ['architecture', 'afe', 'daisy'], next: '[下一篇：固件与功率开关](./stage-3-主线-固件与功率开关.md)' },
-  { file: 'stage-3-主线-固件与功率开关.md', title: '阶段 3 主线：固件与功率开关', description: '用分层固件、状态机、故障锁存、重试预算和看门狗管理高低边开关。', intro: 'AFE 提供测量和硬件保护，MCU 负责状态、诊断与控制。重点是故障怎样进入、保持和恢复。', segments: ['firmware', 'switch'], next: '[下一篇：PCB 调试与验收](./stage-3-主线-PCB调试与验收.md)' },
-  { file: 'stage-3-主线-PCB调试与验收.md', title: '阶段 3 主线：PCB 调试与验收', description: '把采样、隔离、功率回路和调试顺序落实到原理图、PCB 与验收记录。', intro: '这一篇只处理落地：布局纪律、分级上电、模拟器验证、动手任务和验收。', segments: ['pcb', 'bringup', 'tasks', 'acceptance'], next: '[返回：AFE 与采样](./stage-3-主线-AFE与采样.md)' },
+  { file: 'stage-3-主线-AFE与采样.md', title: '阶段 3 主线：AFE 与采样', description: '从固定保护走到多通道 AFE，理解扫描、CRC、时间预算和高压隔离菊花链。', intro: '先回答采样为什么不能只靠 MCU ADC，再沿 BQ769 系列的扫描与通信路径走到高压从板。', lead: '现场（教学示例）：多串采样不能只靠 MCU ADC；通道扫描时序、隔离通信和独立硬件保护共同决定测量链。', definitions: ['**AFE** 模拟前端：专职高精度采样与硬件保护的芯片（如 BQ769x2）。', '**BMS** 电池管理系统：监测、保护、均衡、估算、通信五件事。', '**CRC** 五自由度：多项式/初值/反射×2/异或；先用已知帧验证程序。', '**OT / UT** 过温 / 欠温保护；触发阈值和充放电限制取决于电芯温度窗口与系统设计。', '**固定保护逻辑** 简单硬件保护板由器件阈值和外围电路决定动作，不直接读取 SOC，也不能像固件那样通过软件升级。', '**菊花链** 多颗 AFE 芯片逐级“接收→再生→转发”的级联通信方式。'], segments: ['architecture', 'afe', 'daisy'], next: '[下一篇：固件与功率开关](./stage-3-主线-固件与功率开关.md)' },
+  { file: 'stage-3-主线-固件与功率开关.md', title: '阶段 3 主线：固件与功率开关', description: '用分层固件、状态机、故障锁存、重试预算和看门狗管理高低边开关。', intro: 'AFE 提供测量和硬件保护，MCU 负责状态、诊断与控制。重点是故障怎样进入、保持和恢复。', definitions: ['**状态机** BMS 固件的核心机制之一；将状态和迁移条件集中定义，便于审查与测试。', '**锁存** 严重故障保持断开，需明确条件才解锁。'], segments: ['firmware', 'switch'], next: '[下一篇：PCB 调试与验收](./stage-3-主线-PCB调试与验收.md)' },
+  { file: 'stage-3-主线-PCB调试与验收.md', title: '阶段 3 主线：PCB 调试与验收', description: '把采样、隔离、功率回路和调试顺序落实到原理图、PCB 与验收记录。', intro: '这一篇只处理落地：布局纪律、分级上电、模拟器验证、动手任务和验收。', lead: '排查问题：样机上电和通信通过后，仍要按顺序验证采样、回流路径、功率器件与 EMC；单项测试通过不能替代整机验收。', definitions: ['**OT / UT** 过温 / 欠温保护；动作阈值与充放电策略按电芯温度窗口和系统设计确定。', '**布局纪律** 采样回路远离大电流回路；功率回路缩短并按电流设计；栅极驱动回路就近闭合。'], segments: ['pcb', 'bringup', 'tasks', 'acceptance'], next: '[返回：AFE 与采样](./stage-3-主线-AFE与采样.md)' },
   { file: 'stage-3-选读-完整自测.md', title: '阶段 3 选读：完整自测', description: '集中检查 AFE、扫描时序、菊花链、状态机、故障锁存、开关与调试安全。', intro: '三篇主线读完后再做。先写出信号路径和失败恢复，再展开答案。', segments: ['selfTest'], next: '[返回：PCB 调试与验收](./stage-3-主线-PCB调试与验收.md)' },
 ]
 
@@ -55,7 +55,11 @@ export function buildStage3Pages(source) {
     const body = page.segments.map((name) => extractSegment(normalized, readingSegments[name])).join('\n\n')
     const frontmatter = `---\ndescription: ${page.description}\neditLink: false\nnext: false\n---`
     const navigation = `${page.next} · [完整讲义与原有锚点](./${sourceFile})\n\n[选读：完整自测](./stage-3-选读-完整自测.md)`
-    return { ...page, content: `${frontmatter}\n\n# ${page.title}\n\n${page.intro}\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n` }
+    const lead = page.lead ? `\n\n${page.lead}` : ''
+    const definitions = page.definitions?.length
+      ? `\n\n<!-- newcomer-defs -->\n${page.definitions.join('\n')}\n<!-- /newcomer-defs -->`
+      : ''
+    return { ...page, content: `${frontmatter}\n\n# ${page.title}\n\n${page.intro}${lead}${definitions}\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n` }
   })
 }
 

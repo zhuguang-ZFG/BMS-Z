@@ -1,0 +1,47 @@
+{
+  "bvid": "BV1RK1YzjE5o",
+  "aid": 117709635328108,
+  "original_cid": 44069881486,
+  "approved_voice_revision": "m04-precharge-gate-yunjian",
+  "replacement_candidate": "m04-precharge-gate-yunjian",
+  "latest_user_instruction": "同意，继续下一步",
+  "state": "replacement-live",
+  "selected_voice_profile": "tools/video/revisions/xiaodian-stock-male.json",
+  "selected_voice_reference_sha256": null,
+  "narrator_preference": "warm natural Mandarin male stock voice; no voice cloning",
+  "archived_voice_profile": "tools/video/revisions/xiaodian-warm-male.json",
+  "cloning_cancelled_on": "2026-12-01",
+  "remote_submission_sent": true,
+  "old_revision_upload_started": false,
+  "staging_result": "Approved Yunjian file uploaded through official replacement UI; edit accepted for the original archive.",
+  "voice_audition_path": "media/video/review/stock-male-20261201/index.html",
+  "voice_audition_spec": "tools/video/revisions/stock-male-audition.json",
+  "next_action": "Replacement verified live; continue I-C00-L01 production with the selected Yunjian voice.",
+  "approved_package": "media/video/out/publish/m04-precharge-gate-yunjian-20261201",
+  "review_path": "media\\video\\review\\m04-precharge-gate-yunjian-20261201\\index.html",
+  "previous_reviewed_video_sha256": {
+    "16x9": "32a43479c51f54c0b30ec889ac711962ad0d59f4b3b9e8282845ac6ea2e8f889",
+    "9x16": "2fe0dc9324db2585136312bcd6f5ebcbe8270a21c614d14a83a8703045c2fd54"
+  },
+  "candidate_video_sha256": {
+    "16x9": "67cb0464fcac90256a02309643c271e89e92f739265e622b8a5b07b10c3524e4",
+    "9x16": "2c97a1939661eae0762e59e47b8f331fb833dad225d70103db516168e6c1518f"
+  },
+  "production_revision": "m04-precharge-gate-yunjian",
+  "previous_candidate": {
+    "slug": "m04-precharge-gate-enhanced-pen",
+    "video_sha256": {
+      "16x9": "67f81cbff229811468995c840e0856218c377aa068686bcf6e243e63868d84e4",
+      "9x16": "62db033972043c60f7bbed9b1def338621c50302b99b981d0163fe4bc19cce17"
+    },
+    "review_path": "media\\video\\review\\m04-precharge-gate-enhanced-pen-20261201\\index.html"
+  },
+  "new_cid": 44079583155,
+  "public_cid": 44079583155,
+  "platform_state": 0,
+  "platform_state_desc": "开放浏览",
+  "publication_receipt": "media/video/out/publish/m04-precharge-gate-yunjian-20261201-replacement/result.json",
+  "replacement_live": true,
+  "checked_at": "2026-12-01T12:57:19.975483+00:00",
+  "platform_audio_verified": true
+}

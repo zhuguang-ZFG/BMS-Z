@@ -1,0 +1,4422 @@
+{
+  "schema": 1,
+  "data_kind": "synthetic",
+  "current_sign": "I=-discharge_a",
+  "ocv_v": "3.35+0.8*SOC",
+  "limits": {
+    "voltage_min_v": 3.0,
+    "soc_min": 0.1,
+    "temperature_max_c": 40.0,
+    "current_max_a": 15.0
+  },
+  "rows": [
+    {
+      "label": "SOC 余量",
+      "horizon_s": 30.0,
+      "nominal": {
+        "soc": 0.12,
+        "u_rc_v": -0.04,
+        "capacity_ah": 3.0,
+        "r0_ohm": 0.033,
+        "r1_ohm": 0.016,
+        "c1_f": 2200.0,
+        "temperature_c": 25.0,
+        "ambient_c": 25.0,
+        "thermal_resistance_kw": 1.0,
+        "thermal_capacity_jk": 120.0
+      },
+      "scenarios": [
+        {
+          "soc": 0.11,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.11,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.13,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        }
+      ],
+      "nominal_limit": {
+        "feasible": true,
+        "current_a": 7.199999392033,
+        "binding": [
+          "soc"
+        ],
+        "rows": [
+          {
+            "min_voltage_v": 3.109268663726,
+            "end_soc": 0.100000001689,
+            "max_temperature_upper_c": 25.473951645124,
+            "initial_power_w": 22.812478218169,
+            "end_power_w": 22.386732488492,
+            "end_u_rc_v": -0.083131357688,
+            "heat_upper_w": 2.142646125536,
+            "margins": {
+              "voltage": 0.109268663726,
+              "soc": 1.689e-09,
+              "temperature": 14.526048354876,
+              "current": 7.800000607967
+            },
+            "feasible": true
+          }
+        ]
+      },
+      "conservative_limit": {
+        "feasible": true,
+        "current_a": 3.23999941349,
+        "binding": [
+          "soc"
+        ],
+        "rows": [
+          {
+            "min_voltage_v": 3.260800017595,
+            "end_soc": 0.10000000181,
+            "max_temperature_upper_c": 24.379340705468,
+            "initial_power_w": 10.564990144518,
+            "end_power_w": 10.591400435463,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.714927885983,
+            "margins": {
+              "voltage": 0.260800017595,
+              "soc": 1.81e-09,
+              "temperature": 15.620659294532,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.260800017595,
+            "end_soc": 0.10000000181,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.564990144518,
+            "end_power_w": 10.591400435463,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.714927885983,
+            "margins": {
+              "voltage": 0.260800017595,
+              "soc": 1.81e-09,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.303066914429,
+            "end_soc": 0.10000000181,
+            "max_temperature_upper_c": 24.303083070506,
+            "initial_power_w": 10.824190097597,
+            "end_power_w": 10.701934865468,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.37018148036,
+            "margins": {
+              "voltage": 0.303066914429,
+              "soc": 1.81e-09,
+              "temperature": 15.696916929494,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.303066914429,
+            "end_soc": 0.10000000181,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.824190097597,
+            "end_power_w": 10.701934865468,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.37018148036,
+            "margins": {
+              "voltage": 0.303066914429,
+              "soc": 1.81e-09,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.241360021114,
+            "end_soc": 0.10000000181,
+            "max_temperature_upper_c": 24.393273065822,
+            "initial_power_w": 10.502004567321,
+            "end_power_w": 10.528414858266,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.777913463179,
+            "margins": {
+              "voltage": 0.241360021114,
+              "soc": 1.81e-09,
+              "temperature": 15.606726934178,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.241360021114,
+            "end_soc": 0.10000000181,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.502004567321,
+            "end_power_w": 10.528414858266,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.777913463179,
+            "margins": {
+              "voltage": 0.241360021114,
+              "soc": 1.81e-09,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.283626917948,
+            "end_soc": 0.10000000181,
+            "max_temperature_upper_c": 24.317015430859,
+            "initial_power_w": 10.761204520401,
+            "end_power_w": 10.638949288272,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.433167057556,
+            "margins": {
+              "voltage": 0.283626917948,
+              "soc": 1.81e-09,
+              "temperature": 15.682984569141,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.283626917948,
+            "end_soc": 0.10000000181,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.761204520401,
+            "end_power_w": 10.638949288272,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.433167057556,
+            "margins": {
+              "voltage": 0.283626917948,
+              "soc": 1.81e-09,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.260800017595,
+            "end_soc": 0.101818183299,
+            "max_temperature_upper_c": 24.379340705468,
+            "initial_power_w": 10.564990144518,
+            "end_power_w": 10.596113161029,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.714927885983,
+            "margins": {
+              "voltage": 0.260800017595,
+              "soc": 0.001818183299,
+              "temperature": 15.620659294532,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.260800017595,
+            "end_soc": 0.101818183299,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.564990144518,
+            "end_power_w": 10.596113161029,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.714927885983,
+            "margins": {
+              "voltage": 0.260800017595,
+              "soc": 0.001818183299,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.30452145962,
+            "end_soc": 0.101818183299,
+            "max_temperature_upper_c": 24.303083070506,
+            "initial_power_w": 10.824190097597,
+            "end_power_w": 10.706647591035,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.37018148036,
+            "margins": {
+              "voltage": 0.30452145962,
+              "soc": 0.001818183299,
+              "temperature": 15.696916929494,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.30452145962,
+            "end_soc": 0.101818183299,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.824190097597,
+            "end_power_w": 10.706647591035,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.37018148036,
+            "margins": {
+              "voltage": 0.30452145962,
+              "soc": 0.001818183299,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.241360021114,
+            "end_soc": 0.101818183299,
+            "max_temperature_upper_c": 24.393273065822,
+            "initial_power_w": 10.502004567321,
+            "end_power_w": 10.533127583833,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.777913463179,
+            "margins": {
+              "voltage": 0.241360021114,
+              "soc": 0.001818183299,
+              "temperature": 15.606726934178,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.241360021114,
+            "end_soc": 0.101818183299,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.502004567321,
+            "end_power_w": 10.533127583833,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.777913463179,
+            "margins": {
+              "voltage": 0.241360021114,
+              "soc": 0.001818183299,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.285081463139,
+            "end_soc": 0.101818183299,
+            "max_temperature_upper_c": 24.317015430859,
+            "initial_power_w": 10.761204520401,
+            "end_power_w": 10.643662013838,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.433167057556,
+            "margins": {
+              "voltage": 0.285081463139,
+              "soc": 0.001818183299,
+              "temperature": 15.682984569141,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.285081463139,
+            "end_soc": 0.101818183299,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.761204520401,
+            "end_power_w": 10.643662013838,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.433167057556,
+            "margins": {
+              "voltage": 0.285081463139,
+              "soc": 0.001818183299,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.276800017595,
+            "end_soc": 0.12000000181,
+            "max_temperature_upper_c": 24.379340705468,
+            "initial_power_w": 10.616830135134,
+            "end_power_w": 10.643240426079,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.714927885983,
+            "margins": {
+              "voltage": 0.276800017595,
+              "soc": 0.02000000181,
+              "temperature": 15.620659294532,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.276800017595,
+            "end_soc": 0.12000000181,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.616830135134,
+            "end_power_w": 10.643240426079,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.714927885983,
+            "margins": {
+              "voltage": 0.276800017595,
+              "soc": 0.02000000181,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.319066914429,
+            "end_soc": 0.12000000181,
+            "max_temperature_upper_c": 24.303083070506,
+            "initial_power_w": 10.876030088213,
+            "end_power_w": 10.753774856084,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.37018148036,
+            "margins": {
+              "voltage": 0.319066914429,
+              "soc": 0.02000000181,
+              "temperature": 15.696916929494,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.319066914429,
+            "end_soc": 0.12000000181,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.876030088213,
+            "end_power_w": 10.753774856084,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.37018148036,
+            "margins": {
+              "voltage": 0.319066914429,
+              "soc": 0.02000000181,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.257360021114,
+            "end_soc": 0.12000000181,
+            "max_temperature_upper_c": 24.393273065822,
+            "initial_power_w": 10.553844557937,
+            "end_power_w": 10.580254848882,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.777913463179,
+            "margins": {
+              "voltage": 0.257360021114,
+              "soc": 0.02000000181,
+              "temperature": 15.606726934178,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.257360021114,
+            "end_soc": 0.12000000181,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.553844557937,
+            "end_power_w": 10.580254848882,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.777913463179,
+            "margins": {
+              "voltage": 0.257360021114,
+              "soc": 0.02000000181,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.299626917948,
+            "end_soc": 0.12000000181,
+            "max_temperature_upper_c": 24.317015430859,
+            "initial_power_w": 10.813044511016,
+            "end_power_w": 10.690789278887,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.433167057556,
+            "margins": {
+              "voltage": 0.299626917948,
+              "soc": 0.02000000181,
+              "temperature": 15.682984569141,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.299626917948,
+            "end_soc": 0.12000000181,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.813044511016,
+            "end_power_w": 10.690789278887,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.433167057556,
+            "margins": {
+              "voltage": 0.299626917948,
+              "soc": 0.02000000181,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.276800017595,
+            "end_soc": 0.121818183299,
+            "max_temperature_upper_c": 24.379340705468,
+            "initial_power_w": 10.616830135134,
+            "end_power_w": 10.647953151645,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.714927885983,
+            "margins": {
+              "voltage": 0.276800017595,
+              "soc": 0.021818183299,
+              "temperature": 15.620659294532,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.276800017595,
+            "end_soc": 0.121818183299,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.616830135134,
+            "end_power_w": 10.647953151645,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.714927885983,
+            "margins": {
+              "voltage": 0.276800017595,
+              "soc": 0.021818183299,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.32052145962,
+            "end_soc": 0.121818183299,
+            "max_temperature_upper_c": 24.303083070506,
+            "initial_power_w": 10.876030088213,
+            "end_power_w": 10.75848758165,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.37018148036,
+            "margins": {
+              "voltage": 0.32052145962,
+              "soc": 0.021818183299,
+              "temperature": 15.696916929494,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.32052145962,
+            "end_soc": 0.121818183299,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.876030088213,
+            "end_power_w": 10.75848758165,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.37018148036,
+            "margins": {
+              "voltage": 0.32052145962,
+              "soc": 0.021818183299,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.257360021114,
+            "end_soc": 0.121818183299,
+            "max_temperature_upper_c": 24.393273065822,
+            "initial_power_w": 10.553844557937,
+            "end_power_w": 10.584967574449,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.777913463179,
+            "margins": {
+              "voltage": 0.257360021114,
+              "soc": 0.021818183299,
+              "temperature": 15.606726934178,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.257360021114,
+            "end_soc": 0.121818183299,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.553844557937,
+            "end_power_w": 10.584967574449,
+            "end_u_rc_v": -0.063848675607,
+            "heat_upper_w": 0.777913463179,
+            "margins": {
+              "voltage": 0.257360021114,
+              "soc": 0.021818183299,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.301081463139,
+            "end_soc": 0.121818183299,
+            "max_temperature_upper_c": 24.317015430859,
+            "initial_power_w": 10.813044511016,
+            "end_power_w": 10.695502004454,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.433167057556,
+            "margins": {
+              "voltage": 0.301081463139,
+              "soc": 0.021818183299,
+              "temperature": 15.682984569141,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.301081463139,
+            "end_soc": 0.121818183299,
+            "max_temperature_upper_c": 26.0,
+            "initial_power_w": 10.813044511016,
+            "end_power_w": 10.695502004454,
+            "end_u_rc_v": -0.029733104615,
+            "heat_upper_w": 0.433167057556,
+            "margins": {
+              "voltage": 0.301081463139,
+              "soc": 0.021818183299,
+              "temperature": 14.0,
+              "current": 11.76000058651
+            },
+            "feasible": true
+          }
+        ]
+      },
+      "nominal_violation_count": 16,
+      "nominal_applied": [
+        {
+          "min_voltage_v": 3.104033098778,
+          "end_soc": 0.087777779654,
+          "max_temperature_upper_c": 24.703981165223,
+          "initial_power_w": 22.622398221087,
+          "end_power_w": 22.349036424052,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.182566263107,
+          "margins": {
+            "voltage": 0.104033098778,
+            "soc": -0.012222220346,
+            "temperature": 15.296018834777,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.104033098778,
+          "end_soc": 0.087777779654,
+          "max_temperature_upper_c": 26.261582731366,
+          "initial_power_w": 22.622398221087,
+          "end_power_w": 22.349036424052,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.182566263107,
+          "margins": {
+            "voltage": 0.104033098778,
+            "soc": -0.012222220346,
+            "temperature": 13.738417268634,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.13814866977,
+          "end_soc": 0.087777779654,
+          "max_temperature_upper_c": 24.625564004059,
+          "initial_power_w": 23.19839817245,
+          "end_power_w": 22.594668514454,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 1.828057046247,
+          "margins": {
+            "voltage": 0.13814866977,
+            "soc": -0.012222220346,
+            "temperature": 15.374435995941,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.13814866977,
+          "end_soc": 0.087777779654,
+          "max_temperature_upper_c": 26.183165570202,
+          "initial_power_w": 23.19839817245,
+          "end_power_w": 22.594668514454,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 1.828057046247,
+          "margins": {
+            "voltage": 0.13814866977,
+            "soc": -0.012222220346,
+            "temperature": 13.816834429798,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.060833102426,
+          "end_soc": 0.087777779654,
+          "max_temperature_upper_c": 24.772782958037,
+          "initial_power_w": 22.311358273616,
+          "end_power_w": 22.03799647658,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.493606210579,
+          "margins": {
+            "voltage": 0.060833102426,
+            "soc": -0.012222220346,
+            "temperature": 15.227217041963,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.060833102426,
+          "end_soc": 0.087777779654,
+          "max_temperature_upper_c": 26.33038452418,
+          "initial_power_w": 22.311358273616,
+          "end_power_w": 22.03799647658,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.493606210579,
+          "margins": {
+            "voltage": 0.060833102426,
+            "soc": -0.012222220346,
+            "temperature": 13.66961547582,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.094948673418,
+          "end_soc": 0.087777779654,
+          "max_temperature_upper_c": 24.694365796874,
+          "initial_power_w": 22.887358224978,
+          "end_power_w": 22.283628566982,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 2.139096993719,
+          "margins": {
+            "voltage": 0.094948673418,
+            "soc": -0.012222220346,
+            "temperature": 15.305634203126,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.094948673418,
+          "end_soc": 0.087777779654,
+          "max_temperature_upper_c": 26.251967363016,
+          "initial_power_w": 22.887358224978,
+          "end_power_w": 22.283628566982,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 2.139096993719,
+          "margins": {
+            "voltage": 0.094948673418,
+            "soc": -0.012222220346,
+            "temperature": 13.748032636984,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.107265421738,
+          "end_soc": 0.091818183353,
+          "max_temperature_upper_c": 24.703981165223,
+          "initial_power_w": 22.622398221087,
+          "end_power_w": 22.372309147394,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.182566263107,
+          "margins": {
+            "voltage": 0.107265421738,
+            "soc": -0.008181816647,
+            "temperature": 15.296018834777,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.107265421738,
+          "end_soc": 0.091818183353,
+          "max_temperature_upper_c": 26.261582731366,
+          "initial_power_w": 22.622398221087,
+          "end_power_w": 22.372309147394,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.182566263107,
+          "margins": {
+            "voltage": 0.107265421738,
+            "soc": -0.008181816647,
+            "temperature": 13.738417268634,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.14138099273,
+          "end_soc": 0.091818183353,
+          "max_temperature_upper_c": 24.625564004059,
+          "initial_power_w": 23.19839817245,
+          "end_power_w": 22.617941237796,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 1.828057046247,
+          "margins": {
+            "voltage": 0.14138099273,
+            "soc": -0.008181816647,
+            "temperature": 15.374435995941,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.14138099273,
+          "end_soc": 0.091818183353,
+          "max_temperature_upper_c": 26.183165570202,
+          "initial_power_w": 23.19839817245,
+          "end_power_w": 22.617941237796,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 1.828057046247,
+          "margins": {
+            "voltage": 0.14138099273,
+            "soc": -0.008181816647,
+            "temperature": 13.816834429798,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.064065425385,
+          "end_soc": 0.091818183353,
+          "max_temperature_upper_c": 24.772782958037,
+          "initial_power_w": 22.311358273616,
+          "end_power_w": 22.061269199923,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.493606210579,
+          "margins": {
+            "voltage": 0.064065425385,
+            "soc": -0.008181816647,
+            "temperature": 15.227217041963,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.064065425385,
+          "end_soc": 0.091818183353,
+          "max_temperature_upper_c": 26.33038452418,
+          "initial_power_w": 22.311358273616,
+          "end_power_w": 22.061269199923,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.493606210579,
+          "margins": {
+            "voltage": 0.064065425385,
+            "soc": -0.008181816647,
+            "temperature": 13.66961547582,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.098180996377,
+          "end_soc": 0.091818183353,
+          "max_temperature_upper_c": 24.694365796874,
+          "initial_power_w": 22.887358224978,
+          "end_power_w": 22.306901290325,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 2.139096993719,
+          "margins": {
+            "voltage": 0.098180996377,
+            "soc": -0.008181816647,
+            "temperature": 15.305634203126,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.098180996377,
+          "end_soc": 0.091818183353,
+          "max_temperature_upper_c": 26.251967363016,
+          "initial_power_w": 22.887358224978,
+          "end_power_w": 22.306901290325,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 2.139096993719,
+          "margins": {
+            "voltage": 0.098180996377,
+            "soc": -0.008181816647,
+            "temperature": 13.748032636984,
+            "current": 7.800000607967
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.120033098778,
+          "end_soc": 0.107777779654,
+          "max_temperature_upper_c": 24.703981165223,
+          "initial_power_w": 22.73759821136,
+          "end_power_w": 22.464236414324,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.182566263107,
+          "margins": {
+            "voltage": 0.120033098778,
+            "soc": 0.007777779654,
+            "temperature": 15.296018834777,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.120033098778,
+          "end_soc": 0.107777779654,
+          "max_temperature_upper_c": 26.261582731366,
+          "initial_power_w": 22.73759821136,
+          "end_power_w": 22.464236414324,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.182566263107,
+          "margins": {
+            "voltage": 0.120033098778,
+            "soc": 0.007777779654,
+            "temperature": 13.738417268634,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.15414866977,
+          "end_soc": 0.107777779654,
+          "max_temperature_upper_c": 24.625564004059,
+          "initial_power_w": 23.313598162723,
+          "end_power_w": 22.709868504726,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 1.828057046247,
+          "margins": {
+            "voltage": 0.15414866977,
+            "soc": 0.007777779654,
+            "temperature": 15.374435995941,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.15414866977,
+          "end_soc": 0.107777779654,
+          "max_temperature_upper_c": 26.183165570202,
+          "initial_power_w": 23.313598162723,
+          "end_power_w": 22.709868504726,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 1.828057046247,
+          "margins": {
+            "voltage": 0.15414866977,
+            "soc": 0.007777779654,
+            "temperature": 13.816834429798,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.076833102426,
+          "end_soc": 0.107777779654,
+          "max_temperature_upper_c": 24.772782958037,
+          "initial_power_w": 22.426558263888,
+          "end_power_w": 22.153196466853,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.493606210579,
+          "margins": {
+            "voltage": 0.076833102426,
+            "soc": 0.007777779654,
+            "temperature": 15.227217041963,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.076833102426,
+          "end_soc": 0.107777779654,
+          "max_temperature_upper_c": 26.33038452418,
+          "initial_power_w": 22.426558263888,
+          "end_power_w": 22.153196466853,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.493606210579,
+          "margins": {
+            "voltage": 0.076833102426,
+            "soc": 0.007777779654,
+            "temperature": 13.66961547582,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.110948673418,
+          "end_soc": 0.107777779654,
+          "max_temperature_upper_c": 24.694365796874,
+          "initial_power_w": 23.002558215251,
+          "end_power_w": 22.398828557255,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 2.139096993719,
+          "margins": {
+            "voltage": 0.110948673418,
+            "soc": 0.007777779654,
+            "temperature": 15.305634203126,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.110948673418,
+          "end_soc": 0.107777779654,
+          "max_temperature_upper_c": 26.251967363016,
+          "initial_power_w": 23.002558215251,
+          "end_power_w": 22.398828557255,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 2.139096993719,
+          "margins": {
+            "voltage": 0.110948673418,
+            "soc": 0.007777779654,
+            "temperature": 13.748032636984,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.123265421738,
+          "end_soc": 0.111818183353,
+          "max_temperature_upper_c": 24.703981165223,
+          "initial_power_w": 22.73759821136,
+          "end_power_w": 22.487509137667,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.182566263107,
+          "margins": {
+            "voltage": 0.123265421738,
+            "soc": 0.011818183353,
+            "temperature": 15.296018834777,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.123265421738,
+          "end_soc": 0.111818183353,
+          "max_temperature_upper_c": 26.261582731366,
+          "initial_power_w": 22.73759821136,
+          "end_power_w": 22.487509137667,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.182566263107,
+          "margins": {
+            "voltage": 0.123265421738,
+            "soc": 0.011818183353,
+            "temperature": 13.738417268634,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.15738099273,
+          "end_soc": 0.111818183353,
+          "max_temperature_upper_c": 24.625564004059,
+          "initial_power_w": 23.313598162723,
+          "end_power_w": 22.733141228069,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 1.828057046247,
+          "margins": {
+            "voltage": 0.15738099273,
+            "soc": 0.011818183353,
+            "temperature": 15.374435995941,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.15738099273,
+          "end_soc": 0.111818183353,
+          "max_temperature_upper_c": 26.183165570202,
+          "initial_power_w": 23.313598162723,
+          "end_power_w": 22.733141228069,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 1.828057046247,
+          "margins": {
+            "voltage": 0.15738099273,
+            "soc": 0.011818183353,
+            "temperature": 13.816834429798,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.080065425385,
+          "end_soc": 0.111818183353,
+          "max_temperature_upper_c": 24.772782958037,
+          "initial_power_w": 22.426558263888,
+          "end_power_w": 22.176469190195,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.493606210579,
+          "margins": {
+            "voltage": 0.080065425385,
+            "soc": 0.011818183353,
+            "temperature": 15.227217041963,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.080065425385,
+          "end_soc": 0.111818183353,
+          "max_temperature_upper_c": 26.33038452418,
+          "initial_power_w": 22.426558263888,
+          "end_power_w": 22.176469190195,
+          "end_u_rc_v": -0.100189143184,
+          "heat_upper_w": 2.493606210579,
+          "margins": {
+            "voltage": 0.080065425385,
+            "soc": 0.011818183353,
+            "temperature": 13.66961547582,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.114180996377,
+          "end_soc": 0.111818183353,
+          "max_temperature_upper_c": 24.694365796874,
+          "initial_power_w": 23.002558215251,
+          "end_power_w": 22.422101280597,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 2.139096993719,
+          "margins": {
+            "voltage": 0.114180996377,
+            "soc": 0.011818183353,
+            "temperature": 15.305634203126,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.114180996377,
+          "end_soc": 0.111818183353,
+          "max_temperature_upper_c": 26.251967363016,
+          "initial_power_w": 23.002558215251,
+          "end_power_w": 22.422101280597,
+          "end_u_rc_v": -0.066073572192,
+          "heat_upper_w": 2.139096993719,
+          "margins": {
+            "voltage": 0.114180996377,
+            "soc": 0.011818183353,
+            "temperature": 13.748032636984,
+            "current": 7.800000607967
+          },
+          "feasible": true
+        }
+      ],
+      "nominal_min_initial_power_w": 22.311358273616,
+      "conservative_min_initial_power_w": 10.502004567321,
+      "current_reduction_percent": 55.000004346172
+    },
+    {
+      "label": "电压与负载历史",
+      "horizon_s": 30.0,
+      "nominal": {
+        "soc": 0.35,
+        "u_rc_v": -0.04,
+        "capacity_ah": 3.0,
+        "r0_ohm": 0.033,
+        "r1_ohm": 0.016,
+        "c1_f": 2200.0,
+        "temperature_c": 25.0,
+        "ambient_c": 25.0,
+        "thermal_resistance_kw": 1.0,
+        "thermal_capacity_jk": 120.0
+      },
+      "scenarios": [
+        {
+          "soc": 0.34,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.34,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 24.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.36,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 26.0,
+          "ambient_c": 25.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        }
+      ],
+      "nominal_limit": {
+        "feasible": true,
+        "current_a": 13.80528151989,
+        "binding": [
+          "voltage"
+        ],
+        "rows": [
+          {
+            "min_voltage_v": 3.000000029003,
+            "end_soc": 0.311651995778,
+            "max_temperature_upper_c": 26.676863996571,
+            "initial_power_w": 43.271629327572,
+            "end_power_w": 41.415844960069,
+            "end_u_rc_v": -0.143747277463,
+            "heat_upper_w": 7.580786314955,
+            "margins": {
+              "voltage": 2.9003e-08,
+              "soc": 0.211651995778,
+              "temperature": 13.323136003429,
+              "current": 1.19471848011
+            },
+            "feasible": true
+          }
+        ]
+      },
+      "conservative_limit": {
+        "feasible": true,
+        "current_a": 12.338583469391,
+        "binding": [
+          "voltage"
+        ],
+        "rows": [
+          {
+            "min_voltage_v": 3.074031515278,
+            "end_soc": 0.301917952255,
+            "max_temperature_upper_c": 25.531613213846,
+            "initial_power_w": 39.136043387649,
+            "end_power_w": 37.929194438799,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 5.924134882179,
+            "margins": {
+              "voltage": 0.074031515278,
+              "soc": 0.201917952255,
+              "temperature": 14.468386786154,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.074031515278,
+            "end_soc": 0.301917952255,
+            "max_temperature_upper_c": 27.089214779989,
+            "initial_power_w": 39.136043387649,
+            "end_power_w": 37.929194438799,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 5.924134882179,
+            "margins": {
+              "voltage": 0.074031515278,
+              "soc": 0.201917952255,
+              "temperature": 12.910785220011,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.10814708627,
+            "end_soc": 0.301917952255,
+            "max_temperature_upper_c": 25.408713977807,
+            "initial_power_w": 40.1231300652,
+            "end_power_w": 38.350132259091,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 5.368530582374,
+            "margins": {
+              "voltage": 0.10814708627,
+              "soc": 0.201917952255,
+              "temperature": 14.591286022193,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.10814708627,
+            "end_soc": 0.301917952255,
+            "max_temperature_upper_c": 26.96631554395,
+            "initial_power_w": 40.1231300652,
+            "end_power_w": 38.350132259091,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 5.368530582374,
+            "margins": {
+              "voltage": 0.10814708627,
+              "soc": 0.201917952255,
+              "temperature": 13.03368445605,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.000000014462,
+            "end_soc": 0.301917952255,
+            "max_temperature_upper_c": 25.733666278658,
+            "initial_power_w": 38.222599535462,
+            "end_power_w": 37.015750586612,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 6.837578734366,
+            "margins": {
+              "voltage": 1.4462e-08,
+              "soc": 0.201917952255,
+              "temperature": 14.266333721342,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.000000014462,
+            "end_soc": 0.301917952255,
+            "max_temperature_upper_c": 27.291267844801,
+            "initial_power_w": 38.222599535462,
+            "end_power_w": 37.015750586612,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 6.837578734366,
+            "margins": {
+              "voltage": 1.4462e-08,
+              "soc": 0.201917952255,
+              "temperature": 12.708732155199,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.034115585454,
+            "end_soc": 0.301917952255,
+            "max_temperature_upper_c": 25.610767042619,
+            "initial_power_w": 39.209686213013,
+            "end_power_w": 37.436688406904,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 6.281974434561,
+            "margins": {
+              "voltage": 0.034115585454,
+              "soc": 0.201917952255,
+              "temperature": 14.389232957381,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.034115585454,
+            "end_soc": 0.301917952255,
+            "max_temperature_upper_c": 27.168368608762,
+            "initial_power_w": 39.209686213013,
+            "end_power_w": 37.436688406904,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 6.281974434561,
+            "margins": {
+              "voltage": 0.034115585454,
+              "soc": 0.201917952255,
+              "temperature": 12.831631391238,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.079570722223,
+            "end_soc": 0.308841960936,
+            "max_temperature_upper_c": 25.531613213846,
+            "initial_power_w": 39.136043387649,
+            "end_power_w": 37.997540406041,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 5.924134882179,
+            "margins": {
+              "voltage": 0.079570722223,
+              "soc": 0.208841960936,
+              "temperature": 14.468386786154,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.079570722223,
+            "end_soc": 0.308841960936,
+            "max_temperature_upper_c": 27.089214779989,
+            "initial_power_w": 39.136043387649,
+            "end_power_w": 37.997540406041,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 5.924134882179,
+            "margins": {
+              "voltage": 0.079570722223,
+              "soc": 0.208841960936,
+              "temperature": 12.910785220011,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.113686293215,
+            "end_soc": 0.308841960936,
+            "max_temperature_upper_c": 25.408713977807,
+            "initial_power_w": 40.1231300652,
+            "end_power_w": 38.418478226333,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 5.368530582374,
+            "margins": {
+              "voltage": 0.113686293215,
+              "soc": 0.208841960936,
+              "temperature": 14.591286022193,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.113686293215,
+            "end_soc": 0.308841960936,
+            "max_temperature_upper_c": 26.96631554395,
+            "initial_power_w": 40.1231300652,
+            "end_power_w": 38.418478226333,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 5.368530582374,
+            "margins": {
+              "voltage": 0.113686293215,
+              "soc": 0.208841960936,
+              "temperature": 13.03368445605,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.005539221407,
+            "end_soc": 0.308841960936,
+            "max_temperature_upper_c": 25.733666278658,
+            "initial_power_w": 38.222599535462,
+            "end_power_w": 37.084096553854,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 6.837578734366,
+            "margins": {
+              "voltage": 0.005539221407,
+              "soc": 0.208841960936,
+              "temperature": 14.266333721342,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.005539221407,
+            "end_soc": 0.308841960936,
+            "max_temperature_upper_c": 27.291267844801,
+            "initial_power_w": 38.222599535462,
+            "end_power_w": 37.084096553854,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 6.837578734366,
+            "margins": {
+              "voltage": 0.005539221407,
+              "soc": 0.208841960936,
+              "temperature": 12.708732155199,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.039654792399,
+            "end_soc": 0.308841960936,
+            "max_temperature_upper_c": 25.610767042619,
+            "initial_power_w": 39.209686213013,
+            "end_power_w": 37.505034374146,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 6.281974434561,
+            "margins": {
+              "voltage": 0.039654792399,
+              "soc": 0.208841960936,
+              "temperature": 14.389232957381,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.039654792399,
+            "end_soc": 0.308841960936,
+            "max_temperature_upper_c": 27.168368608762,
+            "initial_power_w": 39.209686213013,
+            "end_power_w": 37.505034374146,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 6.281974434561,
+            "margins": {
+              "voltage": 0.039654792399,
+              "soc": 0.208841960936,
+              "temperature": 12.831631391238,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.090031515278,
+            "end_soc": 0.321917952255,
+            "max_temperature_upper_c": 25.531613213846,
+            "initial_power_w": 39.333460723159,
+            "end_power_w": 38.126611774309,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 5.924134882179,
+            "margins": {
+              "voltage": 0.090031515278,
+              "soc": 0.221917952255,
+              "temperature": 14.468386786154,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.090031515278,
+            "end_soc": 0.321917952255,
+            "max_temperature_upper_c": 27.089214779989,
+            "initial_power_w": 39.333460723159,
+            "end_power_w": 38.126611774309,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 5.924134882179,
+            "margins": {
+              "voltage": 0.090031515278,
+              "soc": 0.221917952255,
+              "temperature": 12.910785220011,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.12414708627,
+            "end_soc": 0.321917952255,
+            "max_temperature_upper_c": 25.408713977807,
+            "initial_power_w": 40.32054740071,
+            "end_power_w": 38.547549594601,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 5.368530582374,
+            "margins": {
+              "voltage": 0.12414708627,
+              "soc": 0.221917952255,
+              "temperature": 14.591286022193,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.12414708627,
+            "end_soc": 0.321917952255,
+            "max_temperature_upper_c": 26.96631554395,
+            "initial_power_w": 40.32054740071,
+            "end_power_w": 38.547549594601,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 5.368530582374,
+            "margins": {
+              "voltage": 0.12414708627,
+              "soc": 0.221917952255,
+              "temperature": 13.03368445605,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.016000014462,
+            "end_soc": 0.321917952255,
+            "max_temperature_upper_c": 25.733666278658,
+            "initial_power_w": 38.420016870972,
+            "end_power_w": 37.213167922123,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 6.837578734366,
+            "margins": {
+              "voltage": 0.016000014462,
+              "soc": 0.221917952255,
+              "temperature": 14.266333721342,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.016000014462,
+            "end_soc": 0.321917952255,
+            "max_temperature_upper_c": 27.291267844801,
+            "initial_power_w": 38.420016870972,
+            "end_power_w": 37.213167922123,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 6.837578734366,
+            "margins": {
+              "voltage": 0.016000014462,
+              "soc": 0.221917952255,
+              "temperature": 12.708732155199,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.050115585454,
+            "end_soc": 0.321917952255,
+            "max_temperature_upper_c": 25.610767042619,
+            "initial_power_w": 39.407103548523,
+            "end_power_w": 37.634105742415,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 6.281974434561,
+            "margins": {
+              "voltage": 0.050115585454,
+              "soc": 0.221917952255,
+              "temperature": 14.389232957381,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.050115585454,
+            "end_soc": 0.321917952255,
+            "max_temperature_upper_c": 27.168368608762,
+            "initial_power_w": 39.407103548523,
+            "end_power_w": 37.634105742415,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 6.281974434561,
+            "margins": {
+              "voltage": 0.050115585454,
+              "soc": 0.221917952255,
+              "temperature": 12.831631391238,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.095570722223,
+            "end_soc": 0.328841960936,
+            "max_temperature_upper_c": 25.531613213846,
+            "initial_power_w": 39.333460723159,
+            "end_power_w": 38.194957741551,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 5.924134882179,
+            "margins": {
+              "voltage": 0.095570722223,
+              "soc": 0.228841960936,
+              "temperature": 14.468386786154,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.095570722223,
+            "end_soc": 0.328841960936,
+            "max_temperature_upper_c": 27.089214779989,
+            "initial_power_w": 39.333460723159,
+            "end_power_w": 38.194957741551,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 5.924134882179,
+            "margins": {
+              "voltage": 0.095570722223,
+              "soc": 0.228841960936,
+              "temperature": 12.910785220011,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.129686293215,
+            "end_soc": 0.328841960936,
+            "max_temperature_upper_c": 25.408713977807,
+            "initial_power_w": 40.32054740071,
+            "end_power_w": 38.615895561843,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 5.368530582374,
+            "margins": {
+              "voltage": 0.129686293215,
+              "soc": 0.228841960936,
+              "temperature": 14.591286022193,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.129686293215,
+            "end_soc": 0.328841960936,
+            "max_temperature_upper_c": 26.96631554395,
+            "initial_power_w": 40.32054740071,
+            "end_power_w": 38.615895561843,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 5.368530582374,
+            "margins": {
+              "voltage": 0.129686293215,
+              "soc": 0.228841960936,
+              "temperature": 13.03368445605,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.021539221407,
+            "end_soc": 0.328841960936,
+            "max_temperature_upper_c": 25.733666278658,
+            "initial_power_w": 38.420016870972,
+            "end_power_w": 37.281513889364,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 6.837578734366,
+            "margins": {
+              "voltage": 0.021539221407,
+              "soc": 0.228841960936,
+              "temperature": 14.266333721342,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.021539221407,
+            "end_soc": 0.328841960936,
+            "max_temperature_upper_c": 27.291267844801,
+            "initial_power_w": 38.420016870972,
+            "end_power_w": 37.281513889364,
+            "end_u_rc_v": -0.147345342444,
+            "heat_upper_w": 6.837578734366,
+            "margins": {
+              "voltage": 0.021539221407,
+              "soc": 0.228841960936,
+              "temperature": 12.708732155199,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.055654792399,
+            "end_soc": 0.328841960936,
+            "max_temperature_upper_c": 25.610767042619,
+            "initial_power_w": 39.407103548523,
+            "end_power_w": 37.702451709656,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 6.281974434561,
+            "margins": {
+              "voltage": 0.055654792399,
+              "soc": 0.228841960936,
+              "temperature": 14.389232957381,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.055654792399,
+            "end_soc": 0.328841960936,
+            "max_temperature_upper_c": 27.168368608762,
+            "initial_power_w": 39.407103548523,
+            "end_power_w": 37.702451709656,
+            "end_u_rc_v": -0.113229771452,
+            "heat_upper_w": 6.281974434561,
+            "margins": {
+              "voltage": 0.055654792399,
+              "soc": 0.228841960936,
+              "temperature": 12.831631391238,
+              "current": 2.661416530609
+            },
+            "feasible": true
+          }
+        ]
+      },
+      "nominal_violation_count": 16,
+      "nominal_applied": [
+        {
+          "min_voltage_v": 3.012949376581,
+          "end_soc": 0.29739110642,
+          "max_temperature_upper_c": 25.843411387471,
+          "initial_power_w": 43.180733208147,
+          "end_power_w": 41.594614348872,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 7.333715702376,
+          "margins": {
+            "voltage": 0.012949376581,
+            "soc": 0.19739110642,
+            "temperature": 14.156588612529,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.012949376581,
+          "end_soc": 0.29739110642,
+          "max_temperature_upper_c": 27.401012953614,
+          "initial_power_w": 43.180733208147,
+          "end_power_w": 41.594614348872,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 7.333715702376,
+          "margins": {
+            "voltage": 0.012949376581,
+            "soc": 0.19739110642,
+            "temperature": 12.598987046386,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.047064947573,
+          "end_soc": 0.29739110642,
+          "max_temperature_upper_c": 25.707815702076,
+          "initial_power_w": 44.285155729739,
+          "end_power_w": 42.065589410629,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 6.720713146226,
+          "margins": {
+            "voltage": 0.047064947573,
+            "soc": 0.19739110642,
+            "temperature": 14.292184297924,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.047064947573,
+          "end_soc": 0.29739110642,
+          "max_temperature_upper_c": 27.265417268218,
+          "initial_power_w": 44.285155729739,
+          "end_power_w": 42.065589410629,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 6.720713146226,
+          "margins": {
+            "voltage": 0.047064947573,
+            "soc": 0.19739110642,
+            "temperature": 12.734582731782,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 2.930117687461,
+          "end_soc": 0.29739110642,
+          "max_temperature_upper_c": 26.096355962915,
+          "initial_power_w": 42.037218421087,
+          "end_power_w": 40.451099561811,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 8.477230489437,
+          "margins": {
+            "voltage": -0.069882312539,
+            "soc": 0.19739110642,
+            "temperature": 13.903644037085,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.930117687461,
+          "end_soc": 0.29739110642,
+          "max_temperature_upper_c": 27.653957529058,
+          "initial_power_w": 42.037218421087,
+          "end_power_w": 40.451099561811,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 8.477230489437,
+          "margins": {
+            "voltage": -0.069882312539,
+            "soc": 0.19739110642,
+            "temperature": 12.346042470942,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.964233258453,
+          "end_soc": 0.29739110642,
+          "max_temperature_upper_c": 25.96076027752,
+          "initial_power_w": 43.141640942678,
+          "end_power_w": 40.922074623569,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 7.864227933287,
+          "margins": {
+            "voltage": -0.035766741547,
+            "soc": 0.19739110642,
+            "temperature": 14.03923972248,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.964233258453,
+          "end_soc": 0.29739110642,
+          "max_temperature_upper_c": 27.518361843662,
+          "initial_power_w": 43.141640942678,
+          "end_power_w": 40.922074623569,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 7.864227933287,
+          "margins": {
+            "voltage": -0.035766741547,
+            "soc": 0.19739110642,
+            "temperature": 12.481638156338,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.019147033829,
+          "end_soc": 0.30513817798,
+          "max_temperature_upper_c": 25.843411387471,
+          "initial_power_w": 43.180733208147,
+          "end_power_w": 41.680174751944,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 7.333715702376,
+          "margins": {
+            "voltage": 0.019147033829,
+            "soc": 0.20513817798,
+            "temperature": 14.156588612529,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.019147033829,
+          "end_soc": 0.30513817798,
+          "max_temperature_upper_c": 27.401012953614,
+          "initial_power_w": 43.180733208147,
+          "end_power_w": 41.680174751944,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 7.333715702376,
+          "margins": {
+            "voltage": 0.019147033829,
+            "soc": 0.20513817798,
+            "temperature": 12.598987046386,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.053262604821,
+          "end_soc": 0.30513817798,
+          "max_temperature_upper_c": 25.707815702076,
+          "initial_power_w": 44.285155729739,
+          "end_power_w": 42.151149813701,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 6.720713146226,
+          "margins": {
+            "voltage": 0.053262604821,
+            "soc": 0.20513817798,
+            "temperature": 14.292184297924,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.053262604821,
+          "end_soc": 0.30513817798,
+          "max_temperature_upper_c": 27.265417268218,
+          "initial_power_w": 44.285155729739,
+          "end_power_w": 42.151149813701,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 6.720713146226,
+          "margins": {
+            "voltage": 0.053262604821,
+            "soc": 0.20513817798,
+            "temperature": 12.734582731782,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 2.936315344709,
+          "end_soc": 0.30513817798,
+          "max_temperature_upper_c": 26.096355962915,
+          "initial_power_w": 42.037218421087,
+          "end_power_w": 40.536659964883,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 8.477230489437,
+          "margins": {
+            "voltage": -0.063684655291,
+            "soc": 0.20513817798,
+            "temperature": 13.903644037085,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.936315344709,
+          "end_soc": 0.30513817798,
+          "max_temperature_upper_c": 27.653957529058,
+          "initial_power_w": 42.037218421087,
+          "end_power_w": 40.536659964883,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 8.477230489437,
+          "margins": {
+            "voltage": -0.063684655291,
+            "soc": 0.20513817798,
+            "temperature": 12.346042470942,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.970430915701,
+          "end_soc": 0.30513817798,
+          "max_temperature_upper_c": 25.96076027752,
+          "initial_power_w": 43.141640942678,
+          "end_power_w": 41.007635026641,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 7.864227933287,
+          "margins": {
+            "voltage": -0.029569084299,
+            "soc": 0.20513817798,
+            "temperature": 14.03923972248,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.970430915701,
+          "end_soc": 0.30513817798,
+          "max_temperature_upper_c": 27.518361843662,
+          "initial_power_w": 43.141640942678,
+          "end_power_w": 41.007635026641,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 7.864227933287,
+          "margins": {
+            "voltage": -0.029569084299,
+            "soc": 0.20513817798,
+            "temperature": 12.481638156338,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.028949376581,
+          "end_soc": 0.31739110642,
+          "max_temperature_upper_c": 25.843411387471,
+          "initial_power_w": 43.401617712466,
+          "end_power_w": 41.81549885319,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 7.333715702376,
+          "margins": {
+            "voltage": 0.028949376581,
+            "soc": 0.21739110642,
+            "temperature": 14.156588612529,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.028949376581,
+          "end_soc": 0.31739110642,
+          "max_temperature_upper_c": 27.401012953614,
+          "initial_power_w": 43.401617712466,
+          "end_power_w": 41.81549885319,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 7.333715702376,
+          "margins": {
+            "voltage": 0.028949376581,
+            "soc": 0.21739110642,
+            "temperature": 12.598987046386,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.063064947573,
+          "end_soc": 0.31739110642,
+          "max_temperature_upper_c": 25.707815702076,
+          "initial_power_w": 44.506040234057,
+          "end_power_w": 42.286473914947,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 6.720713146226,
+          "margins": {
+            "voltage": 0.063064947573,
+            "soc": 0.21739110642,
+            "temperature": 14.292184297924,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.063064947573,
+          "end_soc": 0.31739110642,
+          "max_temperature_upper_c": 27.265417268218,
+          "initial_power_w": 44.506040234057,
+          "end_power_w": 42.286473914947,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 6.720713146226,
+          "margins": {
+            "voltage": 0.063064947573,
+            "soc": 0.21739110642,
+            "temperature": 12.734582731782,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 2.946117687461,
+          "end_soc": 0.31739110642,
+          "max_temperature_upper_c": 26.096355962915,
+          "initial_power_w": 42.258102925405,
+          "end_power_w": 40.671984066129,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 8.477230489437,
+          "margins": {
+            "voltage": -0.053882312539,
+            "soc": 0.21739110642,
+            "temperature": 13.903644037085,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.946117687461,
+          "end_soc": 0.31739110642,
+          "max_temperature_upper_c": 27.653957529058,
+          "initial_power_w": 42.258102925405,
+          "end_power_w": 40.671984066129,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 8.477230489437,
+          "margins": {
+            "voltage": -0.053882312539,
+            "soc": 0.21739110642,
+            "temperature": 12.346042470942,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.980233258453,
+          "end_soc": 0.31739110642,
+          "max_temperature_upper_c": 25.96076027752,
+          "initial_power_w": 43.362525446996,
+          "end_power_w": 41.142959127887,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 7.864227933287,
+          "margins": {
+            "voltage": -0.019766741547,
+            "soc": 0.21739110642,
+            "temperature": 14.03923972248,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.980233258453,
+          "end_soc": 0.31739110642,
+          "max_temperature_upper_c": 27.518361843662,
+          "initial_power_w": 43.362525446996,
+          "end_power_w": 41.142959127887,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 7.864227933287,
+          "margins": {
+            "voltage": -0.019766741547,
+            "soc": 0.21739110642,
+            "temperature": 12.481638156338,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.035147033829,
+          "end_soc": 0.32513817798,
+          "max_temperature_upper_c": 25.843411387471,
+          "initial_power_w": 43.401617712466,
+          "end_power_w": 41.901059256262,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 7.333715702376,
+          "margins": {
+            "voltage": 0.035147033829,
+            "soc": 0.22513817798,
+            "temperature": 14.156588612529,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.035147033829,
+          "end_soc": 0.32513817798,
+          "max_temperature_upper_c": 27.401012953614,
+          "initial_power_w": 43.401617712466,
+          "end_power_w": 41.901059256262,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 7.333715702376,
+          "margins": {
+            "voltage": 0.035147033829,
+            "soc": 0.22513817798,
+            "temperature": 12.598987046386,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.069262604821,
+          "end_soc": 0.32513817798,
+          "max_temperature_upper_c": 25.707815702076,
+          "initial_power_w": 44.506040234057,
+          "end_power_w": 42.37203431802,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 6.720713146226,
+          "margins": {
+            "voltage": 0.069262604821,
+            "soc": 0.22513817798,
+            "temperature": 14.292184297924,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.069262604821,
+          "end_soc": 0.32513817798,
+          "max_temperature_upper_c": 27.265417268218,
+          "initial_power_w": 44.506040234057,
+          "end_power_w": 42.37203431802,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 6.720713146226,
+          "margins": {
+            "voltage": 0.069262604821,
+            "soc": 0.22513817798,
+            "temperature": 12.734582731782,
+            "current": 1.19471848011
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 2.952315344709,
+          "end_soc": 0.32513817798,
+          "max_temperature_upper_c": 26.096355962915,
+          "initial_power_w": 42.258102925405,
+          "end_power_w": 40.757544469202,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 8.477230489437,
+          "margins": {
+            "voltage": -0.047684655291,
+            "soc": 0.22513817798,
+            "temperature": 13.903644037085,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.952315344709,
+          "end_soc": 0.32513817798,
+          "max_temperature_upper_c": 27.653957529058,
+          "initial_power_w": 42.258102925405,
+          "end_power_w": 40.757544469202,
+          "end_u_rc_v": -0.160805062959,
+          "heat_upper_w": 8.477230489437,
+          "margins": {
+            "voltage": -0.047684655291,
+            "soc": 0.22513817798,
+            "temperature": 12.346042470942,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.986430915701,
+          "end_soc": 0.32513817798,
+          "max_temperature_upper_c": 25.96076027752,
+          "initial_power_w": 43.362525446996,
+          "end_power_w": 41.228519530959,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 7.864227933287,
+          "margins": {
+            "voltage": -0.013569084299,
+            "soc": 0.22513817798,
+            "temperature": 14.03923972248,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 2.986430915701,
+          "end_soc": 0.32513817798,
+          "max_temperature_upper_c": 27.518361843662,
+          "initial_power_w": 43.362525446996,
+          "end_power_w": 41.228519530959,
+          "end_u_rc_v": -0.126689491967,
+          "heat_upper_w": 7.864227933287,
+          "margins": {
+            "voltage": -0.013569084299,
+            "soc": 0.22513817798,
+            "temperature": 12.481638156338,
+            "current": 1.19471848011
+          },
+          "feasible": false
+        }
+      ],
+      "nominal_min_initial_power_w": 42.037218421087,
+      "conservative_min_initial_power_w": 38.222599535462,
+      "current_reduction_percent": 10.624180668723
+    },
+    {
+      "label": "热余量",
+      "horizon_s": 120.0,
+      "nominal": {
+        "soc": 0.8,
+        "u_rc_v": -0.04,
+        "capacity_ah": 3.0,
+        "r0_ohm": 0.033,
+        "r1_ohm": 0.016,
+        "c1_f": 2200.0,
+        "temperature_c": 38.0,
+        "ambient_c": 38.0,
+        "thermal_resistance_kw": 1.0,
+        "thermal_capacity_jk": 120.0
+      },
+      "scenarios": [
+        {
+          "soc": 0.79,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.79,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": -0.08,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": 0.0,
+          "capacity_ah": 2.7,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.03,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": -0.08,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 37.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        },
+        {
+          "soc": 0.81,
+          "u_rc_v": 0.0,
+          "capacity_ah": 3.3,
+          "r0_ohm": 0.036,
+          "r1_ohm": 0.016,
+          "c1_f": 2200.0,
+          "temperature_c": 39.0,
+          "ambient_c": 38.0,
+          "thermal_resistance_kw": 1.0,
+          "thermal_capacity_jk": 120.0
+        }
+      ],
+      "nominal_limit": {
+        "feasible": true,
+        "current_a": 8.095531761646,
+        "binding": [
+          "temperature"
+        ],
+        "rows": [
+          {
+            "min_voltage_v": 3.524319481163,
+            "end_soc": 0.710049647093,
+            "max_temperature_upper_c": 39.999999847471,
+            "initial_power_w": 29.814608519877,
+            "end_power_w": 28.531240297945,
+            "end_u_rc_v": -0.126567688377,
+            "heat_upper_w": 3.163953172441,
+            "margins": {
+              "voltage": 0.524319481163,
+              "soc": 0.610049647093,
+              "temperature": 1.52529e-07,
+              "current": 6.904468238354
+            },
+            "feasible": true
+          }
+        ]
+      },
+      "conservative_limit": {
+        "feasible": true,
+        "current_a": 7.067483961582,
+        "binding": [
+          "temperature"
+        ],
+        "rows": [
+          {
+            "min_voltage_v": 3.588187415548,
+            "end_soc": 0.702747111585,
+            "max_temperature_upper_c": 39.074796963232,
+            "initial_power_w": 26.078842531677,
+            "end_power_w": 25.359457010538,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.282280467316,
+            "margins": {
+              "voltage": 0.588187415548,
+              "soc": 0.602747111585,
+              "temperature": 0.925203036768,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.588187415548,
+            "end_soc": 0.702747111585,
+            "max_temperature_upper_c": 39.810555845575,
+            "initial_power_w": 26.078842531677,
+            "end_power_w": 25.359457010538,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.282280467316,
+            "margins": {
+              "voltage": 0.588187415548,
+              "soc": 0.602747111585,
+              "temperature": 0.189444154425,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.590833115667,
+            "end_soc": 0.702747111585,
+            "max_temperature_upper_c": 39.051662863093,
+            "initial_power_w": 26.644241248604,
+            "end_power_w": 25.378155453697,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.245682859761,
+            "margins": {
+              "voltage": 0.590833115667,
+              "soc": 0.602747111585,
+              "temperature": 0.948337136907,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.590833115667,
+            "end_soc": 0.702747111585,
+            "max_temperature_upper_c": 39.787421745436,
+            "initial_power_w": 26.644241248604,
+            "end_power_w": 25.378155453697,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.245682859761,
+            "margins": {
+              "voltage": 0.590833115667,
+              "soc": 0.602747111585,
+              "temperature": 0.212578254564,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.545782511779,
+            "end_soc": 0.702747111585,
+            "max_temperature_upper_c": 39.264240951871,
+            "initial_power_w": 25.779146554394,
+            "end_power_w": 25.059761033255,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.5819764446,
+            "margins": {
+              "voltage": 0.545782511779,
+              "soc": 0.602747111585,
+              "temperature": 0.735759048129,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.545782511779,
+            "end_soc": 0.702747111585,
+            "max_temperature_upper_c": 39.999999834214,
+            "initial_power_w": 25.779146554394,
+            "end_power_w": 25.059761033255,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.5819764446,
+            "margins": {
+              "voltage": 0.545782511779,
+              "soc": 0.602747111585,
+              "temperature": 1.65786e-07,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.548428211898,
+            "end_soc": 0.702747111585,
+            "max_temperature_upper_c": 39.241106851732,
+            "initial_power_w": 26.34454527132,
+            "end_power_w": 25.078459476413,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.545378837045,
+            "margins": {
+              "voltage": 0.548428211898,
+              "soc": 0.602747111585,
+              "temperature": 0.758893148268,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.548428211898,
+            "end_soc": 0.702747111585,
+            "max_temperature_upper_c": 39.976865734075,
+            "initial_power_w": 26.34454527132,
+            "end_power_w": 25.078459476413,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.545378837045,
+            "margins": {
+              "voltage": 0.548428211898,
+              "soc": 0.602747111585,
+              "temperature": 0.023134265925,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.600878744772,
+            "end_soc": 0.718611273115,
+            "max_temperature_upper_c": 39.074796963232,
+            "initial_power_w": 26.078842531677,
+            "end_power_w": 25.449152776279,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.282280467316,
+            "margins": {
+              "voltage": 0.600878744772,
+              "soc": 0.618611273115,
+              "temperature": 0.925203036768,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.600878744772,
+            "end_soc": 0.718611273115,
+            "max_temperature_upper_c": 39.810555845575,
+            "initial_power_w": 26.078842531677,
+            "end_power_w": 25.449152776279,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.282280467316,
+            "margins": {
+              "voltage": 0.600878744772,
+              "soc": 0.618611273115,
+              "temperature": 0.189444154425,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.603524444891,
+            "end_soc": 0.718611273115,
+            "max_temperature_upper_c": 39.051662863093,
+            "initial_power_w": 26.644241248604,
+            "end_power_w": 25.467851219438,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.245682859761,
+            "margins": {
+              "voltage": 0.603524444891,
+              "soc": 0.618611273115,
+              "temperature": 0.948337136907,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.603524444891,
+            "end_soc": 0.718611273115,
+            "max_temperature_upper_c": 39.787421745436,
+            "initial_power_w": 26.644241248604,
+            "end_power_w": 25.467851219438,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.245682859761,
+            "margins": {
+              "voltage": 0.603524444891,
+              "soc": 0.618611273115,
+              "temperature": 0.212578254564,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.558473841003,
+            "end_soc": 0.718611273115,
+            "max_temperature_upper_c": 39.264240951871,
+            "initial_power_w": 25.779146554394,
+            "end_power_w": 25.149456798996,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.5819764446,
+            "margins": {
+              "voltage": 0.558473841003,
+              "soc": 0.618611273115,
+              "temperature": 0.735759048129,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.558473841003,
+            "end_soc": 0.718611273115,
+            "max_temperature_upper_c": 39.999999834214,
+            "initial_power_w": 25.779146554394,
+            "end_power_w": 25.149456798996,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.5819764446,
+            "margins": {
+              "voltage": 0.558473841003,
+              "soc": 0.618611273115,
+              "temperature": 1.65786e-07,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.561119541122,
+            "end_soc": 0.718611273115,
+            "max_temperature_upper_c": 39.241106851732,
+            "initial_power_w": 26.34454527132,
+            "end_power_w": 25.168155242155,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.545378837045,
+            "margins": {
+              "voltage": 0.561119541122,
+              "soc": 0.618611273115,
+              "temperature": 0.758893148268,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.561119541122,
+            "end_soc": 0.718611273115,
+            "max_temperature_upper_c": 39.976865734075,
+            "initial_power_w": 26.34454527132,
+            "end_power_w": 25.168155242155,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.545378837045,
+            "margins": {
+              "voltage": 0.561119541122,
+              "soc": 0.618611273115,
+              "temperature": 0.023134265925,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.604187415548,
+            "end_soc": 0.722747111585,
+            "max_temperature_upper_c": 39.074796963232,
+            "initial_power_w": 26.191922275062,
+            "end_power_w": 25.472536753923,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.282280467316,
+            "margins": {
+              "voltage": 0.604187415548,
+              "soc": 0.622747111585,
+              "temperature": 0.925203036768,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.604187415548,
+            "end_soc": 0.722747111585,
+            "max_temperature_upper_c": 39.810555845575,
+            "initial_power_w": 26.191922275062,
+            "end_power_w": 25.472536753923,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.282280467316,
+            "margins": {
+              "voltage": 0.604187415548,
+              "soc": 0.622747111585,
+              "temperature": 0.189444154425,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.606833115667,
+            "end_soc": 0.722747111585,
+            "max_temperature_upper_c": 39.051662863093,
+            "initial_power_w": 26.757320991989,
+            "end_power_w": 25.491235197082,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.245682859761,
+            "margins": {
+              "voltage": 0.606833115667,
+              "soc": 0.622747111585,
+              "temperature": 0.948337136907,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.606833115667,
+            "end_soc": 0.722747111585,
+            "max_temperature_upper_c": 39.787421745436,
+            "initial_power_w": 26.757320991989,
+            "end_power_w": 25.491235197082,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.245682859761,
+            "margins": {
+              "voltage": 0.606833115667,
+              "soc": 0.622747111585,
+              "temperature": 0.212578254564,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.561782511779,
+            "end_soc": 0.722747111585,
+            "max_temperature_upper_c": 39.264240951871,
+            "initial_power_w": 25.892226297779,
+            "end_power_w": 25.17284077664,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.5819764446,
+            "margins": {
+              "voltage": 0.561782511779,
+              "soc": 0.622747111585,
+              "temperature": 0.735759048129,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.561782511779,
+            "end_soc": 0.722747111585,
+            "max_temperature_upper_c": 39.999999834214,
+            "initial_power_w": 25.892226297779,
+            "end_power_w": 25.17284077664,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.5819764446,
+            "margins": {
+              "voltage": 0.561782511779,
+              "soc": 0.622747111585,
+              "temperature": 1.65786e-07,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.564428211898,
+            "end_soc": 0.722747111585,
+            "max_temperature_upper_c": 39.241106851732,
+            "initial_power_w": 26.457625014706,
+            "end_power_w": 25.191539219799,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.545378837045,
+            "margins": {
+              "voltage": 0.564428211898,
+              "soc": 0.622747111585,
+              "temperature": 0.758893148268,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.564428211898,
+            "end_soc": 0.722747111585,
+            "max_temperature_upper_c": 39.976865734075,
+            "initial_power_w": 26.457625014706,
+            "end_power_w": 25.191539219799,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.545378837045,
+            "margins": {
+              "voltage": 0.564428211898,
+              "soc": 0.622747111585,
+              "temperature": 0.023134265925,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.616878744772,
+            "end_soc": 0.738611273115,
+            "max_temperature_upper_c": 39.074796963232,
+            "initial_power_w": 26.191922275062,
+            "end_power_w": 25.562232519665,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.282280467316,
+            "margins": {
+              "voltage": 0.616878744772,
+              "soc": 0.638611273115,
+              "temperature": 0.925203036768,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.616878744772,
+            "end_soc": 0.738611273115,
+            "max_temperature_upper_c": 39.810555845575,
+            "initial_power_w": 26.191922275062,
+            "end_power_w": 25.562232519665,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.282280467316,
+            "margins": {
+              "voltage": 0.616878744772,
+              "soc": 0.638611273115,
+              "temperature": 0.189444154425,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.619524444891,
+            "end_soc": 0.738611273115,
+            "max_temperature_upper_c": 39.051662863093,
+            "initial_power_w": 26.757320991989,
+            "end_power_w": 25.580930962823,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.245682859761,
+            "margins": {
+              "voltage": 0.619524444891,
+              "soc": 0.638611273115,
+              "temperature": 0.948337136907,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.619524444891,
+            "end_soc": 0.738611273115,
+            "max_temperature_upper_c": 39.787421745436,
+            "initial_power_w": 26.757320991989,
+            "end_power_w": 25.580930962823,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.245682859761,
+            "margins": {
+              "voltage": 0.619524444891,
+              "soc": 0.638611273115,
+              "temperature": 0.212578254564,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.574473841003,
+            "end_soc": 0.738611273115,
+            "max_temperature_upper_c": 39.264240951871,
+            "initial_power_w": 25.892226297779,
+            "end_power_w": 25.262536542381,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.5819764446,
+            "margins": {
+              "voltage": 0.574473841003,
+              "soc": 0.638611273115,
+              "temperature": 0.735759048129,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.574473841003,
+            "end_soc": 0.738611273115,
+            "max_temperature_upper_c": 39.999999834214,
+            "initial_power_w": 25.892226297779,
+            "end_power_w": 25.262536542381,
+            "end_u_rc_v": -0.111985754873,
+            "heat_upper_w": 2.5819764446,
+            "margins": {
+              "voltage": 0.574473841003,
+              "soc": 0.638611273115,
+              "temperature": 1.65786e-07,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.577119541122,
+            "end_soc": 0.738611273115,
+            "max_temperature_upper_c": 39.241106851732,
+            "initial_power_w": 26.457625014706,
+            "end_power_w": 25.28123498554,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.545378837045,
+            "margins": {
+              "voltage": 0.577119541122,
+              "soc": 0.638611273115,
+              "temperature": 0.758893148268,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          },
+          {
+            "min_voltage_v": 3.577119541122,
+            "end_soc": 0.738611273115,
+            "max_temperature_upper_c": 39.976865734075,
+            "initial_power_w": 26.457625014706,
+            "end_power_w": 25.28123498554,
+            "end_u_rc_v": -0.109340054754,
+            "heat_upper_w": 2.545378837045,
+            "margins": {
+              "voltage": 0.577119541122,
+              "soc": 0.638611273115,
+              "temperature": 0.023134265925,
+              "current": 7.932516038418
+            },
+            "feasible": true
+          }
+        ]
+      },
+      "nominal_violation_count": 16,
+      "nominal_applied": [
+        {
+          "min_voltage_v": 3.531287639464,
+          "end_soc": 0.690055163436,
+          "max_temperature_upper_c": 39.52113598237,
+          "initial_power_w": 29.622635898829,
+          "end_power_w": 28.587651244786,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 2.98837839896,
+          "margins": {
+            "voltage": 0.531287639464,
+            "soc": 0.590055163436,
+            "temperature": 0.47886401763,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.531287639464,
+          "end_soc": 0.690055163436,
+          "max_temperature_upper_c": 40.256894864713,
+          "initial_power_w": 29.622635898829,
+          "end_power_w": 28.587651244786,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 2.98837839896,
+          "margins": {
+            "voltage": 0.531287639464,
+            "soc": 0.590055163436,
+            "temperature": -0.256894864713,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.533933339583,
+          "end_soc": 0.690055163436,
+          "max_temperature_upper_c": 39.494676984368,
+          "initial_power_w": 30.270278439761,
+          "end_power_w": 28.609069594131,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 2.946520880434,
+          "margins": {
+            "voltage": 0.533933339583,
+            "soc": 0.590055163436,
+            "temperature": 0.505323015632,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.533933339583,
+          "end_soc": 0.690055163436,
+          "max_temperature_upper_c": 40.230435866711,
+          "initial_power_w": 30.270278439761,
+          "end_power_w": 28.609069594131,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 2.946520880434,
+          "margins": {
+            "voltage": 0.533933339583,
+            "soc": 0.590055163436,
+            "temperature": -0.230435866711,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.482714448894,
+          "end_soc": 0.690055163436,
+          "max_temperature_upper_c": 39.769702099251,
+          "initial_power_w": 29.229410091806,
+          "end_power_w": 28.194425437763,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 3.381604205983,
+          "margins": {
+            "voltage": 0.482714448894,
+            "soc": 0.590055163436,
+            "temperature": 0.230297900749,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.482714448894,
+          "end_soc": 0.690055163436,
+          "max_temperature_upper_c": 40.505460981594,
+          "initial_power_w": 29.229410091806,
+          "end_power_w": 28.194425437763,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 3.381604205983,
+          "margins": {
+            "voltage": 0.482714448894,
+            "soc": 0.590055163436,
+            "temperature": -0.505460981594,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.485360149013,
+          "end_soc": 0.690055163436,
+          "max_temperature_upper_c": 39.743243101249,
+          "initial_power_w": 29.877052632738,
+          "end_power_w": 28.215843787109,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 3.339746687457,
+          "margins": {
+            "voltage": 0.485360149013,
+            "soc": 0.590055163436,
+            "temperature": 0.256756898751,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.485360149013,
+          "end_soc": 0.690055163436,
+          "max_temperature_upper_c": 40.479001983592,
+          "initial_power_w": 29.877052632738,
+          "end_power_w": 28.215843787109,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 3.339746687457,
+          "margins": {
+            "voltage": 0.485360149013,
+            "soc": 0.590055163436,
+            "temperature": -0.479001983592,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.545825070236,
+          "end_soc": 0.708226951903,
+          "max_temperature_upper_c": 39.52113598237,
+          "initial_power_w": 29.622635898829,
+          "end_power_w": 28.70533947734,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 2.98837839896,
+          "margins": {
+            "voltage": 0.545825070236,
+            "soc": 0.608226951903,
+            "temperature": 0.47886401763,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.545825070236,
+          "end_soc": 0.708226951903,
+          "max_temperature_upper_c": 40.256894864713,
+          "initial_power_w": 29.622635898829,
+          "end_power_w": 28.70533947734,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 2.98837839896,
+          "margins": {
+            "voltage": 0.545825070236,
+            "soc": 0.608226951903,
+            "temperature": -0.256894864713,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.548470770355,
+          "end_soc": 0.708226951903,
+          "max_temperature_upper_c": 39.494676984368,
+          "initial_power_w": 30.270278439761,
+          "end_power_w": 28.726757826686,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 2.946520880434,
+          "margins": {
+            "voltage": 0.548470770355,
+            "soc": 0.608226951903,
+            "temperature": 0.505323015632,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.548470770355,
+          "end_soc": 0.708226951903,
+          "max_temperature_upper_c": 40.230435866711,
+          "initial_power_w": 30.270278439761,
+          "end_power_w": 28.726757826686,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 2.946520880434,
+          "margins": {
+            "voltage": 0.548470770355,
+            "soc": 0.608226951903,
+            "temperature": -0.230435866711,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.497251879667,
+          "end_soc": 0.708226951903,
+          "max_temperature_upper_c": 39.769702099251,
+          "initial_power_w": 29.229410091806,
+          "end_power_w": 28.312113670317,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 3.381604205983,
+          "margins": {
+            "voltage": 0.497251879667,
+            "soc": 0.608226951903,
+            "temperature": 0.230297900749,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.497251879667,
+          "end_soc": 0.708226951903,
+          "max_temperature_upper_c": 40.505460981594,
+          "initial_power_w": 29.229410091806,
+          "end_power_w": 28.312113670317,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 3.381604205983,
+          "margins": {
+            "voltage": 0.497251879667,
+            "soc": 0.608226951903,
+            "temperature": -0.505460981594,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.499897579786,
+          "end_soc": 0.708226951903,
+          "max_temperature_upper_c": 39.743243101249,
+          "initial_power_w": 29.877052632738,
+          "end_power_w": 28.333532019663,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 3.339746687457,
+          "margins": {
+            "voltage": 0.499897579786,
+            "soc": 0.608226951903,
+            "temperature": 0.256756898751,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.499897579786,
+          "end_soc": 0.708226951903,
+          "max_temperature_upper_c": 40.479001983592,
+          "initial_power_w": 29.877052632738,
+          "end_power_w": 28.333532019663,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 3.339746687457,
+          "margins": {
+            "voltage": 0.499897579786,
+            "soc": 0.608226951903,
+            "temperature": -0.479001983592,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.547287639464,
+          "end_soc": 0.710055163436,
+          "max_temperature_upper_c": 39.52113598237,
+          "initial_power_w": 29.752164407015,
+          "end_power_w": 28.717179752972,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 2.98837839896,
+          "margins": {
+            "voltage": 0.547287639464,
+            "soc": 0.610055163436,
+            "temperature": 0.47886401763,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.547287639464,
+          "end_soc": 0.710055163436,
+          "max_temperature_upper_c": 40.256894864713,
+          "initial_power_w": 29.752164407015,
+          "end_power_w": 28.717179752972,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 2.98837839896,
+          "margins": {
+            "voltage": 0.547287639464,
+            "soc": 0.610055163436,
+            "temperature": -0.256894864713,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.549933339583,
+          "end_soc": 0.710055163436,
+          "max_temperature_upper_c": 39.494676984368,
+          "initial_power_w": 30.399806947947,
+          "end_power_w": 28.738598102318,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 2.946520880434,
+          "margins": {
+            "voltage": 0.549933339583,
+            "soc": 0.610055163436,
+            "temperature": 0.505323015632,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.549933339583,
+          "end_soc": 0.710055163436,
+          "max_temperature_upper_c": 40.230435866711,
+          "initial_power_w": 30.399806947947,
+          "end_power_w": 28.738598102318,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 2.946520880434,
+          "margins": {
+            "voltage": 0.549933339583,
+            "soc": 0.610055163436,
+            "temperature": -0.230435866711,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.498714448894,
+          "end_soc": 0.710055163436,
+          "max_temperature_upper_c": 39.769702099251,
+          "initial_power_w": 29.358938599992,
+          "end_power_w": 28.323953945949,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 3.381604205983,
+          "margins": {
+            "voltage": 0.498714448894,
+            "soc": 0.610055163436,
+            "temperature": 0.230297900749,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.498714448894,
+          "end_soc": 0.710055163436,
+          "max_temperature_upper_c": 40.505460981594,
+          "initial_power_w": 29.358938599992,
+          "end_power_w": 28.323953945949,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 3.381604205983,
+          "margins": {
+            "voltage": 0.498714448894,
+            "soc": 0.610055163436,
+            "temperature": -0.505460981594,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.501360149013,
+          "end_soc": 0.710055163436,
+          "max_temperature_upper_c": 39.743243101249,
+          "initial_power_w": 30.006581140924,
+          "end_power_w": 28.345372295295,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 3.339746687457,
+          "margins": {
+            "voltage": 0.501360149013,
+            "soc": 0.610055163436,
+            "temperature": 0.256756898751,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.501360149013,
+          "end_soc": 0.710055163436,
+          "max_temperature_upper_c": 40.479001983592,
+          "initial_power_w": 30.006581140924,
+          "end_power_w": 28.345372295295,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 3.339746687457,
+          "margins": {
+            "voltage": 0.501360149013,
+            "soc": 0.610055163436,
+            "temperature": -0.479001983592,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.561825070236,
+          "end_soc": 0.728226951903,
+          "max_temperature_upper_c": 39.52113598237,
+          "initial_power_w": 29.752164407015,
+          "end_power_w": 28.834867985527,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 2.98837839896,
+          "margins": {
+            "voltage": 0.561825070236,
+            "soc": 0.628226951903,
+            "temperature": 0.47886401763,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.561825070236,
+          "end_soc": 0.728226951903,
+          "max_temperature_upper_c": 40.256894864713,
+          "initial_power_w": 29.752164407015,
+          "end_power_w": 28.834867985527,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 2.98837839896,
+          "margins": {
+            "voltage": 0.561825070236,
+            "soc": 0.628226951903,
+            "temperature": -0.256894864713,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.564470770355,
+          "end_soc": 0.728226951903,
+          "max_temperature_upper_c": 39.494676984368,
+          "initial_power_w": 30.399806947947,
+          "end_power_w": 28.856286334872,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 2.946520880434,
+          "margins": {
+            "voltage": 0.564470770355,
+            "soc": 0.628226951903,
+            "temperature": 0.505323015632,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.564470770355,
+          "end_soc": 0.728226951903,
+          "max_temperature_upper_c": 40.230435866711,
+          "initial_power_w": 30.399806947947,
+          "end_power_w": 28.856286334872,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 2.946520880434,
+          "margins": {
+            "voltage": 0.564470770355,
+            "soc": 0.628226951903,
+            "temperature": -0.230435866711,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.513251879667,
+          "end_soc": 0.728226951903,
+          "max_temperature_upper_c": 39.769702099251,
+          "initial_power_w": 29.358938599992,
+          "end_power_w": 28.441642178504,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 3.381604205983,
+          "margins": {
+            "voltage": 0.513251879667,
+            "soc": 0.628226951903,
+            "temperature": 0.230297900749,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.513251879667,
+          "end_soc": 0.728226951903,
+          "max_temperature_upper_c": 40.505460981594,
+          "initial_power_w": 29.358938599992,
+          "end_power_w": 28.441642178504,
+          "end_u_rc_v": -0.127890538436,
+          "heat_upper_w": 3.381604205983,
+          "margins": {
+            "voltage": 0.513251879667,
+            "soc": 0.628226951903,
+            "temperature": -0.505460981594,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        },
+        {
+          "min_voltage_v": 3.515897579786,
+          "end_soc": 0.728226951903,
+          "max_temperature_upper_c": 39.743243101249,
+          "initial_power_w": 30.006581140924,
+          "end_power_w": 28.463060527849,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 3.339746687457,
+          "margins": {
+            "voltage": 0.515897579786,
+            "soc": 0.628226951903,
+            "temperature": 0.256756898751,
+            "current": 6.904468238354
+          },
+          "feasible": true
+        },
+        {
+          "min_voltage_v": 3.515897579786,
+          "end_soc": 0.728226951903,
+          "max_temperature_upper_c": 40.479001983592,
+          "initial_power_w": 30.006581140924,
+          "end_power_w": 28.463060527849,
+          "end_u_rc_v": -0.125244838317,
+          "heat_upper_w": 3.339746687457,
+          "margins": {
+            "voltage": 0.515897579786,
+            "soc": 0.628226951903,
+            "temperature": -0.479001983592,
+            "current": 6.904468238354
+          },
+          "feasible": false
+        }
+      ],
+      "nominal_min_initial_power_w": 29.229410091806,
+      "conservative_min_initial_power_w": 25.779146554394,
+      "current_reduction_percent": 12.69895332799
+    }
+  ],
+  "exercise": {
+    "estimated_soc": 0.12,
+    "true_soc": 0.11,
+    "capacity_ah": 3.0,
+    "horizon_s": 30.0,
+    "soc_min": 0.1,
+    "nominal_current_a": 7.2,
+    "true_end_soc": 0.09,
+    "soc_only_safe_current_a": 3.6
+  }
+}

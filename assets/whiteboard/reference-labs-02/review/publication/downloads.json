@@ -1,0 +1,91 @@
+{
+  "title": "从模拟电路到 BMS",
+  "version": "2.0.0",
+  "files": [
+    {
+      "volume": "volume-1",
+      "volume_title": "通往模拟电路之路",
+      "kind": "html",
+      "label": "单文件 HTML",
+      "latest": "volume-1.html",
+      "versioned": "volume-1-v2.0.0.html",
+      "bytes": 21198848,
+      "sha256": "0ea7973cd0611810595788259c5d34ce6cc53ada5f2f2e0539ca92fe318521b4"
+    },
+    {
+      "volume": "volume-1",
+      "volume_title": "通往模拟电路之路",
+      "kind": "a4",
+      "label": "出版 PDF（A4）",
+      "latest": "volume-1.pdf",
+      "versioned": "volume-1-v2.0.0.pdf",
+      "bytes": 113448035,
+      "sha256": "6db39c886acfc9281e5f6753e6472f928a2e2ff95ebdc2975545ba6df91c8da8"
+    },
+    {
+      "volume": "volume-1",
+      "volume_title": "通往模拟电路之路",
+      "kind": "epub",
+      "label": "EPUB",
+      "latest": "volume-1.epub",
+      "versioned": "volume-1-v2.0.0.epub",
+      "bytes": 15674590,
+      "sha256": "72f6ba2c8812a7303e68520cee6758b3af95258e5a36464eb9f7acf09a6d7dcd"
+    },
+    {
+      "volume": "volume-2",
+      "volume_title": "BMS 实战：从一颗电芯到一套证据链",
+      "kind": "html",
+      "label": "单文件 HTML",
+      "latest": "volume-2.html",
+      "versioned": "volume-2-v2.0.0.html",
+      "bytes": 32834434,
+      "sha256": "32b32e51c5cea78f9530e0c8371cc14d8316a40143707ceb360de899ffaee273"
+    },
+    {
+      "volume": "volume-2",
+      "volume_title": "BMS 实战：从一颗电芯到一套证据链",
+      "kind": "a4",
+      "label": "出版 PDF（A4）",
+      "latest": "volume-2.pdf",
+      "versioned": "volume-2-v2.0.0.pdf",
+      "bytes": 38142362,
+      "sha256": "9040495f28f647d9783362874ac666397a15731d872a6b8b6eed1094d6b9c7d9"
+    },
+    {
+      "volume": "volume-2",
+      "volume_title": "BMS 实战：从一颗电芯到一套证据链",
+      "kind": "epub",
+      "label": "EPUB",
+      "latest": "volume-2.epub",
+      "versioned": "volume-2-v2.0.0.epub",
+      "bytes": 15346227,
+      "sha256": "4f6bb6fe8a86ba812826805fd0f85d767b7e87966f0e6cab5637aa0d542fb369"
+    },
+    {
+      "volume": "combined",
+      "volume_title": "两卷合集：从模拟电路到 BMS",
+      "kind": "epub",
+      "label": "合集 EPUB",
+      "latest": "from-analog-to-bms.epub",
+      "versioned": "from-analog-to-bms-v2.0.0.epub",
+      "bytes": 31091709,
+      "sha256": "cc9153b246cf609c45d99afa426c6b1e95459f9f5343c9575cd10d88ca76d0e4"
+    },
+    {
+      "volume": "combined",
+      "volume_title": "两卷合集：从模拟电路到 BMS",
+      "kind": "pdf",
+      "label": "合集 PDF（A4）",
+      "latest": "from-analog-to-bms.pdf",
+      "versioned": "from-analog-to-bms-v2.0.0.pdf",
+      "bytes": 143609115,
+      "sha256": "c458f16cb0670ef0be9f9ad5cb791cabd52dfa4eb8c2672902b440286c07dfb4"
+    }
+  ],
+  "combined_build_report": {
+    "file": "combined-build-report.json",
+    "sha256": "76daae589c2e5d0dfe691f4598e00fff592ef5b3f8541c6f2c4fae9fcc04aa3b",
+    "generated_at": "2026-11-30T08:49:37.732723+00:00"
+  }
+}

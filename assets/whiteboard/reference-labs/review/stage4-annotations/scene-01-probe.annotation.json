@@ -1,0 +1,171 @@
+{
+  "sceneId": "scene-01-probe",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "storyBasis": "探头接上电路，不只是旁观，也会成为电路的一部分。 高阻节点接上示波器，输入电阻和电容会改变原来的信号。 换用十倍探头，负载通常减轻，但并没有消失。 补偿匹配后，显示能跟上被测节点，却不能撤销探头造成的加载。 所以要分开核对两件事：节点变了多少，仪器又显示得准不准。",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "part-01",
+      "label": "原信号与源阻抗",
+      "sequence": 1,
+      "narrativeRole": "先建立测量前的信号来源",
+      "subtitle": "探头接上电路，不只是旁观，也会成为电路的一部分。",
+      "type": "structure",
+      "region": {
+        "x": 95,
+        "y": 310,
+        "width": 485,
+        "height": 195
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 300,
+        "durationMs": 5400,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          100,
+          407
+        ],
+        "end": [
+          575,
+          407
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-02",
+      "label": "探头接入节点",
+      "sequence": 2,
+      "narrativeRole": "仪器成为电路负载，连接发生在显示判断之前",
+      "subtitle": "高阻节点接上示波器，输入电阻和电容会改变原来的信号。",
+      "type": "structure",
+      "region": {
+        "x": 575,
+        "y": 180,
+        "width": 600,
+        "height": 340
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 6000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          580,
+          350
+        ],
+        "end": [
+          1170,
+          350
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-03",
+      "label": "示波器与被测节点",
+      "sequence": 3,
+      "narrativeRole": "引入仪器显示这一层，不把显示等同于原信号",
+      "subtitle": "换用十倍探头，负载通常减轻，但并没有消失。",
+      "type": "structure",
+      "region": {
+        "x": 1140,
+        "y": 225,
+        "width": 530,
+        "height": 460
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 12000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1145,
+          455
+        ],
+        "end": [
+          1665,
+          455
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-04",
+      "label": "补偿调节",
+      "sequence": 4,
+      "narrativeRole": "只调整显示关系，不消除加载",
+      "subtitle": "补偿匹配后，显示能跟上被测节点，却不能撤销探头造成的加载。",
+      "type": "structure",
+      "region": {
+        "x": 1515,
+        "y": 700,
+        "width": 170,
+        "height": 170
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 18000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1520,
+          785
+        ],
+        "end": [
+          1680,
+          785
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-05",
+      "label": "加载与显示分别核对",
+      "sequence": 5,
+      "narrativeRole": "先原信号再加载后节点，最后对应仪器显示",
+      "subtitle": "所以要分开核对两件事：节点变了多少，仪器又显示得准不准。",
+      "type": "structure",
+      "region": {
+        "x": 115,
+        "y": 465,
+        "width": 1290,
+        "height": 405
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 24000,
+        "durationMs": 5000,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          120,
+          667
+        ],
+        "end": [
+          1400,
+          667
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

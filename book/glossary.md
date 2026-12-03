@@ -15,7 +15,7 @@
 | 体二极管 | — | MOSFET 结构自带的寄生二极管，方向永远朝上，H 桥滑行全靠它 | 卷一 | 卷一·第 13 章《电源与信号产生电路》 |
 | 上拉/下拉电阻 | — | 把悬空的线"请"到一个确定电平的电阻：I2C 4.7kΩ 的由来 | 卷一 | 卷一·第 5 章《输出结构彻底讲透：推挽、开漏、上拉下拉》 |
 | 线与 Wired-AND | Wired-AND | 多个开漏输出并联：任何一家拉低线就是低，没有短路路径的安全并联 | 卷一 | 卷一·第 5 章《输出结构彻底讲透：推挽、开漏、上拉下拉》 |
-| 死区时间 | — | 换向瞬间上下管"都别开"的空窗，1~2µs。没有它就是烧管倒计时 | 卷一 | 卷一·第 13 章《电源与信号产生电路》 |
+| 死区时间 | — | 半桥换向时上下管均关闭的间隔，用于避免直通；时长由器件开关时间和驱动传播延时决定 | 卷一 | 卷一·第 13 章《电源与信号产生电路》 |
 | 迟滞/回差 | — | 比较器故意加宽的"模糊带"，噪声在门限附近抖也不误翻 | 卷一 | 卷一·第 7 章《比较器：专为"判决"而生》 |
 | 伏秒平衡 | — | 开关电源稳态：电感一周期"充的伏秒=放的伏秒"，Buck 一切公式的根 | 卷一 | 卷一·第 13 章《电源与信号产生电路》 |
 | 纹波 | — | 输出电压每周期的小锯齿，设计就是给它划红线 | 卷一 | 卷一·第 13 章《电源与信号产生电路》 |
@@ -32,13 +32,13 @@
 | 巴克豪森判据 | — | 振荡的两个条件：环路增益=1、相移=0°，审视一切振荡电路的尺子 | 卷一 | 卷一·第 13 章《电源与信号产生电路》 |
 | AFE（模拟前端） | Analog Front End | 多串电压/温度采样与均衡驱动 | 卷二 | — |
 | BMS（电池管理系统） | Battery Management System | 本书主题 | 卷二 | — |
-| BMU（电池管理单元） | Battery Management Unit | 有时指主控，有时指从控 | 卷二 | — |
+| BMU（电池管理单元） | Battery Management Unit | 本书按主控用法：汇总决策、对外通信并协调执行；其他项目也可能用于从控，须按职责核对 | 卷二 | — |
 | BCU（电池控制单元） | Battery Control Unit | 常指 pack 主控 | 卷二 | — |
-| CMC（单体监测电路） | Cell Monitoring Circuit | 从控/采样板 | 卷二 | — |
+| CMC / CMU（单体监测从控） | Cell Monitoring Circuit / Unit | 负责一组电芯的采样，并可按设计执行均衡；名称、通道数与职责分配取决于系统 | 卷二 | — |
 | SOC（荷电状态） | State of Charge | 剩余电量百分比 | 卷二 | — |
 | SOH（健康状态） | State of Health | 容量/功率衰减程度 | 卷二 | — |
-| SOP（功率状态） | State of Power | 未来时间窗口的允许功率 | 卷二 | — |
-| OCV（开路电压） | Open Circuit Voltage | 静置后端电压 | 卷二 | — |
+| SOP（功率状态） | State of Power | 指定预测窗口内、满足电压、电流、温度等约束时允许的充放电功率 | 卷二 | — |
+| OCV（开路电压） | Open Circuit Voltage | 满足规定静置条件后的端电压；SOC 估算需用适配该电芯、温度和充放电方向的曲线 | 卷二 | SOC（荷电状态） |
 | EKF（扩展卡尔曼滤波） | Extended Kalman Filter | 非线性状态估计 | 卷二 | — |
 | UKF（无迹卡尔曼滤波） | Unscented Kalman Filter | 另一类非线性滤波 | 卷二 | — |
 | RLS（递推最小二乘） | Recursive Least Squares | 在线参数辨识 | 卷二 | — |
@@ -50,7 +50,7 @@
 | SPMe（扩展单粒子模型） | SPMe | 增加电解液动力学 | 卷二 | — |
 | DFN（全阶电化学模型） | Doyle-Fuller-Newman | 常用高精度基准 | 卷二 | — |
 | SEI（固体电解质界面膜） | Solid Electrolyte Interphase | 与老化/产气相关 | 卷二 | — |
-| C-rate（倍率） | C-rate | 1C = 1 小时放完额定容量 | 卷二 | — |
+| C-rate（倍率） | C-rate | 电流与额定容量之比；充电和放电均可用 C 倍率表示 | 卷二 | — |
 | DBC（CAN 数据库） | Database CAN | 信号定义文件 | 卷二 | — |
 | E2E（端到端保护） | End-to-End | CRC/计数器/超时 | 卷二 | — |
 | OSHWA（开源硬件协会） | Open Source Hardware Association | 开源硬件认证 | 卷二 | — |
@@ -63,16 +63,16 @@
 | Joseph form（Joseph 协方差更新） | Joseph covariance update | 显式保留状态与测量协方差项，改善数值结构 | 卷二 | — |
 | Observability（可观测性） | Observability | 状态能否由输入与输出区分；满秩不等于噪声下可准确估计 | 卷二 | — |
 | OVP / UVP（过压 / 欠压保护） | Over / Under Voltage Protection | 通常连续 N 拍去抖后动作 | 卷二 | — |
-| OCD / SCD（过流 / 短路放电保护） | Over Current Discharge / Short Circuit Discharge | SCD 常本拍锁存 | 卷二 | — |
-| UT / OT（低温 / 过温保护） | Under / Over Temperature | 过温通常双断 | 卷二 | — |
-| DTC（诊断故障码） | Diagnostic Trouble Code | ISO 15031-6 三字节格式 | 卷二 | — |
+| OCD / SCD（过流 / 短路放电保护） | Over Current Discharge / Short Circuit Discharge | 触发阈值、去抖、锁存与恢复行为依保护器件和系统配置 | 卷二 | — |
+| UT / OT（低温 / 过温保护） | Under / Over Temperature | 分别指低温和过温保护；阈值、确认时间与动作路径按具体器件和产品需求定义 | 卷二 | — |
+| DTC（诊断故障码） | Diagnostic Trouble Code | 故障标识符；编码和长度依诊断协议定义，可关联实现支持的故障快照 | 卷二 | — |
 | DID（数据标识符） | Data Identifier | UDS 0x22/0x2E 读写的地址 | 卷二 | UDS（统一诊断服务） |
 | NRC（负响应码） | Negative Response Code | UDS 负响应 0x7F + 服务 + NRC | 卷二 | UDS（统一诊断服务） |
 | UDS（统一诊断服务） | Unified Diagnostic Services | ISO 14229，读写/故障/刷写 | 卷二 | — |
-| FBL / SBL（出厂引导 / 刷写引导） | Factory / Secondary Bootloader | 31.5 刷写两阶段 | 卷二 | — |
-| HVIL（高压互锁） | High Voltage Interlock Loop | 环路断线即禁止上高压 | 卷二 | — |
-| HARA（危害分析与风险评估） | Hazard Analysis and Risk Assessment | 功能安全流程第一步 | 卷二 | — |
-| ASIL（汽车安全完整性等级） | Automotive Safety Integrity Level | A–D 定级，须按场景评估 | 卷二 | — |
-| FTTI（故障容忍时间间隔） | Fault Tolerant Time Interval | 检测+去抖+反应的口袋预算 | 卷二 | — |
-| K 值（自放电率） | — | 产线常用 mV/h，注意时间窗口 | 卷二 | — |
-| BCL（电池充电需求） | Battery Charge Limit | GB/T 27930 充电机报文 | 卷二 | — |
+| FBL / SBL（第一阶段 / 第二阶段引导程序） | First-stage / Secondary Bootloader | 本书 31.5 的一种平台实现；可更新性、存储位置与回滚由启动架构决定，不是 UDS 的强制结构 | 卷二 | UDS（统一诊断服务） |
+| HVIL（高压互锁） | High Voltage Interlock Loop | 检测互锁链路状态并按整车安全设计触发相应动作；不能替代断电、验电与确认母线放电 | 卷二 | — |
+| HARA（危害分析与风险评估） | Hazard Analysis and Risk Assessment | 针对车辆场景识别危害并形成安全目标及风险分类依据 | 卷二 | — |
+| ASIL（汽车安全完整性等级） | Automotive Safety Integrity Level | A–D 严格度逐级提高；等级由 HARA 针对安全目标确定 | 卷二 | HARA（危害分析与风险评估） |
+| FTTI（故障容忍时间间隔） | Fault Tolerant Time Interval | 安全机制未激活时，从故障发生到可能出现危害事件的最短时间间隔；用于约束安全机制的检测与反应设计 | 卷二 | — |
+| K 值（自放电率） | — | 自放电压降的速率或分档指标；单位需注明时间窗口，阈值按产线规范确定 | 卷二 | — |
+| BCL（电池充电需求） | Battery Charge Limit | GB/T 27930 中 BMS 发给充电机的需求电压/电流信息 | 卷二 | BMS（电池管理系统） |

@@ -134,6 +134,19 @@ def test_aria_labelledby_targets_exist(artifact):
     assert set(doc.labelledby) <= set(doc.ids)
 
 
+def test_open_source_reference_links_are_separate(artifact):
+    """两个 URL 不能因为中文分号被吞进同一个 href。
+
+    旧写法把 `iso14229` 和 `python-udsoncan` 两个裸 URL 用中文分号连在一起，
+    Markdown 把后半段编码进第一个 href，读者点不到第二个仓库。
+    """
+    _, text = artifact
+    assert "iso14229%EF%BC%9B" not in text
+    assert 'href="https://github.com/driftregion/iso14229"' in text
+    assert ('href="https://github.com/pylessard/python-udsoncan/blob/'
+            '07d7be1fcfd17e41af9a30f1c5573774e45bcdbd/udsoncan/common/dtc.py"') in text
+
+
 def test_book_exposes_curriculum_retrieval_tasks_before_hidden_checks(artifact):
     """Readers can attempt L3 in the offline book before revealing its rubric."""
     _, text = artifact
@@ -619,6 +632,23 @@ def test_reader_toolbar_resting_text_meets_wcag_aa():
         background = blend(paper, colours["--page"], opacity)
         ratio = contrast_ratio(foreground, background)
         assert ratio >= 4.5, f"{mode} reader-tools 静止态对比度 {ratio:.6f}:1 < 4.5:1"
+def test_reader_toolbar_stays_out_of_the_reading_column():
+    """桌面端工具条必须落在侧栏与正文的空隙，窄屏必须改为底部停靠条。
+
+    1280×900 实测：工具条原先从侧栏右缘起算，233 px 宽的条覆盖正文左缘
+    187 px；贴回侧栏又会遮住章节链接。这里钉住纵排空隙方案与窄屏停靠方案。
+    """
+    css = (ROOT.parent / "docs/.vitepress/theme/custom.css").read_text(encoding="utf-8")
+    desktop = css[css.index("@media (min-width: 960px)"):css.index("@media (max-width: 959px)")]
+    assert "left: calc(var(--vp-sidebar-width, 272px) + 8px)" in desktop, \
+        "桌面端工具条应落在侧栏与正文之间的空隙"
+    assert "width: 48px" in desktop and "flex-direction: column" in desktop, \
+        "桌面端工具条必须纵排收窄，才能放进 64 px 空隙"
+    narrow = css[css.index("@media (max-width: 959px)"):]
+    assert ".book-reading .vp-doc { padding-bottom: 96px; }" in narrow, \
+        "窄屏正文要留出停靠条高度，末段才能滚到停靠条上方"
+    assert "bottom: 0" in narrow and "width: 100%" in narrow, \
+        "窄屏工具条应改为底部停靠条，不能继续做浮动小条"
 
 
 def test_reader_toolbar_is_a_group_not_a_landmark(artifact):
@@ -719,6 +749,44 @@ def test_oshwa_it000007_maps_to_greenbms():
     appendix = (ROOT / "book" / "附录D-参考资料.md").read_text(encoding="utf-8")
     assert "OSHWA IT000007（GreenBMS / SmartBMS）" in appendix
 
+def test_uds_dtc_status_does_not_gate_protection():
+    """DTC 的 confirmed 只能描述诊断状态，不能成为保护动作的前置门。
+
+    这章曾把 confirmed 写成“立案前不许驱动动作”，与第 7 章 FTTI 冲突。
+    同时钉住八个独立状态位的说法，避免又退回固定三阶段链。
+    """
+    text = (ROOT / "book" / "31-UDS诊断与刷写.md").read_text(encoding="utf-8")
+    assert "不能等 `confirmed`" in text
+    assert "立案前不许驱动动作" not in text
+    assert "warningIndicatorRequested" in text
+    assert "testNotCompletedSinceLastClear" in text
+    assert "不是“已通过”" in text
+    assert "testFailed→pending→confirmed 三阶段链" in text
+
+
+def test_uds_transfer_separates_standard_from_teaching_crc():
+    """0x36 不是“必须每块带 CRC”的服务，断点续传也不是无条件承诺。
+
+    本书可以保留自己的块 CRC 教学设计，但不能把它写成 UDS 固定字段；
+    没有可信检查点时，整包重刷是合法回退，不能一律说成事故。
+    """
+    text = (ROOT / "book" / "31-UDS诊断与刷写.md").read_text(encoding="utf-8")
+    svg = (ROOT / "assets" / "31-flash-sequence.svg").read_text(encoding="utf-8")
+    appendix = (ROOT / "book" / "附录E-习题参考答案.md").read_text(encoding="utf-8")
+    assert "UDS 标准本身不规定每块必须带 CRC" in text
+    assert "整包重刷是合法回退" in text
+    assert "本书教学实现" not in text
+    assert "一块一 CRC" not in text
+    assert "绝不整包重来" not in text
+    assert "块序号 + 数据" in svg
+    assert "一块一 CRC16" not in svg
+    assert "绝不整包重来" not in svg
+    assert "新的 0x36 块序号从 1 重新开始" in text
+    assert "新的 0x36 传输块序号从 1 重新计数" in appendix
+    assert "整包重刷是合法回退" in appendix
+    assert "绝不整包重来" not in appendix
+
+
 def load_checker():
     sys.path.insert(0, str(ROOT))
     try:
@@ -766,3 +834,12 @@ def test_demos_can_print_in_a_chinese_windows_console(name):
         env={**os.environ, "PYTHONIOENCODING": "gbk:strict"},
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_ai_chapter_reads_batteryml_as_baseline_not_signoff():
+    """开源基线可以复现实验，不能替代标定、跨批次验证与签字。"""
+    text = (ROOT / "book" / "24-BMS与AI.md").read_text(encoding="utf-8")
+    assert "https://github.com/microsoft/BatteryML" in text
+    assert "MIT" in text
+    assert "基准分数不能直接进入签字链" in text
+    assert "按电芯／批次留出" in text

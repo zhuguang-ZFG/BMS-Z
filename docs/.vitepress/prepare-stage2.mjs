@@ -54,6 +54,13 @@ const pageSpecs = [
     title: '阶段 2 主线：单节保护板',
     description: '从端子和电流路径入手，读懂 DW01 的过充、过放和过流判断。',
     intro: '先拿到一块板，认清 B+、B−、P+、P−、保护 IC、检流电阻和背靠背 MOS，再顺着 DW01 的三类保护条件走一遍。',
+    lead: '教学示例：正常充电时 OVP 反复触发；先检查采样点、焊接和读数稳定性，再核对保护阈值。',
+    definitions: [
+      '**DW01** 单节保护 IC：三道判断题的保安。',
+      '**保护板** 采用无 MCU 纯硬件保护时，阈值由器件或外围电路设定；它不能直接读取 SOC 估计值。',
+      '**过充** 单体电压越过这颗电芯答应的上限，三元示例里常听到 4.2 V，钠电和固态要换窗口。',
+      '**过放** 单体电压低于允许范围仍继续放电。2.5–3.0 V 可见于部分电芯或保护方案的欠压阈值示例，实际阈值必须依据具体型号规格书；更深放电可能引发集流体溶解等损伤。',
+    ],
     segments: ['board', 'dw01'],
     next: '[下一篇：多节保护与接口](./stage-2-主线-多节与接口.md)',
   },
@@ -62,6 +69,10 @@ const pageSpecs = [
     title: '阶段 2 主线：多节保护与接口',
     description: '理解多串采样、级联风险、MOS 驱动以及 NTC 和 ID 接口。',
     intro: '单节方案不能直接复制到多串电池包。这一篇把采样线顺序、公共端、MOS 选型、温度检测和身份识别放到同一条硬件链上。',
+    lead: '现场（教学示例）：总电压看似正常，某一节电芯却先碰到保护边界；多串系统必须逐节采样并核对接口状态。',
+    definitions: [
+      '**NTC** 负温度系数热敏电阻：温度升高时阻值通常下降；若接在分压器下臂，中点电压也随温度升高而下降。',
+    ],
     segments: ['multiCell', 'mos', 'ntc'],
     next: '[下一篇：实测与验收](./stage-2-主线-实测与验收.md)',
   },
@@ -70,6 +81,11 @@ const pageSpecs = [
     title: '阶段 2 主线：实测与验收',
     description: '用电芯模拟器逐项验证 OVP、UVP 和 OCP，留下可复核的测试记录。',
     intro: '保护是否有效不能靠“碰一下就断了”。先写规格，再设安全条件，逐项改变输入，记录动作点、延时、恢复条件和偏差。',
+    definitions: [
+      '**OVP** 过压保护；阈值、确认次数和动作时序由具体硬件与系统设计决定。',
+      '**电芯模拟** 使用受控电源和电阻分压网络代替真实电芯，为各节采样输入提供可控电压；测试前须确认隔离、限流和量程。做法参考 [EEVblog 实操帖](https://www.eevblog.com/forum/projects/lithium-battery-cell-simulatoremulator-for-bms-testing/)。',
+      '**电芯模拟器** 用于替代真实电芯测试的受控电压源或分压网络；多路电源必须确认各通道隔离与限流。',
+    ],
     segments: ['test', 'tasks', 'acceptance'],
     next: '[返回：单节保护板](./stage-2-主线-单节保护板.md)',
   },
@@ -95,7 +111,11 @@ export function buildStage2Pages(source) {
       '[选读：完整自测](./stage-2-选读-完整自测.md)'
     const safety =
       '> **安全条件**　短路和过流测试只用限流可调电源或电芯模拟器。不要用真电芯短接；操作区使用防火垫并佩戴护目镜。'
-    const content = `${frontmatter}\n\n# ${page.title}\n\n${page.intro}\n\n${safety}\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
+    const lead = page.lead ? `\n\n${page.lead}` : ''
+    const definitions = page.definitions?.length
+      ? `\n\n<!-- newcomer-defs -->\n${page.definitions.join('\n')}\n<!-- /newcomer-defs -->`
+      : ''
+    const content = `${frontmatter}\n\n# ${page.title}\n\n${page.intro}${lead}${definitions}\n\n${safety}\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
     return { ...page, content }
   })
 }

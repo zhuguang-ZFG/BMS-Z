@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01",
+  "source_episode": "m04-precharge-gate-enhanced-pen",
+  "review_folder": "stock-male-20261201",
+  "authorization": ["用男声吧", "算了不搞这个克隆语音模型了，太麻烦；", "继续下一步"],
+  "method": "Use existing offline stock voices; no cloning, downloads or new dependencies",
+  "speed": "1.0",
+  "voices": [
+    {"id": "zm_yunxi", "label": "男声 A · 云希"},
+    {"id": "zm_yunjian", "label": "男声 B · 云健"}
+  ],
+  "clips": [
+    {"id": "opening", "beat_index": 0, "label": "开场：问句与解释", "listen_for": "问句是否自然，“先别急”是否温和，是否仍有机械感。"},
+    {"id": "labels", "beat_index": 3, "label": "元件标号：K2 与 K1", "listen_for": "K二、K一是否清楚；“许可齐了才合主闸”的停顿是否合适。"},
+    {"id": "numbers", "beat_index": 5, "label": "技术数值：电流、功率与能量", "listen_for": "二点三五安、九百四十一瓦、一百五十二焦、八十焦是否准确清楚。"}
+  ],
+  "selected_voice": "zm_yunjian",
+  "voice_approval": {
+    "confirmed": true,
+    "date": "2026-12-01",
+    "user_reply": "- B：云健",
+    "scope": "Use stock Mandarin male zm_yunjian at audition speed 1.0 for narration; revised final videos still require review"
+  },
+  "video_release_approved": false
+}

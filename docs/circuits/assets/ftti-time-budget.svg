@@ -1,6 +1,6 @@
 <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 544" font-family="ui-monospace, Consolas, monospace">
-  <title>故障容忍时间：诊断周期上限 = FTTI − 反应 − 去抖。示意 FTTI 为 100 ms。</title>
-  <desc>亮点沿不同去抖取值的斜线走：去抖越长留给诊断的周期上限越短，红点停在超出预算的坏例子上。</desc>
+  <title>FTTI 内的时间分配：教学诊断周期上限 = FTTI 窗口 − 反应 − 去抖，窗口示意为 100 ms。</title>
+  <desc>本图把诊断、去抖和安全反应分配在示意 FTTI 窗口内；亮点沿不同去抖取值的斜线走，红点表示超过本例分配窗口。</desc>
 
   <style>
     .bg { fill: #fffdf5; }
@@ -105,5 +105,5 @@
   <circle class="dotr" cx="453.6" cy="329.0" r="6"/>
   <text class="warn" x="463.6" y="329.0">50+50+10=110 &gt; 100</text>
   <circle class="doty" r="6"><animate data-ease="linear" attributeName="cx" values="108.0;156.4;197.8;246.2;294.6;336.1;384.4;432.8;474.3;522.7;571.0;612.5;660.9" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" dur="12s" repeatCount="indefinite"/><animate data-ease="linear" attributeName="cy" values="248.2;262.3;274.5;288.6;302.7;314.9;329.0;343.1;355.3;369.4;383.5;395.7;409.8" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" dur="12s" repeatCount="indefinite"/></circle>
-  <text class="small" x="24" y="528">100 ms、10 ms 是教学预算，不是某个 ASIL 项目的 FTTI。红点在线上方，表示这项诊断论证不成立。</text>
+  <text class="small" x="24" y="528">100 ms 是教学 FTTI 窗口，不代表某个 ASIL 项目的 FTTI；红点表示超出本例分配窗口。</text>
 </svg>

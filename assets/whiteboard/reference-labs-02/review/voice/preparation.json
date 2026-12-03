@@ -1,0 +1,120 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "synthetic_voice": true,
+  "merged": false,
+  "source_cues_sha256": "60e1c2367234943ea46ae22f6b79f0ef28c8805a5cad550ff8a4c97f6db38607",
+  "source_srt_sha256": "0ae13229fb5e7a4dd40bed3de966cd90097be3965a89eed6e082b9b176d03dde",
+  "clips": [
+    {
+      "cue": 1,
+      "scene": "scene-01-identifiability",
+      "text": "先看短脉冲实验：参数不同，两条曲线却几乎重合。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "6be55d2bb32f025d742b4cfb7769c4fb4098f9f184560def022612f767c24896",
+      "trimmed_seconds": 5.009354166666666,
+      "tempo": 1.0,
+      "scene_start_seconds": 0.12,
+      "scene_end_seconds": 5.1245
+    },
+    {
+      "cue": 2,
+      "scene": "scene-01-identifiability",
+      "text": "电容保持相同，只把电阻翻倍，初始响应还是很难分开。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "706a0a2d25ba265d234bb3f1840425b7a5ef6d5927273127c676d654cda54660",
+      "trimmed_seconds": 5.217145833333333,
+      "tempo": 1.0,
+      "scene_start_seconds": 6.12,
+      "scene_end_seconds": 11.335333333333333
+    },
+    {
+      "cue": 3,
+      "scene": "scene-01-identifiability",
+      "text": "所以先锁定候选参数，再用它们预测一段更长的脉冲。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "7c427ace0a094eb2e9ef08ca9999fe2146f1da83b953b7d4061e03680cfcfae3",
+      "trimmed_seconds": 4.902791666666666,
+      "tempo": 1.0,
+      "scene_start_seconds": 12.12,
+      "scene_end_seconds": 17.015583333333332
+    },
+    {
+      "cue": 4,
+      "scene": "scene-01-identifiability",
+      "text": "把预测和独立数据放在一起，差异就更容易看清。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "ae66f37678b1fee2364be09a9193528f3df0e6ec3f977e6888e25ac5725b2b74",
+      "trimmed_seconds": 4.3348125,
+      "tempo": 1.0,
+      "scene_start_seconds": 18.12,
+      "scene_end_seconds": 22.446479166666666
+    },
+    {
+      "cue": 5,
+      "scene": "scene-01-identifiability",
+      "text": "如果看过验证结果再调参，就要另留数据做最终验证。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "2a8bf8a9008de477a04eec9823e55dfa0ecb793b1cb5fce2e7f3bf45dfeb6dce",
+      "trimmed_seconds": 4.847291666666667,
+      "tempo": 1.0,
+      "scene_start_seconds": 24.12,
+      "scene_end_seconds": 28.95375
+    },
+    {
+      "cue": 6,
+      "scene": "scene-02-opamp-limits",
+      "text": "先用小信号扫频：看看增益何时下降，相位又滞后多少。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "2f31a6fba828af45dff01445d6c2cf677eddbbae55c4ed8c5ad898d519e425bf",
+      "trimmed_seconds": 5.164166666666667,
+      "tempo": 1.0,
+      "scene_start_seconds": 0.12,
+      "scene_end_seconds": 5.282020833333333
+    },
+    {
+      "cue": 7,
+      "scene": "scene-02-opamp-limits",
+      "text": "再固定频率、逐步增大输入，看看输出斜率是否受限。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "6129962b0dda7451085433a1b1c63b92b5dfdc502a55041968c370f51c1b99d7",
+      "trimmed_seconds": 5.006458333333334,
+      "tempo": 1.0,
+      "scene_start_seconds": 6.12,
+      "scene_end_seconds": 11.1240625
+    },
+    {
+      "cue": 8,
+      "scene": "scene-02-opamp-limits",
+      "text": "把输入幅度降下来，波形恢复正弦，这支持压摆率受限的判断。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "d52291bd1bbcbe164cd432e3b85773c1bf1110edf717bf27a4bf7ee8faa2e46c",
+      "trimmed_seconds": 5.726354166666667,
+      "tempo": 1.01351401179941,
+      "scene_start_seconds": 12.12,
+      "scene_end_seconds": 17.769583333333333
+    },
+    {
+      "cue": 9,
+      "scene": "scene-02-opamp-limits",
+      "text": "如果波形顶部变平，下一步要检查输入范围和输出摆幅。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "1a77609b7e933a3b5a406db05fe8f7eaff3f57596ff08310694837ca8e34a7e9",
+      "trimmed_seconds": 5.2029375,
+      "tempo": 1.0,
+      "scene_start_seconds": 18.12,
+      "scene_end_seconds": 23.3078125
+    },
+    {
+      "cue": 10,
+      "scene": "scene-02-opamp-limits",
+      "text": "不过，削顶图只是排查示意；还要结合器件条件和实测来确认。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "8f8de299baa1b0794ec7ed63939987c2aa914c098a7eb506783a7dc65c8096a1",
+      "trimmed_seconds": 5.897708333333333,
+      "tempo": 1.0438421828908553,
+      "scene_start_seconds": 24.12,
+      "scene_end_seconds": 29.76875
+    }
+  ],
+  "sample_rate": 48000
+}

@@ -1,5 +1,16 @@
 {
   "slug": "m04-precharge-gate",
+  "teaching_model": {
+    "fact_ids": ["F03", "F04", "F07"],
+    "pack_v": 400.0,
+    "resistance_ohm": 170.0,
+    "capacitance_f": 0.001,
+    "initial_bus_v": 0.0,
+    "abnormal_plateau_v": 40.0,
+    "assumptions": "理想恒压源、空电容、无并联负载；40 V 异常曲线独立标为示意，不由正常 RC 模型推导，不指定产品超时。",
+    "model_source": "bms-book/code/precharge_timeline.py",
+    "visual_source": "tools/video/precharge_visuals.py"
+  },
   "facts": [
     {
       "id": "F01",
@@ -47,8 +58,13 @@
         },
         {
           "path": "bms-book/book/07-保护tick48.md",
-          "locator": "§7.5 与图 7-7",
-          "note": "380 V 只达示例电压条件，旧图合闸点假定其他许可均成立；图内提示待重制"
+          "locator": "§7.5 与图 7-8",
+          "note": "380 V 只达示例电压条件。m04 专用新图在该点保持 K1 打开；书中旧图另待重制。"
+        },
+        {
+          "path": "bms-book/code/precharge_timeline.py",
+          "locator": "bus_voltage_v / rise_time_s / close_verdict",
+          "note": "新图复用解析模型；close_verdict 只检查电压条件，不能授权合闸。"
         }
       ]
     },
@@ -110,7 +126,7 @@
         },
         {
           "path": "bms-book/book/07-保护tick48.md",
-          "locator": "图 7-7 预充曲线",
+          "locator": "图 7-8 预充曲线",
           "note": "异常曲线是教学示意；超时退出，不从形状唯一定位根因"
         }
       ]

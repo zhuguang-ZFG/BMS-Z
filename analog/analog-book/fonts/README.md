@@ -7,10 +7,10 @@ data URI 内联进单文件 HTML，因此本目录不需要任何系统字体或
 
 | 文件 | 家族 | 字重 | 请求字符数 | 字节 | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
-| `NotoSerifSC-Regular.woff2` | NotoSerifSC | 400 | 2202 | 375,188 | `278e037751647a7b6d3878702520bb6076b8b47970cf44808a319fa03cdf963d` |
-| `NotoSerifSC-Bold.woff2` | NotoSerifSC | 700 | 2202 | 386,940 | `b48ab9f092f5a94193d5c214cc867bcdcf427ca0b1e3ad6c15fe97e296f55e19` |
-| `NotoSansSC-Regular.woff2` | NotoSansSC | 400 | 2202 | 292,888 | `4469aef91eb90fd22eea95cb35a2e6dc8bacc8bb983fa5fbde705958326453b8` |
-| `NotoSansSC-Bold.woff2` | NotoSansSC | 700 | 2202 | 300,004 | `cf675eb763620cb62efb7884ba1ce80960bcd98527d20a790f38c6f3dd5ec3a6` |
+| `NotoSerifSC-Regular.woff2` | NotoSerifSC | 400 | 2196 | 374,384 | `eed18baddbd94f146a502aba9c527be67ba7188db2bb7fb82a77eef6ae42e6cd` |
+| `NotoSerifSC-Bold.woff2` | NotoSerifSC | 700 | 2196 | 386,152 | `4f3f7c1777cc76551f53f7b236694984ed6a9df48d96b74eb692ca4e3270a4f4` |
+| `NotoSansSC-Regular.woff2` | NotoSansSC | 400 | 2196 | 292,076 | `6a493db882e68917c6db03d8ab090920a58a625f493aa0c624d6e72cc3556f1d` |
+| `NotoSansSC-Bold.woff2` | NotoSansSC | 700 | 2196 | 299,100 | `416055e9eca10c963839f24f6895f5603544bd0416584871f08c01acccca2135` |
 | `JetBrainsMono-Regular.woff2` | JetBrainsMono | 400 | 95 | 15,844 | `94d9e25e7d4293923031470710ba1ff681e89421113fadd41555e8a4a4a066ce` |
 
 ## 印章字体

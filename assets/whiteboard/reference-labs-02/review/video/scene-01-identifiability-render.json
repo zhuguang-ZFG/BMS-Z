@@ -1,0 +1,301 @@
+{
+  "scene": "scene-01-identifiability",
+  "skill_commit": "696a7243c0e6ffb6827676e539c2ca5ebae2bf6b",
+  "config": {
+    "fps": 60,
+    "grid_edge": 10,
+    "sample_step": 2,
+    "cap_long_edge": 1920,
+    "brush_radius": 40,
+    "ink_weight": 2,
+    "color_weight": 1,
+    "gaze_seconds": 3.0,
+    "ink_threshold": 10,
+    "ink_reveal_radius": 4,
+    "target_hand_height": 100,
+    "tip_anchor_x": 0.0,
+    "tip_anchor_y": 0.0,
+    "canvas_hex": "#F5EBD7",
+    "match_bg": false,
+    "match_bg_threshold": 28,
+    "steps_per_frame": 4,
+    "color_fill": "contour-wipe",
+    "wipe_decay": 0.86,
+    "wipe_delay_ratio": 0.04,
+    "wipe_blocks": 18,
+    "pause_mode": "heavy",
+    "pause_ratio_heavy": 0.03,
+    "pause_ratio_light": 0.008,
+    "pause_heavy_fpc": 0.7,
+    "pause_light_fpc": 0.4,
+    "ink_path_mode": "skeleton",
+    "skeleton_min_points": 8,
+    "skeleton_resample_spacing": 2.5
+  },
+  "paper_hex": "#F5EBD7",
+  "pen": "upstream procedural marker; no text or hand image",
+  "source_sha256": "db1a7dfb215ba7a9f48b006243882f67292354848ce103507e34ad70f278332f",
+  "annotation_sha256": "6f067f4f96885276ea9afb7c166d584d0610a9fa450efbb7679d443502567ce0",
+  "video_sha256": "507503bde572117be8628efa19660dc9ca5af9e29e8ab561db4ed330626e5bdd",
+  "bytes": 551533,
+  "elapsed_seconds": 71.1,
+  "checks": [
+    {
+      "sequence": 1,
+      "point": "ink_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 1,
+      "point": "ink_108",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 1,
+      "point": "ink_215",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 1,
+      "point": "color_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 1,
+      "point": "color_54",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 1,
+      "point": "color_107",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 1,
+      "point": "region_end",
+      "future_ink_pixels": 0,
+      "finished_region_mismatch": 0
+    },
+    {
+      "sequence": 2,
+      "point": "ink_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 2,
+      "point": "ink_114",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 2,
+      "point": "ink_227",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 2,
+      "point": "color_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 2,
+      "point": "color_57",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 2,
+      "point": "color_113",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 2,
+      "point": "region_end",
+      "future_ink_pixels": 0,
+      "finished_region_mismatch": 0
+    },
+    {
+      "sequence": 3,
+      "point": "ink_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 3,
+      "point": "ink_34",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 3,
+      "point": "ink_67",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 3,
+      "point": "color_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 3,
+      "point": "color_17",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 3,
+      "point": "color_33",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 3,
+      "point": "region_end",
+      "future_ink_pixels": 0,
+      "finished_region_mismatch": 0
+    },
+    {
+      "sequence": 4,
+      "point": "ink_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 4,
+      "point": "ink_22",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 4,
+      "point": "ink_43",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 4,
+      "point": "color_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 4,
+      "point": "color_11",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 4,
+      "point": "color_21",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 4,
+      "point": "region_end",
+      "future_ink_pixels": 0,
+      "finished_region_mismatch": 0
+    },
+    {
+      "sequence": 5,
+      "point": "ink_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 5,
+      "point": "ink_50",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 5,
+      "point": "ink_99",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 5,
+      "point": "color_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 5,
+      "point": "color_25",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 5,
+      "point": "color_49",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 5,
+      "point": "region_end",
+      "future_ink_pixels": 0,
+      "finished_region_mismatch": 0
+    },
+    {
+      "sequence": 6,
+      "point": "ink_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 6,
+      "point": "ink_114",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 6,
+      "point": "ink_227",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 6,
+      "point": "color_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 6,
+      "point": "color_57",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 6,
+      "point": "color_113",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 6,
+      "point": "region_end",
+      "future_ink_pixels": 0,
+      "finished_region_mismatch": 0
+    },
+    {
+      "sequence": 7,
+      "point": "ink_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 7,
+      "point": "ink_100",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 7,
+      "point": "ink_199",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 7,
+      "point": "color_0",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 7,
+      "point": "color_50",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 7,
+      "point": "color_99",
+      "future_ink_pixels": 0
+    },
+    {
+      "sequence": 7,
+      "point": "region_end",
+      "future_ink_pixels": 0,
+      "finished_region_mismatch": 0
+    }
+  ],
+  "pen_trace": "scene-01-identifiability-pen-trace.json",
+  "engine_files": {
+    "render_stream_whiteboard.py": "dddc426f4a3945f6ab59c7afdabbfa5cd0d7a2698d114408438d418684018bfe",
+    "stream_render.py": "09609c497301e98f74e303a99e3bc332c8448d111035f46488a821975b4449cc"
+  }
+}

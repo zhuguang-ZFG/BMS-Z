@@ -249,6 +249,12 @@ def check_assets() -> None:
 
 
 def check_demos() -> None:
+    evidence = subprocess.run(
+        [sys.executable, "-X", "utf8", str(ROOT.parent / "tools/sync_reference_evidence.py"), "--check"],
+        capture_output=True, encoding="utf-8", cwd=ROOT.parent,
+    )
+    if evidence.returncode:
+        fail("数值证据过期或生成失败：" + evidence.stdout + evidence.stderr)
     scripts = sorted((ROOT / "code").glob("*.py"))
     expected = set(MANIFEST["demos"])
     actual = {script.name for script in scripts}

@@ -56,7 +56,7 @@ def run_cleanup(tmp_path, delayed_expansion):
     }
     result = subprocess.run(
         [os.environ.get("COMSPEC", "cmd.exe"), "/d", f"/v:{delayed_expansion}",
-         "/c", "cleanup.cmd"],
+         "/c", ".\\cleanup.cmd"],
         cwd=tmp_path,
         env=env,
         input="\n",

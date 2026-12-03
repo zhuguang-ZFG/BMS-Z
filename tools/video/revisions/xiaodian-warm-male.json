@@ -1,0 +1,26 @@
+{
+  "id": "xiaodian-warm-male-01",
+  "label": "小电讲电路 · 温暖沉稳男声",
+  "language": "Chinese",
+  "identity": "Original generated male voice, selected by user; no real-person reference",
+  "reference_audio": "media/video/review/original-warm-male-20261201/warm-male.wav",
+  "reference_sha256": "4d50d29024112713f46eeafbe0f8e0f8eaa6fcf9e6a50c3e2810dbe5d24b8109",
+  "reference_text": "你看，预充命令已经发出，母线却停在四十伏附近。等到超时了，还能再等几秒，把主闸合上吗？先别急，我们顺着这条曲线看看。",
+  "design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "clone_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "approval": {
+    "confirmed": true,
+    "date": "2026-12-01",
+    "user_reply": "同意，继续",
+    "scope": "Use male A as original narrator; validate technical pronunciation, then continue episode production"
+  },
+  "cloning_enabled": false,
+  "production_status": "cancelled-by-user",
+  "cancellation": {
+    "date": "2026-12-01",
+    "user_reply": "算了不搞这个克隆语音模型了，太麻烦；",
+    "scope": "Stop voice cloning setup, downloads and synthesis; retain audition approval as history and preserve completed media. Mandarin male narrator preference remains."
+  },
+  "validation_status": "cancelled-clone-validation-not-completed",
+  "video_release_approved": false
+}

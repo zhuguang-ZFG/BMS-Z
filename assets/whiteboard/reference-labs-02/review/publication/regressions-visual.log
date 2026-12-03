@@ -1,0 +1,660 @@
+
+RUN python -B scripts/check_visual_manifest.py
+manifest: PASS（0 项）
+
+RUN python -B -m unittest discover -s scripts -p test_visual_release.py -v
+test_audit_reports_both_conventions (test_visual_release.ProseReductionTests.test_audit_reports_both_conventions) ... ok
+test_check_wires_prose_and_still_reports_raw (test_visual_release.ProseReductionTests.test_check_wires_prose_and_still_reports_raw) ... ok
+test_exact_floor_passes (test_visual_release.ProseReductionTests.test_exact_floor_passes) ... ok
+test_figure_chrome_is_not_prose (test_visual_release.ProseReductionTests.test_figure_chrome_is_not_prose) ... ok
+test_frozen_baseline_carries_prose_for_every_chapter (test_visual_release.ProseReductionTests.test_frozen_baseline_carries_prose_for_every_chapter) ... ok
+test_prose_growth_fails_even_when_raw_shrinks (test_visual_release.ProseReductionTests.test_prose_growth_fails_even_when_raw_shrinks) ... ok
+test_raw_growth_from_new_figures_does_not_fail_the_floor (test_visual_release.ProseReductionTests.test_raw_growth_from_new_figures_does_not_fail_the_floor) ... ok
+test_small_prose_cut_fails (test_visual_release.ProseReductionTests.test_small_prose_cut_fails) ... ok
+test_standalone_image_tag_is_not_prose (test_visual_release.ProseReductionTests.test_standalone_image_tag_is_not_prose) ... ok
+test_all_fours_fail_animation_total_even_when_each_dimension_passes (test_visual_release.VisualReleaseTests.test_all_fours_fail_animation_total_even_when_each_dimension_passes) ... ok
+test_bundle_and_duplicate_registration_do_not_multiply_count (test_visual_release.VisualReleaseTests.test_bundle_and_duplicate_registration_do_not_multiply_count) ... ok
+test_changing_accepted_bytes_requires_new_review (test_visual_release.VisualReleaseTests.test_changing_accepted_bytes_requires_new_review) ... ok
+test_copying_animation_under_another_filename_is_not_independent (test_visual_release.VisualReleaseTests.test_copying_animation_under_another_filename_is_not_independent) ... ok
+test_legacy_inventory_uses_frozen_list_and_checks_replacement_acceptance (test_visual_release.VisualReleaseTests.test_legacy_inventory_uses_frozen_list_and_checks_replacement_acceptance) ... ok
+test_review_report_and_pending_status_are_not_optional (test_visual_release.VisualReleaseTests.test_review_report_and_pending_status_are_not_optional) ... ok
+test_review_total_uses_all_seven_dimensions (test_visual_release.VisualReleaseTests.test_review_total_uses_all_seven_dimensions) ... ok
+test_static_svg_cannot_masquerade_as_animation (test_visual_release.VisualReleaseTests.test_static_svg_cannot_masquerade_as_animation) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.030s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_visual_calculations.py -v
+test_bridge_total_counts_all_four_diodes (test_visual_calculations.VisualCalculationsTests.test_bridge_total_counts_all_four_diodes) ... ok
+test_esd_selected_resistor_meets_injection_limit (test_visual_calculations.VisualCalculationsTests.test_esd_selected_resistor_meets_injection_limit) ... ok
+test_moving_series_resistor_changes_source_current (test_visual_calculations.VisualCalculationsTests.test_moving_series_resistor_changes_source_current) ... ok
+test_q_is_carrier_frequency_over_half_power_bandwidth (test_visual_calculations.VisualCalculationsTests.test_q_is_carrier_frequency_over_half_power_bandwidth) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+
+RUN python -B -m pytest scripts/test_pcb_visual_units.py scripts/test_design_visual_models.py -q
+...........                                                                                                      [100%]
+================================================== warnings summary ===================================================
+C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\_pytest\cacheprovider.py:475
+  C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\_pytest\cacheprovider.py:475: PytestCacheWarning: cache could not write path D:\Users\BMS-Z\analog\.pytest_cache\v\cache\nodeids: [Errno 13] Permission denied: 'D:\\Users\\BMS-Z\\analog\\.pytest_cache\\v\\cache\\nodeids'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1 warning in 0.14s
+
+RUN python -B -m unittest discover -s scripts -p test_visual_density.py -v
+test_code_fence_and_comment_images_do_not_count (test_visual_density.AnchorFormsTests.test_code_fence_and_comment_images_do_not_count) ... ok
+test_figure_wrapping_img_counts_once (test_visual_density.AnchorFormsTests.test_figure_wrapping_img_counts_once) ... ok
+test_html_and_markdown_images_count (test_visual_density.AnchorFormsTests.test_html_and_markdown_images_count) ... ok
+test_link_masquerading_as_image_does_not_count (test_visual_density.AnchorFormsTests.test_link_masquerading_as_image_does_not_count) ... ok
+test_chars_are_raw_non_whitespace (test_visual_density.CharConventionTests.test_chars_are_raw_non_whitespace) ... ok
+test_formula_block_image_does_not_count (test_visual_density.CharConventionTests.test_formula_block_image_does_not_count) ... ok
+test_formula_characters_still_count_as_reading (test_visual_density.CharConventionTests.test_formula_characters_still_count_as_reading)
+掩码只为排除锚点；公式字符必须照常计入无图段，否则口径被放松。 ... ok
+test_gap_ignores_the_img_tag_itself (test_visual_density.CharConventionTests.test_gap_ignores_the_img_tag_itself) ... ok
+test_gaps_split_by_anchor_and_cover_head_tail (test_visual_density.CharConventionTests.test_gaps_split_by_anchor_and_cover_head_tail) ... ok
+test_by_kind_counts_asset_directories (test_visual_density.DetailFieldsTests.test_by_kind_counts_asset_directories) ... ok
+test_cluster_positions_keep_multiline_image_line_numbers (test_visual_density.DetailFieldsTests.test_cluster_positions_keep_multiline_image_line_numbers) ... ok
+test_default_audit_keeps_frozen_baseline_shape (test_visual_density.DetailFieldsTests.test_default_audit_keeps_frozen_baseline_shape)
+detailed=False 必须与冻结基线逐位同形，回归闸才不会被新字段绕过。 ... ok
+test_gap_spans_report_line_section_and_next_asset (test_visual_density.DetailFieldsTests.test_gap_spans_report_line_section_and_next_asset) ... ok
+test_gap_spans_tail_segment_has_no_next_asset (test_visual_density.DetailFieldsTests.test_gap_spans_tail_segment_has_no_next_asset) ... ok
+test_h2_coverage_lists_zero_visual_sections_too (test_visual_density.DetailFieldsTests.test_h2_coverage_lists_zero_visual_sections_too) ... ok
+test_v2_directories_keep_semantic_kind (test_visual_density.DetailFieldsTests.test_v2_directories_keep_semantic_kind) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.023s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_visual_distribution.py -v
+test_budget_failure_lists_chapter (test_visual_distribution.GateTests.test_budget_failure_lists_chapter) ... ok
+test_cluster_detected_when_gap_short_without_heading (test_visual_distribution.GateTests.test_cluster_detected_when_gap_short_without_heading) ... ok
+test_cluster_excused_by_heading (test_visual_distribution.GateTests.test_cluster_excused_by_heading) ... ok
+test_h2_over_800_with_visual_passes (test_visual_distribution.GateTests.test_h2_over_800_with_visual_passes) ... ok
+test_h2_over_800_without_visual_fails (test_visual_distribution.GateTests.test_h2_over_800_without_visual_fails) ... ok
+test_hard_gap_failure (test_visual_distribution.GateTests.test_hard_gap_failure) ... ok
+test_warn_gap_is_not_failure (test_visual_distribution.GateTests.test_warn_gap_is_not_failure) ... ok
+test_convention_reproduces_frozen_baseline (test_visual_distribution.RealTreeTests.test_convention_reproduces_frozen_baseline)
+口径回归：审计器在冻结 head 上逐位复现 baseline JSON。 ... ok
+test_every_chapter_has_a_budget (test_visual_distribution.RealTreeTests.test_every_chapter_has_a_budget) ... ok
+test_live_tree_never_loses_anchors (test_visual_distribution.RealTreeTests.test_live_tree_never_loses_anchors) ... ok
+test_referenced_assets_exist (test_visual_distribution.RealTreeTests.test_referenced_assets_exist) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.641s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_visual_manifest.py -v
+test_animation_full_marks_passes (test_visual_manifest.ManifestTests.test_animation_full_marks_passes) ... ok
+test_animation_missing_parameters_or_final_frame_fails (test_visual_manifest.ManifestTests.test_animation_missing_parameters_or_final_frame_fails) ... ok
+test_animation_requires_motion_dimensions (test_visual_manifest.ManifestTests.test_animation_requires_motion_dimensions) ... ok
+test_animation_total_floor_is_30 (test_visual_manifest.ManifestTests.test_animation_total_floor_is_30) ... ok
+test_bad_status_fails (test_visual_manifest.ManifestTests.test_bad_status_fails) ... ok
+test_bootstrap_infers_chapter_from_docs (test_visual_manifest.ManifestTests.test_bootstrap_infers_chapter_from_docs) ... ok
+test_bootstrap_is_idempotent (test_visual_manifest.ManifestTests.test_bootstrap_is_idempotent) ... ok
+test_duplicate_ids_fail (test_visual_manifest.ManifestTests.test_duplicate_ids_fail) ... ok
+test_flat_lineart_style_skips_quant_rules (test_visual_manifest.ManifestTests.test_flat_lineart_style_skips_quant_rules)
+四条规矩守的是纸雕层高，FA-029 平面线稿不受约束。 ... ok
+test_history_rejects_skipped_review (test_visual_manifest.ManifestTests.test_history_rejects_skipped_review) ... ok
+test_invalid_score_does_not_crash_or_pass (test_visual_manifest.ManifestTests.test_invalid_score_does_not_crash_or_pass) ... ok
+test_legacy_entry_skips_deep_fields (test_visual_manifest.ManifestTests.test_legacy_entry_skips_deep_fields) ... ok
+test_legacy_v3_skips_quant_rules (test_visual_manifest.ManifestTests.test_legacy_v3_skips_quant_rules) ... ok
+test_missing_alt_fails (test_visual_manifest.ManifestTests.test_missing_alt_fails) ... ok
+test_missing_output_file_fails (test_visual_manifest.ManifestTests.test_missing_output_file_fails) ... ok
+test_missing_print_fallback_fails (test_visual_manifest.ManifestTests.test_missing_print_fallback_fails) ... ok
+test_orphan_v2_fallback_is_not_silently_ignored (test_visual_manifest.ManifestTests.test_orphan_v2_fallback_is_not_silently_ignored) ... ok
+test_previous_snapshot_catches_forged_complete_history (test_visual_manifest.ManifestTests.test_previous_snapshot_catches_forged_complete_history) ... ok
+test_quant_rule1_layer_height_must_not_encode_values (test_visual_manifest.ManifestTests.test_quant_rule1_layer_height_must_not_encode_values) ... ok
+test_quant_rule1_values_go_via_overlay (test_visual_manifest.ManifestTests.test_quant_rule1_values_go_via_overlay) ... ok
+test_quant_rule2_leaders_must_not_cross_subject (test_visual_manifest.ManifestTests.test_quant_rule2_leaders_must_not_cross_subject) ... ok
+test_quant_rule3_accent_only_on_paper (test_visual_manifest.ManifestTests.test_quant_rule3_accent_only_on_paper) ... ok
+test_quant_rule4_colour_alone_is_not_a_channel (test_visual_manifest.ManifestTests.test_quant_rule4_colour_alone_is_not_a_channel) ... ok
+test_quant_rules_required_for_v3 (test_visual_manifest.ManifestTests.test_quant_rules_required_for_v3) ... ok
+test_reviewed_requires_scores (test_visual_manifest.ManifestTests.test_reviewed_requires_scores) ... ok
+test_reviewed_with_scores_passes (test_visual_manifest.ManifestTests.test_reviewed_with_scores_passes) ... ok
+test_transition_is_adjacent_and_does_not_mutate_input (test_visual_manifest.ManifestTests.test_transition_is_adjacent_and_does_not_mutate_input) ... ok
+test_unregistered_disk_asset_fails (test_visual_manifest.ManifestTests.test_unregistered_disk_asset_fails) ... ok
+test_v2_figure_skips_quant_rules (test_visual_manifest.ManifestTests.test_v2_figure_skips_quant_rules) ... ok
+test_v2_print_fallback_cannot_embed_a_bitmap (test_visual_manifest.ManifestTests.test_v2_print_fallback_cannot_embed_a_bitmap) ... ok
+test_valid_entry_passes (test_visual_manifest.ManifestTests.test_valid_entry_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.234s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_visual_fidelity.py -v
+test_hidden_description_does_not_count_as_visible_label (test_visual_fidelity.FidelityTests.test_hidden_description_does_not_count_as_visible_label) ... ok
+test_illustration_needs_reason_and_visible_label (test_visual_fidelity.FidelityTests.test_illustration_needs_reason_and_visible_label) ... ok
+test_missing_heading_and_outside_root_rejected (test_visual_fidelity.FidelityTests.test_missing_heading_and_outside_root_rejected) ... ok
+test_other_section_cannot_supply_number (test_visual_fidelity.FidelityTests.test_other_section_cannot_supply_number) ... ok
+test_visible_number_cannot_hide_by_omitting_prompt_declaration (test_visual_fidelity.FidelityTests.test_visible_number_cannot_hide_by_omitting_prompt_declaration) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_handraw_prompt_records.py -v
+test_id_mismatch_fails (test_handraw_prompt_records.PromptRecordTests.test_id_mismatch_fails) ... ok
+test_missing_prompt_file_fails (test_handraw_prompt_records.PromptRecordTests.test_missing_prompt_file_fails) ... ok
+test_no_absolute_paths_in_project_prompts (test_handraw_prompt_records.PromptRecordTests.test_no_absolute_paths_in_project_prompts)
+项目 prompt 与 lock 不许出现本机绝对路径（上游相对路径除外）。 ... ok
+test_number_absent_from_source_fails (test_handraw_prompt_records.PromptRecordTests.test_number_absent_from_source_fails) ... ok
+test_prompt_without_chinese_or_english_fails (test_handraw_prompt_records.PromptRecordTests.test_prompt_without_chinese_or_english_fails) ... ok
+test_valid_record_passes (test_handraw_prompt_records.PromptRecordTests.test_valid_record_passes) ... ok
+test_every_non_legacy_asset_has_prompt (test_handraw_prompt_records.RealManifestTests.test_every_non_legacy_asset_has_prompt) ... ok
+test_manifest_check_passes (test_handraw_prompt_records.RealManifestTests.test_manifest_check_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.121s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_technical_overlay.py -v
+test_composite_embeds_base_and_print_is_all_vector (test_technical_overlay.OverlayTests.test_composite_embeds_base_and_print_is_all_vector) ... ok
+test_external_or_active_content_rejected (test_technical_overlay.OverlayTests.test_external_or_active_content_rejected) ... ok
+test_missing_base_fails_before_writing (test_technical_overlay.OverlayTests.test_missing_base_fails_before_writing) ... ok
+test_output_cannot_escape_workspace (test_technical_overlay.OverlayTests.test_output_cannot_escape_workspace) ... ok
+test_print_only_is_explicit_and_never_claims_composite (test_technical_overlay.OverlayTests.test_print_only_is_explicit_and_never_claims_composite) ... ok
+test_python_vector_base_survives_print_without_shadows (test_technical_overlay.OverlayTests.test_python_vector_base_survives_print_without_shadows) ... ok
+test_small_or_low_contrast_text_rejected (test_technical_overlay.OverlayTests.test_small_or_low_contrast_text_rejected) ... ok
+test_vector_base_cannot_smuggle_text_or_external_resources (test_technical_overlay.OverlayTests.test_vector_base_cannot_smuggle_text_or_external_resources) ... ok
+test_wrong_aspect_is_not_silently_cropped (test_technical_overlay.OverlayTests.test_wrong_aspect_is_not_silently_cropped) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.176s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_papercut_figures.py -v
+test_accepted_artifacts_match_the_reviewed_hash (test_papercut_figures.PapercutFigureTests.test_accepted_artifacts_match_the_reviewed_hash) ... ok
+test_changed_image_cannot_keep_old_acceptance (test_papercut_figures.PapercutFigureTests.test_changed_image_cannot_keep_old_acceptance) ... ok
+test_i2c_curve_uses_capacitance_and_resistance_scales (test_papercut_figures.PapercutFigureTests.test_i2c_curve_uses_capacitance_and_resistance_scales) ... ok
+test_probe_curves_obey_the_rc_differential_equation (test_papercut_figures.PapercutFigureTests.test_probe_curves_obey_the_rc_differential_equation) ... ok
+test_three_figures_rebuild_exactly_and_keep_print_shapes (test_papercut_figures.PapercutFigureTests.test_three_figures_rebuild_exactly_and_keep_print_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.039s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_visual_contact_sheet.py -v
+test_missing_asset_is_pending_without_broken_image (test_visual_contact_sheet.ContactSheetTests.test_missing_asset_is_pending_without_broken_image) ... ok
+test_nested_destination_uses_real_relative_path (test_visual_contact_sheet.ContactSheetTests.test_nested_destination_uses_real_relative_path) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_backlog_layout.py -v
+test_caption_chars_count_into_the_run_after_the_anchor (test_backlog_layout.ApplyPlanTests.test_caption_chars_count_into_the_run_after_the_anchor)
+图注不像 alt 那样被掩掉：它落在锚点之后的那一段里。 ... ok
+test_insert_lands_after_the_deleted_text (test_backlog_layout.ApplyPlanTests.test_insert_lands_after_the_deleted_text) ... ok
+test_inserting_before_the_replaced_text_is_worse (test_backlog_layout.ApplyPlanTests.test_inserting_before_the_replaced_text_is_worse)
+把同一张图挪到被替代文字之前，右段反而更长——这就是 backlog 的硬口径。 ... ok
+test_points_apply_from_a_single_pass (test_backlog_layout.ApplyPlanTests.test_points_apply_from_a_single_pass)
+一次成型，点位之间不互相顶行号。 ... ok
+test_line_numbers_are_true_source_lines (test_backlog_layout.BaselineRunTests.test_line_numbers_are_true_source_lines)
+跨行 figure 不再把之后的断层行号往上顶（旧口径会少两行）。 ... ok
+test_run_of_a_line_is_found (test_backlog_layout.BaselineRunTests.test_run_of_a_line_is_found) ... ok
+test_runs_cover_head_anchor_gaps_and_tail (test_backlog_layout.BaselineRunTests.test_runs_cover_head_anchor_gaps_and_tail) ... ok
+test_blocked_by_alone_is_an_acceptable_reason (test_backlog_layout.DeferredStatusTests.test_blocked_by_alone_is_an_acceptable_reason) ... ok
+test_deferred_point_is_not_simulated (test_backlog_layout.DeferredStatusTests.test_deferred_point_is_not_simulated) ... ok
+test_deferred_without_a_reason_is_a_problem (test_backlog_layout.DeferredStatusTests.test_deferred_without_a_reason_is_a_problem) ... ok
+test_is_executable_covers_status_default (test_backlog_layout.DeferredStatusTests.test_is_executable_covers_status_default) ... ok
+test_deleting_an_existing_anchor_is_illegal (test_backlog_layout.LegalityTests.test_deleting_an_existing_anchor_is_illegal)
+既有锚点所在行不是新图的下刀处。 ... ok
+test_deleting_half_a_paragraph_is_illegal (test_backlog_layout.LegalityTests.test_deleting_half_a_paragraph_is_illegal) ... ok
+test_duplicate_insert_lines_are_flagged (test_backlog_layout.LegalityTests.test_duplicate_insert_lines_are_flagged) ... ok
+test_insert_after_a_blank_line_is_legal (test_backlog_layout.LegalityTests.test_insert_after_a_blank_line_is_legal)
+点位也可以落在两段落之间的空行上（等价于段末之后）。 ... ok
+test_insert_at_paragraph_end_is_legal (test_backlog_layout.LegalityTests.test_insert_at_paragraph_end_is_legal) ... ok
+test_insert_inside_its_own_deletion_is_illegal (test_backlog_layout.LegalityTests.test_insert_inside_its_own_deletion_is_illegal) ... ok
+test_insert_midway_through_a_paragraph_is_illegal (test_backlog_layout.LegalityTests.test_insert_midway_through_a_paragraph_is_illegal) ... ok
+test_out_of_range_line_is_illegal (test_backlog_layout.LegalityTests.test_out_of_range_line_is_illegal) ... ok
+test_blocks_are_nonblank_runs (test_backlog_layout.ParagraphBlockTests.test_blocks_are_nonblank_runs) ... ok
+test_single_line_blocks (test_backlog_layout.ParagraphBlockTests.test_single_line_blocks) ... ok
+test_disjoint_deletions_are_fine (test_backlog_layout.SharedDeletionTests.test_disjoint_deletions_are_fine) ... ok
+test_two_points_cannot_replace_the_same_lines (test_backlog_layout.SharedDeletionTests.test_two_points_cannot_replace_the_same_lines) ... ok
+test_action_keep_points_are_not_planned_as_inserts (test_backlog_layout.VerifyTests.test_action_keep_points_are_not_planned_as_inserts) ... ok
+test_cluster_from_two_close_points_is_located_by_line (test_backlog_layout.VerifyTests.test_cluster_from_two_close_points_is_located_by_line) ... ok
+test_illegal_point_blocks_the_gate (test_backlog_layout.VerifyTests.test_illegal_point_blocks_the_gate) ... ok
+test_layout_that_clears_the_gaps_passes (test_backlog_layout.VerifyTests.test_layout_that_clears_the_gaps_passes) ... ok
+test_layout_that_still_breaks_hard_gap_is_reported (test_backlog_layout.VerifyTests.test_layout_that_still_breaks_hard_gap_is_reported) ... ok
+test_stale_target_run_is_flagged (test_backlog_layout.VerifyTests.test_stale_target_run_is_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.073s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_visual_builder_review.py -v
+test_changed_bytes_drop_the_review (test_visual_builder_review.BuilderReviewCarryOver.test_changed_bytes_drop_the_review) ... ok
+test_unchanged_bytes_keep_the_review (test_visual_builder_review.BuilderReviewCarryOver.test_unchanged_bytes_keep_the_review) ... ok
+test_legacy_entry_points_use_current_renderer_and_metadata (test_visual_builder_review.Chapter13BuilderRouting.test_legacy_entry_points_use_current_renderer_and_metadata)
+Old wave commands must not revive the incorrect papercut diagrams. ... ok
+test_covered_text_passes (test_visual_builder_review.FontCoverageGate.test_covered_text_passes) ... ok
+test_every_committed_figure_stays_covered (test_visual_builder_review.FontCoverageGate.test_every_committed_figure_stays_covered)
+已有 45+ 张新图的现存文字也一并锁住，防止回归。 ... ok
+test_gate_fails_the_build_script (test_visual_builder_review.FontCoverageGate.test_gate_fails_the_build_script) ... ok
+test_missing_glyph_is_reported_with_font_name (test_visual_builder_review.FontCoverageGate.test_missing_glyph_is_reported_with_font_name) ... ok
+test_title_and_desc_are_checked_too (test_visual_builder_review.FontCoverageGate.test_title_and_desc_are_checked_too) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 26.628s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_visual_text_replacement.py -v
+test_records_match_published_text (test_visual_text_replacement.RepositoryRecordTests.test_records_match_published_text) ... ok
+test_animation_output_cannot_escape_repository (test_visual_text_replacement.TextReplacementFixtureTests.test_animation_output_cannot_escape_repository) ... ok
+test_caption_copying_body_sentence_warns (test_visual_text_replacement.TextReplacementFixtureTests.test_caption_copying_body_sentence_warns) ... ok
+test_caption_mismatch_is_error (test_visual_text_replacement.TextReplacementFixtureTests.test_caption_mismatch_is_error) ... ok
+test_formula_in_another_section_is_not_adjacent_prose (test_visual_text_replacement.TextReplacementFixtureTests.test_formula_in_another_section_is_not_adjacent_prose) ... ok
+test_formula_in_before_caption_after_warns (test_visual_text_replacement.TextReplacementFixtureTests.test_formula_in_before_caption_after_warns) ... ok
+test_formula_in_only_caption_and_subtitle_does_not_warn (test_visual_text_replacement.TextReplacementFixtureTests.test_formula_in_only_caption_and_subtitle_does_not_warn) ... ok
+test_formula_in_prose_caption_subtitle_warns_once (test_visual_text_replacement.TextReplacementFixtureTests.test_formula_in_prose_caption_subtitle_warns_once) ... ok
+test_missing_or_malformed_animation_is_an_audit_error (test_visual_text_replacement.TextReplacementFixtureTests.test_missing_or_malformed_animation_is_an_audit_error) ... ok
+test_missing_refined_intro_is_error (test_visual_text_replacement.TextReplacementFixtureTests.test_missing_refined_intro_is_error) ... ok
+test_old_paragraph_still_present_is_error (test_visual_text_replacement.TextReplacementFixtureTests.test_old_paragraph_still_present_is_error) ... ok
+test_removed_chars_must_match_record (test_visual_text_replacement.TextReplacementFixtureTests.test_removed_chars_must_match_record) ... ok
+test_repeated_visible_and_metadata_subtitles_warn_once (test_visual_text_replacement.TextReplacementFixtureTests.test_repeated_visible_and_metadata_subtitles_warn_once) ... ok
+test_static_figure_and_noncaption_labels_are_not_subtitles (test_visual_text_replacement.TextReplacementFixtureTests.test_static_figure_and_noncaption_labels_are_not_subtitles) ... ok
+test_subtitle_operand_boundaries_are_preserved (test_visual_text_replacement.TextReplacementFixtureTests.test_subtitle_operand_boundaries_are_preserved) ... ok
+test_unknown_asset_is_error (test_visual_text_replacement.TextReplacementFixtureTests.test_unknown_asset_is_error) ... ok
+test_valid_record_has_no_findings (test_visual_text_replacement.TextReplacementFixtureTests.test_valid_record_has_no_findings) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.749s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_insert_visuals.py -v
+test_alt_text_does_not_count_as_reading_distance (test_insert_visuals.PlacementTests.test_alt_text_does_not_count_as_reading_distance)
+长 alt 撑开的是标签，不是读者要看的路——不能拿它当图间距。 ... ok
+test_cuts_an_oversized_gap_instead_of_giving_up (test_insert_visuals.PlacementTests.test_cuts_an_oversized_gap_instead_of_giving_up)
+一整节 5000 字没图：一张图补不平，但必须切短，而且切得最匀。 ... ok
+test_legal_placement_still_found (test_insert_visuals.PlacementTests.test_legal_placement_still_found)
+反向对照：宽松排布不该被新规则误伤成无处可插。 ... ok
+test_refuses_to_open_a_hard_gap (test_insert_visuals.PlacementTests.test_refuses_to_open_a_hard_gap)
+段末插入等于把说明文字记到右段账上，右段可能被顶过 1500。 ... ok
+test_returns_none_when_every_spot_is_illegal (test_insert_visuals.PlacementTests.test_returns_none_when_every_spot_is_illegal)
+整节只剩一个短段落，硬插必然堆图——宁可报告不可落点。 ... ok
+test_second_figure_keeps_distance_from_the_first (test_insert_visuals.PlacementTests.test_second_figure_keeps_distance_from_the_first)
+同一轮连插两张：后一张要把前一张当成已在场的图。 ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.021s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_animation_v2.py -v
+test_all_real_scenes_reproduce_checked_in_triplets (test_animation_v2.AnimationV2Tests.test_all_real_scenes_reproduce_checked_in_triplets) ... ok
+test_divider_loading_final_frame_keeps_load_branch (test_animation_v2.AnimationV2Tests.test_divider_loading_final_frame_keeps_load_branch) ... ok
+test_final_caption_waits_for_its_beat (test_animation_v2.AnimationV2Tests.test_final_caption_waits_for_its_beat) ... ok
+test_invalid_timeline_rejected (test_animation_v2.AnimationV2Tests.test_invalid_timeline_rejected) ... ok
+test_moving_primitives_have_static_print_snapshots (test_animation_v2.AnimationV2Tests.test_moving_primitives_have_static_print_snapshots) ... ok
+test_mux_protected_frames_block_transients_before_sampling (test_animation_v2.AnimationV2Tests.test_mux_protected_frames_block_transients_before_sampling) ... ok
+test_sample_hold_final_frame_keeps_full_trace (test_animation_v2.AnimationV2Tests.test_sample_hold_final_frame_keeps_full_trace) ... ok
+test_source_curves_keep_voltage_or_current_constant (test_animation_v2.AnimationV2Tests.test_source_curves_keep_voltage_or_current_constant) ... ok
+test_static_keeps_only_final_and_persistent_layers_with_final_transform (test_animation_v2.AnimationV2Tests.test_static_keeps_only_final_and_persistent_layers_with_final_transform) ... ok
+test_storyboard_never_contains_next_beats_geometry (test_animation_v2.AnimationV2Tests.test_storyboard_never_contains_next_beats_geometry) ... ok
+test_symptom_record_survives_final_and_print_frames (test_animation_v2.AnimationV2Tests.test_symptom_record_survives_final_and_print_frames) ... ok
+test_timeline_metadata_is_parseable_and_complete (test_animation_v2.AnimationV2Tests.test_timeline_metadata_is_parseable_and_complete) ... ok
+test_transfer_gate_envelope_matches_the_stated_resistance_model (test_animation_v2.AnimationV2Tests.test_transfer_gate_envelope_matches_the_stated_resistance_model) ... ok
+test_transfer_gate_markers_share_the_voltage_axis (test_animation_v2.AnimationV2Tests.test_transfer_gate_markers_share_the_voltage_axis) ... ok
+test_unselected_storyboard_beat_still_keeps_its_caption (test_animation_v2.AnimationV2Tests.test_unselected_storyboard_beat_still_keeps_its_caption) ... ok
+test_virtual_short_feedback_connects_output_to_inverting_input (test_animation_v2.AnimationV2Tests.test_virtual_short_feedback_connects_output_to_inverting_input) ... ok
+test_virtual_short_final_frame_keeps_both_readings (test_animation_v2.AnimationV2Tests.test_virtual_short_final_frame_keeps_both_readings) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.105s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_animation_review.py -v
+test_changed_bytes_require_review (test_animation_review.ReviewStatus.test_changed_bytes_require_review) ... ok
+test_current_evidence_accepts_normalized_newlines (test_animation_review.ReviewStatus.test_current_evidence_accepts_normalized_newlines) ... ok
+test_generated_output_is_not_presented_as_accepted (test_animation_review.ReviewStatus.test_generated_output_is_not_presented_as_accepted) ... ok
+test_missing_record_is_visible_even_when_hash_matches (test_animation_review.ReviewStatus.test_missing_record_is_visible_even_when_hash_matches) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_label_handraw_figures.py -v
+test_drawing_change_cannot_inherit_acceptance (test_label_handraw_figures.LabelReviewPreservation.test_drawing_change_cannot_inherit_acceptance) ... ok
+test_exact_insertion_keeps_scores_and_records_provenance (test_label_handraw_figures.LabelReviewPreservation.test_exact_insertion_keeps_scores_and_records_provenance) ... ok
+test_generated_asset_is_not_promoted (test_label_handraw_figures.LabelReviewPreservation.test_generated_asset_is_not_promoted) ... ok
+test_stale_hash_cannot_be_repaired_by_labelling (test_label_handraw_figures.LabelReviewPreservation.test_stale_hash_cannot_be_repaired_by_labelling) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch02_animations.py -v
+test_both_bridge_paths_traverse_load_in_same_direction (test_ch02_animations.Ch02AnimationTests.test_both_bridge_paths_traverse_load_in_same_direction) ... ok
+test_builder_writes_the_explicit_print_layout_and_validates_xml (test_ch02_animations.Ch02AnimationTests.test_builder_writes_the_explicit_print_layout_and_validates_xml) ... ok
+test_each_path_crosses_two_correct_diodes_forward (test_ch02_animations.Ch02AnimationTests.test_each_path_crosses_two_correct_diodes_forward) ... ok
+test_integrated_load_and_both_charge_pulses_balance (test_ch02_animations.Ch02AnimationTests.test_integrated_load_and_both_charge_pulses_balance) ... ok
+test_print_diagrams_have_readable_labels_without_smaller_nested_transforms (test_ch02_animations.Ch02AnimationTests.test_print_diagrams_have_readable_labels_without_smaller_nested_transforms) ... ok
+test_total_bridge_loss_equals_two_forward_drops_times_load (test_ch02_animations.Ch02AnimationTests.test_total_bridge_loss_equals_two_forward_drops_times_load) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch03_animations.py -v
+test_divider_currents_satisfy_kcl_including_base_loading (test_ch03_animations.Ch03AnimationTests.test_divider_currents_satisfy_kcl_including_base_loading) ... ok
+test_drawn_bias_curves_recover_the_computed_currents (test_ch03_animations.Ch03AnimationTests.test_drawn_bias_curves_recover_the_computed_currents) ... ok
+test_exponential_model_has_correct_small_signal_slope_and_saturation (test_ch03_animations.Ch03AnimationTests.test_exponential_model_has_correct_small_signal_slope_and_saturation) ... ok
+test_fixed_bias_clips_at_the_load_limit (test_ch03_animations.Ch03AnimationTests.test_fixed_bias_clips_at_the_load_limit) ... ok
+test_forced_beta_bars_preserve_inverse_current_ratio (test_ch03_animations.Ch03AnimationTests.test_forced_beta_bars_preserve_inverse_current_ratio) ... ok
+test_print_layouts_are_static_and_readable_at_138mm (test_ch03_animations.Ch03AnimationTests.test_print_layouts_are_static_and_readable_at_138mm) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch04_animations.py -v
+test_deadtime_energy_and_static_label_have_correct_units (test_ch04_animations.Ch04ModelTests.test_deadtime_energy_and_static_label_have_correct_units) ... ok
+test_driver_average_and_peak_currents_are_distinct (test_ch04_animations.Ch04ModelTests.test_driver_average_and_peak_currents_are_distinct) ... ok
+test_four_axes_power_is_always_voltage_times_current (test_ch04_animations.Ch04ModelTests.test_four_axes_power_is_always_voltage_times_current) ... ok
+test_gate_response_satisfies_kcl_on_both_sides_of_the_ramp (test_ch04_animations.Ch04ModelTests.test_gate_response_satisfies_kcl_on_both_sides_of_the_ramp) ... ok
+test_local_transconductance_and_threshold_secant_differ (test_ch04_animations.Ch04ModelTests.test_local_transconductance_and_threshold_secant_differ) ... ok
+test_output_curves_join_continuously_with_zero_saturation_slope (test_ch04_animations.Ch04ModelTests.test_output_curves_join_continuously_with_zero_saturation_slope) ... ok
+test_print_text_is_readable_without_scaled_miniature_frames (test_ch04_animations.Ch04ModelTests.test_print_text_is_readable_without_scaled_miniature_frames) ... ok
+test_thermal_response_is_continuous_cools_and_accumulates (test_ch04_animations.Ch04ModelTests.test_thermal_response_is_continuous_cools_and_accumulates) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.038s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch05_animations.py -v
+test_actual_drive_overlap_not_just_command_gap (test_ch05_animations.InterfaceModelTests.test_actual_drive_overlap_not_just_command_gap) ... ok
+test_bounce_matches_derivative_and_returns_to_zero (test_ch05_animations.InterfaceModelTests.test_bounce_matches_derivative_and_returns_to_zero) ... ok
+test_charging_energy_conservation_and_resistor_integral (test_ch05_animations.InterfaceModelTests.test_charging_energy_conservation_and_resistor_integral) ... ok
+test_class_b_heat_matches_half_cycle_integral (test_ch05_animations.InterfaceModelTests.test_class_b_heat_matches_half_cycle_integral) ... ok
+test_print_text_is_readable_and_static (test_ch05_animations.InterfaceModelTests.test_print_text_is_readable_and_static) ... ok
+test_pullup_interval_obeys_both_guaranteed_constraints (test_ch05_animations.InterfaceModelTests.test_pullup_interval_obeys_both_guaranteed_constraints) ... ok
+test_rc_rise_figure_marks_threshold_crossings_not_absolute_deadlines (test_ch05_animations.InterfaceModelTests.test_rc_rise_figure_marks_threshold_crossings_not_absolute_deadlines) ... ok
+test_shared_pullup_current_satisfies_kcl_and_kvl (test_ch05_animations.InterfaceModelTests.test_shared_pullup_current_satisfies_kcl_and_kvl) ... ok
+test_unpowered_rail_satisfies_kcl_and_boundary_conditions (test_ch05_animations.InterfaceModelTests.test_unpowered_rail_satisfies_kcl_and_boundary_conditions) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.021s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch06_animations.py -v
+test_arrows_follow_supply_and_signal_direction (test_ch06_animations.OpampModelTests.test_arrows_follow_supply_and_signal_direction) ... ok
+test_bias_balance_satisfies_input_node_kcl (test_ch06_animations.OpampModelTests.test_bias_balance_satisfies_input_node_kcl) ... ok
+test_compensation_fixed_charge_and_transconductance (test_ch06_animations.OpampModelTests.test_compensation_fixed_charge_and_transconductance) ... ok
+test_follower_obeys_original_open_loop_equation (test_ch06_animations.OpampModelTests.test_follower_obeys_original_open_loop_equation) ... ok
+test_noise_matches_integral_not_cutoff_as_bandwidth (test_ch06_animations.OpampModelTests.test_noise_matches_integral_not_cutoff_as_bandwidth) ... ok
+test_print_four_frames_stay_readable_without_scaling (test_ch06_animations.OpampModelTests.test_print_four_frames_stay_readable_without_scaling) ... ok
+test_rate_limited_response_matches_differential_equation (test_ch06_animations.OpampModelTests.test_rate_limited_response_matches_differential_equation) ... ok
+test_rejection_is_input_referred_before_noise_gain (test_ch06_animations.OpampModelTests.test_rejection_is_input_referred_before_noise_gain) ... ok
+test_small_step_never_needs_a_slew_segment (test_ch06_animations.OpampModelTests.test_small_step_never_needs_a_slew_segment) ... ok
+test_speed_limits_are_independent (test_ch06_animations.OpampModelTests.test_speed_limits_are_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.020s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch07_animations.py -v
+test_all_storyboards_are_four_static_frames_and_readable (test_ch07_animations.ComparatorModelTests.test_all_storyboards_are_four_static_frames_and_readable) ... ok
+test_delay_period_is_not_ideal_period_plus_two_delays (test_ch07_animations.ComparatorModelTests.test_delay_period_is_not_ideal_period_plus_two_delays) ... ok
+test_divider_opposed_tolerance_is_twenty_five_mv (test_ch07_animations.ComparatorModelTests.test_divider_opposed_tolerance_is_twenty_five_mv) ... ok
+test_feedback_loading_changes_high_threshold (test_ch07_animations.ComparatorModelTests.test_feedback_loading_changes_high_threshold) ... ok
+test_glitch_memory_uses_prior_output_state (test_ch07_animations.ComparatorModelTests.test_glitch_memory_uses_prior_output_state) ... ok
+test_loaded_network_satisfies_both_node_current_balances (test_ch07_animations.ComparatorModelTests.test_loaded_network_satisfies_both_node_current_balances) ... ok
+test_oscillator_obeys_rc_dynamics_and_delayed_threshold_switching (test_ch07_animations.ComparatorModelTests.test_oscillator_obeys_rc_dynamics_and_delayed_threshold_switching) ... ok
+test_rc_release_crossings_have_one_time_origin (test_ch07_animations.ComparatorModelTests.test_rc_release_crossings_have_one_time_origin) ... ok
+test_window_polarity_and_equality_boundary (test_ch07_animations.ComparatorModelTests.test_window_polarity_and_equality_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.037s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch09_animations.py -v
+test_bandgap_compensates_both_density_ratio_and_temperature (test_ch09_animations.RegulatorModels.test_bandgap_compensates_both_density_ratio_and_temperature) ... ok
+test_dropout_valley_follows_pass_resistance (test_ch09_animations.RegulatorModels.test_dropout_valley_follows_pass_resistance) ... ok
+test_efficiency_limits (test_ch09_animations.RegulatorModels.test_efficiency_limits) ... ok
+test_periodic_charge_draw_reaches_energy_balanced_cycle (test_ch09_animations.RegulatorModels.test_periodic_charge_draw_reaches_energy_balanced_cycle) ... ok
+test_print_frames_preserve_all_beats_with_legible_static_text (test_ch09_animations.RegulatorModels.test_print_frames_preserve_all_beats_with_legible_static_text) ... ok
+test_shunt_current_and_energy_conservation_at_corners (test_ch09_animations.RegulatorModels.test_shunt_current_and_energy_conservation_at_corners) ... ok
+test_thermal_boundary_and_input_power (test_ch09_animations.RegulatorModels.test_thermal_boundary_and_input_power) ... ok
+test_tl431_bias_flows_into_ref (test_ch09_animations.RegulatorModels.test_tl431_bias_flows_into_ref) ... ok
+test_transient_conserves_charge_and_has_continuous_handoff (test_ch09_animations.RegulatorModels.test_transient_conserves_charge_and_has_continuous_handoff) ... ok
+test_transient_minimum_is_stationary_and_after_handoff (test_ch09_animations.RegulatorModels.test_transient_minimum_is_stationary_and_after_handoff) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.051s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch10_animations.py -v
+test_all_plotted_points_are_finite_including_recovery_origin (test_ch10_animations.TimerModels.test_all_plotted_points_are_finite_including_recovery_origin) ... ok
+test_control_changes_charge_time_but_ideal_low_time_is_constant (test_ch10_animations.TimerModels.test_control_changes_charge_time_but_ideal_low_time_is_constant) ... ok
+test_diode_drop_keeps_thresholds_but_delays_charge (test_ch10_animations.TimerModels.test_diode_drop_keeps_thresholds_but_delays_charge) ... ok
+test_discharge_floor_slows_discharge_and_current_accounts (test_ch10_animations.TimerModels.test_discharge_floor_slows_discharge_and_current_accounts) ... ok
+test_first_pulse_depends_on_initial_charge (test_ch10_animations.TimerModels.test_first_pulse_depends_on_initial_charge) ... ok
+test_leakage_kcl_and_unreachable_threshold (test_ch10_animations.TimerModels.test_leakage_kcl_and_unreachable_threshold) ... ok
+test_low_reset_threshold_crosses_before_one_rc (test_ch10_animations.TimerModels.test_low_reset_threshold_crosses_before_one_rc) ... ok
+test_output_loading_lengthens_pulse_until_unreachable (test_ch10_animations.TimerModels.test_output_loading_lengthens_pulse_until_unreachable) ... ok
+test_print_frames_and_minimum_text_size (test_ch10_animations.TimerModels.test_print_frames_and_minimum_text_size) ... ok
+test_recovery_retains_supply_feed_and_residual_charge (test_ch10_animations.TimerModels.test_recovery_retains_supply_feed_and_residual_charge) ... ok
+test_state_priorities_and_deadband_memory (test_ch10_animations.TimerModels.test_state_priorities_and_deadband_memory) ... ok
+test_steady_cycle_crossings_and_rc_differential_equation (test_ch10_animations.TimerModels.test_steady_cycle_crossings_and_rc_differential_equation) ... ok
+test_timing_tolerances_multiply_and_resistors_are_weighted (test_ch10_animations.TimerModels.test_timing_tolerances_multiply_and_resistors_are_weighted) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.105s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch11_animations.py -v
+test_ac_matches_low_frequency_hybrid_pi_kcl (test_ch11_animations.TopologyModels.test_ac_matches_low_frequency_hybrid_pi_kcl) ... ok
+test_all_scene_curves_are_finite_and_print_has_four_frames (test_ch11_animations.TopologyModels.test_all_scene_curves_are_finite_and_print_has_four_frames) ... ok
+test_cascode_output_resistance_from_node_kcl (test_ch11_animations.TopologyModels.test_cascode_output_resistance_from_node_kcl) ... ok
+test_cmrr_respects_output_reference_and_load_mismatch (test_ch11_animations.TopologyModels.test_cmrr_respects_output_reference_and_load_mismatch) ... ok
+test_compensated_roots_recover_uncompensated_rc_and_polynomial (test_ch11_animations.TopologyModels.test_compensated_roots_recover_uncompensated_rc_and_polynomial) ... ok
+test_damping_from_actual_unity_crossing_and_step_peak (test_ch11_animations.TopologyModels.test_damping_from_actual_unity_crossing_and_step_peak) ... ok
+test_differential_current_conservation_and_exponential_ratio (test_ch11_animations.TopologyModels.test_differential_current_conservation_and_exponential_ratio) ... ok
+test_mirror_reference_kcl_with_early_effect (test_ch11_animations.TopologyModels.test_mirror_reference_kcl_with_early_effect) ... ok
+test_noise_integral_matches_quadrature_and_rss (test_ch11_animations.TopologyModels.test_noise_integral_matches_quadrature_and_rss) ... ok
+test_nominal_bandwidth_and_failed_beta_corner_are_visible (test_ch11_animations.TopologyModels.test_nominal_bandwidth_and_failed_beta_corner_are_visible) ... ok
+test_old_design_fails_with_real_output_load (test_ch11_animations.TopologyModels.test_old_design_fails_with_real_output_load) ... ok
+test_revised_bias_has_current_balance_and_headroom (test_ch11_animations.TopologyModels.test_revised_bias_has_current_balance_and_headroom) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.291s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch12_animations.py -v
+test_cutoff_and_step_damping_are_not_interchangeable (test_ch12_animations.ApplicationModels.test_cutoff_and_step_damping_are_not_interchangeable) ... ok
+test_difference_amplifier_kcl_and_all_tolerance_corners (test_ch12_animations.ApplicationModels.test_difference_amplifier_kcl_and_all_tolerance_corners) ... ok
+test_half_lsb_and_noise_power (test_ch12_animations.ApplicationModels.test_half_lsb_and_noise_power) ... ok
+test_hold_capacitor_obeys_charge_balance (test_ch12_animations.ApplicationModels.test_hold_capacitor_obeys_charge_balance) ... ok
+test_integrator_and_differentiator_from_complex_impedances (test_ch12_animations.ApplicationModels.test_integrator_and_differentiator_from_complex_impedances) ... ok
+test_integrator_slopes_and_peak_to_peak (test_ch12_animations.ApplicationModels.test_integrator_slopes_and_peak_to_peak) ... ok
+test_riso_returns_actual_unity_crossings (test_ch12_animations.ApplicationModels.test_riso_returns_actual_unity_crossings) ... ok
+test_sallen_key_two_node_kcl_for_general_gain (test_ch12_animations.ApplicationModels.test_sallen_key_two_node_kcl_for_general_gain) ... ok
+test_scene_samples_stay_inside_physical_axes (test_ch12_animations.ApplicationModels.test_scene_samples_stay_inside_physical_axes) ... ok
+test_tia_kcl_includes_input_capacitance_and_finite_gain (test_ch12_animations.ApplicationModels.test_tia_kcl_includes_input_capacitance_and_finite_gain) ... ok
+test_tia_step_obeys_second_order_ode (test_ch12_animations.ApplicationModels.test_tia_step_obeys_second_order_ode) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.309s
+
+OK
+
+RUN python -B -m unittest discover -s scripts -p test_ch13_animations.py -v
+test_boost_input_power_and_slopes (test_ch13_animations.PowerSignalModels.test_boost_input_power_and_slopes) ... ok
+test_bridge_current_continuity_and_energy (test_ch13_animations.PowerSignalModels.test_bridge_current_continuity_and_energy) ... ok
+test_buck_voltage_seconds_and_charge (test_ch13_animations.PowerSignalModels.test_buck_voltage_seconds_and_charge) ... ok
+test_class_b_full_swing_limit (test_ch13_animations.PowerSignalModels.test_class_b_full_swing_limit) ... ok
+test_crystal_load_equivalent_and_frequency_direction (test_ch13_animations.PowerSignalModels.test_crystal_load_equivalent_and_frequency_direction) ... ok
+test_crystal_startup_uses_net_negative_resistance (test_ch13_animations.PowerSignalModels.test_crystal_startup_uses_net_negative_resistance) ... ok
+test_dcm_from_peak_current_and_discharge_duration (test_ch13_animations.PowerSignalModels.test_dcm_from_peak_current_and_discharge_duration) ... ok
+test_jitter_and_half_lsb (test_ch13_animations.PowerSignalModels.test_jitter_and_half_lsb) ... ok
+test_opto_current_headroom_and_compliance (test_ch13_animations.PowerSignalModels.test_opto_current_headroom_and_compliance) ... ok
+test_sar_binary_search_all_bins (test_ch13_animations.PowerSignalModels.test_sar_binary_search_all_bins) ... ok
+test_wien_and_amplitude_boundaries (test_ch13_animations.PowerSignalModels.test_wien_and_amplitude_boundaries) ... ok
+test_zener_node_current_balance (test_ch13_animations.PowerSignalModels.test_zener_node_current_balance) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+
+RUN python -B -m unittest discover -s analog-book/tests -p test_visual_v2_assets.py -v
+test_accepted_figure_uses_vector_print_fallback (test_visual_v2_assets.VisualV2BookTests.test_accepted_figure_uses_vector_print_fallback) ... ok
+test_animation_uses_storyboard_instead_of_conclusion (test_visual_v2_assets.VisualV2BookTests.test_animation_uses_storyboard_instead_of_conclusion) ... ok
+test_fallback_edits_invalidate_even_with_same_size_and_timestamp (test_visual_v2_assets.VisualV2BookTests.test_fallback_edits_invalidate_even_with_same_size_and_timestamp) ... ok
+test_missing_fallback_does_not_silently_use_base (test_visual_v2_assets.VisualV2BookTests.test_missing_fallback_does_not_silently_use_base) ... ok
+test_repeated_lookups_parse_once_but_revocation_is_immediate (test_visual_v2_assets.VisualV2BookTests.test_repeated_lookups_parse_once_but_revocation_is_immediate) ... ok
+test_unregistered_v2_file_cannot_enter_book (test_visual_v2_assets.VisualV2BookTests.test_unregistered_v2_file_cannot_enter_book) ... ok
+test_unreviewed_figure_cannot_enter_book (test_visual_v2_assets.VisualV2BookTests.test_unreviewed_figure_cannot_enter_book) ... ok
+test_web_player_becomes_storyboard_reference_without_controls (test_visual_v2_assets.VisualV2BookTests.test_web_player_becomes_storyboard_reference_without_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.054s
+
+OK
+
+RUN python -X utf8 bms-book/check.py
+PASS：文件集 / 章结构 / 阅读路径 / 围栏 / 图号 / 表格编号 / 交叉引用/小节引用 / 资产 / 92 demo / 版本 一致
+
+RUN python -X utf8 -m unittest discover -s book/tests -v
+test_newer_non_markdown_source_marks_volume_artifact_stale (test_build_artifact_freshness.ArtifactFreshnessTests.test_newer_non_markdown_source_marks_volume_artifact_stale) ... ok
+test_newer_shared_content_marks_volume_ii_artifact_stale (test_build_artifact_freshness.ArtifactFreshnessTests.test_newer_shared_content_marks_volume_ii_artifact_stale) ... ok
+test_newer_volume_i_inputs_mark_artifact_stale (test_build_artifact_freshness.ArtifactFreshnessTests.test_newer_volume_i_inputs_mark_artifact_stale) ... ok
+test_planning_notes_do_not_mark_artifacts_stale (test_build_artifact_freshness.ArtifactFreshnessTests.test_planning_notes_do_not_mark_artifacts_stale) ... ok
+test_invalid_terminology_stops_before_site_and_media_builds (test_build_preflight.PreflightTests.test_invalid_terminology_stops_before_site_and_media_builds) ... ok
+test_download_page_includes_matching_report_and_checksum (test_combined_downloads.CombinedDownloadTests.test_download_page_includes_matching_report_and_checksum) ... ok
+test_stale_report_cannot_replace_existing_downloads (test_combined_downloads.CombinedDownloadTests.test_stale_report_cannot_replace_existing_downloads) ... ok
+test_legacy_h2_ol_pair_is_rejected (test_combined_epub.CombinedNavTest.test_legacy_h2_ol_pair_is_rejected) ... ok
+test_nav_has_one_top_level_ol_with_two_nested_volumes (test_combined_epub.CombinedNavTest.test_nav_has_one_top_level_ol_with_two_nested_volumes) ... ok
+test_cross_volume_link_targets_real_heading (test_combined_reading.EpubReadingTests.test_cross_volume_link_targets_real_heading) ... ok
+test_embedded_vocabularies_declared_but_linked_svg_is_not_inline (test_combined_reading.EpubReadingTests.test_embedded_vocabularies_declared_but_linked_svg_is_not_inline) ... ok
+test_legacy_markup_migration_preserves_prose_and_author_css (test_combined_reading.EpubReadingTests.test_legacy_markup_migration_preserves_prose_and_author_css) ... ok
+test_nav_removes_shared_group_without_losing_chapters (test_combined_reading.EpubReadingTests.test_nav_removes_shared_group_without_losing_chapters) ... ok
+test_ncx_has_same_book_id_and_no_conflicting_orders (test_combined_reading.EpubReadingTests.test_ncx_has_same_book_id_and_no_conflicting_orders) ... ok
+test_numbered_quiz_headings_cannot_hijack_chapter_references (test_combined_reading.EpubReadingTests.test_numbered_quiz_headings_cannot_hijack_chapter_references) ... ok
+test_plain_references_link_both_text_and_tail_without_changing_prose (test_combined_reading.EpubReadingTests.test_plain_references_link_both_text_and_tail_without_changing_prose) ... ok
+test_removed_shared_section_references_redirect (test_combined_reading.EpubReadingTests.test_removed_shared_section_references_redirect) ... ok
+test_reverse_link_preserves_namespaced_fragment (test_combined_reading.EpubReadingTests.test_reverse_link_preserves_namespaced_fragment) ... ok
+test_unresolved_cross_volume_target_fails (test_combined_reading.EpubReadingTests.test_unresolved_cross_volume_target_fails) ... ok
+test_contents_rows_are_balanced_and_keep_their_order (test_combined_reading.PdfReadingTests.test_contents_rows_are_balanced_and_keep_their_order) ... ok
+test_page_labels_follow_printed_number_gaps (test_combined_reading.PdfReadingTests.test_page_labels_follow_printed_number_gaps) ... ok
+test_reading_guide_moves_the_cover_question_forward (test_combined_reading.PdfReadingTests.test_reading_guide_moves_the_cover_question_forward) ... ok
+test_rearranging_front_preserves_body_and_links (test_combined_reading.PdfReadingTests.test_rearranging_front_preserves_body_and_links) ... ok
+test_shared_lab_holds_model_explanation_until_after_reader_guess (test_combined_reading.PdfReadingTests.test_shared_lab_holds_model_explanation_until_after_reader_guess) ... ok
+test_volume_covers_have_distinct_subject_illustrations (test_combined_reading.PdfReadingTests.test_volume_covers_have_distinct_subject_illustrations) ... ok
+test_bad_configuration_cannot_silently_skip_check (test_epub_standard.StandardTests.test_bad_configuration_cannot_silently_skip_check) ... ok
+test_failure_exposes_message_and_location_from_json_report (test_epub_standard.StandardTests.test_failure_exposes_message_and_location_from_json_report) ... ok
+test_nonzero_exit_blocks_publication_even_with_empty_report (test_epub_standard.StandardTests.test_nonzero_exit_blocks_publication_even_with_empty_report) ... ok
+test_success_reports_actual_validator_version (test_epub_standard.StandardTests.test_success_reports_actual_validator_version) ... ok
+test_warnings_block_publication_even_with_zero_exit (test_epub_standard.StandardTests.test_warnings_block_publication_even_with_zero_exit) ... ok
+test_duplicate_term_rejected (test_manifests.ConvertBmsTests.test_duplicate_term_rejected) ... ok
+test_empty_term_rejected (test_manifests.ConvertBmsTests.test_empty_term_rejected) ... ok
+test_missing_chapter_guide_rejected (test_manifests.ConvertBmsTests.test_missing_chapter_guide_rejected) ... ok
+test_orphan_source_rejected (test_manifests.ConvertBmsTests.test_orphan_source_rejected) ... ok
+test_real_manifest_counts (test_manifests.ConvertBmsTests.test_real_manifest_counts) ... ok
+test_unclassified_file_rejected (test_manifests.ConvertBmsTests.test_unclassified_file_rejected) ... ok
+test_undefined_source_rejected (test_manifests.ConvertBmsTests.test_undefined_source_rejected) ... ok
+test_schema3_and_volumes (test_manifests.RootManifestTests.test_schema3_and_volumes) ... ok
+test_all_reading_sketches_keep_exact_text_in_current_chromium_pdf (test_reading_sketch_output.ReadingSketchOutputTests.test_all_reading_sketches_keep_exact_text_in_current_chromium_pdf) ... node:fs:2787
+      const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);
+                            ^
+
+Error: EPERM: operation not permitted, lstat 'C:\Users\zhugu\scoop'
+    at Object.realpathSync (node:fs:2787:29)
+    at toRealPath (node:internal/modules/helpers:63:13)
+    at Module._findPath (node:internal/modules/cjs/loader:803:22)
+    at resolveMainPath (node:internal/modules/run_main:35:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:146:20)
+    at node:internal/main/run_main_module:33:47 {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'lstat',
+  path: 'C:\\Users\\zhugu\\scoop'
+}
+
+Node.js v24.17.0
+ERROR
+test_epub_xml_serialization_keeps_art_and_embedded_font_content (test_reading_sketch_output.ReadingSketchOutputTests.test_epub_xml_serialization_keeps_art_and_embedded_font_content) ... ok
+test_exact_numbers_and_same_page_caption_are_required (test_reading_sketch_output.ReadingSketchOutputTests.test_exact_numbers_and_same_page_caption_are_required) ... ok
+test_all_drawings_are_current_static_and_in_the_manuscript (test_reading_sketches.ReadingSketchTests.test_all_drawings_are_current_static_and_in_the_manuscript) ... C:\Users\zhugu\scoop\apps\python313\current\Lib\asyncio\base_events.py:764: ResourceWarning: unclosed event loop <ProactorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py:309> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py", line 310, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py", line 251, in initialize
+    await self._channel.send(
+    ...<5 lines>...
+    )
+  File "C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\_impl\_connection.py", line 563, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+ok
+test_body_art_cannot_use_an_old_collection_baseline (test_reading_sketches.ReadingSketchTests.test_body_art_cannot_use_an_old_collection_baseline) ... ok
+test_cccv_sketch_replays_both_normalized_ledgers (test_reading_sketches.ReadingSketchTests.test_cccv_sketch_replays_both_normalized_ledgers) ... ok
+test_embedded_font_covers_every_label_and_keeps_its_license (test_reading_sketches.ReadingSketchTests.test_embedded_font_covers_every_label_and_keeps_its_license) ... ok
+test_all_chapters_indexed (test_references.ReferenceIndexTest.test_all_chapters_indexed) ... ok
+test_anchor_presence (test_references.ReferenceIndexTest.test_anchor_presence) ... ok
+test_appendix_labels (test_references.ReferenceIndexTest.test_appendix_labels) ... ok
+test_repository_audit_is_clean (test_references.ReferenceIndexTest.test_repository_audit_is_clean) ... ok
+test_resolves_cross_volume_link (test_references.ReferenceIndexTest.test_resolves_cross_volume_link) ... ok
+test_site_href (test_references.ReferenceIndexTest.test_site_href) ... ok
+test_body_site_and_manifest_edits_require_full_build (test_refresh_collection.RefreshTests.test_body_site_and_manifest_edits_require_full_build) ... ok
+test_collection_edit_is_reusable (test_refresh_collection.RefreshTests.test_collection_edit_is_reusable) ... ok
+test_every_data_row_is_in_body (test_shared_glossary.SharedGlossaryTest.test_every_data_row_is_in_body) ... ok
+test_real_header_is_rendered (test_shared_glossary.SharedGlossaryTest.test_real_header_is_rendered) ... ok
+test_validator_failure_preserves_each_previous_download (test_volume_epub_standard.VolumeStandardTests.test_validator_failure_preserves_each_previous_download) ... ok
+
+======================================================================
+ERROR: test_all_reading_sketches_keep_exact_text_in_current_chromium_pdf (test_reading_sketch_output.ReadingSketchOutputTests.test_all_reading_sketches_keep_exact_text_in_current_chromium_pdf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Users\BMS-Z\book\tests\test_reading_sketch_output.py", line 45, in test_all_reading_sketches_keep_exact_text_in_current_chromium_pdf
+    with sync_playwright() as playwright:
+         ~~~~~~~~~~~~~~~^^
+  File "C:\Users\zhugu\scoop\apps\python313\current\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+
+----------------------------------------------------------------------
+Ran 56 tests in 10.954s
+
+FAILED (errors=1)

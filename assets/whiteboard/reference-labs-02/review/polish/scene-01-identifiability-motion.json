@@ -1,0 +1,337 @@
+{
+  "scene": "scene-01-identifiability",
+  "source_sha256": "4e120a4fc7ee8d35841b4927bb55a99bf50b24a2bbd1b4c587ed7e9bda3abc4e",
+  "output_sha256": "de868a85bed795fcb696036fe12bf21b5d5a0480585b1de821460ab49a50571f",
+  "timing_sha256": "a34c3d6b7e17aa5074ead925ba8b5a2479871a3532a3cbb302569a99cec5bd0e",
+  "script_sha256": "f8e95f55457e716893663f171351cbbd636b3abc7dd57e03dbf49e5dd0b2a33e",
+  "frames": 1800,
+  "camera_keys": [
+    [
+      0,
+      1.5,
+      0,
+      0
+    ],
+    [
+      0.7,
+      1.6,
+      0,
+      0
+    ],
+    [
+      4.9,
+      1.6,
+      0,
+      0
+    ],
+    [
+      6.4,
+      1.55,
+      0.5,
+      0.25
+    ],
+    [
+      10.9,
+      1.55,
+      0.5,
+      0.25
+    ],
+    [
+      12.7,
+      1.5,
+      0.5,
+      1
+    ],
+    [
+      15.9,
+      1.5,
+      1,
+      0
+    ],
+    [
+      18.3,
+      1.6,
+      1,
+      0
+    ],
+    [
+      21.7,
+      1.6,
+      1,
+      0
+    ],
+    [
+      23.4,
+      1,
+      0.5,
+      0.5
+    ],
+    [
+      24.5,
+      1.5,
+      1,
+      1
+    ],
+    [
+      27.6,
+      1.5,
+      1,
+      1
+    ],
+    [
+      29,
+      1,
+      0.5,
+      0.5
+    ],
+    [
+      30,
+      1,
+      0.5,
+      0.5
+    ]
+  ],
+  "camera_samples": [
+    {
+      "frame": 0,
+      "camera": [
+        1.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 300,
+      "camera": [
+        1.599362962962963,
+        0.006370370370370327,
+        0.0031851851851851633
+      ]
+    },
+    {
+      "frame": 600,
+      "camera": [
+        1.55,
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "frame": 900,
+      "camera": [
+        1.5,
+        0.903594970703125,
+        0.19281005859375
+      ]
+    },
+    {
+      "frame": 1200,
+      "camera": [
+        1.6,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 1500,
+      "camera": [
+        1.5,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "labels": [
+    "短窗：两条曲线挨得很近",
+    "对照：只改变电阻",
+    "先锁定，再预测",
+    "长窗：拿独立数据验证",
+    "调过参数，就另留数据"
+  ],
+  "caption_safe_y": 920,
+  "drawing_viewport": [
+    80,
+    204,
+    1320,
+    798
+  ],
+  "composition_dependencies": {
+    "tools\\whiteboard_experiment_overlay.py": "4aeb534e67aa147f9068d88d46ebfab2518b2eac84581af8cc4a47a733c8307d",
+    "tmp\\srt-whiteboard-animation\\scripts\\stream_render.py": "09609c497301e98f74e303a99e3bc332c8448d111035f46488a821975b4449cc",
+    "C:\\Windows\\Fonts\\simkai.ttf": "95b3e69321f4e55f6ecf36b29d1e31a0c1205acfde0117df6472a17494c3cbd2",
+    "bms-book\\assets\\evidence\\identifiability-report.json": "f686137f51070cf6cab76af4ba7ec4048da9e1a1799e80c59abfc1b5b4057074",
+    "analog\\assets\\labs\\opamp-limits\\config.json": "df73dc015bb87ef7e37e960a4014d53886cb3e814942a24b92195c603449e730",
+    "analog\\assets\\labs\\opamp-limits\\report.json": "4aa28c8cd7b24e53d1c30822890a36faba1ccd769dac962b66b1db0b4a04a8bb"
+  },
+  "pen_trace_sha256": "1e1b27717d6d52c31bf1fbe52c3306601d7b8115fe352506a17e22f38c8b20ce",
+  "handwriting_windows": [
+    [
+      3.4749999999999996,
+      4.725
+    ],
+    [
+      9.25,
+      10.5
+    ],
+    [
+      15.45,
+      16.7
+    ],
+    [
+      20.33,
+      21.58
+    ],
+    [
+      27.119999999999997,
+      28.369999999999997
+    ]
+  ],
+  "handwriting_words": [
+    "短窗难分",
+    "电阻翻倍",
+    "先锁参数",
+    "独立验证",
+    "另留数据"
+  ],
+  "circuit_annotations": [
+    {
+      "text": "A",
+      "x": 710,
+      "y": 235,
+      "size": 40,
+      "color": [
+        67,
+        115,
+        137
+      ],
+      "leader": null,
+      "anchor": [
+        710,
+        235
+      ],
+      "start": 9.1
+    },
+    {
+      "text": "R1 16 mΩ",
+      "x": 1070,
+      "y": 207,
+      "size": 32,
+      "color": [
+        67,
+        115,
+        137
+      ],
+      "leader": [
+        [
+          948,
+          225
+        ],
+        [
+          1062,
+          225
+        ]
+      ],
+      "anchor": [
+        948,
+        225
+      ],
+      "start": 9.1
+    },
+    {
+      "text": "C1 2200 F",
+      "x": 1070,
+      "y": 310,
+      "size": 32,
+      "color": [
+        47,
+        58,
+        61
+      ],
+      "leader": [
+        [
+          921,
+          325
+        ],
+        [
+          1062,
+          325
+        ]
+      ],
+      "anchor": [
+        921,
+        325
+      ],
+      "start": 9.1
+    },
+    {
+      "text": "B",
+      "x": 710,
+      "y": 475,
+      "size": 40,
+      "color": [
+        184,
+        120,
+        48
+      ],
+      "leader": null,
+      "anchor": [
+        710,
+        475
+      ],
+      "start": 9.1
+    },
+    {
+      "text": "R1 32 mΩ",
+      "x": 1070,
+      "y": 447,
+      "size": 32,
+      "color": [
+        184,
+        120,
+        48
+      ],
+      "leader": [
+        [
+          975,
+          465
+        ],
+        [
+          1062,
+          465
+        ]
+      ],
+      "anchor": [
+        975,
+        465
+      ],
+      "start": 9.1
+    },
+    {
+      "text": "C1 2200 F",
+      "x": 1070,
+      "y": 550,
+      "size": 32,
+      "color": [
+        47,
+        58,
+        61
+      ],
+      "leader": [
+        [
+          921,
+          565
+        ],
+        [
+          1062,
+          565
+        ]
+      ],
+      "anchor": [
+        921,
+        565
+      ],
+      "start": 9.1
+    }
+  ],
+  "transition": "0.5 second paper slide at scene boundary; no duration overlap"
+}

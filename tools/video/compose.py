@@ -46,6 +46,18 @@ KEN_BURNS = 0.04                     # 图表缓推的最大缩放比（4%）
 PROGRESS_BUCKETS = 600               # 顶栏进度条宽度的分桶数，桶不变才允许复用字节
 
 
+def clip_frame_index(beat: dict, frame: int) -> int:
+    """Map presentation time to source time without changing narration or physics."""
+    cues = beat.get('clip_cues', [])
+    if not cues:
+        return frame
+    t = frame/common.FPS
+    for (a,x),(b,y) in zip(cues,cues[1:], strict=False):
+        if t <= b:
+            return max(0, int(round((x+(y-x)*max(0,t-a)/(b-a))*common.FPS)))
+    return int(round(cues[-1][1]*common.FPS))
+
+
 class ClipSource:
     """把一个 clip 的 mp4 解成帧，循环或定格。
 
@@ -64,6 +76,7 @@ class ClipSource:
     def open(self):
         self.proc = subprocess.Popen(
             [common.ffmpeg_exe(), "-loglevel", "error", "-i", str(self.mp4),
+             "-vf", f"scale={self.w}:{self.h}:flags=lanczos",
              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         self.pos = 0
@@ -999,7 +1012,8 @@ def beat_base(geo, lay, tl, e, caption: str | None, p: float = 1.0, cap_p: float
     draw_notebook_accents(img, geo, tl.get("visual_system", {}))
     # figure 的结论只在底带出现；split 已在白色说明区展示，card/number/checklist/quiz
     # 已在主画面展示。后四类再抄到底带会让同一句出现两遍，横屏三行还会撞上字幕。
-    band_bottom(img, d, geo, lay, e["on_screen"], caption or "", layout == "figure", p, cap_p)
+    band_bottom(img, d, geo, lay, e["on_screen"], caption or "",
+                layout == "figure" or tl.get('motion_profile')=='precharge-directed', p, cap_p)
     d.rectangle([0, geo.h - 6, geo.w, geo.h], fill=common.INK)
     return img
 
@@ -1026,6 +1040,11 @@ def _fade_out(frame: np.ndarray, geo, idx: int, total: int) -> np.ndarray:
     return _fade_to_ink(frame, geo, _ease((total - 1 - idx) / XFADE_OUT_FRAMES))
 
 
+def segment_dip_frames(tl):
+    # The enlarged paper canvas needs a slower luminance ramp than dark cards.
+    return 12 if tl.get('motion_profile')=='precharge-directed' else SEG_DIP_FRAMES
+
+
 def _segment_dip(tl) -> dict[int, float]:
     """段（seg_title 变化）边界两侧各 SEG_DIP_FRAMES 帧的朝背景 alpha 表。
 
@@ -1038,14 +1057,15 @@ def _segment_dip(tl) -> dict[int, float]:
     深色片里读作闪一下）。首段（帧 0）没有前段，跳过。
     """
     dips: dict[int, float] = {}
+    count=segment_dip_frames(tl)
     for i in range(1, len(tl["beats"])):
         if tl["beats"][i]["seg_title"] == tl["beats"][i - 1]["seg_title"]:
             continue
         n = int(round(tl["beats"][i]["start"] * common.FPS))
-        for j in range(1, SEG_DIP_FRAMES + 1):
+        for j in range(1, count + 1):
             if n - j >= 0:
-                dips[n - j] = _ease(j / SEG_DIP_FRAMES)       # 出场侧：越靠边界越淡
-            dips[n + j - 1] = _ease(j / SEG_DIP_FRAMES)     # 入场侧：越靠边界越淡
+                dips[n - j] = _ease(j / count)
+            dips[n + j - 1] = _ease(j / count)
     return dips
 
 
@@ -1053,6 +1073,23 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
     geo = common.ASPECTS[aspect]
     lay = Layout(geo)
     tl = spec_mod.timeline(slug)
+    directed = tl.get('motion_profile') == 'precharge-directed'
+    profile = tl.get('motion_profile')
+    lesson = profile in {'current-loop', 'series-drop-v1', 'open-divider-v1',
+                         'loaded-divider-v1', 'reference-ground-v1'}
+    if lesson:
+        if profile == 'reference-ground-v1':
+            from reference_ground_motion import draw as draw_lesson
+        elif profile == 'loaded-divider-v1':
+            from loaded_divider_motion import draw as draw_lesson
+        elif profile == 'open-divider-v1':
+            from open_divider_motion import draw as draw_lesson
+        elif profile == 'series-drop-v1':
+            from series_drop_motion import draw as draw_lesson
+        else:
+            from lesson_motion import draw as draw_lesson
+    if any(e['layout'] == 'lesson' for e in tl['beats']) and not lesson:
+        raise NotImplementedError('lesson animation requires an implemented motion profile')
     if not geo.portrait:
         for e in tl["beats"]:
             if e["layout"] == "figure" and len(e["on_screen"]) > 2:
@@ -1064,7 +1101,14 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
     if preview is not None:
         e = spec_mod.preview_beat(tl, preview)
         img = beat_base(geo, lay, tl, e, e["vo"][:18])
-        paste_preview_clip(img, tl, e, aspect)
+        if directed:
+            import precharge_director
+            frame=round(e['vo_dur']*.55*common.FPS)
+            precharge_director.draw(img,geo,e,frame/common.FPS,clip_frame_index(e,frame)/common.FPS)
+        elif lesson:
+            draw_lesson(img,geo,e,e['vo_dur']*.55)
+        else:
+            paste_preview_clip(img, tl, e, aspect)
         p = common.ROOT / ".local" / f"preview-{tl['slug']}-{aspect}-{preview}.png"
         img.save(p)
         print(f"  预览 {common.rel(p)}（beat {e['id']} / {e['layout']}）")
@@ -1072,13 +1116,15 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
 
     total_frames = int(round(tl["duration"] * common.FPS))
     common.have_tmp_disk(out, 200)
+    encoder_log_path = ep_dir / f'{tl["slug"]}-{aspect}-encoder.log'
+    encoder_log = encoder_log_path.open('wb')
     enc = subprocess.Popen(
         [common.ffmpeg_exe(), "-hide_banner", "-y", "-loglevel", "error",
          "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{geo.w}x{geo.h}", "-r", str(common.FPS), "-i", "-",
          "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
          "-an", "-movflags", "+faststart", str(out)],
-        stdin=subprocess.PIPE, stderr=subprocess.PIPE)
-    assert enc.stdin and enc.stderr
+        stdin=subprocess.PIPE, stderr=encoder_log)
+    assert enc.stdin
     t0 = time.time()
     sources: dict[str, ClipSource] = {}
     written = 0
@@ -1093,7 +1139,7 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
     kb_flip = 0                                  # 相邻 figure beat 交替缓推方向，边界不跳
     last_bucket = None
     for e in tl["beats"]:
-        caps = spec_mod.caption_windows(e["vo_dur"], spec_mod.split_captions(e["vo"]))
+        caps = spec_mod.beat_captions(e)
         # 本 beat 是不是一段的开头：是则走过场，不再做内容区交叉淡化（一次边界一种处理）
         seg_start = int(round(e["start"] * common.FPS)) in seg_starts
         # 帧数按全局时间边界取，不按本 beat 时长各自 round：74 个 beat 各自 round 再求和
@@ -1103,7 +1149,7 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
         src = None
         fb = None
         kb_dir = 1
-        if e["svg"]:
+        if e["svg"] and not directed:
             # 尺寸与落点都取 timeline 里那份 rect（capture 就是按它截的）：自己再算一遍
             # figure_box 会去找一个从来没被捕获过的文件名，还会把图贴在图区左上角而不是居中位
             x, y, fw, fh = rects[e["svg"]][e["layout"]]
@@ -1113,7 +1159,8 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
             if not mp4.exists():
                 raise FileNotFoundError(f"clip 还没捕获：{common.rel(mp4)}（先跑 capture.py）")
             meta = common.load_json(meta_p, {}) or {}
-            src = ClipSource(mp4, cw, ch, bool(meta.get("repeating", True)))
+            dw,dh=(fw,fh) if tl.get('motion_profile') == 'precharge-instruments' else (cw,ch)
+            src = ClipSource(mp4, dw, dh, bool(meta.get("repeating", True)))
             sources[e["svg"]] = src
             fb = (x, y, fw, fh)
             kb_dir = 1 if kb_flip % 2 == 0 else -1
@@ -1129,7 +1176,7 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
             p = min(1.0, i / REVEAL_FRAMES)
             progress = written / max(total_frames - 1, 1)
             progress_bucket = int(progress * PROGRESS_BUCKETS) / PROGRESS_BUCKETS
-            animatable = e["layout"] in {"checklist", "quiz"}
+            animatable = directed or lesson or e["layout"] in {"checklist", "quiz"}
             # 交叉淡化只在这几个条件同时成立时做：
             #  ① 出场的那个 beat 内容区是**纯图形**（figure：clip 占满内容区，PIL 不画字）；
             #  ② 只混内容区，上下两条带子（集数/段名/大字结论/字幕）保持硬切；
@@ -1178,7 +1225,7 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
             img = beat_base(geo, lay, tl, e, cap, p, cap_p, progress)
             if src is not None:
                 assert fb is not None
-                fr = src.frame(i)
+                fr = src.frame(clip_frame_index(e, i))
                 if fr is not None:
                     # Ken Burns：4% 缓推。相邻带图 beat 交替 in/out，出场 1.04 正好接上
                     # 入场的 1.04，不会在边界跳回 1.0。先居中裁再按原路径缩到目标框。
@@ -1194,7 +1241,7 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
                     # 羽化边贴入：clip 画布是 flat INK，帧背景带环境光，硬贴会露暗框
                     img.paste(fr.resize((fb[2], fb[3]), Image.LANCZOS), (fb[0], fb[1]),
                               common.feather_mask(fb[2], fb[3]))
-            if animatable:
+            if animatable and e['layout'] in {'checklist','quiz'}:
                 d = __import__("PIL.ImageDraw", fromlist=["ImageDraw"]).Draw(img)
                 box = (geo.pad, geo.top + 10, geo.content_w, geo.content_h - 20)
                 prog = min(1.0, (t + (e["dur"] - e["vo_dur"])) / max(e["vo_dur"], 0.1))
@@ -1203,6 +1250,14 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
                                    (t % 1.0) if int(e.get("ticks", 0)) else 1.0)
                 else:
                     draw_quiz(img, d, box, e, lay, geo, prog)
+            if tl.get('motion_profile') == 'precharge-instruments':
+                import precharge_motion
+                precharge_motion.draw(img,geo,e,t,clip_frame_index(e,i)/common.FPS)
+            if directed:
+                import precharge_director
+                precharge_director.draw(img,geo,dict(e,chapter_start=seg_start),t,clip_frame_index(e,i)/common.FPS)
+            if lesson:
+                draw_lesson(img,geo,dict(e,chapter_start=seg_start),t)
             if fading:
                 assert prev_arr is not None
                 a = _ease((i + 1) / XFADE_FRAMES)
@@ -1242,11 +1297,15 @@ def render(slug: str, aspect: str, preview: int | None = None) -> Path:
         if n:
             prev_layout = e["layout"]
             prev_arr = np.frombuffer(b, dtype="uint8").astype("float32")
+        if src is not None:
+            src.close()
+        print(f"  {aspect} {e['id']}: {written}/{total_frames} frames",flush=True)
     for s in sources.values():
         s.close()
     enc.stdin.close()
-    err = enc.stderr.read().decode("utf-8", "replace")
     rc = enc.wait()
+    encoder_log.close()
+    err = encoder_log_path.read_text(encoding='utf-8',errors='replace')
     if rc != 0:
         raise RuntimeError(f"编码失败（{rc}）：{err[-1500:]}")
     secs = time.time() - t0

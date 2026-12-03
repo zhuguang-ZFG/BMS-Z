@@ -23,7 +23,9 @@ Model (synthetic teaching values, not any real pack's spec):
     symmetric degradation is invisible to the balanced bridge.
 
     Y-capacitance settling: chassis-side Y caps charge through the bridge
-    resistor; tau = C_Y * (Rb par (R+ + R-)), wait >= 5*tau before the
+    resistor; tau = C_Y * (Rb par R+ par R-). C_Y is the TOTAL rail-to-chassis
+    capacitance: zeroing the ideal pack source shorts the two rails. Wait
+    >= 5*tau before each
     second sample, otherwise U2 is still crawling and the solve is wrong.
 
 Cases (400 V system; GB/T 18384 teaching threshold 100 ohm/V -> 40 kohm,
@@ -42,7 +44,7 @@ import math
 U = 400.0        # pack voltage (V), synthetic teaching value
 RB = 100e3       # known bridge resistor (ohm)
 R_FAULT = 40e3   # insulation fault threshold: 400 V * 100 ohm/V
-C_Y = 1e-6       # chassis-side Y capacitance (F)
+C_Y = 1e-6       # TOTAL positive + negative rail-to-chassis capacitance (F)
 U_HALF = U / 2.0  # balanced-bridge midpoint of a healthy symmetric system
 
 
@@ -80,9 +82,8 @@ def verdict(rp, rm):
 
 
 def tau_wait(rp, rm):
-    """tau = C_Y * (Rb par (R+ + R-)); recommended wait = 5*tau."""
-    series = rp + rm
-    req = RB if math.isinf(series) else RB * series / (RB + series)
+    """Ideal voltage-source model: all three resistors are in parallel."""
+    req = 1.0 / (1.0 / RB + 1.0 / rp + 1.0 / rm)
     tau = C_Y * req
     return req, tau, 5.0 * tau
 
@@ -120,7 +121,8 @@ def main():
         print(f"  Y-cap settling:    Req = {req / 1e3:6.1f} kohm, "
               f"tau = {1e3 * tau:6.1f} ms, wait >= 5*tau = {wait:.2f} s")
     print()
-    print(f"recommended wait before the 2nd measurement: >= {wait_max:.2f} s")
+    print(f"largest case-specific 5*tau: {wait_max:.6f} s")
+    print(f"healthy-limit wait budget per measurement: {5 * C_Y * RB:.6f} s")
     print()
     ra = res["A"]
     rb = res["B"]
@@ -129,7 +131,6 @@ def main():
                   else "WARN" if 500e3 <= 2.0 * R_FAULT else "NORMAL")
     expected_b = ("FAULT" if 40e3 <= R_FAULT * (1.0 + 1e-9)
                   else "WARN" if 40e3 <= 2.0 * R_FAULT else "NORMAL")
-    expected_wait = 5.0 * C_Y * RB
     checks = [
         ("case A solved R+ = 500 kohm", abs(ra[0] - 500e3) < 1.0),
         ("case A R- = inf", math.isinf(ra[1])),
@@ -144,8 +145,8 @@ def main():
         ("case C detected by unbalanced bridge", abs(rc[0] - 100e3) < 0.1),
         ("U1 + U2 < U for every case",
          all(r[2] + r[3] < U for r in (ra, rb, rc))),
-        (f"wait recommendation >= {expected_wait:.2f} s",
-         math.isclose(wait_max, expected_wait, rel_tol=1e-12, abs_tol=1e-12)),
+        ("all case waits below the open-insulation limit 5*C_Y*Rb",
+         0.0 < wait_max < 5.0 * C_Y * RB),
     ]
     n_ok = 0
     for cname, ok in checks:

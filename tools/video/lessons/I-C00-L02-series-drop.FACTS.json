@@ -1,0 +1,111 @@
+{
+  "slug": "I-C00-L02-series-drop",
+  "source_sha256": {
+    "analog/docs/p1-01-ch0.md": "27bbe3302efda2e9861f773581c46e526dd60abcb3d824787fe9ce69241f4b80"
+  },
+  "facts": [
+    {
+      "id": "F01",
+      "level": "demo",
+      "claim": "沿用上一讲的理想 5 V 直流电源 V1、闭合开关 S1、理想导线和线性电阻 R1＝1 kΩ、R2＝4 kΩ。A→R1→B→R2→C，C 接电源负端；稳态且没有分支。片中读数均为理想模型计算。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.1、0.2，5 V 串联算例和四拍图"},
+        {"path": "tools/video/lessons/I-C00-L01-current-loop.SPEC.md", "locator": "主图与符号：节点位置及 S1、V1 标号"}
+      ]
+    },
+    {
+      "id": "F02",
+      "level": "T2",
+      "claim": "在没有分支的直流稳态串联路径里，两只电阻和回线的电流相同；没有持续的净电荷积累。下文只对该路径使用同一个 I。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.2 四拍图后的 KCL 与稳态限定"}
+      ]
+    },
+    {
+      "id": "F03",
+      "level": "T2",
+      "claim": "对线性电阻 U＝I×R，其中 U 是同一只电阻两端沿电流方向的压降，I 是流过它的电流，R 是它的阻值。U、I、R 分别以伏、安、欧计量；仅在 I 相同时，阻值大的电阻压降更大。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.2 欧姆定律（书稿以 V 记电压）；0.7 单位与工程记号"}
+      ]
+    },
+    {
+      "id": "F04",
+      "level": "demo",
+      "claim": "从 A、C 看这两只串联电阻，R总＝R1＋R2＝5 kΩ；同一个 I 分别乘 R1、R2 后相加，等于 I×(R1＋R2)。等效总阻值用于求 I，不能代替图中用于测量的中点 B。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.2 串联算例与沿回路加起两段压降"},
+        {"path": "tools/video/current_loop_model.py", "locator": "series_loop：总阻值为两段阻值之和"}
+      ]
+    },
+    {
+      "id": "F05",
+      "level": "demo",
+      "claim": "I＝5 V÷5 kΩ＝5 V÷5000 Ω＝0.001 A＝1 mA。kΩ 是千欧，mA 是千分之一安；数值以 V 和 kΩ 代入时，所得单位为 mA。5 V 属于 A、C 两端，直接除以 R1 的 1 kΩ 不是这条串联路的算法。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.2 算一笔、0.7 工程记号与单位"},
+        {"path": "tools/video/current_loop_model.py", "locator": "series_loop：I＝V1/(R1＋R2)；voltage_drop_evidence 的 base"}
+      ]
+    },
+    {
+      "id": "F06",
+      "level": "demo",
+      "claim": "基准电路 R1 压降为 1 mA×1 kΩ＝1 V，R2 压降为 1 mA×4 kΩ＝4 V。两只电阻的电流均为 1 mA；1 V 和 4 V 只描述各自两端的电位差。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.2 图注与同一电流下两段压降"},
+        {"path": "tools/video/current_loop_model.py", "locator": "voltage_drop_evidence base 的 drops_v"}
+      ]
+    },
+    {
+      "id": "F07",
+      "level": "demo",
+      "claim": "以 C 为 0 V 参考，沿集总回路 C→A→B→C 依次为 0、5、4、0 V。理想闭合开关和导线无压降；跨源升 5 V，跨 R1、R2 分别降 1 V、4 V，带号验算为 +5 V−1 V−4 V＝0 V。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.2 KVL 的集总模型；0.4 参考点"},
+        {"path": "tools/video/current_loop_model.py", "locator": "voltage_drop_evidence base 的 loop_steps_v"}
+      ]
+    },
+    {
+      "id": "F08",
+      "level": "T2",
+      "claim": "直流电压档显示红笔端电位减黑笔端电位，电压表跨接被量的两点。理想电压表不分走电流；真实表有有限输入阻抗，本讲不计算它对电路的影响。C 是所选参考节点，不表示必须接大地。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.4 参考点、0.5 表笔极性及真实表的有限输入阻抗、0.7 两点差值；本片取无限输入电阻极限"}
+      ]
+    },
+    {
+      "id": "F09",
+      "level": "demo",
+      "claim": "基准电路中红 A／黑 B 得 +1 V（R1 两端），红 B／黑 C 得 +4 V（R2 两端，也是在 C 为参考时的 B 点电压），红 A／黑 C 得 +5 V。黑笔固定在 C 时，红笔从 A 移到 B，读数由 +5 V 变 +4 V；相差 1 V。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.2 数字算例和 0.5 红黑表笔"},
+        {"path": "tools/video/current_loop_model.py", "locator": "voltage_drop_evidence base 的 probe_readings_v；红节点电位减黑节点电位"}
+      ]
+    },
+    {
+      "id": "F10",
+      "level": "demo",
+      "claim": "同一对节点交换理想电压表的红黑表笔：红 A／黑 B 为 +1 V，红 B／黑 A 为 −1 V。电源接法、各节点电位和约定电流方向保持不变。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.5 换黑表笔时的符号例子"},
+        {"path": "tools/video/current_loop_model.py", "locator": "voltage_drop_evidence base 的 AB、BA"}
+      ]
+    },
+    {
+      "id": "F11",
+      "level": "demo",
+      "claim": "练习只把 R2 改成 9 kΩ，仍用 5 V 和 1 kΩ 的 R1。总阻值 10 kΩ，I＝0.5 mA；R1 压降 0.5 V，R2 压降 4.5 V，两段和为 5 V。红 B／黑 C 时读 +4.5 V。与原回路相比，电流变小而 R2 压降变大；两种工况的电流不同，须重算。",
+      "sources": [
+        {"path": "tools/video/current_loop_model.py", "locator": "voltage_drop_evidence larger_r2；V1/(R1＋R2)，再逐段乘 R"}
+      ]
+    },
+    {
+      "id": "F12",
+      "level": "T2",
+      "claim": "中点不另接负载时，本例的同一个 I 可用于上下两臂；若额外接上负载，需按新的分支关系分析。空载分压通式及带载复算留到后续讲次。",
+      "sources": [
+        {"path": "analog/docs/p1-01-ch0.md", "locator": "0.3 分压器：空载推导及带载的节点方程"}
+      ]
+    }
+  ]
+}

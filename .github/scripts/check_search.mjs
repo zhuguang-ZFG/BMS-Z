@@ -21,13 +21,14 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
-import { gzipSync } from 'node:zlib'
+import { pathToFileURL } from 'node:url'
 
 import MiniSearch from 'minisearch'
 
 import { BASE as baseFromConfig } from '../../docs/.vitepress/base.ts'
 import { tokenizeCjk } from '../../docs/.vitepress/cjk-search.ts'
 import { readingRoutes } from '../../docs/.vitepress/book-sources.mjs'
+import { reportSearch } from './search-report.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..')
 const DOCS = path.join(ROOT, 'docs')
@@ -69,7 +70,7 @@ function walk(dir, match, out = []) {
 }
 
 /** 索引产物：一个只导出 JSON 字符串的 chunk，文件名带构建哈希。 */
-function readIndexChunk() {
+async function readIndexChunk() {
   const chunks = path.join(DIST, 'assets', 'chunks')
   const file = readdirSync(chunks).find((f) => f.startsWith('@localSearchIndexroot'))
   if (!file) {
@@ -77,10 +78,17 @@ function readIndexChunk() {
     return null
   }
   const src = readFileSync(path.join(chunks, file), 'utf8')
-  const m = src.match(/const t='([\s\S]*?)';export/)
-  if (!m) fail(`看不懂索引 chunk 的格式：${file}`)
-  // loadJSON 吃的是 JSON 文本本身，不要先 parse 成对象。
-  return m ? { file, src, json: m[1] } : null
+  try {
+    // Execute the same deferred decode the browser receives, rather than depend
+    // on a minifier's variable name or quote style. Both old strings and the
+    // losslessly packed index resolve to MiniSearch's standard JSON string.
+    const json = await (await import(pathToFileURL(path.join(chunks, file)).href)).default
+    if (typeof json !== 'string') throw new Error('索引未还原为 JSON 字符串')
+    return { file, src, json }
+  } catch (error) {
+    fail(`索引 chunk 无法还原：${file}：${error.message}`)
+    return null
+  }
 }
 
 /**
@@ -186,7 +194,7 @@ function pageUrlOf(mdFile) {
   return BASE + rel.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html')
 }
 
-const chunk = readIndexChunk()
+const chunk = await readIndexChunk()
 if (!chunk) {
   console.error('FAIL: 检索门禁起不来——')
   for (const line of failures) console.error('  ' + line)
@@ -216,15 +224,19 @@ const indexedPages = new Set(
   Object.values(JSON.parse(chunk.json).documentIds).map((id) => String(id).split('#')[0])
 )
 const markdowns = walk(DOCS, (n) => n.endsWith('.md'))
-const searchableDocs = markdowns.filter((f) => !path.relative(DOCS, f).startsWith(`book${path.sep}`) && !/^search:\s*false\s*$/m.test(readFileSync(f, 'utf8').slice(0, 2000)))
-for (const md of searchableDocs) {
-  const url = pageUrlOf(md)
-  if (!indexedPages.has(url)) fail(`${path.relative(ROOT, md)} 没进搜索索引（URL ${url} 在索引里查不到）`)
+const searchableDocs = markdowns.flatMap((file) => {
+  if (path.relative(DOCS, file).startsWith(`book${path.sep}`)) return []
+  const source = readFileSync(file, 'utf8')
+  if (/^search:\s*false\s*$/m.test(source.slice(0, 2000))) return []
+  return [{ file, url: pageUrlOf(file), text: searchableText(source) }]
+})
+for (const doc of searchableDocs) {
+  if (!indexedPages.has(doc.url)) fail(`${path.relative(ROOT, doc.file)} 没进搜索索引（URL ${doc.url} 在索引里查不到）`)
 }
 
 const dynamicDocs = readingRoutes().map((route) => ({
   url: `${BASE}book/${route.params.chapter}.html`,
-  source: route.content,
+  text: searchableText(route.content),
 }))
 for (const doc of dynamicDocs) {
   if (!indexedPages.has(doc.url)) fail(`书籍章节没进搜索索引：${doc.url}`)
@@ -234,11 +246,11 @@ for (const doc of dynamicDocs) {
 const rows = []
 for (const term of TERMS) {
   const truth = new Set()
-  for (const md of searchableDocs) {
-    if (searchableText(readFileSync(md, 'utf8')).includes(term)) truth.add(pageUrlOf(md))
+  for (const doc of searchableDocs) {
+    if (doc.text.includes(term)) truth.add(doc.url)
   }
   for (const doc of dynamicDocs) {
-    if (searchableText(doc.source).includes(term)) truth.add(doc.url)
+    if (doc.text.includes(term)) truth.add(doc.url)
   }
   if (!truth.size) {
     fail(`真值表里的「${term}」在正文里一次都没出现：这条用例证明不了任何事，换一个句中词`)
@@ -263,25 +275,10 @@ for (const term of TERMS) {
   rows.push([term, truth.size, hits.size])
 }
 
-function report() {
-  if (failures.length) {
-    console.error(`FAIL: 检索门禁 ${failures.length} 处不过：`)
-    for (const line of failures) console.error('  ' + line)
-    process.exit(1)
-  }
-  const kb = (n) => `${(n / 1024).toFixed(0)}KB`
-  const gzipBytes = gzipSync(chunk.src, { level: 6 }).length
-  // 移动成本门（P2.5）：索引在页面空闲后按需拉取，不挡首屏，但一次搜索要付的
-  // 流量得有上限。2026-11-08 实测 gzip 1098KB；按基线 +10% 设 1200KB，再触顶先审
-  // 内容增量或做分片，不允许只抬线。深研分片另有独立预算（P2.6 装配时登记）。
-  const MOBILE_GZIP_BUDGET = 1200 * 1024
-  if (gzipBytes > MOBILE_GZIP_BUDGET) {
-    fail(`搜索索引 gzip ${kb(gzipBytes)} 超过移动成本预算 ${kb(MOBILE_GZIP_BUDGET)}：先审内容增量或分片，不抬线`)
-  }
-  console.log(`ok: 索引 ${chunk.file}，${index.documentCount} 个段落，${kb(Buffer.byteLength(chunk.src, 'utf8'))}（gzip ${kb(gzipBytes)}，移动预算 ${kb(MOBILE_GZIP_BUDGET)} 内）`)
-  for (const [term, truth, hits] of rows) console.log(`  「${term}」正文 ${truth} 页 → 搜索命中 ${hits} 页`)
-  console.log(`ok: 分词函数已随站点数据进浏览器，且与索引端一致；${searchableDocs.length + dynamicDocs.length} 篇全部在索引里（含书籍）`)
-  process.exit(0)
-}
-
-report()
+process.exit(reportSearch({
+  failures,
+  chunk,
+  documentCount: index.documentCount,
+  rows,
+  searchableDocCount: searchableDocs.length + dynamicDocs.length,
+}))

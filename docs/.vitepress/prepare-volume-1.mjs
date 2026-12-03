@@ -16,6 +16,7 @@ import {
   volumeOneAssets, volumeOneDocs, volumeOneManifestPath,
 } from './volume-1-sources.mjs'
 import { rewriteCrossLinksForSite } from './cross-volume.mjs'
+import { prepareWhiteboardMedia, withWhiteboardVideo } from './whiteboard-media.mjs'
 
 export const generatedDir = path.join(repoRoot, 'docs', 'volume-1')
 export const generatedAssetsDir = path.join(repoRoot, 'docs', 'public', 'volume-1-assets')
@@ -164,7 +165,7 @@ export function transformPage(source, sourceFile) {
   body = body.replace(/(\]\()(?:\.\/)?CONTRIBUTORS\.md\)/g, `$1${analogRepo}/blob/main/CONTRIBUTORS.md)`)
   body = body.replace(/(\]\()(?:\.\/)?LICENSE\)/g, `$1${analogRepo}/blob/main/LICENSE)`)
   body = body.replace(/<!-- slot:[\w-]+ -->\n?/g, '')
-  return body
+  return withWhiteboardVideo(body)
 }
 
 function ensureTitle(source, title) {
@@ -191,14 +192,16 @@ function ensureTitle(source, title) {
   return promoted ? lines.join('\n') : `# ${title}\n\n${source}`
 }
 
-function pageFrontmatter(title) {
-  return `---\ndescription: ${JSON.stringify(`${title}：模拟电路之路卷一。`)}\neditLink: false\n---\n\n`
+function pageFrontmatter(title, searchable = true) {
+  const search = searchable ? '' : 'search: false\n'
+  return `---\n${search}description: ${JSON.stringify(`${title}：模拟电路之路卷一。`)}\neditLink: false\n---\n\n`
 }
 
 export function buildPageContent(page) {
   const body = ensureTitle(
     transformPage(page.source, path.join(volumeOneDocs, page.file)), page.title)
-  return `${pageFrontmatter(page.title)}${body.trim()}\n\n${marker}\n`
+  const front = pageFrontmatter(page.title, page.file !== 'p9-12-changelog.md')
+  return `${front}${body.trim()}\n\n${marker}\n`
 }
 
 const chapterLabels = {
@@ -387,6 +390,7 @@ function cleanGenerated() {
 }
 
 export function prepareVolumeOne() {
+  prepareWhiteboardMedia()
   cleanGenerated()
   const outputs = new Map()
   for (const page of volumeOne.pages) {

@@ -50,6 +50,7 @@ class ArtifactFreshnessTests(unittest.TestCase):
     def test_newer_volume_i_inputs_mark_artifact_stale(self):
         inputs = (
             "analog/analog-book/data/animations.yml",
+            "analog/docs/superpowers/visual/visual-manifest.yml",
             "analog/analog-book/build_book.py",
             "analog/analog-book/build_print_book.py",
             "analog/scripts/build_site.py",
@@ -162,14 +163,16 @@ class ArtifactFreshnessTests(unittest.TestCase):
             os.utime(artifact, (now + 150, now + 150))
             os.utime(note, (now + 200, now + 200))
 
-            with (
-                patch.object(build, "ROOT", root),
-                patch.object(build, "EXPECTED", {"II": ["book.html"]}),
-                patch.object(build, "VOLUME_DIR", {"II": output_dir}),
-                patch.object(build, "HTML_LIMITS_BYTES", {"II": 1024}),
-            ):
-                checks, _ = build.check_artifacts()
-            self.assertEqual("ok", checks[0]["status"])
+            for volume in ("I", "II"):
+                with (
+                    self.subTest(volume=volume),
+                    patch.object(build, "ROOT", root),
+                    patch.object(build, "EXPECTED", {volume: ["book.html"]}),
+                    patch.object(build, "VOLUME_DIR", {volume: output_dir}),
+                    patch.object(build, "HTML_LIMITS_BYTES", {volume: 1024}),
+                ):
+                    checks, _ = build.check_artifacts()
+                    self.assertEqual("ok", checks[0]["status"])
 
 
 if __name__ == "__main__":

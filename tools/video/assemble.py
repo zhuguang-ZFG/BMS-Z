@@ -6,8 +6,9 @@ start/end 取，这样画面上大字出现的那一帧和 blip 响的那一样�
 一次，漂到集尾就是口型对不上字幕。
 
 三件事的形状：
-  旁白 —— 每条 beat 的语音放在它的 start（上一句的 gap 已经算在时间轴里），句内不压
-    缩不 limiting，只按整集的**活动段 RMS** 定一个总增益。edge-tts 每条的响度本来就
+  旁白 —— 每条 beat 的语音放在它的 start（上一句的 gap 已经算在时间轴里），默认只按
+    整集的**活动段 RMS** 定一个总增益；显式启用 sapi-gentle 时先轻压突出的峰值。
+    edge-tts 每条的响度本来就
     一致，逐句归一反而会把"这句话说得轻"这个信息抹掉。
   BGM —— 走全局拍网格：循环点钉在 t=0，换曲处取的是同一网格上不同的样本区间。三条曲子
     同 132 BPM、同 Am–F–C–G 走向，只有密度不同，所以换曲落在任意时刻鼓点都不会错位，
@@ -30,6 +31,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -86,7 +88,7 @@ def narrate_engine(slug: str) -> str:
 def voice_path(beat: dict, engine: str) -> Path:
     """和 narrate 同一个缓存键：sha(vo, voice, rate, engine)。改一个字 → 键变了 → 这里报缺文件，
     而不是悄悄用上一次的旧配音，这是音画漂移里最难查的一种。"""
-    key = common.sha(beat["vo"], beat["voice"], beat["rate"], engine)
+    key = common.voice_cache_key(beat["vo"], beat["voice"], beat["rate"], engine)
     p = common.TTS / f"{key}.wav"
     if not p.exists():
         raise FileNotFoundError(f"缺旁白音频 {common.rel(p)}（beat {beat['id']}）：先跑 narrate.py")
@@ -102,6 +104,11 @@ def build_voice(tl: dict, engine: str):
     for e in tl["beats"]:
         x, _ = common.read_wav(voice_path(e, engine))
         x = x[:, 0]
+        gain_db = float(e.get('voice_gain_db', 0.))
+        if not -12. <= gain_db <= 0.:
+            raise ValueError(f'Invalid per-beat voice gain: {gain_db}')
+        if gain_db:
+            x = x * 10**(gain_db/20)
         a = int(round(e["start"] * SR))
         b = min(a + x.shape[0], n)
         if b > a:
@@ -126,6 +133,30 @@ def rms_target_gain(voice):
     peak = float(np.max(np.abs(voice))) or 1e-9
     gain = min(10.0 ** (VOICE_RMS_DB / 20.0) / max(active_rms, 1e-9), CEILING / peak)
     return gain, active_rms, peak
+
+
+def prepare_voice(voice, slug: str):
+    """Opt-in peak/DC control for SAPI, preserving sample count and speaking rate."""
+    import numpy as np
+
+    mode = spec_mod.load_spec(slug).get('voice_processing', 'none')
+    if mode == 'none':
+        return voice
+    if mode != 'sapi-gentle':
+        raise ValueError(f'Unknown voice_processing: {mode}')
+    if narrate_engine(slug) != 'sapi':
+        raise ValueError('sapi-gentle requires the SAPI recording approved for this episode')
+    process = subprocess.run([
+        common.ffmpeg_exe(), '-v', 'error', '-f', 'f64le', '-ar', str(SR), '-ac', '1',
+        '-i', 'pipe:0', '-af',
+        'acompressor=threshold=0.18:ratio=3:attack=3:release=80:knee=2.828:makeup=1,'
+        'highpass=f=20:p=1',
+        '-f', 'f64le', 'pipe:1'],
+        input=np.asarray(voice,dtype='<f8').tobytes(), capture_output=True, check=True)
+    out = np.frombuffer(process.stdout,dtype='<f8').copy()
+    if out.shape != voice.shape or not np.isfinite(out).all():
+        raise RuntimeError('Voice compression changed duration or produced invalid samples')
+    return out
 
 
 def spans_of(tl: dict) -> list[tuple[float, float, str]]:
@@ -226,13 +257,23 @@ def mix(slug: str, write_mix: bool = True):
     tl = spec_mod.timeline(slug)
     engine = narrate_engine(tl["slug"])
     voice, n, placed = build_voice(tl, engine)
+    voice = prepare_voice(voice, slug)
     gain, active_rms, vpeak = rms_target_gain(voice)
     voice *= gain
-    bgm_bus, nspans = build_bgm(tl, n)
     env = bgm.vo_envelope(voice)
     env_s = bgm.envelope_at(env, n)      # 帧包络拉到样本级：拿它当掩码数 BGM 电平才对得上样本
-    bgm_ducked = bgm.duck(bgm_bus, env_s)
-    sfx_bus, hits = build_sfx(tl, n)
+    sound_meta = None
+    if tl.get('sound_design') == 'warm-notebook-v1':
+        import sound_design
+        bgm_ducked,sfx_bus,sound_meta=sound_design.build(tl,voice)
+        bgm_bus=bgm_ducked
+        nspans=len(sound_meta['moods'])
+        hits=len(sound_meta['action_sounds'])
+        env_s=sound_design.speech_envelope(tl,n)
+    else:
+        bgm_bus, nspans = build_bgm(tl, n)
+        bgm_ducked = bgm.duck(bgm_bus, env_s)
+        sfx_bus, hits = build_sfx(tl, n)
     mixy = voice + bgm_ducked + sfx_bus
     peak = float(np.max(np.abs(mixy)))
     headroom = 1.0
@@ -258,14 +299,17 @@ def mix(slug: str, write_mix: bool = True):
         "seconds": round(tl["duration"], 4), "samples": want, "sample_rate": SR,
         "video_frames": video_frames,
         "voice_gain": round(float(gain), 5),
+        "voice_beat_gains_db": {e['id']: e['voice_gain_db'] for e in tl['beats'] if e.get('voice_gain_db')},
         "voice_active_rms_db": _rms_db(np.array([active_rms * gain])),
         "voice_peak_pre": round(vpeak, 5),
+        "voice_processing": spec_mod.load_spec(slug).get('voice_processing','none'),
         "bgm_spans": nspans, "bgm_rms_before_duck": round(float(np.sqrt(np.mean(bgm_bus ** 2))), 5),
         "bgm_rms_ducked": round(float(np.sqrt(np.mean(bgm_ducked ** 2))), 5),
         "sfx_hits": hits, "mix_peak": round(peak, 5), "headroom": round(headroom, 5),
         "mix_rms": round(float(np.sqrt(np.mean(mixy ** 2))), 5),
         "duck_during_speech_db": _rms_db(bgm_ducked[env_s > 0.6]),
         "duck_in_gaps_db": _rms_db(bgm_ducked[env_s < 0.05]),
+        "sound_design": sound_meta,
     }
     wav = common.EPISODES / tl["slug"] / f"{tl['slug']}-mix.wav"
     if write_mix:
@@ -359,6 +403,39 @@ def assemble(slug: str, aspect: str) -> Path:
     return out
 
 
+def sound_mix_failures(tl: dict, meta: dict) -> list[str]:
+    """Validate the actual sound profile; short sentence gaps need not release music."""
+    fails = []
+    if tl.get('sound_design') == 'warm-notebook-v1':
+        sound = meta.get('sound_design') or {}
+        margin = sound.get('speech_music_margin_db')
+        if sound.get('profile') != 'warm-notebook-v1':
+            fails.append('Missing directed sound profile')
+        if not isinstance(margin, (int, float)) or not 14.999 <= margin < 100:
+            fails.append(f'Voice/music margin {margin} dB is below 15 dB or invalid')
+        expected = []
+        previous = None
+        for beat in tl['beats']:
+            if previous is not None and previous != beat['seg']:
+                expected.append((max(0., beat['start']-.24), 'sweep'))
+            previous = beat['seg']
+            expected.extend((beat['start']+cue['second'], cue['sound'])
+                for cue in beat.get('effect_cues', []) if cue.get('sound'))
+        actual = sound.get('action_sounds', [])
+        if (meta['sfx_hits'] != len(expected) or len(actual) != len(expected)
+                or any(name != other_name or abs(at-other_at) > 1/SR
+                       for (at,name),(other_at,other_name) in zip(expected,actual, strict=False))):
+            fails.append('Directed sounds differ from narration cues or chapter boundaries')
+    else:
+        ds, dg = meta['duck_during_speech_db'], meta['duck_in_gaps_db']
+        if ds is None or dg is None or ds > dg-3.0:
+            fails.append(f'ducking 不够或方向反了：说话中 {ds} dB vs 留白 {dg} dB（要求至少低 3 dB）')
+        expected = sum(1 for beat in tl['beats'] if beat.get('sfx'))
+        if meta['sfx_hits'] != expected:
+            fails.append(f'SFX 摆了 {meta["sfx_hits"]}/{expected} 下')
+    return fails
+
+
 def selftest(slug: str) -> int:
     """不检查"代码跑通了"，检查那些错了不会报错、只会不好听的东西：摆位漂、ducking 方向反、
     换曲不在网格上、削顶、响度不达标。这几条错了视频照样出得来，观众却一眼（一耳）就能看出是机器活。"""
@@ -383,11 +460,7 @@ def selftest(slug: str) -> int:
     if not -22.0 <= m["voice_active_rms_db"] <= -16.0:
         fails.append(f"语音活动 RMS {m['voice_active_rms_db']} dBFS 不在 -22…-16，平台响度验收过不了")
     ds, dg = m["duck_during_speech_db"], m["duck_in_gaps_db"]
-    if ds is None or dg is None or ds > dg - 3.0:
-        fails.append(f"ducking 不够或方向反了：说话中 {ds} dB vs 留白 {dg} dB（要求说话中至少低 3 dB）")
-    want_sfx = sum(1 for e in tl["beats"] if e.get("sfx"))
-    if m["sfx_hits"] != want_sfx:
-        fails.append(f"SFX 摆了 {m['sfx_hits']}/{want_sfx} 下")
+    fails.extend(sound_mix_failures(tl,m))
     final = common.OUT / f"{tl['slug']}-16x9.mp4"
     if final.exists():
         lm = measure_output_loudness(final)
@@ -407,16 +480,20 @@ def selftest(slug: str) -> int:
         if float(np.max(np.abs(voice[a:a + int(0.06 * SR)]))) < 1e-4:
             fails.append(f"{e['id']} 的 start 处 60 ms 内没有语音——摆位漂了")
             break
-    gain, _, _ = rms_target_gain(voice)
+    gain, _, _ = rms_target_gain(prepare_voice(voice,slug))
     if abs(gain - m["voice_gain"]) > 1e-4:
         fails.append(f"增益不可复现：两次算出 {gain:.6f} 与 {m['voice_gain']:.6f}")
 
     # 换曲段必须落在同一全局拍网格上：拿单段重建和整集总线逐样本比（所有淡化窗除外）
-    bus, nspans = build_bgm(tl, n)
+    directed = tl.get('sound_design') == 'warm-notebook-v1'
+    if directed:
+        nspans = m['bgm_spans']
+    else:
+        bus, nspans = build_bgm(tl, n)
     xf = int(round(XFADE * SR))
     fi, fo = int(FADE_IN * SR), int(FADE_OUT * SR)
     checked = 0
-    for j, (t0_, t1_, tr) in enumerate(spans_of(tl)):
+    for j, (t0_, t1_, tr) in enumerate([] if directed else spans_of(tl)):
         a = max(0, int(round(t0_ * SR)))
         b = min(int(round(t1_ * SR)), n)
         lo, hi = a + (fi if j == 0 else xf), b - (fo if j + 1 == nspans else 0)

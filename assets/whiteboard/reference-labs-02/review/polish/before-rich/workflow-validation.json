@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "published": false,
+  "artifacts": {
+    "narration-script.json": "d55a7c146f6a5bdd982ce626835d88b84dba6a51efd7a0d759f2e30d6656ecff",
+    "drawing-timing.json": "a34c3d6b7e17aa5074ead925ba8b5a2479871a3532a3cbb302569a99cec5bd0e",
+    "timing.json": "a11aeb636b7a310e9c3124e133ce286d083dc3e2087445018baa25fd5a5dd2a6",
+    "reference-labs-02-polished.mp4": "503f46fd4076f2ff7dd4fb01162e90018c9924931e054c13388894d05d363aaf",
+    "reference-labs-02-polished-captioned.mp4": "4fa5a1bd0db9061cb72b9986d41dfe38a6adf35adec3ee7a9e2e91dc1db2f5bd",
+    "validation.json": "4964627fdede4f56ef91b8e7f7e6e93f0b5bcd03e9c8d8bd16d9e0d6b15d2477",
+    "narration-validation.json": "b42c10152104ca8b912261565aea15b45acc84bc34069e66487878ceeb139cb0",
+    "visual-validation.json": "429742172f895a600ba8f259318e61f8c356d3b1c99dffe422a3740509120162",
+    "browser-validation.json": "2306f86facbecc100a57bab1b07da912932c2ec91cb773958ddf6845bbb5c1da",
+    "index.html": "7fc2c41ab9fee40350d4e2214135e4cd5669e3c48ca9c0396317ed95f62884e9"
+  },
+  "scripts": {
+    "whiteboard_workflow_02.py": "b4c8df6910f323e64eaa12c787246a76d931053758b439f4d6e9b603e8f20c30",
+    "polish_whiteboard_labs_02.py": "c39d54aa23188ed0914cd8e31f9e284fb0a6352b0fb118117826e9951ae15a70",
+    "motion_whiteboard_labs_02.py": "d4f614cb582e312e97139c4204ea870dc64788f2b97e7ddfdb5881cedace9dda",
+    "check_whiteboard_polish_02.py": "bc0a2addb8d50c67633856c2ca1d7fce389504e7df37795cec50d6f430edbd99"
+  },
+  "limitations": [
+    "No complete human listening review",
+    "Browser emulation, not physical phone testing"
+  ]
+}

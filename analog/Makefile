@@ -16,6 +16,7 @@ bookdata:
 	$(PY) scripts/build_book_data.py --write
 
 labs:
+	$(PY) scripts/build_nonideal_labs.py
 	$(PY) scripts/build_lab_packages.py
 
 fonts:
@@ -66,6 +67,8 @@ remake-ship: remake-check
 	$(PY) scripts/build_readme.py --check
 
 test-static:
+	$(PY) scripts/build_nonideal_labs.py --check
+	$(PY) -B -m unittest discover -s scripts -p "test_nonideal_labs.py" -v
 	$(PY) -B -m unittest discover -s scripts -p "test_epub.py" -v
 	$(PY) -B -m unittest discover -s scripts -p "test_svg_assets.py" -v
 	$(PY) -B -m unittest discover -s scripts -p "test_readme_links.py" -v

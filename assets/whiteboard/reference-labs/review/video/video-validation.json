@@ -1,0 +1,345 @@
+{
+  "stage": 6,
+  "merged": false,
+  "videos": [
+    {
+      "scene": "scene-01-probe",
+      "title": "探头加载与显示",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "frames": 1800,
+      "seconds": 30.0,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio_tracks": 0,
+      "opening_max_rgb_error": 3,
+      "final_hold_seconds": 1,
+      "end_frame_checks": [
+        {
+          "frame": 1740,
+          "whole_frame_mae": 2.4542,
+          "foreground_mae": 5.0588
+        },
+        {
+          "frame": 1770,
+          "whole_frame_mae": 2.4534,
+          "foreground_mae": 4.9552
+        },
+        {
+          "frame": 1799,
+          "whole_frame_mae": 2.4534,
+          "foreground_mae": 4.9552
+        }
+      ],
+      "sample_checks": [
+        {
+          "frame": 0,
+          "seconds": 0.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-0000f.png"
+        },
+        {
+          "frame": 120,
+          "seconds": 2.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-0120f.png"
+        },
+        {
+          "frame": 180,
+          "seconds": 3.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-0180f.png"
+        },
+        {
+          "frame": 531,
+          "seconds": 8.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-0531f.png"
+        },
+        {
+          "frame": 891,
+          "seconds": 14.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-0891f.png"
+        },
+        {
+          "frame": 900,
+          "seconds": 15.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-0900f.png"
+        },
+        {
+          "frame": 1251,
+          "seconds": 20.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-1251f.png"
+        },
+        {
+          "frame": 1590,
+          "seconds": 26.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-1590f.png"
+        },
+        {
+          "frame": 1739,
+          "seconds": 28.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-1739f.png"
+        },
+        {
+          "frame": 1740,
+          "seconds": 29.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-1740f.png"
+        },
+        {
+          "frame": 1770,
+          "seconds": 29.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-1770f.png"
+        },
+        {
+          "frame": 1799,
+          "seconds": 29.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-probe-1799f.png"
+        }
+      ],
+      "video_sha256": "d83c19af8a9b709f757e69f2fa5509ed0adcd920d3256ad09f6b481b4d9b8cfa",
+      "bytes": 573072
+    },
+    {
+      "scene": "scene-02-sop",
+      "title": "SOP 联合约束",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "frames": 1800,
+      "seconds": 30.0,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio_tracks": 0,
+      "opening_max_rgb_error": 3,
+      "final_hold_seconds": 1,
+      "end_frame_checks": [
+        {
+          "frame": 1740,
+          "whole_frame_mae": 2.4153,
+          "foreground_mae": 3.9721
+        },
+        {
+          "frame": 1770,
+          "whole_frame_mae": 2.4142,
+          "foreground_mae": 3.8971
+        },
+        {
+          "frame": 1799,
+          "whole_frame_mae": 2.4142,
+          "foreground_mae": 3.8971
+        }
+      ],
+      "sample_checks": [
+        {
+          "frame": 0,
+          "seconds": 0.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-0000f.png"
+        },
+        {
+          "frame": 120,
+          "seconds": 2.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-0120f.png"
+        },
+        {
+          "frame": 180,
+          "seconds": 3.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-0180f.png"
+        },
+        {
+          "frame": 411,
+          "seconds": 6.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-0411f.png"
+        },
+        {
+          "frame": 525,
+          "seconds": 8.75,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-0525f.png"
+        },
+        {
+          "frame": 645,
+          "seconds": 10.75,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-0645f.png"
+        },
+        {
+          "frame": 786,
+          "seconds": 13.1,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-0786f.png"
+        },
+        {
+          "frame": 900,
+          "seconds": 15.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-0900f.png"
+        },
+        {
+          "frame": 963,
+          "seconds": 16.05,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-0963f.png"
+        },
+        {
+          "frame": 1251,
+          "seconds": 20.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-1251f.png"
+        },
+        {
+          "frame": 1590,
+          "seconds": 26.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-1590f.png"
+        },
+        {
+          "frame": 1739,
+          "seconds": 28.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-1739f.png"
+        },
+        {
+          "frame": 1740,
+          "seconds": 29.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-1740f.png"
+        },
+        {
+          "frame": 1770,
+          "seconds": 29.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-1770f.png"
+        },
+        {
+          "frame": 1799,
+          "seconds": 29.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-sop-1799f.png"
+        }
+      ],
+      "video_sha256": "6ead13f278f5aa3d1c105d037a51b7d7d7fb9378abf28ecefd3c1ab7a0b08c97",
+      "bytes": 526270
+    },
+    {
+      "scene": "scene-03-precharge",
+      "title": "预充命令与反馈",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "frames": 1800,
+      "seconds": 30.0,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio_tracks": 0,
+      "opening_max_rgb_error": 3,
+      "final_hold_seconds": 1,
+      "end_frame_checks": [
+        {
+          "frame": 1740,
+          "whole_frame_mae": 2.4011,
+          "foreground_mae": 4.0126
+        },
+        {
+          "frame": 1770,
+          "whole_frame_mae": 2.4011,
+          "foreground_mae": 4.0594
+        },
+        {
+          "frame": 1799,
+          "whole_frame_mae": 2.4011,
+          "foreground_mae": 4.0594
+        }
+      ],
+      "sample_checks": [
+        {
+          "frame": 0,
+          "seconds": 0.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-0000f.png"
+        },
+        {
+          "frame": 120,
+          "seconds": 2.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-0120f.png"
+        },
+        {
+          "frame": 180,
+          "seconds": 3.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-0180f.png"
+        },
+        {
+          "frame": 531,
+          "seconds": 8.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-0531f.png"
+        },
+        {
+          "frame": 891,
+          "seconds": 14.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-0891f.png"
+        },
+        {
+          "frame": 900,
+          "seconds": 15.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-0900f.png"
+        },
+        {
+          "frame": 1251,
+          "seconds": 20.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-1251f.png"
+        },
+        {
+          "frame": 1590,
+          "seconds": 26.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-1590f.png"
+        },
+        {
+          "frame": 1739,
+          "seconds": 28.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-1739f.png"
+        },
+        {
+          "frame": 1740,
+          "seconds": 29.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-1740f.png"
+        },
+        {
+          "frame": 1770,
+          "seconds": 29.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-1770f.png"
+        },
+        {
+          "frame": 1799,
+          "seconds": 29.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-03-precharge-1799f.png"
+        }
+      ],
+      "video_sha256": "782755b980fbd1fb8cc3946f4949dbb68c9c4c62cba7131b2d2076a069927b33",
+      "bytes": 468110
+    }
+  ]
+}

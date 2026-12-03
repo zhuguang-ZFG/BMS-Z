@@ -1,0 +1,590 @@
+{
+  "schema": 1,
+  "kind": "synthetic sequence replay, not hardware validation",
+  "config": {
+    "delta_v": 5.0,
+    "current_a": 0.5,
+    "age_ms": 100,
+    "precharge_ms": 500,
+    "feedback_ms": 50,
+    "overlap_ms": 20,
+    "minimum_rise_v": 5.0,
+    "initial_bus_fraction": 0.1
+  },
+  "rows": [
+    {
+      "scenario": "normal",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 100,
+          "state": "CLOSING",
+          "main_on": true,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 110,
+          "state": "CLOSING",
+          "main_on": true,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 130,
+          "state": "OPENING",
+          "main_on": true,
+          "precharge_on": false,
+          "reason": ""
+        },
+        {
+          "now_ms": 140,
+          "state": "READY",
+          "main_on": true,
+          "precharge_on": false,
+          "reason": ""
+        }
+      ],
+      "final": {
+        "now_ms": 140,
+        "state": "READY",
+        "main_on": true,
+        "precharge_on": false,
+        "reason": ""
+      },
+      "snapshot": null
+    },
+    {
+      "scenario": "voltage_equal",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 100,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        }
+      ],
+      "final": {
+        "now_ms": 100,
+        "state": "PRECHARGE",
+        "main_on": false,
+        "precharge_on": true,
+        "reason": ""
+      },
+      "snapshot": null
+    },
+    {
+      "scenario": "voltage_above_delta",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 100,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        }
+      ],
+      "final": {
+        "now_ms": 100,
+        "state": "PRECHARGE",
+        "main_on": false,
+        "precharge_on": true,
+        "reason": ""
+      },
+      "snapshot": null
+    },
+    {
+      "scenario": "current_equal",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 100,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        }
+      ],
+      "final": {
+        "now_ms": 100,
+        "state": "PRECHARGE",
+        "main_on": false,
+        "precharge_on": true,
+        "reason": ""
+      },
+      "snapshot": null
+    },
+    {
+      "scenario": "current_above",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 100,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        }
+      ],
+      "final": {
+        "now_ms": 100,
+        "state": "PRECHARGE",
+        "main_on": false,
+        "precharge_on": true,
+        "reason": ""
+      },
+      "snapshot": null
+    },
+    {
+      "scenario": "invalid",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "FAULT",
+          "main_on": false,
+          "precharge_on": false,
+          "reason": "invalid_measurement"
+        }
+      ],
+      "final": {
+        "now_ms": 20,
+        "state": "FAULT",
+        "main_on": false,
+        "precharge_on": false,
+        "reason": "invalid_measurement"
+      },
+      "snapshot": {
+        "reason": "invalid_measurement",
+        "now_ms": 20,
+        "state": "PRECHARGE",
+        "sample": {
+          "at_ms": 20,
+          "pack_v": 48.0,
+          "bus_v": 0.0,
+          "current_a": 0.0,
+          "valid": false,
+          "protection_ok": true,
+          "open_wire": false,
+          "main_closed": false,
+          "precharge_closed": false
+        }
+      }
+    },
+    {
+      "scenario": "stale",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 100,
+          "state": "FAULT",
+          "main_on": false,
+          "precharge_on": false,
+          "reason": "stale_measurement"
+        }
+      ],
+      "final": {
+        "now_ms": 100,
+        "state": "FAULT",
+        "main_on": false,
+        "precharge_on": false,
+        "reason": "stale_measurement"
+      },
+      "snapshot": {
+        "reason": "stale_measurement",
+        "now_ms": 100,
+        "state": "PRECHARGE",
+        "sample": {
+          "at_ms": 0,
+          "pack_v": 48.0,
+          "bus_v": 0.0,
+          "current_a": 0.0,
+          "valid": true,
+          "protection_ok": true,
+          "open_wire": false,
+          "main_closed": false,
+          "precharge_closed": false
+        }
+      }
+    },
+    {
+      "scenario": "before_timeout",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 499,
+          "state": "CLOSING",
+          "main_on": true,
+          "precharge_on": true,
+          "reason": ""
+        }
+      ],
+      "final": {
+        "now_ms": 499,
+        "state": "CLOSING",
+        "main_on": true,
+        "precharge_on": true,
+        "reason": ""
+      },
+      "snapshot": null
+    },
+    {
+      "scenario": "at_timeout",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 500,
+          "state": "FAULT",
+          "main_on": false,
+          "precharge_on": false,
+          "reason": "precharge_timeout"
+        }
+      ],
+      "final": {
+        "now_ms": 500,
+        "state": "FAULT",
+        "main_on": false,
+        "precharge_on": false,
+        "reason": "precharge_timeout"
+      },
+      "snapshot": {
+        "reason": "precharge_timeout",
+        "now_ms": 500,
+        "state": "PRECHARGE",
+        "sample": {
+          "at_ms": 500,
+          "pack_v": 48.0,
+          "bus_v": 44,
+          "current_a": 0.4,
+          "valid": true,
+          "protection_ok": true,
+          "open_wire": false,
+          "main_closed": false,
+          "precharge_closed": true
+        }
+      }
+    },
+    {
+      "scenario": "open_wire",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 30,
+          "state": "FAULT",
+          "main_on": false,
+          "precharge_on": false,
+          "reason": "open_wire"
+        }
+      ],
+      "final": {
+        "now_ms": 30,
+        "state": "FAULT",
+        "main_on": false,
+        "precharge_on": false,
+        "reason": "open_wire"
+      },
+      "snapshot": {
+        "reason": "open_wire",
+        "now_ms": 30,
+        "state": "PRECHARGE",
+        "sample": {
+          "at_ms": 30,
+          "pack_v": 48.0,
+          "bus_v": 0.0,
+          "current_a": 0.0,
+          "valid": true,
+          "protection_ok": true,
+          "open_wire": true,
+          "main_closed": false,
+          "precharge_closed": false
+        }
+      }
+    },
+    {
+      "scenario": "main_no_feedback",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 100,
+          "state": "CLOSING",
+          "main_on": true,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 150,
+          "state": "FAULT",
+          "main_on": false,
+          "precharge_on": false,
+          "reason": "main_close_feedback_timeout"
+        }
+      ],
+      "final": {
+        "now_ms": 150,
+        "state": "FAULT",
+        "main_on": false,
+        "precharge_on": false,
+        "reason": "main_close_feedback_timeout"
+      },
+      "snapshot": {
+        "reason": "main_close_feedback_timeout",
+        "now_ms": 150,
+        "state": "CLOSING",
+        "sample": {
+          "at_ms": 150,
+          "pack_v": 48.0,
+          "bus_v": 47,
+          "current_a": 0.0,
+          "valid": true,
+          "protection_ok": true,
+          "open_wire": false,
+          "main_closed": false,
+          "precharge_closed": true
+        }
+      }
+    },
+    {
+      "scenario": "precharge_stuck",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 100,
+          "state": "CLOSING",
+          "main_on": true,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 110,
+          "state": "CLOSING",
+          "main_on": true,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 130,
+          "state": "OPENING",
+          "main_on": true,
+          "precharge_on": false,
+          "reason": ""
+        },
+        {
+          "now_ms": 180,
+          "state": "FAULT",
+          "main_on": false,
+          "precharge_on": false,
+          "reason": "precharge_open_feedback_timeout"
+        }
+      ],
+      "final": {
+        "now_ms": 180,
+        "state": "FAULT",
+        "main_on": false,
+        "precharge_on": false,
+        "reason": "precharge_open_feedback_timeout"
+      },
+      "snapshot": {
+        "reason": "precharge_open_feedback_timeout",
+        "now_ms": 180,
+        "state": "OPENING",
+        "sample": {
+          "at_ms": 180,
+          "pack_v": 48.0,
+          "bus_v": 48,
+          "current_a": 0.0,
+          "valid": true,
+          "protection_ok": true,
+          "open_wire": false,
+          "main_closed": true,
+          "precharge_closed": true
+        }
+      }
+    },
+    {
+      "scenario": "reset_retry",
+      "trace": [
+        {
+          "now_ms": 0,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        },
+        {
+          "now_ms": 20,
+          "state": "FAULT",
+          "main_on": false,
+          "precharge_on": false,
+          "reason": "open_wire"
+        },
+        {
+          "now_ms": 30,
+          "state": "IDLE",
+          "main_on": false,
+          "precharge_on": false,
+          "reason": ""
+        },
+        {
+          "now_ms": 40,
+          "state": "PRECHARGE",
+          "main_on": false,
+          "precharge_on": true,
+          "reason": ""
+        }
+      ],
+      "final": {
+        "now_ms": 40,
+        "state": "PRECHARGE",
+        "main_on": false,
+        "precharge_on": true,
+        "reason": ""
+      },
+      "snapshot": null
+    }
+  ]
+}

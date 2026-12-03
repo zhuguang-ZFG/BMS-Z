@@ -1,0 +1,25 @@
+{
+  "stage": 3,
+  "scenes": [
+    {
+      "scene": "scene-01-identifiability",
+      "regions": 7,
+      "source_sha256": "db1a7dfb215ba7a9f48b006243882f67292354848ce103507e34ad70f278332f",
+      "annotation_sha256": "a31e1523cb4233c935dec2da3f15298b82218b9df3a96f6f319df4a6899aa499",
+      "ink_pixels": 55888,
+      "uncovered_ink_pixels": 0,
+      "overlapping_ink_pixels": 0,
+      "final_hold_ms": 1000
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "regions": 5,
+      "source_sha256": "f6ada286144f665b39e6396006d7f0d87003e4b7a781d0885f9cae9e3457c7a4",
+      "annotation_sha256": "0bb60634eec003fcc3d04feb3c6178ecd6d4fbd30ddb9bcd19c94977f03237d6",
+      "ink_pixels": 49380,
+      "uncovered_ink_pixels": 0,
+      "overlapping_ink_pixels": 0,
+      "final_hold_ms": 1000
+    }
+  ]
+}

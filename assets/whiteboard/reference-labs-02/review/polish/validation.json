@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {
+      "scene": "scene-01-identifiability",
+      "frames": 1800,
+      "mask_checks": 49,
+      "color_frames_without_pen": 468,
+      "lift_frames": 83,
+      "final_hold_ms": 1350
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "frames": 1800,
+      "mask_checks": 35,
+      "color_frames_without_pen": 518,
+      "lift_frames": 202,
+      "final_hold_ms": 1500
+    }
+  ],
+  "duration_seconds": 60,
+  "embedded_subtitles_verified": 10,
+  "peaks_dbfs": {
+    "reference-labs-02-polished.mp4": -1.5,
+    "reference-labs-02-polished-captioned.mp4": -1.5
+  },
+  "branded_pen_sha256": "5ab7337d5128789bf1cf2ec27c8418b8547423ba01465463106587e08ea7519f",
+  "caption_font_size": 62,
+  "caption_safe_y": 920,
+  "scene_inputs": [
+    "scene-01-identifiability-motion.mp4",
+    "scene-02-opamp-limits-motion.mp4"
+  ],
+  "narration_validation_sha256": "69f90bff2d135be28c26e7c62949788057a88dcfaacf65fc98e038e9acc060c8",
+  "sha256": {
+    "reference-labs-02-polished.mp4": "ea433e347e228c83e76b980758b437b36e58e76806d787dc64a157ca76785214",
+    "reference-labs-02-polished-captioned.mp4": "635044e532a513ee09fdb08951d17e082837533eb4359d97cda364691a447dd4",
+    "reference-labs-02-polished.srt": "c9b1d7c588c27f697140c25a53f14cade371325f51b3f42f6c92f77227c7c439",
+    "reference-labs-02-polished.vtt": "548fc440f2fe900bf98231b85067f4727d3604b84182447b36eb869c8b2a06cc"
+  }
+}

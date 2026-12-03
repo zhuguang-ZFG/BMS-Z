@@ -1,0 +1,171 @@
+{
+  "sceneId": "scene-03-precharge",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "storyBasis": "预充让母线电压逐步接近电池电压，但接近了，不等于可以直接接通主回路。 先核对电压、电流、数据时效和保护许可，再发出主接触器合闸命令。 命令发出以后，要等独立触点反馈；旧快照不能证明新动作已完成。 主触点确认后，才开始重叠计时，再撤销预充支路的合闸命令。 预充断开也要等反馈。无效数据或超时，就中止流程，留下首次故障记录。",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "part-01",
+      "label": "电池与完整预充回路",
+      "sequence": 1,
+      "narrativeRole": "完整显示主回路和限流支路，开关符号只表示结构",
+      "subtitle": "预充让母线电压逐步接近电池电压，但接近了，不等于可以直接接通主回路。",
+      "type": "structure",
+      "region": {
+        "x": 105,
+        "y": 115,
+        "width": 1515,
+        "height": 485
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 300,
+        "durationMs": 5400,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          862.5,
+          357.5
+        ],
+        "end": [
+          1620,
+          357.5
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-02",
+      "label": "许可后的合闸命令",
+      "sequence": 2,
+      "narrativeRole": "先显示命令箭头与受控对象，尚不显示返回反馈",
+      "subtitle": "先核对电压、电流、数据时效和保护许可，再发出主接触器合闸命令。",
+      "type": "structure",
+      "region": {
+        "x": 600,
+        "y": 690,
+        "width": 725,
+        "height": 200
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 6000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          962.5,
+          790
+        ],
+        "end": [
+          1325,
+          790
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-03",
+      "label": "命令之后的独立反馈",
+      "sequence": 3,
+      "narrativeRole": "呈现橙色返回箭头及连接端点，明确晚于命令",
+      "subtitle": "命令发出以后，要等独立触点反馈；旧快照不能证明新动作已完成。",
+      "type": "structure",
+      "region": {
+        "x": 810,
+        "y": 832,
+        "width": 330,
+        "height": 35
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 12000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          975,
+          849.5
+        ],
+        "end": [
+          1140,
+          849.5
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-04",
+      "label": "反馈确认后的重叠计时",
+      "sequence": 4,
+      "narrativeRole": "时钟晚于独立反馈出现，再进入预充撤销阶段",
+      "subtitle": "主触点确认后，才开始重叠计时，再撤销预充支路的合闸命令。",
+      "type": "structure",
+      "region": {
+        "x": 1370,
+        "y": 710,
+        "width": 165,
+        "height": 170
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 18000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1452.5,
+          795
+        ],
+        "end": [
+          1535,
+          795
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-05",
+      "label": "两次确认分别完成",
+      "sequence": 5,
+      "narrativeRole": "主闭合和预充断开分别确认，异常仍需中止",
+      "subtitle": "预充断开也要等反馈。无效数据或超时，就中止流程，留下首次故障记录。",
+      "type": "structure",
+      "region": {
+        "x": 1585,
+        "y": 710,
+        "width": 105,
+        "height": 205
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 24000,
+        "durationMs": 5000,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1637.5,
+          812.5
+        ],
+        "end": [
+          1690,
+          812.5
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

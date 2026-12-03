@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "kind": "chapter-lesson-authoring",
+  "slug": "I-C00-L04-loaded-divider",
+  "lesson_id": "I-C00-L04",
+  "title": "接上负载，6 V 为何变 4 V？",
+  "owner": "小电讲电路",
+  "series": "从模拟电路到 BMS · 两卷逐章精讲",
+  "source_book": "analog/docs/p1-01-ch0.md",
+  "source_sha256": "27bbe3302efda2e9861f773581c46e526dd60abcb3d824787fe9ce69241f4b80",
+  "collection_position": {
+    "volume": "I",
+    "chapter": 0,
+    "lesson": 4,
+    "primary_sections": [
+      "0.3"
+    ],
+    "supporting_sections": [
+      "0.2"
+    ],
+    "practice": "跟做实验：分压器带载的两笔账",
+    "previous_lesson": "I-C00-L03",
+    "next_lesson": "I-C00-L05",
+    "chapter_complete": false
+  },
+  "approval": {
+    "topic": {
+      "confirmed": true,
+      "date": "2026-12-02",
+      "user_text": "继续下一步",
+      "scope": "沿用课单已排定的第 4 讲和第 3 讲片尾题面，准备内容审阅。"
+    },
+    "content": {
+      "confirmed": true,
+      "user_reply": "采用这版，录制云健整集",
+      "confirmed_at": "2026-12-02T07:19:51.766911+00:00",
+      "scope": "approved narration, facts, storyboard; proceed with selected stock Mandarin voice/rate"
+    },
+    "finished_video": {
+      "confirmed": true,
+      "user_reply": "继续下一步",
+      "recorded_at": "2026-12-02T09:17:00.137886+00:00",
+      "scope": "approved finished video; prepare local publishing package",
+      "video_sha256": {
+        "16x9": "2ea2709701dfd49f427c6ccf118a545021d85494dc0f13bb7731dbdbf7d78709",
+        "9x16": "9eae10c9f5aded6c5dec07855c507eb9d38f8809bf18cfe490fe9bd3b8f0bbfc"
+      }
+    },
+    "voice": {
+      "confirmed": true,
+      "user_reply": "- B：云健",
+      "scope": "沿用合集音色和语速。"
+    }
+  },
+  "delivery": {
+    "target_minutes": [
+      7,
+      9
+    ],
+    "aspects": [
+      "16x9",
+      "9x16"
+    ],
+    "voice": "zm_yunjian",
+    "voice_label": "云健男声",
+    "voice_rate": "1.0",
+    "voice_engine": "kokoro",
+    "cloning": false,
+    "fps": 30,
+    "enhanced_motion": true,
+    "render_ready": true,
+    "timing": "recorded-kokoro-synthesis-alignment",
+    "review_status": "published",
+    "review_date": "2026-12-02",
+    "review_path": "media/video/review/I-C00-L04-loaded-divider-20261202/index.html",
+    "measured_seconds": 538.683,
+    "narration_status": "22 Yunjian beats recorded; both videos audited",
+    "narration_path": "media\\video\\work\\episodes\\I-C00-L04-loaded-divider\\narrate.json",
+    "narration_review_file": "narration-yunjian.wav",
+    "master_gain_db": -1.2,
+    "mix_note": "按各拍实测峰值微调固定增益，保留云健原有语速和音色。",
+    "publish_package": "media/video/out/publish/I-C00-L04-loaded-divider-20261202-bilibili",
+    "publication_receipt": "tools/video/lessons/i-c00-l04-publication.json"
+  },
+  "facts_file": "tools/video/lessons/I-C00-L04-loaded-divider.FACTS.json",
+  "model_file": "tools/video/current_loop_model.py",
+  "model_evidence": "tools/video/lessons/I-C00-L04-loaded-divider.CALCULATIONS.json",
+  "checklist": [
+    "能在图上指出 RL 的两端，并用 B 点的电流关系辨认三支箭头。",
+    "由 12 V、三只 10 kΩ 算出 4 V 和三路电流。",
+    "说明 R2∥RL 与 Rout 分别用到哪两只电阻。",
+    "只把负载改为 100 kΩ，先预测方向，再用 .op 和端口等效复核。"
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "title": "表笔留在原处",
+      "beats": [
+        {
+          "id": "b01",
+          "title": "把上次的题摆上桌",
+          "vo": "还记得上一讲片尾那道题吗？十二伏电源，上下各一只十千欧，红笔按在中点 B，黑笔接回 C。右手边再搁一只十千欧，开关先断着。等会儿只动这个开关。表笔一直按在原地，你猜它能看出右边发生了什么吗？",
+          "facts": [
+            "F01",
+            "F12"
+          ],
+          "model_case": "open",
+          "view": "bench",
+          "readout": "guess",
+          "on_screen": [
+            "V1 = 12 V",
+            "红 B　黑 C"
+          ],
+          "landscape": "全景从红黑表笔拉到右侧断开的负载开关。笔在 B、C 点旁落签。",
+          "portrait": "电路在上，两个表笔接点和负载开关在同屏，问题落在下方。",
+          "pause_after_seconds_planned": 3,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.2
+        },
+        {
+          "id": "b02",
+          "title": "先记一行空载读数",
+          "vo": "从电源正端出发，沿上臂、下臂能走通一整圈。两只十千欧加起来二十千欧，十二伏除过去，是零点六毫安。两段阻值一样，一段分六伏。在纸的左上角记下表头的正六伏，旁边给负载电流留一格，填零。",
+          "facts": [
+            "F01",
+            "F02"
+          ],
+          "model_case": "open",
+          "view": "bench",
+          "readout": "voltage",
+          "on_screen": [
+            "I₁ = I₂ = 0.6 mA",
+            "IL = 0"
+          ],
+          "landscape": "笔先沿闭合回路走一圈，再填表头和空载栏。",
+          "portrait": "表头先给 +6 V，下方留一行记录，上下两臂可见。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.3
+        },
+        {
+          "id": "b03",
+          "title": "合上右边的开关",
+          "vo": "咔哒，右边的开关合上了。先拿纸遮住表头。在纸上画两支小箭头，一支猜 B 点的电压会往哪边走，一支猜电源供的电流会往哪边走。你要是觉得哪个不变，就画一条横线。待会儿我们一支一支对。",
+          "facts": [
+            "F01",
+            "F03"
+          ],
+          "model_case": "loaded_10k",
+          "view": "bench",
+          "readout": "guess",
+          "on_screen": [
+            "原来 6 V",
+            "合上 Sₗ 后　? V"
+          ],
+          "landscape": "Sₗ 合上，遮住表头，在空载记录旁画两个空箭头框。",
+          "portrait": "固定 B、C 的位置，开关动作后把提问写在图下。",
+          "pause_after_seconds_planned": 4,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.3
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "并联是哪两只",
+      "beats": [
+        {
+          "id": "b04",
+          "title": "沿两根铜线找端点",
+          "vo": "笔尖顺着负载的上端走，过了闭合的开关，回到 B 点。沿下端的线往左，回到 C 点。再看原来的下臂，它也跨这两个点。两只电阻共用同一对端点，这就叫并联。哪怕换个方向把图画横，两根线的去处也一样。",
+          "facts": [
+            "F01",
+            "F03"
+          ],
+          "model_case": "loaded_10k",
+          "view": "parallel",
+          "readout": "guess",
+          "on_screen": [
+            "上端同接 B",
+            "下端同接 C"
+          ],
+          "landscape": "一前一后描上、下两条线；描完再让两只电阻同时着色。",
+          "portrait": "先推近上端，再顺回线回到 C，节点字母常驻。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.3
+        },
+        {
+          "id": "b05",
+          "title": "把下半张折成一只电阻",
+          "vo": "拿张小纸片盖住 B 到 C 这段，只从外边看。给两条相同的支路加同一电压，每条路都走一份电流，两份加起来。要让一只电阻也通过这两份电流，阻值就得减半。纸片上写五千欧，上面那只十千欧照画。",
+          "facts": [
+            "F03",
+            "F04"
+          ],
+          "model_case": "loaded_10k",
+          "view": "equivalent",
+          "readout": "guess",
+          "on_screen": [
+            "10 kΩ ∥ 10 kΩ = 5 kΩ",
+            "上臂仍为 10 kΩ"
+          ],
+          "landscape": "两支路收成 B–C 间一只 Req，笔写 5 kΩ；接点不移动。",
+          "portrait": "保留 A、B、C 三个高度，在下臂位置叠等效小纸片。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.3
+        },
+        {
+          "id": "b06",
+          "title": "只揭电源那支箭头",
+          "vo": "现在从电源看，十千欧串五千欧，一共十五千欧。十二伏除以十五千欧，得零点八毫安。刚才电源送零点六，现在送零点八。给猜电源电流的那支箭头对个答案。表头还遮着，你能沿上臂算出它会显示几伏吗？",
+          "facts": [
+            "F02",
+            "F04"
+          ],
+          "model_case": "loaded_10k",
+          "view": "equivalent",
+          "readout": "source",
+          "on_screen": [
+            "12 V / 15 kΩ = 0.8 mA",
+            "Vout = ?"
+          ],
+          "landscape": "仅揭 I₁，在 Vout 行保留问号。",
+          "portrait": "上半屏维持等效电路，将 0.8 mA 写到第一行。",
+          "pause_after_seconds_planned": 2,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b07",
+          "title": "十二伏里还剩多少",
+          "vo": "让刚才的零点八毫安经过上臂，上臂两端的压降就是八伏。从 A 点的十二伏走下来，到了 B 点还剩四伏。现在可以移开纸片看表，红 B 黑 C，正四伏。也可以从下往上验一遍，零点八毫安乘下面那只等效的五千欧，同样是四伏。",
+          "facts": [
+            "F04",
+            "F05"
+          ],
+          "model_case": "loaded_10k",
+          "view": "equivalent",
+          "readout": "voltage",
+          "on_screen": [
+            "U₁ = 0.8 mA × 10 kΩ = 8 V",
+            "Vout = 12 V − 8 V = 4 V"
+          ],
+          "landscape": "在 A–B 写 8 V，再落到 B，表头在第二行落笔时才揭晓。",
+          "portrait": "先写上臂压降再出现 +4 V，表笔仍钉在 B、C。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.2
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "在 B 点把三路电流算清",
+      "beats": [
+        {
+          "id": "b08",
+          "title": "展开刚才盖住的电路",
+          "vo": "把等效电阻的纸片拿掉，两条支路又露出来了。上臂把电流带到 B，下面一支去 R2，右边一支去负载。刚算的零点八该写在哪支箭头上？在另两支箭头旁留两格，算算下臂到底分走多少。",
+          "facts": [
+            "F03",
+            "F05"
+          ],
+          "model_case": "loaded_10k",
+          "view": "junction",
+          "readout": "voltage",
+          "on_screen": [
+            "I₁ → B",
+            "从 B 分出 I₂ 和 IL"
+          ],
+          "landscape": "从等效图复原两支路，只写箭头名，暂不填电流数值。",
+          "portrait": "下方列上臂、下臂、负载三个空格，画面上方逐一指向。",
+          "pause_after_seconds_planned": 3,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.6
+        },
+        {
+          "id": "b09",
+          "title": "各自用自己的四伏",
+          "vo": "先看下臂，红 B 黑 C，是四伏。再看负载，两端还是 B 和 C，也跨四伏。每支都用四伏除以自己的十千欧，各得零点四毫安。回到 B 点，进来零点八，分出两个零点四，刚好对上。两支在这道题里分得一样多，靠的是它们的阻值相同。",
+          "facts": [
+            "F03",
+            "F05",
+            "F06"
+          ],
+          "model_case": "loaded_10k",
+          "view": "junction",
+          "readout": "currents",
+          "on_screen": [
+            "R2 和 RL 都跨 4 V",
+            "每支 4 V / 10 kΩ"
+          ],
+          "landscape": "笔按 I₁、I₂、IL 的次序填三格，最后写加号。",
+          "portrait": "下方三行逐次落数并配上元件名，颜色之外还用文字区分。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.4
+        },
+        {
+          "id": "b10",
+          "title": "新增的零点四从哪来",
+          "vo": "右边刚多了一支零点四毫安，有人会回到电源那一栏，加上零点四。这时候看一下原来的下臂。它之前有零点六，现在只剩零点四，自己少了零点二。剩下的零点二才由电源多送出来。两张记录摆在一起，就能解释为什么电源最后是零点八。",
+          "facts": [
+            "F02",
+            "F06"
+          ],
+          "model_case": "loaded_10k",
+          "view": "junction",
+          "readout": "currents",
+          "on_screen": [
+            "上臂多 0.2 mA",
+            "下臂少 0.2 mA"
+          ],
+          "landscape": "在同一列并排标空载与带载，用两支方向相反的短箭头标出变化。",
+          "portrait": "在图下按先后写两行差值，电路里的三支箭头留着。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b11",
+          "title": "少掉两伏，占原来的几成",
+          "vo": "如果只问电压掉了多少，答两伏。要问和空载相比掉了几成，就把原来那六伏写在分母。两伏除以六伏，是三分之一。这是下降幅度。若记录本用带符号的相对变化，就写负三分之一，旁边注明以空载为基准。",
+          "facts": [
+            "F02",
+            "F05",
+            "F07"
+          ],
+          "model_case": "loaded_10k",
+          "view": "bench",
+          "readout": "voltage",
+          "on_screen": [
+            "下降量 = 6 V − 4 V = 2 V",
+            "下降幅度 = 2 / 6 ≈ 33.3%"
+          ],
+          "landscape": "笔从旧读数圈出基准 6 V，再写下降幅度。",
+          "portrait": "六格纸条淡去其中两格，公式放在下方。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.8
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "为什么会出现两个五千欧",
+      "beats": [
+        {
+          "id": "b12",
+          "title": "只从两个接线柱向里看",
+          "vo": "把分压器装进纸盒，只露 B 和 C 两个接线柱。右边的开关先断开，表上回到六伏。想用一幅更简单的图预报它接上负载后的表现，还差一个数，叫输出电阻。把负载移开，接下来从这两个接线柱往盒子里看。",
+          "facts": [
+            "F01",
+            "F02",
+            "F08"
+          ],
+          "model_case": "open",
+          "view": "bench",
+          "readout": "voltage",
+          "on_screen": [
+            "输出端口 B、C",
+            "空载读数 6 V"
+          ],
+          "landscape": "原图边缘出现纸盒轮廓，端口和两支表笔仍在盒外。",
+          "portrait": "全图缩成上半页端口视角，在盒口标 B、C。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b13",
+          "title": "在纸上把电源置零",
+          "vo": "我们另外画张草图。把理想电压源设成零伏，在它原来的位置画一段导线。这下 A 和 C 通了。从 B 向下，穿过 R2 到 C。从 B 向上，穿过 R1，再沿那根线也到 C。站在端口看，两只原来的电阻并联。十千欧并十千欧，输出电阻是五千欧。",
+          "facts": [
+            "F08"
+          ],
+          "model_case": "open",
+          "view": "source-zero",
+          "readout": "guess",
+          "on_screen": [
+            "原电源置零 → 画成导线",
+            "从 B、C 看 R1 ∥ R2"
+          ],
+          "landscape": "只在新草图中把 V1 换为导线并移去 RL；分别描出 B 到 C 的两条路径。",
+          "portrait": "上方明确标电源已置零，原电路的元件名保留。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b14",
+          "title": "同是五千欧，圈的是谁",
+          "vo": "你可能已经写了两个五千欧。回到通电的工作图，你圈的是下臂和负载，用它算 B 点的电压。翻到置零那张图，你圈的是上臂和下臂，负载已经拿开。看看两张图上的元件名。今天三只阻值一样，两个答案碰巧都是五千欧。",
+          "facts": [
+            "F04",
+            "F08"
+          ],
+          "model_case": "loaded_10k",
+          "view": "compare",
+          "readout": "guess",
+          "on_screen": [
+            "工作电路　R2 ∥ RL",
+            "求 Rout　R1 ∥ R2"
+          ],
+          "landscape": "两张带不同小标题的图依次切回，圈出实际参与并联的电阻名。",
+          "portrait": "先高亮工作图 R2 与 RL，再对照上拍置零图里 R1 与 R2。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.4
+        },
+        {
+          "id": "b15",
+          "title": "盒外流的就是负载电流",
+          "vo": "在盒子里画一个六伏电源，再串上刚算的五千欧。这就是常说的戴维南等效。盒子外接十千欧，整条等效回路有十五千欧，流零点四毫安。串在盒内的五千欧占去两伏，端口剩四伏。盒内的图简化了，盒外那只电阻看到的电压和电流照旧。",
+          "facts": [
+            "F08",
+            "F09"
+          ],
+          "model_case": "loaded_10k",
+          "view": "thevenin",
+          "readout": "voltage",
+          "on_screen": [
+            "6 V 串 5 kΩ　接 10 kΩ",
+            "IL = 0.4 mA"
+          ],
+          "landscape": "转到端口等效图，只把外部负载电流标在唯一的串联路径。",
+          "portrait": "图上标‘端口等效’，把等效电源和外接 RL 的名称写全。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.5
+        },
+        {
+          "id": "b16",
+          "title": "反过来认对分母",
+          "vo": "如果手里只有空载六伏、带载四伏和负载电流零点四毫安，也能反推输出电阻。两次读数相差两伏，除以零点四毫安，恰好五千欧。分母取从接线柱送出去的电流。上臂的零点八在原电路里分了路，沿线走一次就能分清。",
+          "facts": [
+            "F06",
+            "F09"
+          ],
+          "model_case": "loaded_10k",
+          "view": "thevenin",
+          "readout": "voltage",
+          "on_screen": [
+            "Rout = (6 V − 4 V) / IL",
+            "2 V / 0.4 mA = 5 kΩ"
+          ],
+          "landscape": "用笔把分母 IL 与盒外电阻连起来，保留负载名称。",
+          "portrait": "先写分数线，再标分母的实体位置，最后亮 5 kΩ。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -2.3
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "换一只负载，自己预报",
+      "beats": [
+        {
+          "id": "b17",
+          "title": "把十千欧换成一百千欧",
+          "vo": "现在你来选。把负载从十千欧换成一百千欧，原来的上臂、下臂和十二伏电源全留着。先不按计算器，这次表上会往四伏那头走，还是往六伏那头走？再猜一句，流过两支并联电阻的电流，还会各占一半吗？先画箭头，等一会儿再翻答案。",
+          "facts": [
+            "F01",
+            "F10"
+          ],
+          "model_case": "loaded_100k",
+          "view": "bench",
+          "readout": "guess",
+          "on_screen": [
+            "只换 RL = 100 kΩ",
+            "4 V 和 6 V，靠近哪头？"
+          ],
+          "landscape": "仅替换 RL 标号右侧的数值，表头和各支电流都留空。",
+          "portrait": "屏幕下给电压方向和分流比例各留一行答题位置。",
+          "pause_after_seconds_planned": 5,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.4
+        },
+        {
+          "id": "b18",
+          "title": "先揭表头，再看两支箭头",
+          "vo": "用刚才的盒子算很快。六伏乘一百，除以五加一百，这里的电阻都用千欧，算出来约五点七一四伏。它确实更靠近六伏了。你再看看两支电阻，端电压一样，负载却是下臂阻值的十倍。先顺着这个关系，猜哪支箭头会细得多。",
+          "facts": [
+            "F09",
+            "F10"
+          ],
+          "model_case": "loaded_100k",
+          "view": "bench",
+          "readout": "voltage",
+          "on_screen": [
+            "6 V × 100 kΩ / (5 kΩ + 100 kΩ)",
+            "Vout ≈ 5.714 V"
+          ],
+          "landscape": "先写带单位的等效比，再揭 +5.714 V，电流留给下一拍。",
+          "portrait": "表头居中，页脚只显示比例，暂缓写支路答案。",
+          "pause_after_seconds_planned": 2,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -0.1
+        },
+        {
+          "id": "b19",
+          "title": "两条支路换了分法",
+          "vo": "四舍五入来读，下臂约零点五七一毫安，负载只有零点零五七毫安。上臂约零点六二九毫安。纸上保留三位小数时，直接拿两个约数相加，末位可能差一格。把未舍入的数放回节点方程，两头就合上了。这次阻值相差十倍，电流也按十比一分。",
+          "facts": [
+            "F03",
+            "F10"
+          ],
+          "model_case": "loaded_100k",
+          "view": "junction",
+          "readout": "currents",
+          "on_screen": [
+            "IL = I₂ / 10",
+            "I₁ = I₂ + IL"
+          ],
+          "landscape": "三条电流各标约数，再用同分母的分数对一遍节点等式。",
+          "portrait": "三行均标近似；负载电流旁写‘下臂的十分之一’。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "让网表替你核一遍",
+      "beats": [
+        {
+          "id": "b20",
+          "title": "同一个 out，添一行",
+          "vo": "翻到这一章的跟做实验。把 A 写成 in，B 写成 out，C 写成零。下臂那行的两端是 out 和零。在它下面另起一行写负载，两端也是 out 和零，阻值十千欧。两行放在一起，并联关系就在眼前。空载、带载各算一次直流工作点，对照纸上的读数。",
+          "facts": [
+            "F01",
+            "F11"
+          ],
+          "model_case": "loaded_10k",
+          "view": "netlist",
+          "readout": "guess",
+          "on_screen": [
+            "R2 out 0 10k",
+            "RL out 0 10k"
+          ],
+          "landscape": "从电路节点拉到网表短行，RL 那行逐字写入。",
+          "portrait": "电路在上，新增网表行在下，重复出现的 out 和 0 用细线对齐。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded",
+          "voice_gain_db": -1.0
+        },
+        {
+          "id": "b21",
+          "title": "电源电流为什么带负号",
+          "vo": "工作点里，空载那份给六伏，接十千欧那份给四伏。如果看到电源那行写着负的零点零零零八安，先别换线。软件把流进电源正端的方向记为正，我们在纸上数的是电源向外送出的电流。把方向对好，负号就有了来历，大小正是上臂的零点八毫安。",
+          "facts": [
+            "F02",
+            "F05",
+            "F06",
+            "F11"
+          ],
+          "model_case": "loaded_10k",
+          "view": "netlist",
+          "readout": "voltage",
+          "on_screen": [
+            "v(out) = 4 V",
+            "i(V1) = −0.0008 A"
+          ],
+          "landscape": "用真实 .op 输出的 i(V1) 并列两支方向相反的箭头，再换算 mA。",
+          "portrait": "把 0.0008 A 与 0.8 mA 分行写，正端电流方向标在源旁。",
+          "pause_after_seconds_planned": 0,
+          "timing_status": "kokoro-yunjian-recorded"
+        },
+        {
+          "id": "b22",
+          "title": "再断开一次，把答案说出来",
+          "vo": "把右手的开关断开，等读数稳定，表又回到六伏。现在遮住笔记，试着讲给旁边的人听，合上开关时，为什么表头往下走，电源电流却往上走？可以指指并联的两条路，再指指上臂的八伏压降。下一讲把黑表笔挪个位置，接着聊参考地。",
+          "facts": [
+            "F01",
+            "F02",
+            "F03",
+            "F05",
+            "F06",
+            "F12"
+          ],
+          "model_case": "open",
+          "view": "bench",
+          "readout": "voltage",
+          "on_screen": [
+            "断开 Sₗ　+6 V",
+            "带载时　I₁ = I₂ + IL"
+          ],
+          "landscape": "复画开关断开的起始图，留四秒给观众复述，再用黑表笔衔接下一讲。",
+          "portrait": "停在开路和 +6 V 表头，最后单独圈 C 点作下讲过渡。",
+          "pause_after_seconds_planned": 4,
+          "timing_status": "kokoro-yunjian-recorded"
+        }
+      ]
+    }
+  ]
+}

@@ -4440,7 +4440,7 @@ assets:
   prompt_file: docs/superpowers/visual/prompts/ch00-next-chapter-parasites.md
   output: assets/figures-v2/ch00-next-chapter-parasites.svg
   print_fallback: assets/figures-v2/ch00-next-chapter-parasites-print.svg
-  alt: 左栏收束三个思维习惯与四块工程底数；右栏画电阻串 L、电容并 ESR 串 ESL、电感饱和、分压器加寄生后高频偏离 6V。
+  alt: 左栏收束三个思维习惯与四块工程底数；右栏示意电阻寄生电感、电容的串联 ESR 与 ESL、电感饱和及分压器高频偏离。
   status: accepted
   status_history:
   - planned
@@ -4448,19 +4448,11 @@ assets:
   - reviewed
   - accepted
   review_scores:
-    教学必要性: 5
-    事实精度: 5
+    教学必要性: 4
+    事实精度: 4
     构图层级: 5
     风格一致性: 5
-    印刷可读性: 5
-  review_record:
-    reviewer: zhuguang-ZFG
-    method: contact-sheet visual review
-    scope: Task 8 three-chapter pilot
-    user_chapter_acceptance: accepted
-    reviewed_on: '2026-11-05'
-    record: docs/superpowers/visual/reviews/task8-2026-11-05/review.md
-    asset_sha256: e42fa9c6858630441b42ed18d434e87a5f70a88b913b674db4862d560d19fc8c
+    印刷可读性: 4
   generator: python-svg-papercut-v1
   composition: docs/superpowers/visual/reviews/task8-2026-11-05/ch00-next-chapter-parasites.json
   quant_rules:
@@ -4473,6 +4465,16 @@ assets:
     - label
     - dash
   preview: assets/figures-v2/ch00-next-chapter-parasites.webp
+  reviewed_by: agent-proxy
+  review_method: render-and-source-review
+  review_evidence: docs/superpowers/visual/reviews/ch00-summary-2026-12-03.md
+  review_record:
+    reviewer: agent-proxy
+    method: render-and-source-review
+    scope: chapter 0 summary and print fallback
+    reviewed_on: '2026-12-03'
+    record: docs/superpowers/visual/reviews/ch00-summary-2026-12-03.md
+    asset_sha256: bedd8a65c474b57412d0c17ca1dd4cb7c4900f882e25f52408673e2cdf2eacfc
 - id: ch00-engineering-notation-ladder
   chapter: 0
   kind: figure
@@ -6526,7 +6528,8 @@ assets:
   prompt_file: ''
   output: assets/figures/ch14-three-ledgers.svg
   print_fallback: ''
-  alt: 手绘三本账：最坏情况给出 1.5550 到 1.5880 伏，RSS 的 1σ 为 6.44 毫伏、3σ 为 19.3 毫伏，10 000 次蒙特卡洛的 0.15% 到 99.85% 分位约为 1.556 到 1.586 伏；三本账共用 1.5714 伏标称线。
+  alt: 手绘三本账：最坏情况给出 1.5550 到 1.5880 伏，RSS 的 1σ 为 6.44 毫伏、3σ 为 19.3 毫伏，10 000 次蒙特卡洛的 0.15% 到 99.85% 分位约为
+    1.556 到 1.586 伏；三本账共用 1.5714 伏标称线。
   status: legacy-unreviewed
 - id: ch14-dft-testpoints
   chapter: 14
@@ -21234,6 +21237,48 @@ assets:
   - planned
   - generated
   generator: authored-svg
+- id: whiteboard-probe
+  chapter: 8
+  kind: figure
+  type: V2
+  anchor: 实验四：探头加载与补偿
+  purpose: 分开探头加载与补偿显示关系，作为白板视频的静态阅读回退。
+  style_id: original-vector
+  layout_id: signal-comparison
+  color_ids:
+  - beige-blue-orange
+  source_facts:
+  - docs/p8-03-s8-3.md#lab-probe-loading
+  prompt_file: docs/superpowers/visual/prompts/whiteboard-probe.md
+  output: assets/figures/whiteboard-probe.png
+  print_fallback: assets/figures/whiteboard-probe.png
+  alt: 探头加载后节点波形改变，补偿匹配后的显示跟随节点，不能消除加载。
+  status: generated
+  status_history:
+  - planned
+  - generated
+  generator: authored-svg-browser-png
+- id: whiteboard-opamp-limits
+  chapter: 8
+  kind: figure
+  type: V2
+  anchor: 实验五：带宽限制还是压摆率限制
+  purpose: 用扫频及同频改幅度区分带宽与斜率限制，保留独立削顶排查示意。
+  style_id: original-vector
+  layout_id: signal-comparison
+  color_ids:
+  - beige-blue-orange
+  source_facts:
+  - docs/p8-03-s8-3.md#lab-opamp-limits
+  prompt_file: docs/superpowers/visual/prompts/whiteboard-opamp-limits.md
+  output: assets/figures/whiteboard-opamp-limits.png
+  print_fallback: assets/figures/whiteboard-opamp-limits.png
+  alt: 小信号扫频、同频增减幅度和独立削顶示意用于交叉核对运放限制。
+  status: generated
+  status_history:
+  - planned
+  - generated
+  generator: authored-svg-browser-png
 - id: resistor-330ohm
   chapter: 0
   kind: photo

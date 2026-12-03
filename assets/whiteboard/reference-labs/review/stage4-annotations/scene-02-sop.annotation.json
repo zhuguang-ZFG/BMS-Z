@@ -1,0 +1,235 @@
+{
+  "sceneId": "scene-02-sop",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "storyBasis": "同样一颗电芯，能放多大电流，取决于你要坚持多长时间。 剩余电量、电压和温度，各自给出一条限制。 估计偏高、容量下降，或者上次负载留下极化，都会改变余量。 把这些条件一起带进预测，只有每条限制都通过，电流才可放行。 本书比较三十二个合成场景；它们说明误差传播，不是产品安全保证。",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "part-01",
+      "label": "电芯与电流请求",
+      "sequence": 1,
+      "narrativeRole": "建立待评估的电芯和负载请求",
+      "subtitle": "同样一颗电芯，能放多大电流，取决于你要坚持多长时间。",
+      "type": "structure",
+      "region": {
+        "x": 110,
+        "y": 385,
+        "width": 400,
+        "height": 360
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 300,
+        "durationMs": 5400,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          115,
+          565
+        ],
+        "end": [
+          505,
+          565
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-02",
+      "label": "电量约束",
+      "sequence": 2,
+      "narrativeRole": "第一条允许条件",
+      "subtitle": "剩余电量、电压和温度，各自给出一条限制。",
+      "type": "structure",
+      "region": {
+        "x": 535,
+        "y": 215,
+        "width": 235,
+        "height": 255
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 6000,
+        "durationMs": 1700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          540,
+          342
+        ],
+        "end": [
+          765,
+          342
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-03",
+      "label": "电压约束",
+      "sequence": 3,
+      "narrativeRole": "第二条允许条件，不能与电量相加",
+      "subtitle": "剩余电量、电压和温度，各自给出一条限制。",
+      "type": "structure",
+      "region": {
+        "x": 905,
+        "y": 215,
+        "width": 235,
+        "height": 255
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 7900,
+        "durationMs": 1700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          910,
+          342
+        ],
+        "end": [
+          1135,
+          342
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-04",
+      "label": "温度约束",
+      "sequence": 4,
+      "narrativeRole": "第三条允许条件，温度界为模型上界",
+      "subtitle": "剩余电量、电压和温度，各自给出一条限制。",
+      "type": "structure",
+      "region": {
+        "x": 1275,
+        "y": 215,
+        "width": 235,
+        "height": 255
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 9800,
+        "durationMs": 1900,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1280,
+          342
+        ],
+        "end": [
+          1505,
+          342
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-05",
+      "label": "误差范围与历史极化",
+      "sequence": 5,
+      "narrativeRole": "误差和历史负载改变每条约束的余量",
+      "subtitle": "估计偏高、容量下降，或者上次负载留下极化，都会改变余量。",
+      "type": "structure",
+      "region": {
+        "x": 130,
+        "y": 470,
+        "width": 1400,
+        "height": 475
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 12000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          135,
+          707
+        ],
+        "end": [
+          1525,
+          707
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-06",
+      "label": "同一请求通过全部条件",
+      "sequence": 6,
+      "narrativeRole": "串起联合判断而非累加三个上限",
+      "subtitle": "把这些条件一起带进预测，只有每条限制都通过，电流才可放行。",
+      "type": "structure",
+      "region": {
+        "x": 480,
+        "y": 525,
+        "width": 1150,
+        "height": 285
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 18000,
+        "durationMs": 5700,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          485,
+          667
+        ],
+        "end": [
+          1625,
+          667
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "part-07",
+      "label": "有限场景下的放行",
+      "sequence": 7,
+      "narrativeRole": "只表示该教学场景通过，不代表产品认证",
+      "subtitle": "本书比较三十二个合成场景；它们说明误差传播，不是产品安全保证。",
+      "type": "structure",
+      "region": {
+        "x": 1630,
+        "y": 610,
+        "width": 160,
+        "height": 190
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 24000,
+        "durationMs": 5000,
+        "maskPaddingPx": 0,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1635,
+          705
+        ],
+        "end": [
+          1785,
+          705
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

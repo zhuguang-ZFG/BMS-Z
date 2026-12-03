@@ -1,0 +1,193 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "synthetic_voice": true,
+  "language": "zh-CN",
+  "source_cues_sha256": "150067ba6fdea30f1fbe420786dfcdf768599709b7853ce49381925e8d171de4",
+  "source_srt_sha256": "aafd54c5d74fed047e20bfb0b99be534224428e74dd33e05ea1ac9ada6573518",
+  "duration_seconds": 90,
+  "sample_rate": 48000,
+  "clips": [
+    {
+      "cue": 1,
+      "text": "探头接上电路，不只是旁观，也会成为电路的一部分。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "d0ae1dddc980bd24ec0f22f83ec4ca5284394f20def7fcf4c3fb702aa2a005d1",
+      "trimmed_seconds": 4.6154166666666665,
+      "tempo": 1.0,
+      "start_seconds": 0.12,
+      "end_seconds": 4.732541666666667
+    },
+    {
+      "cue": 2,
+      "text": "高阻节点接上示波器，输入电阻和电容会改变原来的信号。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "ffa5a6142dee1140ec2383335e1651de7155c89cf363ecfa6fe497c8acdeba47",
+      "trimmed_seconds": 5.205208333333333,
+      "tempo": 1.0,
+      "start_seconds": 6.12,
+      "end_seconds": 11.322333333333333
+    },
+    {
+      "cue": 3,
+      "text": "换用十倍探头，负载通常减轻，但并没有消失。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "d63d27659747181db6ddf52d4f46c9889efa61c1f5bb61efaae5d4d3f2cdc224",
+      "trimmed_seconds": 4.249916666666667,
+      "tempo": 1.0,
+      "start_seconds": 12.12,
+      "end_seconds": 16.356791666666666
+    },
+    {
+      "cue": 4,
+      "text": "补偿匹配后，显示能跟上被测节点，却不能撤销探头造成的加载。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "e368288fc7d16c8ecd3dda5ccb5d07df9a94aea05fc0a0cac709253fab1b7e8c",
+      "trimmed_seconds": 5.861458333333333,
+      "tempo": 1.0374262536873156,
+      "start_seconds": 18.12,
+      "end_seconds": 23.780791666666666
+    },
+    {
+      "cue": 5,
+      "text": "所以要分开核对两件事：节点变了多少，仪器又显示得准不准。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "8cf98e3b480c04aeecd7cbe32d7fdf3ea6a127999745e91d2a169a1b65d2866a",
+      "trimmed_seconds": 5.7089375,
+      "tempo": 1.0104314159292036,
+      "start_seconds": 24.12,
+      "end_seconds": 29.766916666666667
+    },
+    {
+      "cue": 6,
+      "text": "同样一颗电芯，能放多大电流，取决于你要坚持多长时间。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "8c133bdb02865c5f0bc27a0a747d52ddaf674f6caae5822d8e96f68dea74b4a2",
+      "trimmed_seconds": 5.072333333333333,
+      "tempo": 1.0,
+      "start_seconds": 30.12,
+      "end_seconds": 35.186229166666664
+    },
+    {
+      "cue": 7,
+      "text": "剩余电量、电压和温度，各自给出一条限制。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "27e612f6ae04eca318f5a1b10b92426594e2a428c8c45486b87237cf87a44d98",
+      "trimmed_seconds": 4.007333333333333,
+      "tempo": 1.0,
+      "start_seconds": 36.12,
+      "end_seconds": 40.12125
+    },
+    {
+      "cue": 8,
+      "text": "估计偏高、容量下降，或者上次负载留下极化，都会改变余量。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "3bfbbfa7ee238f91f13ca0c32267167ba2e44acfe36b66cde63abcd0e1588fdb",
+      "trimmed_seconds": 5.710333333333334,
+      "tempo": 1.010678466076696,
+      "start_seconds": 42.12,
+      "end_seconds": 47.771625
+    },
+    {
+      "cue": 9,
+      "text": "把这些条件一起带进预测，只有每条限制都通过，电流才可放行。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "9aacce6c9aaf68fa31779b63354188449c4a70411cc307f41aa8eb731d794799",
+      "trimmed_seconds": 5.781979166666667,
+      "tempo": 1.0233591445427728,
+      "start_seconds": 48.12,
+      "end_seconds": 53.76954166666667
+    },
+    {
+      "cue": 10,
+      "text": "本书比较三十二个合成场景；它们说明误差传播，不是产品安全保证。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "dff335f077dd85254b5c36ffdc394c4c5e2d07f713ba47fe91b27e4e6bea26d9",
+      "trimmed_seconds": 6.386041666666666,
+      "tempo": 1.130272861356932,
+      "start_seconds": 54.12,
+      "end_seconds": 59.7716875
+    },
+    {
+      "cue": 11,
+      "text": "预充让母线电压逐步接近电池电压，但接近了，不等于可以直接接通主回路。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "12944c99c63013bd95409ea8bcd82fd770ee48ab1aab7a51942d1d668d2616af",
+      "trimmed_seconds": 6.994020833333333,
+      "tempo": 1.2378797935103243,
+      "start_seconds": 60.12,
+      "end_seconds": 65.78472916666666
+    },
+    {
+      "cue": 12,
+      "text": "先核对电压、电流、数据时效和保护许可，再发出主接触器合闸命令。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "77bc78c09b21b9cd0a0856f11a4ef3edcc32089bf21b621178ef04016155653f",
+      "trimmed_seconds": 6.852854166666667,
+      "tempo": 1.2128945427728612,
+      "start_seconds": 66.12,
+      "end_seconds": 71.77716666666667
+    },
+    {
+      "cue": 13,
+      "text": "命令发出以后，要等独立触点反馈；旧快照不能证明新动作已完成。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "8f4c01b13c49792fbf1233959ea41913c4b21da959a485a992fa7787266f384b",
+      "trimmed_seconds": 6.067041666666666,
+      "tempo": 1.0738126843657816,
+      "start_seconds": 72.12,
+      "end_seconds": 77.76785416666667
+    },
+    {
+      "cue": 14,
+      "text": "主触点确认后，才开始重叠计时，再撤销预充支路的合闸命令。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "1c396817114640bc20e86081c5bdff2173b3d14f8fec4cc7a42209323cf06ada",
+      "trimmed_seconds": 5.7487916666666665,
+      "tempo": 1.017485250737463,
+      "start_seconds": 78.12,
+      "end_seconds": 83.77347916666666
+    },
+    {
+      "cue": 15,
+      "text": "预充断开也要等反馈。无效数据或超时，就中止流程，留下首次故障记录。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "raw_sha256": "ff1b5e4bd862a966260e255ee0a0d7d473bb22c5e61f2313eb31ffdc5851bc23",
+      "trimmed_seconds": 7.362354166666667,
+      "tempo": 1.3030715339233039,
+      "start_seconds": 84.12,
+      "end_seconds": 89.77727083333333
+    }
+  ],
+  "source_videos": {
+    "scene-01-probe-whiteboard.mp4": "d83c19af8a9b709f757e69f2fa5509ed0adcd920d3256ad09f6b481b4d9b8cfa",
+    "scene-02-sop-whiteboard.mp4": "6ead13f278f5aa3d1c105d037a51b7d7d7fb9378abf28ecefd3c1ab7a0b08c97",
+    "scene-03-precharge-whiteboard.mp4": "782755b980fbd1fb8cc3946f4949dbb68c9c4c62cba7131b2d2076a069927b33",
+    "reference-labs-whiteboard.mp4": "1020f077adc99183967cc48721fa96ad1c1b284f0a90025617ecc0cfd7e4adc5"
+  },
+  "outputs": {
+    "scene-01-probe-narrated.mp4": {
+      "bytes": 1126220,
+      "sha256": "11608b4e33ffe6102c155c03071e486bb0e384b5f8b8d6e0258ae144a342753c"
+    },
+    "scene-02-sop-narrated.mp4": {
+      "bytes": 1093012,
+      "sha256": "627c8b43605b8c9dda07ba765bda40ac26b676418b9cf50debd0462bec2b38df"
+    },
+    "scene-03-precharge-narrated.mp4": {
+      "bytes": 1070656,
+      "sha256": "d4e0159c296ea2d322a2f084295e30c4888ce8d860b022258e4dc39fc6979f05"
+    },
+    "reference-labs-narrated.mp4": {
+      "bytes": 3300738,
+      "sha256": "3387d49404a240acddd1ea4708c59eef8ea0b1ababef2464b6c1d221be5cefa5"
+    },
+    "reference-labs-narration.m4a": {
+      "bytes": 1670217,
+      "sha256": "2e17b59722c614afb179d4d662a6fc84b401b08bd920c9bba9db730d5f55091a"
+    },
+    "reference-labs-narrated-captioned.mp4": {
+      "bytes": 3586698,
+      "sha256": "97109391a4d466b86c7d703d820775d82cf6020d3b6c771648148eff78935b8c"
+    }
+  }
+}

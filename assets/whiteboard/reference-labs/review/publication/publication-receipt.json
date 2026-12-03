@@ -1,0 +1,318 @@
+{
+  "verified_at": "2026-11-30T04:27:12.702536+00:00",
+  "accepted": true,
+  "integrated": true,
+  "deployed": false,
+  "voiceover": true,
+  "publication_checks": 28,
+  "publication_tests": 58,
+  "browser_scenarios": [
+    {
+      "scene": "scene-01-probe",
+      "width": 1280,
+      "javascript": true,
+      "dark": false,
+      "no_video_request_before_intent": true,
+      "playback": true,
+      "captions": 5,
+      "static_fallback": true
+    },
+    {
+      "scene": "scene-01-probe",
+      "width": 375,
+      "javascript": true,
+      "dark": true,
+      "no_video_request_before_intent": true,
+      "playback": true,
+      "captions": 5,
+      "static_fallback": true
+    },
+    {
+      "scene": "scene-01-probe",
+      "width": 375,
+      "javascript": false,
+      "no_video_request_before_intent": true,
+      "static_fallback": true,
+      "native_controls_present": true
+    },
+    {
+      "scene": "scene-01-probe",
+      "offline_static": true
+    },
+    {
+      "scene": "scene-02-sop",
+      "width": 1280,
+      "javascript": true,
+      "dark": false,
+      "no_video_request_before_intent": true,
+      "playback": true,
+      "captions": 5,
+      "static_fallback": true
+    },
+    {
+      "scene": "scene-02-sop",
+      "width": 375,
+      "javascript": true,
+      "dark": true,
+      "no_video_request_before_intent": true,
+      "playback": true,
+      "captions": 5,
+      "static_fallback": true
+    },
+    {
+      "scene": "scene-02-sop",
+      "width": 375,
+      "javascript": false,
+      "no_video_request_before_intent": true,
+      "static_fallback": true,
+      "native_controls_present": true
+    },
+    {
+      "scene": "scene-02-sop",
+      "offline_static": true
+    },
+    {
+      "scene": "scene-03-precharge",
+      "width": 1280,
+      "javascript": true,
+      "dark": false,
+      "no_video_request_before_intent": true,
+      "playback": true,
+      "captions": 5,
+      "static_fallback": true
+    },
+    {
+      "scene": "scene-03-precharge",
+      "width": 375,
+      "javascript": true,
+      "dark": true,
+      "no_video_request_before_intent": true,
+      "playback": true,
+      "captions": 5,
+      "static_fallback": true
+    },
+    {
+      "scene": "scene-03-precharge",
+      "width": 375,
+      "javascript": false,
+      "no_video_request_before_intent": true,
+      "static_fallback": true,
+      "native_controls_present": true
+    },
+    {
+      "scene": "scene-03-precharge",
+      "offline_static": true
+    },
+    {
+      "published_collection_seconds": 90,
+      "captions": 15
+    }
+  ],
+  "export_checks": [
+    {
+      "scene": "probe",
+      "pdf": "book-a4.pdf",
+      "matches": [
+        {
+          "file": "book\\dist\\volume-1\\book-a4.pdf",
+          "page": 883
+        }
+      ]
+    },
+    {
+      "scene": "probe",
+      "pdf": "book-16k-*.pdf",
+      "matches": [
+        {
+          "file": "book\\dist\\volume-1\\book-16k-2.pdf",
+          "page": 513
+        }
+      ]
+    },
+    {
+      "scene": "probe",
+      "epub_chapters": [
+        "OEBPS/text/051-p8-03-s8-3.xhtml"
+      ],
+      "embedded_png": true,
+      "no_video_runtime": true
+    },
+    {
+      "scene": "sop",
+      "pdf": "book-a4.pdf",
+      "matches": [
+        {
+          "file": "book\\dist\\volume-2\\book-a4.pdf",
+          "page": 218
+        }
+      ]
+    },
+    {
+      "scene": "sop",
+      "pdf": "book-16k-*.pdf",
+      "matches": [
+        {
+          "file": "book\\dist\\volume-2\\book-16k-1.pdf",
+          "page": 245
+        }
+      ]
+    },
+    {
+      "scene": "sop",
+      "epub_chapters": [
+        "EPUB/book.xhtml"
+      ],
+      "embedded_png": true,
+      "no_video_runtime": true
+    },
+    {
+      "scene": "precharge",
+      "pdf": "book-a4.pdf",
+      "matches": [
+        {
+          "file": "book\\dist\\volume-2\\book-a4.pdf",
+          "page": 336
+        }
+      ]
+    },
+    {
+      "scene": "precharge",
+      "pdf": "book-16k-*.pdf",
+      "matches": [
+        {
+          "file": "book\\dist\\volume-2\\book-16k-1.pdf",
+          "page": 376
+        }
+      ]
+    },
+    {
+      "scene": "precharge",
+      "epub_chapters": [
+        "EPUB/book.xhtml"
+      ],
+      "embedded_png": true,
+      "no_video_runtime": true
+    }
+  ],
+  "download_mirrors_identical": true,
+  "artifacts": [
+    {
+      "path": "book/dist/site/downloads/collection-cover.png",
+      "bytes": 104887,
+      "sha256": "b6e06df2fd6557736ee05b7500b5a308e7bee19054dc80de012ee7bd0d0dc85c"
+    },
+    {
+      "path": "book/dist/site/downloads/combined-build-report.json",
+      "bytes": 9842,
+      "sha256": "882055438ca6097f83012909928125c0b3b650188a55d93ef57c31e7cf0597d1"
+    },
+    {
+      "path": "book/dist/site/downloads/download.css",
+      "bytes": 7793,
+      "sha256": "fad41b28f772a5070615475a3d9c166b3f43122db26b9cc5ba2ad408d2768f33"
+    },
+    {
+      "path": "book/dist/site/downloads/download.js",
+      "bytes": 1179,
+      "sha256": "2702d09aace18be9ba905d1a1442cee0a4eec4630d6edcd27b111ef58668655c"
+    },
+    {
+      "path": "book/dist/site/downloads/downloads.json",
+      "bytes": 3044,
+      "sha256": "c63254aeec51cba25069817c6d2231905c6e2bbf7d0a855abdc5f434d3a12a0b"
+    },
+    {
+      "path": "book/dist/site/downloads/from-analog-to-bms-v2.0.0.epub",
+      "bytes": 31016905,
+      "sha256": "4d7b3010e786357d856a57a3b575cb1dc108c8b36fb2623bafe37d3c6b6fa101"
+    },
+    {
+      "path": "book/dist/site/downloads/from-analog-to-bms-v2.0.0.pdf",
+      "bytes": 143505094,
+      "sha256": "8ad78453636d08c2ed38e6fcac1084e6b68a073cdfd56b88e9a461b0535591ed"
+    },
+    {
+      "path": "book/dist/site/downloads/from-analog-to-bms.epub",
+      "bytes": 31016905,
+      "sha256": "4d7b3010e786357d856a57a3b575cb1dc108c8b36fb2623bafe37d3c6b6fa101"
+    },
+    {
+      "path": "book/dist/site/downloads/from-analog-to-bms.pdf",
+      "bytes": 143505094,
+      "sha256": "8ad78453636d08c2ed38e6fcac1084e6b68a073cdfd56b88e9a461b0535591ed"
+    },
+    {
+      "path": "book/dist/site/downloads/index.html",
+      "bytes": 11656,
+      "sha256": "7fc579c4adbd2760273d4750800403599457fd7b734edf414569b513b4b5a5c3"
+    },
+    {
+      "path": "book/dist/site/downloads/SHA256SUMS.txt",
+      "bytes": 806,
+      "sha256": "abf4baf61f2d38d445fc7aa7d7596fa17fa460830f7621cea8b69f5d43dfb657"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-1-v2.0.0.epub",
+      "bytes": 15633149,
+      "sha256": "1f99e346bbf9aacb3d189408f3bf1ad2524ce52d5c53c5450f3e59e0b36e22a6"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-1-v2.0.0.html",
+      "bytes": 21137342,
+      "sha256": "43adc78d53f1549331f25ff7487c228ac7d41560c2e1b50e5be2fcfe9a692e21"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-1-v2.0.0.pdf",
+      "bytes": 113384667,
+      "sha256": "10865f2694d3f64c3dd4582a28bc750e86ea3b3fe72c733992af69c9c88c512c"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-1.epub",
+      "bytes": 15633149,
+      "sha256": "1f99e346bbf9aacb3d189408f3bf1ad2524ce52d5c53c5450f3e59e0b36e22a6"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-1.html",
+      "bytes": 21137342,
+      "sha256": "43adc78d53f1549331f25ff7487c228ac7d41560c2e1b50e5be2fcfe9a692e21"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-1.pdf",
+      "bytes": 113384667,
+      "sha256": "10865f2694d3f64c3dd4582a28bc750e86ea3b3fe72c733992af69c9c88c512c"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-2-v2.0.0.epub",
+      "bytes": 15312781,
+      "sha256": "0ae68223b6981d70542d672aa09b606d1cfeb29a515efb72ce7ab14bdd87fa70"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-2-v2.0.0.html",
+      "bytes": 32781591,
+      "sha256": "46ba1970f829a49b99f28ee858bab3ccaedc37fb5cc656716c7e1e49ca5f08e4"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-2-v2.0.0.pdf",
+      "bytes": 38099470,
+      "sha256": "49d2c502efb03ba18591822777c454b72a9fb612a03602f8979c513380c27d2c"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-2.epub",
+      "bytes": 15312781,
+      "sha256": "0ae68223b6981d70542d672aa09b606d1cfeb29a515efb72ce7ab14bdd87fa70"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-2.html",
+      "bytes": 32781591,
+      "sha256": "46ba1970f829a49b99f28ee858bab3ccaedc37fb5cc656716c7e1e49ca5f08e4"
+    },
+    {
+      "path": "book/dist/site/downloads/volume-2.pdf",
+      "bytes": 38099470,
+      "sha256": "49d2c502efb03ba18591822777c454b72a9fb612a03602f8979c513380c27d2c"
+    }
+  ],
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "voice_validation": "../voice/validation.json",
+  "voice_browser_validation": "../voice/browser-validation.json"
+}

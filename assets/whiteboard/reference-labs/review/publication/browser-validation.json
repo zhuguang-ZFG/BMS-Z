@@ -1,0 +1,102 @@
+[
+  {
+    "scene": "scene-01-probe",
+    "width": 1280,
+    "javascript": true,
+    "dark": false,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-01-probe",
+    "width": 375,
+    "javascript": true,
+    "dark": true,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-01-probe",
+    "width": 375,
+    "javascript": false,
+    "no_video_request_before_intent": true,
+    "static_fallback": true,
+    "native_controls_present": true
+  },
+  {
+    "scene": "scene-01-probe",
+    "offline_static": true
+  },
+  {
+    "scene": "scene-02-sop",
+    "width": 1280,
+    "javascript": true,
+    "dark": false,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-02-sop",
+    "width": 375,
+    "javascript": true,
+    "dark": true,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-02-sop",
+    "width": 375,
+    "javascript": false,
+    "no_video_request_before_intent": true,
+    "static_fallback": true,
+    "native_controls_present": true
+  },
+  {
+    "scene": "scene-02-sop",
+    "offline_static": true
+  },
+  {
+    "scene": "scene-03-precharge",
+    "width": 1280,
+    "javascript": true,
+    "dark": false,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-03-precharge",
+    "width": 375,
+    "javascript": true,
+    "dark": true,
+    "no_video_request_before_intent": true,
+    "playback": true,
+    "captions": 5,
+    "static_fallback": true
+  },
+  {
+    "scene": "scene-03-precharge",
+    "width": 375,
+    "javascript": false,
+    "no_video_request_before_intent": true,
+    "static_fallback": true,
+    "native_controls_present": true
+  },
+  {
+    "scene": "scene-03-precharge",
+    "offline_static": true
+  },
+  {
+    "published_collection_seconds": 90,
+    "captions": 15
+  }
+]

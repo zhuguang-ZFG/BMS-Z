@@ -38,6 +38,11 @@ const pages = [
     title: '阶段 0 主线：电芯与保护',
     description: '从电压、电流、温度出发，读懂电芯、过充、过放和冷热风险。',
     intro: '第一次读先看电芯怎样工作、为什么需要保护。电路和嵌入式留给后面的选读页。',
+    lead: '现场（教学示例）：电量格随负载突然下降，松开负载后又回升；先分清端电压变化与电量变化。',
+    definitions: [
+      '**过充** 单体电压越过这颗电芯答应的上限，三元示例里常听到 4.2 V，钠电和固态要换窗口。',
+      '**过放** 单体电压低于允许范围仍继续放电。2.5–3.0 V 可见于部分电芯或保护方案的欠压阈值示例，实际阈值必须依据具体型号规格书；更深放电可能引发集流体溶解等损伤。',
+    ],
     body: section(headings.start, headings.charge),
     next: 'stage-0-主线-充电与电量.md',
   },
@@ -46,6 +51,12 @@ const pages = [
     title: '阶段 0 主线：充电与剩余电量',
     description: '用典型参数、C 倍率、CC-CV 和 SOC 完成阶段 0 的第一次阅读。',
     intro: '接着读电压表示什么、充电为什么会变慢、屏幕上的剩余电量怎样估。表中的电压只是教学示例。',
+    lead: '现场（教学示例）：电芯端电压到达充电上限后，电流为什么还会继续下降？本页从 CC-CV 与电量估算逐步回答。',
+    definitions: [
+      '**C 倍率** 1C = 一小时放完额定容量的电流。',
+      '**CC-CV** 恒流转恒压充电法；满充看 CV 截止电流。',
+      '**SOC** 荷电状态：还剩多少电（分母是**当前**满充容量）。',
+    ],
     body: `${section(headings.charge, headings.newCells)}\n\n## 第一次阅读的核对\n\n1. 同样是 10 A，对 10 Ah 和 50 Ah 电芯分别是多少 C？\n2. 为什么充电电压到达上限后，还需要看电流和时间？\n3. 低温充电与低温放电的风险为什么不同？\n\n能解释这三件事，就可以进入 [阶段 1：认识 BMS](stage-1-认识BMS.md)。下面的材料与电路页按需要再读。`,
     next: 'stage-0-选读-新电池.md',
   },
@@ -84,7 +95,11 @@ next:
 for (const page of pages) {
   const frontmatter = `---\ndescription: ${page.description}\neditLink: false${page.themeNavigation ? `\n${page.themeNavigation}` : ''}\n---`
   const navigation = `\n\n[继续阅读](./${page.next}) · [完整讲义与原有锚点](./stage-0-前置知识.md)`
-  const content = `${frontmatter}\n\n# ${page.title}\n\n${page.intro}\n\n${page.body}${navigation}\n\n${marker}\n`
+  const lead = page.lead ? `\n\n${page.lead}` : ''
+  const definitions = page.definitions?.length
+    ? `\n\n<!-- newcomer-defs -->\n${page.definitions.join('\n')}\n<!-- /newcomer-defs -->`
+    : ''
+  const content = `${frontmatter}\n\n# ${page.title}\n\n${page.intro}${lead}${definitions}\n\n${page.body}${navigation}\n\n${marker}\n`
   writeFileSync(path.join(directory, page.file), content)
 }
 

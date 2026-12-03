@@ -32,8 +32,10 @@ AAC 之后、H.264 之后的成品。审一套 11 分钟的片子不能只靠抽
 from __future__ import annotations
 
 import argparse
+import hashlib
 import subprocess
 import sys
+from datetime import datetime, UTC
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -372,7 +374,8 @@ def audit_audio(path: Path, slug: str) -> tuple[list[str], dict[str, float]]:
     print(f"  声音 {n / sr:.1f} s：削波 {clipped} / 直流 {dc:.5f} / 孤立爆音 {clicks}"
           f"（音源 {src_clicks}，其中音源里没有的新增 {new_clicks}，均只作诊断）"
           f"/ 最长静音 {longest_s:.2f} s / 峰值 {peak:.4f} / 口型迟到 {len(late)} 条")
-    return fails, {"peak": peak, "longest_silence": longest_s, "clicks": float(clicks),
+    return fails, {"peak": peak, "dc_offset": dc, "late_voice_starts": len(late),
+                   "longest_silence": longest_s, "clicks": float(clicks),
                    "clipped": float(clipped), "new_clicks": float(new_clicks)}
 
 
@@ -517,7 +520,8 @@ def audit(slug: str, aspect: str) -> int:
         if nxt["layout"] not in {"card", "number"}:
             continue
         if n in seg_starts:
-            text_edges[n] = n + 5
+            import compose
+            text_edges[n] = n + compose.segment_dip_frames(tl) - 1
         elif tl["beats"][i]["layout"] == "figure":
             text_edges[n] = n + 7
     geo = common.ASPECTS[aspect]
@@ -528,6 +532,12 @@ def audit(slug: str, aspect: str) -> int:
     afails, astats = audit_audio(path, slug)
     pfails, pstats = audit_provenance(path, slug)
     fails = vfails + afails + pfails
+    common.save_json(common.EPISODES / tl['slug'] / f'{tl["slug"]}-{aspect}-audit.json', {
+        'slug': tl['slug'], 'aspect': aspect, 'checked_at': datetime.now(UTC).isoformat(),
+        'video': common.rel(path), 'video_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+        'failures': fails, 'video_stats': vstats, 'audio_stats': astats, 'provenance_stats': pstats,
+        'output_loudness': meta.get('output_loudness'),
+    })
     for k in ("output_loudness",):
         m = meta.get(k)
         if m:

@@ -1,0 +1,120 @@
+{
+  "kind": "ideal-dc-calculation",
+  "assumptions": "Ideal DC voltage source, ideal wires/switch and linear resistors; steady state, no parasitic or meter loading.",
+  "base": {
+    "supply_v": 5.0,
+    "r1_ohm": 1000.0,
+    "r2_ohm": 4000.0,
+    "closed": true,
+    "currents_ma": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "drops_v": [
+      1.0,
+      4.0
+    ],
+    "node_voltages_v": [
+      5.0,
+      4.0,
+      0.0
+    ],
+    "switch_voltage_v": 0.0,
+    "powers_mw": [
+      1.0,
+      4.0
+    ],
+    "source_power_mw": 5.0,
+    "charge_per_second_mc": 1.0
+  },
+  "swapped": {
+    "supply_v": 5,
+    "r1_ohm": 4000,
+    "r2_ohm": 1000,
+    "closed": true,
+    "currents_ma": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "drops_v": [
+      4.0,
+      1.0
+    ],
+    "node_voltages_v": [
+      5,
+      1.0,
+      0.0
+    ],
+    "switch_voltage_v": 0.0,
+    "powers_mw": [
+      4.0,
+      1.0
+    ],
+    "source_power_mw": 5.0,
+    "charge_per_second_mc": 1.0
+  },
+  "open_switch": {
+    "supply_v": 5.0,
+    "r1_ohm": 1000.0,
+    "r2_ohm": 4000.0,
+    "closed": false,
+    "currents_ma": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "drops_v": [
+      0.0,
+      0.0
+    ],
+    "node_voltages_v": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "switch_voltage_v": 5.0,
+    "powers_mw": [
+      0.0,
+      0.0
+    ],
+    "source_power_mw": 0.0,
+    "charge_per_second_mc": 0.0
+  },
+  "both_doubled": {
+    "supply_v": 5,
+    "r1_ohm": 2000,
+    "r2_ohm": 8000,
+    "closed": true,
+    "currents_ma": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "drops_v": [
+      1.0,
+      4.0
+    ],
+    "node_voltages_v": [
+      5,
+      4.0,
+      0.0
+    ],
+    "switch_voltage_v": 0.0,
+    "powers_mw": [
+      0.5,
+      2.0
+    ],
+    "source_power_mw": 2.5,
+    "charge_per_second_mc": 0.5
+  },
+  "book_divider": {
+    "open_voltage_v": 5.999999999999999,
+    "loaded_voltage_v": 4.0,
+    "open_source_current_ma": 0.6,
+    "source_current_ma": 0.8,
+    "lower_current_ma": 0.4,
+    "load_current_ma": 0.4
+  }
+}

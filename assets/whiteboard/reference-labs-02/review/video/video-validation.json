@@ -1,0 +1,232 @@
+{
+  "stage": 6,
+  "merged": false,
+  "videos": [
+    {
+      "scene": "scene-01-identifiability",
+      "title": "参数可辨识性",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "frames": 1800,
+      "seconds": 30.0,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio_tracks": 0,
+      "opening_max_rgb_error": 3,
+      "final_hold_seconds": 1,
+      "end_frame_checks": [
+        {
+          "frame": 1740,
+          "whole_frame_mae": 2.4621,
+          "foreground_mae": 5.4861
+        },
+        {
+          "frame": 1770,
+          "whole_frame_mae": 2.4598,
+          "foreground_mae": 5.3853
+        },
+        {
+          "frame": 1799,
+          "whole_frame_mae": 2.4596,
+          "foreground_mae": 5.3844
+        }
+      ],
+      "sample_checks": [
+        {
+          "frame": 0,
+          "seconds": 0.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-0000f.png"
+        },
+        {
+          "frame": 120,
+          "seconds": 2.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-0120f.png"
+        },
+        {
+          "frame": 180,
+          "seconds": 3.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-0180f.png"
+        },
+        {
+          "frame": 531,
+          "seconds": 8.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-0531f.png"
+        },
+        {
+          "frame": 771,
+          "seconds": 12.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-0771f.png"
+        },
+        {
+          "frame": 867,
+          "seconds": 14.45,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-0867f.png"
+        },
+        {
+          "frame": 900,
+          "seconds": 15.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-0900f.png"
+        },
+        {
+          "frame": 987,
+          "seconds": 16.45,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-0987f.png"
+        },
+        {
+          "frame": 1251,
+          "seconds": 20.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-1251f.png"
+        },
+        {
+          "frame": 1590,
+          "seconds": 26.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-1590f.png"
+        },
+        {
+          "frame": 1739,
+          "seconds": 28.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-1739f.png"
+        },
+        {
+          "frame": 1740,
+          "seconds": 29.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-1740f.png"
+        },
+        {
+          "frame": 1770,
+          "seconds": 29.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-1770f.png"
+        },
+        {
+          "frame": 1799,
+          "seconds": 29.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-01-identifiability-1799f.png"
+        }
+      ],
+      "video_sha256": "507503bde572117be8628efa19660dc9ca5af9e29e8ab561db4ed330626e5bdd",
+      "bytes": 551533
+    },
+    {
+      "scene": "scene-02-opamp-limits",
+      "title": "运放带宽与压摆率",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "frames": 1800,
+      "seconds": 30.0,
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio_tracks": 0,
+      "opening_max_rgb_error": 3,
+      "final_hold_seconds": 1,
+      "end_frame_checks": [
+        {
+          "frame": 1740,
+          "whole_frame_mae": 2.512,
+          "foreground_mae": 6.3449
+        },
+        {
+          "frame": 1770,
+          "whole_frame_mae": 2.5087,
+          "foreground_mae": 6.2307
+        },
+        {
+          "frame": 1799,
+          "whole_frame_mae": 2.5087,
+          "foreground_mae": 6.2313
+        }
+      ],
+      "sample_checks": [
+        {
+          "frame": 0,
+          "seconds": 0.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-0000f.png"
+        },
+        {
+          "frame": 120,
+          "seconds": 2.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-0120f.png"
+        },
+        {
+          "frame": 180,
+          "seconds": 3.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-0180f.png"
+        },
+        {
+          "frame": 531,
+          "seconds": 8.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-0531f.png"
+        },
+        {
+          "frame": 891,
+          "seconds": 14.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-0891f.png"
+        },
+        {
+          "frame": 900,
+          "seconds": 15.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-0900f.png"
+        },
+        {
+          "frame": 1251,
+          "seconds": 20.85,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-1251f.png"
+        },
+        {
+          "frame": 1590,
+          "seconds": 26.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-1590f.png"
+        },
+        {
+          "frame": 1739,
+          "seconds": 28.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-1739f.png"
+        },
+        {
+          "frame": 1740,
+          "seconds": 29.0,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-1740f.png"
+        },
+        {
+          "frame": 1770,
+          "seconds": 29.5,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-1770f.png"
+        },
+        {
+          "frame": 1799,
+          "seconds": 29.9833,
+          "unexpected_future_pixels": 0,
+          "image": "frames/scene-02-opamp-limits-1799f.png"
+        }
+      ],
+      "video_sha256": "49be8019875ee2f9cf1786a39f49e193ea61e5502e4b8c284477eccb34c919a3",
+      "bytes": 810444
+    }
+  ]
+}

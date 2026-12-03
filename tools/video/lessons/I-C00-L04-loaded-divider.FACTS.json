@@ -1,0 +1,184 @@
+{
+  "slug": "I-C00-L04-loaded-divider",
+  "source_sha256": {
+    "analog/docs/p1-01-ch0.md": "27bbe3302efda2e9861f773581c46e526dd60abcb3d824787fe9ce69241f4b80"
+  },
+  "facts": [
+    {
+      "id": "F01",
+      "level": "demo",
+      "claim": "本讲使用教材例 0-1 的理想直流稳态工况。V1=12 V，R1=A–B、R2=B–C，各为 10 kΩ。C 接负端，取 0 V。理想电压表红 B 黑 C。Sₗ 只控制 RL 支路，断开时原分压回路仍闭合。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 例 0-1 的给定及输出定义，跟做实验第一、二步"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L03-open-divider.SPEC.md",
+          "locator": "末段给下一讲的 12 V、双 10 kΩ 条件"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "level": "demo",
+      "claim": "空载时 R1、R2 串联，等效 20 kΩ，I₁=I₂=12 V/20 kΩ=0.600 mA，IL=0，VB−VC=6.000 V。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 例 0-1 第一步，跟做实验成功判据"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L04-loaded-divider.CALCULATIONS.json",
+          "locator": "open"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "level": "T2",
+      "claim": "合上负载开关，RL 与 R2 的两端分别接在 B、C，二者并联、电压相等。R1 仍串在并联组合上游。稳态以流入 B 的 I₁、流出的 I₂ 和 IL 为正，有 I₁=I₂+IL。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.2 基尔霍夫定律，0.3 带载后的等效下臂与跟做实验的节点电流"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "level": "demo",
+      "claim": "RL=10 kΩ 时，R2∥RL=5 kΩ，总电阻为 15 kΩ。电源供出的电流与 R1 电流相同，I₁=12 V/15 kΩ=0.800 mA。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 例 0-1 带载工况，跟做实验成功判据"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L04-loaded-divider.CALCULATIONS.json",
+          "locator": "loaded_10k.total_ohm、source_ma"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "level": "demo",
+      "claim": "10 kΩ 负载接入后，R1 的压降为 0.800 mA×10 kΩ=8 V，Vout=12−8=4 V。并联等效下臂也给出 0.800 mA×5 kΩ=4 V。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 例 0-1 分压计算"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L04-loaded-divider.CALCULATIONS.json",
+          "locator": "loaded_10k.upper_drop_v、vout_v"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "level": "demo",
+      "claim": "RL=10 kΩ 时，R2 与 RL 各跨 4 V，各流 0.400 mA。两条支路相加为上臂的 0.800 mA。与空载相比，上臂多 0.200 mA，下臂少 0.200 mA，负载由 0 增至 0.400 mA。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "跟做实验的三支电流和直流工作点"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L04-loaded-divider.CALCULATIONS.json",
+          "locator": "open 与 loaded_10k 对照"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "level": "demo",
+      "claim": "以空载值为基准，电压下降 6−4=2 V，下降幅度为 (6−4)/6=1/3，约 33.3%。若写有符号的相对变化则为 −33.3%。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 例 0-1 相对误差及正负方向"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L04-loaded-divider.CALCULATIONS.json",
+          "locator": "loaded_10k.sag_pct（正数表示下降幅度）"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "level": "demo",
+      "claim": "本题在 B、C 取输出，戴维南等效的开路电压为 6 V。求输出电阻时，移去外接负载，在草图上用导线代替独立理想电压源，A 与 C 成为同一节点。从 B、C 看进去，Rout=R1∥R2=5 kΩ。工作图在 B、C 之间合并的是 R2∥RL。两项都在同一对输出端子观察，本例中阻值相等，参与的元件和用途不同。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 例 0-1 的输出电阻与戴维南校验"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L04-loaded-divider.CALCULATIONS.json",
+          "locator": "open.output_ohm、loaded_10k.lower_eq_ohm"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "level": "demo",
+      "claim": "端口等效为 6 V 串 5 kΩ。带 10 kΩ 时 IL=6/(5+10)=0.4 mA，端口电压 4 V。由两种稳态反算 Rout=(6−4)/0.4=5 kΩ，电流取负载电流。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "0.3 例 0-1 校验，跟做实验用负载电流反算输出电阻"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L04-loaded-divider.CALCULATIONS.json",
+          "locator": "loaded_10k.load_ma、output_ohm"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "level": "demo",
+      "claim": "只将 RL 换为 100 kΩ，Vout=6×100/(5+100)=40/7 V≈5.714 V。三支电流以 mA 计，I₁=22/35≈0.628571，I₂=20/35≈0.571429，IL=2/35≈0.057143。相对 6 V 的下降约 4.76%。各自保留三位小数时，0.571+0.057=0.628，与上臂的 0.629 相差 0.001 mA，用分数相加则精确相等。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "跟做实验：把 RL 改成 100 kΩ 的读数"
+        },
+        {
+          "path": "tools/video/lessons/I-C00-L04-loaded-divider.CALCULATIONS.json",
+          "locator": "loaded_100k"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "level": "project",
+      "claim": "网表 in、out、0 分别是 A、B、C。RL out 0 10k 跨接 B、C，.op 求直流工作点。ngspice 的 i(V1) 取流入电源正端为正，故本题供电时为负；本讲电源送出电流取 −i(V1)。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "跟做实验：节点名、.op 与 RL 的接法"
+        },
+        {
+          "path": "tools/video/loaded_divider_lab.py",
+          "locator": "三份网表，比较 i(v1)、@r1[i]、@r2[i]、@rl[i]"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "level": "demo",
+      "claim": "断开后输出回到开路稳态 6 V。本例仅比较开关前后两种稳态的理想读数。理想电表的输入电阻取无穷大；实物容差、温漂、瞬态不在这个计算内。",
+      "sources": [
+        {
+          "path": "analog/docs/p1-01-ch0.md",
+          "locator": "跟做实验末段的适用边界，第 0.4、0.5 节的电压参考"
+        },
+        {
+          "path": "tools/video/current_loop_model.py",
+          "locator": "loaded_divider_evidence 与 series_loop 的前提"
+        }
+      ]
+    }
+  ]
+}

@@ -123,6 +123,10 @@ def cover_image(slug: str, key: str, variant: str = ""):
     自己上传备选封面）。想换问句在 spec 里加 `cover_question`，别改线上图。
     """
     spec = spec_mod.load_spec(slug)
+    if spec.get('motion_profile') in {'current-loop','open-divider-v1'}:
+        import lesson_cover
+
+        return lesson_cover.render(SIZES[key], spec)
     tl = spec_mod.timeline(slug)
     stage, hook = hook_of(spec["title"])
     question = (spec.get("cover_question") or question_of(slug) or "").strip()
@@ -139,9 +143,9 @@ def cover_image(slug: str, key: str, variant: str = ""):
     right_note = f"{metric_label} {big}" if big else ""
     img, meta = cover_art.render(
         key,
-        series_line=spec.get("series") or SERIES,
-        badge=f"第 {spec['no']:02d} 集",
-        stage=stage,
+        series_line=spec.get("cover_series_line") or spec.get("series") or SERIES,
+        badge=spec.get('cover_badge') or f"第 {spec['no']:02d} 集",
+        stage=spec.get('cover_stage') or stage,
         title=title,
         question=strip_text,
         chips=chips,
@@ -149,7 +153,7 @@ def cover_image(slug: str, key: str, variant: str = ""):
         mood=str(spec.get("cover_mood") or "happy"),
         right_note=right_note,
         footer=str(spec.get("cta") or ""),
-        big_no=(f"{spec['no']:02d}" if variant != "q" else "?"),
+        big_no=(str(spec.get("cover_number", f"{spec['no']:02d}")) if variant != "q" else "?"),
         variant=variant,
     )
     return img, meta
@@ -271,11 +275,19 @@ def body_of(spec: dict, tl: dict) -> str:
         f"闭卷取回：{target['retrieve_task']}\n\n"
         if target else ""
     )
+    if position := spec.get('collection_position'):
+        sections = '、'.join(position.get('sections') or position.get('primary_sections', []))
+        chapter = f"第{position['chapter']}章"
+        location = f"{chapter} {sections} 节" if sections else chapter
+        learning = f"对应书稿 {location}。\n"
+        if task := spec.get('retrieve_task'):
+            learning += f'学完试一试：{task}\n'
+        learning += '\n'
     head = (f"《{spec['title']}》\n\n"
-            f"{line}"
+            f"{line}\n\n"
             f"{learning}"
             f"本集 {int(dur // 60)} 分 {round(dur) % 60:.0f} 秒，{len(spec['segments'])} 段，"
-            f"按 chapter 跳：\n\n{ch}\n\n"
+            f"按章节跳转：\n\n{ch}\n\n"
             f"{depth}"
             f"本集验收（做完能勾的 {len(spec['checklist'])} 条）：\n{ck}\n\n"
             f"{spec.get('cta', '')}\n")
@@ -291,7 +303,7 @@ def pack(slug: str) -> dict:
     # 微课标题没有「阶段：钩子」结构，hook 为空——用过滤器拼，避免开头多个「｜」
     _join = lambda *parts: "｜".join(x for x in parts if x)  # noqa: E731
     titles = {
-        "bilibili": _join(hook, stage, f"{series} 第 {spec['no']} 集"),
+        "bilibili": spec.get('bilibili_title') or _join(hook, stage, f"{series} 第 {spec['no']} 集"),
         # 小红书标题上限 20 字：默认用钩子；钩子不够具象时由 spec 的
         # xiaohongshu_title 给短钩子（改标题要回填到 spec，别只改线上）。
         "xiaohongshu": spec.get("xiaohongshu_title") or (hook or stage),
@@ -315,12 +327,14 @@ def pack(slug: str) -> dict:
     platforms = {}
     for name, cfg in PLATFORMS.items():
         title, t_tr = clip_text(titles[name], cfg["title"])
-        tags = (" ".join("#" + t for t in cfg["tags"])
-                if cfg["tags"] and cfg.get("tags_in_body", True) else "")
-        full = body + (f"\n{tags}\n" if tags else "")
+        plate_tags = spec.get('bilibili_tags', cfg['tags']) if name == 'bilibili' else cfg['tags']
+        hashtags = ' '.join('#' + tag for tag in plate_tags) if cfg['tags_in_body'] else ''
+        full = body + (f'\n{hashtags}\n' if hashtags else '')
+        if name == 'bilibili' and (intro := spec.get('bilibili_intro')):
+            full = intro + '\n\n' + body.partition('\n\n')[2]
         text, b_tr = clip_text(full, cfg["body"])
         platforms[name] = {"cover": covers[cfg["cover"]], "title": title, "title_trimmed": t_tr,
-                           "body": text, "body_trimmed": b_tr, "tags": cfg["tags"],
+                           "body": text, "body_trimmed": b_tr, "tags": plate_tags,
                            "limits": {"title": cfg["title"], "body": cfg["body"]},
                            "video": videos["9x16" if cfg["cover"] in {"3x4", "9x16"} else "16x9"]}
     # 公众号摘要（120 字）：优先用「本集一句话」，退到钩子短语；发布页摘要框独立填写。
@@ -330,6 +344,7 @@ def pack(slug: str) -> dict:
             "duration": tl["duration"], "segments": len(spec["segments"]), "beats": len(tl["beats"]),
             "covers": covers, "videos": videos, "chapters": chapters(tl),
             "checklist": spec["checklist"], "learning_target": spec_mod.learning_target(spec),
+            "collection_position": spec.get('collection_position'),
             "platforms": platforms}
 
 
@@ -461,15 +476,22 @@ def selftest(slug: str) -> int:
 
     bad: list[str] = []
     sp = spec_mod.load_spec(slug)
-    if not (sp.get("cover_question") or question_of(slug)):
-        bad.append("问句版封面没有素材（spec 里没有 cover_question 或 question beat）")
-    bad += _field_limits(sp)
+    lesson = sp.get('motion_profile') in {'current-loop','open-divider-v1'}
+    if not lesson:
+        if not (sp.get("cover_question") or question_of(slug)):
+            bad.append("问句版封面没有素材（spec 里没有 cover_question 或 question beat）")
+        bad += _field_limits(sp)
     size_floor = {"16x9": 108, "3x4": 82, "9x16": 86, "1x1": 66}
-    for variant in ("", "q"):
+    for variant in ('',) if lesson else ('', 'q'):
         for key, (w, h) in SIZES.items():
             img, meta = cover_image(slug, key, variant)
             if img.size != (w, h):
                 bad.append(f"{key}{variant} 尺寸 {img.size} ≠ {(w, h)}")
+            if lesson:
+                import lesson_cover
+
+                bad.extend(f'{key} {issue}' for issue in lesson_cover.issues(img, meta))
+                continue
             a = np.asarray(img.convert("L"), dtype="float32")
             blocks = a[: h // 64 * 64, : w // 64 * 64].reshape(h // 64, 64, w // 64, 64).mean(axis=(1, 3))
             if blocks.min() < 8:

@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书籍白板动画 · 两幕审阅</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5ebd7;color:#34383c;font:17px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;padding:32px 20px 72px;margin:auto}h1{font-size:30px;margin:0 0 8px}h2{font-size:23px;margin:0 0 14px}
+header{margin-bottom:36px}header p{margin:5px 0}section{margin:0 0 38px;padding:22px;background:#fff9ec;border:1px solid #dbc9aa;border-radius:12px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#f5ebd7;border-radius:6px}video::cue{font:24px sans-serif;background:#34383ce8;color:white}
+a{color:#285d83;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #285d83;outline-offset:3px}
+.links{display:flex;gap:24px;margin:12px 0}summary{cursor:pointer}ol{padding-left:24px}li{margin:8px 0}time{display:inline-block;min-width:90px;color:#775c3d}
+@media(max-width:600px){main{padding:22px 12px}section{padding:14px}h1{font-size:25px}h2{font-size:20px}video::cue{font-size:16px}}
+</style><main><header><h1>书籍白板动画 · 两幕审阅</h1><p>每幕 30 秒 · 1920 × 1080 · 60 帧/秒</p>
+<p>中文字幕可在播放器中开关。本版为无声画面，尚未配音。</p></header><section aria-labelledby="scene-01-identifiability-title"><h2 id="scene-01-identifiability-title">1. 参数可辨识性</h2>
+<video controls playsinline preload="metadata" poster="../../scene-01-identifiability.png" aria-label="参数可辨识性，30 秒白板动画">
+<source src="../../scene-01-identifiability-whiteboard.mp4" type="video/mp4"><track kind="subtitles" srclang="zh" label="中文字幕" default>
+<a href="../../scene-01-identifiability-whiteboard.mp4">下载视频</a></video>
+<script type="text/plain" class="captions">WEBVTT
+
+00:00:00.000 --&gt; 00:00:06.000
+先看短脉冲实验：参数不同，两条曲线却几乎重合。
+
+00:00:06.000 --&gt; 00:00:12.000
+电容保持相同，只把电阻翻倍，初始响应还是很难分开。
+
+00:00:12.000 --&gt; 00:00:18.000
+所以先锁定候选参数，再用它们预测一段更长的脉冲。
+
+00:00:18.000 --&gt; 00:00:24.000
+把预测和独立数据放在一起，差异就更容易看清。
+
+00:00:24.000 --&gt; 00:00:30.000
+如果看过验证结果再调参，就要另留数据做最终验证。
+</script>
+<p class="links"><a href="../../scene-01-identifiability-whiteboard.mp4" download>下载 MP4</a><a href="../../scene-01-identifiability-whiteboard.srt" download>下载字幕</a></p>
+<details><summary>文字讲解</summary><ol><li><time>00–06 秒</time>先看短脉冲实验：参数不同，两条曲线却几乎重合。</li><li><time>06–12 秒</time>电容保持相同，只把电阻翻倍，初始响应还是很难分开。</li><li><time>12–18 秒</time>所以先锁定候选参数，再用它们预测一段更长的脉冲。</li><li><time>18–24 秒</time>把预测和独立数据放在一起，差异就更容易看清。</li><li><time>24–30 秒</time>如果看过验证结果再调参，就要另留数据做最终验证。</li></ol></details></section><section aria-labelledby="scene-02-opamp-limits-title"><h2 id="scene-02-opamp-limits-title">2. 运放带宽与压摆率</h2>
+<video controls playsinline preload="metadata" poster="../../scene-02-opamp-limits.png" aria-label="运放带宽与压摆率，30 秒白板动画">
+<source src="../../scene-02-opamp-limits-whiteboard.mp4" type="video/mp4"><track kind="subtitles" srclang="zh" label="中文字幕" default>
+<a href="../../scene-02-opamp-limits-whiteboard.mp4">下载视频</a></video>
+<script type="text/plain" class="captions">WEBVTT
+
+00:00:00.000 --&gt; 00:00:06.000
+先用小信号扫频：看看增益何时下降，相位又滞后多少。
+
+00:00:06.000 --&gt; 00:00:12.000
+再固定频率、逐步增大输入，看看输出斜率是否受限。
+
+00:00:12.000 --&gt; 00:00:18.000
+把输入幅度降下来，波形恢复正弦，这支持压摆率受限的判断。
+
+00:00:18.000 --&gt; 00:00:24.000
+如果波形顶部变平，下一步要检查输入范围和输出摆幅。
+
+00:00:24.000 --&gt; 00:00:30.000
+不过，削顶图只是排查示意；还要结合器件条件和实测来确认。
+</script>
+<p class="links"><a href="../../scene-02-opamp-limits-whiteboard.mp4" download>下载 MP4</a><a href="../../scene-02-opamp-limits-whiteboard.srt" download>下载字幕</a></p>
+<details><summary>文字讲解</summary><ol><li><time>00–06 秒</time>先用小信号扫频：看看增益何时下降，相位又滞后多少。</li><li><time>06–12 秒</time>再固定频率、逐步增大输入，看看输出斜率是否受限。</li><li><time>12–18 秒</time>把输入幅度降下来，波形恢复正弦，这支持压摆率受限的判断。</li><li><time>18–24 秒</time>如果波形顶部变平，下一步要检查输入范围和输出摆幅。</li><li><time>24–30 秒</time>不过，削顶图只是排查示意；还要结合器件条件和实测来确认。</li></ol></details></section><p>请核对概念表达、绘制节奏与字幕；两幕通过后再合并。</p></main>
+<script>
+document.querySelectorAll('section').forEach(section=>{
+ const video=section.querySelector('video'),track=video.querySelector('track');
+ const raw=section.querySelector('.captions').textContent;
+ const decoded=document.createElement('textarea');decoded.innerHTML=raw;
+ track.src=URL.createObjectURL(new Blob([decoded.value],{type:'text/vtt'}));
+ video.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()}));
+});
+</script></html>
