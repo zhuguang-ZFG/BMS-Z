@@ -428,12 +428,13 @@ static void test_name_lookup_is_total(void) {
     assert(strcmp(bms_state_name((BmsState)-1), "?") == 0);
     assert(strcmp(bms_state_name((BmsState)ST_COUNT), "?") == 0);
     assert(strcmp(bms_fault_name((FaultCode)-1), "?") == 0);
-    assert(strcmp(bms_fault_name((FaultCode)(FC_OT + 1)), "?") == 0);
+    assert(strcmp(bms_fault_name((FaultCode)(FC_INPUT + 1)), "?") == 0);
     /* 合法值不受影响 */
     assert(strcmp(bms_state_name(ST_INIT), "INIT") == 0);
     assert(strcmp(bms_state_name(ST_FAULT), "FAULT") == 0);
     assert(strcmp(bms_fault_name(FC_NONE), "NONE") == 0);
     assert(strcmp(bms_fault_name(FC_OT), "OT") == 0);
+    assert(strcmp(bms_fault_name(FC_INPUT), "INPUT") == 0);
     puts("ok name lookup total");
 }
 
@@ -665,15 +666,26 @@ static void test_invalid_sample_fails_safe(void) {
 
     bms_tick(&b, NULL);
     assert(b.state == ST_FAULT);
+    assert(b.active_fault == FC_INPUT && b.fault_mask == FM_INPUT);
+    assert(b.level == FL_TRIP && !b.fault_latched);
+    assert(b.snapshot_valid && b.snapshot.code == FC_INPUT);
+    assert(!b.snapshot.measurements_valid && b.snapshot.tick == 3);
     assert(!b.charge_mos_on && !b.discharge_mos_on);
     for (int i = 0; i < BMS_MAX_CELLS; i++) assert(!b.balance_on[i]);
+
+    bms_tick(&b, NULL);
+    assert(b.tick == 4 && b.snapshot.tick == 3);
 
     /* 恢复拍只回待机；下一拍再次评估保护后才能合闸。 */
     bms_tick(&b, &in);
     assert(b.state == ST_STANDBY);
+    assert(b.fault_mask == FM_NONE && b.active_fault == FC_NONE);
+    assert(b.level == FL_NONE);
     assert(!b.charge_mos_on && !b.discharge_mos_on);
     bms_tick(&b, &in);
     assert(b.charge_mos_on && b.discharge_mos_on);
+    assert(b.snapshot.tick == 3 && !b.snapshot.measurements_valid);
+    puts("ok missing sample stops outputs and recovers one tick before closing");
 }
 
 static void test_zero_cell_configuration_stays_disabled(void) {
@@ -683,13 +695,88 @@ static void test_zero_cell_configuration_stays_disabled(void) {
     for (int i = 0; i < 5; i++) {
         bms_tick(&b, &in);
         assert(b.state == ST_FAULT);
+        assert(b.fault_mask == FM_INPUT && b.active_fault == FC_INPUT);
+        assert(b.snapshot_valid && !b.snapshot.measurements_valid);
         assert(!b.charge_mos_on && !b.discharge_mos_on);
     }
+    bms_init(&b, &CFG, CELLS, 50);
+    bms_tick(&b, &in);
+    bms_tick(&b, &in);
+    assert(b.charge_mos_on && b.discharge_mos_on);
+    puts("ok zero cells stay disabled until valid reinitialization");
+}
+
+static void test_missing_sample_stops_balance_and_preserves_protections(void) {
+    Bms b = make_bms();
+    BmsInputs in = nominal();
+    in.charger_present = true;
+    in.current_ma = 2000;
+    in.cell_mv[1] = 3640;
+    for (int i = 0; i < 4; i++) bms_tick(&b, &in);
+    assert(b.state == ST_BALANCE && b.balance_on[0]);
+    bms_tick(&b, NULL);
+    for (int i = 0; i < BMS_MAX_CELLS; i++) assert(!b.balance_on[i]);
+    assert(!b.charge_mos_on && !b.discharge_mos_on);
+
+    /* 新采样仍然危险：清 INPUT 不能放过短路；也不能重写缺测的第一现场。 */
+    in.current_ma = -50000;
+    bms_tick(&b, &in);
+    assert(b.state == ST_FAULT && b.fault_mask == FM_SCD);
+    assert(b.active_fault == FC_SCD && b.fault_latched);
+    assert(!b.charge_mos_on && !b.discharge_mos_on);
+    assert(b.snapshot.code == FC_INPUT && !b.snapshot.measurements_valid);
+    puts("ok missing sample stops balancing; fresh short circuit still trips");
+}
+
+static void test_missing_sample_keeps_existing_fault_evidence(void) {
+    Bms b = make_bms();
+    BmsInputs in = nominal();
+    in.cell_mv[0] = 4300;
+    for (int i = 0; i < CFG.ovp_debounce; i++) bms_tick(&b, &in);
+    assert(b.fault_mask == FM_OVP && b.snapshot.measurements_valid);
+    FaultSnapshot first = b.snapshot;
+    uint8_t count = b.cnt_ovp;
+    bms_tick(&b, NULL);
+    assert(b.fault_mask == (FM_OVP | FM_INPUT));
+    assert(b.cnt_ovp == count);
+    assert(!b.charge_mos_on && !b.discharge_mos_on);
+    assert(memcmp(&first, &b.snapshot, sizeof(first)) == 0);
+
+    in.cell_mv[0] = 4200;    /* 回差区内，OVP 不能随 INPUT 消失。 */
+    bms_tick(&b, &in);
+    assert(b.fault_mask == FM_OVP && b.active_fault == FC_OVP);
+    assert(!b.charge_mos_on && b.discharge_mos_on);
+    assert(memcmp(&first, &b.snapshot, sizeof(first)) == 0);
+
+    in.current_ma = -50000;
+    bms_tick(&b, &in);
+    assert(b.fault_latched);
+    bms_tick(&b, NULL);
+    assert(b.fault_latched && (b.fault_mask & FM_SCD));
+    in.current_ma = 2000;    /* 有效采样不等于已卸载。 */
+    bms_tick(&b, &in);
+    assert(b.fault_latched && b.active_fault == FC_SCD);
+    assert(!b.charge_mos_on && !b.discharge_mos_on);
+    puts("ok missing input preserves independent faults, latch and first evidence");
+}
+
+static void test_invalid_runtime_cell_count_never_reads_samples(void) {
+    Bms b = make_bms();
+    BmsInputs in = nominal();
+    b.cell_count = BMS_MAX_CELLS + 1;
+    bms_tick(&b, &in);
+    assert(b.state == ST_FAULT && b.active_fault == FC_INPUT);
+    assert(!b.charge_mos_on && !b.discharge_mos_on);
+    assert(!b.snapshot.measurements_valid);
+    puts("ok invalid runtime cell count stops before indexing");
 }
 
 int main(void) {
     test_zero_cell_configuration_stays_disabled();
     test_invalid_sample_fails_safe();
+    test_missing_sample_stops_balance_and_preserves_protections();
+    test_missing_sample_keeps_existing_fault_evidence();
+    test_invalid_runtime_cell_count_never_reads_samples();
     test_charge_activity_takes_priority_over_balance();
     test_balance_rechecks_activity_and_voltage_floor();
     test_full_reset_requires_present_charger();
