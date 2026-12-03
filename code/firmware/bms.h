@@ -19,7 +19,7 @@
 #define BMS_MAX_CELLS 16
 
 /* 本骨架已实现：INIT/STANDBY/CHARGE/DISCHARGE/BALANCE/FAULT/SLEEP +
- * OVP/UVP/OCD/SCD/OT（去抖/快照/锁存/方向性断口——OVP 断充留放、UVP/OCD
+ * OVP/UVP/OCD/SCD/OT/INPUT（去抖/快照/锁存/方向性断口——OVP 断充留放、UVP/OCD
  * 断放留充、SCD/OT 双断；多故障合并断口，见 bms.c 的 enter_fault()）。未实现（扩展练习）：
  * 预充态、充电过流 OCC、欠温 UT、故障分级 WARN/LIMP 的实际动作、快照的
  * 读取与清除接口（见 FaultSnapshot 注释：本骨架的快照是"上电以来第一次故障"）。 */
@@ -59,7 +59,8 @@ typedef enum {
     FC_UVP,        /* 过放 */
     FC_OCD,        /* 放电过流 */
     FC_SCD,        /* 短路 */
-    FC_OT          /* 过温 */
+    FC_OT,         /* 过温 */
+    FC_INPUT       /* 本拍缺采样，或电芯数量不在有效范围内 */
 } FaultCode;
 
 /* 独立记录尚未恢复的各项保护；FaultCode 仅用于显示主故障与第一现场。 */
@@ -69,7 +70,8 @@ typedef enum {
     FM_UVP = 1u << 1,
     FM_OCD = 1u << 2,
     FM_SCD = 1u << 3,
-    FM_OT  = 1u << 4
+    FM_OT  = 1u << 4,
+    FM_INPUT = 1u << 5
 } FaultMask;
 
 /* 每周期从采样层喂进来的输入 */
@@ -103,6 +105,8 @@ typedef struct {
  * 因此实际含义是**上电以来第一次故障**，而不是"每次故障事件的第一现场"。
  * 量产固件要的是后者——故障恢复或主机读走后清掉，下一次故障重新冻结；
  * 且通常保留多份（NVM 里滚动存最近几条），因为现场可能几天后才被调取。
+ * INPUT 也记录首次事件，但缺采样/串数无效时 measurements_valid=false；
+ * 这时电压、电流、温度字段的零值只是占位，不能解释成真实测量。
  * 本骨架刻意不做读写接口：快照的存储介质与生命周期属于产品定义。 */
 typedef struct {
     uint32_t tick;
@@ -111,6 +115,7 @@ typedef struct {
     int32_t  current_ma;
     int16_t  temp_c10;
     uint8_t  soc_pct;
+    bool     measurements_valid;
 } FaultSnapshot;
 
 typedef struct {
@@ -125,7 +130,7 @@ typedef struct {
 
     FaultLevel level;
     uint32_t   fault_mask;     /* FaultMask 位集合，逐项满足恢复条件才清除 */
-    FaultCode  active_fault;   /* 显示优先级 SCD > OT > OVP > UVP > OCD；无故障为 NONE */
+    FaultCode  active_fault;   /* 显示优先级 SCD > INPUT > OT > OVP > UVP > OCD */
     bool       fault_latched;  /* 从 FM_SCD 派生，只在双向零电流窗口内解锁 */
     FaultSnapshot snapshot;
     bool       snapshot_valid;
@@ -139,6 +144,11 @@ typedef struct {
 } Bms;
 
 void bms_init(Bms *bms, const BmsConfig *cfg, uint8_t cell_count, uint8_t soc_pct);
+/* bms/cfg 必须有效；init 保留超大串数钳至 16 的兼容行为。
+ * bms_tick 的 b 必须已初始化。in=NULL 表示调用方明确报告本拍没有可用采样；
+ * 或 cell_count 不在 [1,16] 时，置 INPUT、双断并关均衡，不评估物理保护。
+ * 缺测期间保留故障位、锁存和去抖计数；有效输入恢复后才继续评估。
+ * 全部故障清除时先回待机，下拍才能合闸。INPUT 不代表开线检测或采样超时检测。 */
 void bms_tick(Bms *bms, const BmsInputs *in);
 const char *bms_state_name(BmsState s);
 const char *bms_fault_name(FaultCode f);

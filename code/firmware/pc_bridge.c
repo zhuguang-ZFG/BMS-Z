@@ -65,13 +65,15 @@ int main(void) {
         printf("{\"tick\":%" PRIu32 ",\"state\":\"%s\",\"state_id\":%u,"
                "\"fault\":\"%s\",\"fault_mask\":%" PRIu32 ","
                "\"charge_on\":%u,\"discharge_on\":%u,\"balance_mask\":%u,"
-               "\"soc_pct\":%u,\"snapshot_valid\":%u,\"snapshot_tick\":%" PRIu32 ","
+               "\"soc_pct\":%u,\"snapshot_valid\":%u,\"snapshot_measurements_valid\":%u,"
+               "\"snapshot_tick\":%" PRIu32 ","
                "\"snapshot_fault\":\"%s\",\"snapshot_current_ma\":%" PRId32 ","
                "\"snapshot_cell0_mv\":%" PRId32 "}\n",
                b.tick, bms_state_name(b.state), (unsigned)b.state,
                bms_fault_name(b.active_fault), b.fault_mask,
                (unsigned)b.charge_mos_on, (unsigned)b.discharge_mos_on, balance,
-               (unsigned)b.soc_pct, (unsigned)b.snapshot_valid, b.snapshot.tick,
+               (unsigned)b.soc_pct, (unsigned)b.snapshot_valid,
+               (unsigned)b.snapshot.measurements_valid, b.snapshot.tick,
                bms_fault_name(b.snapshot.code), b.snapshot.current_ma,
                b.snapshot.cell_mv[0]);
         if (fflush(stdout) != 0) return 3;
