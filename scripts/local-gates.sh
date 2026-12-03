@@ -80,9 +80,14 @@ else
     if [ $? -eq 0 ]; then report 'pytest protocol' PASS; else report 'pytest protocol' FAIL; fi
     "$PY" -m pytest -p no:cacheprovider --basetemp "$gate_pytest_root/arena" challenges/01-soc/test_arena.py challenges/02-frames/test_rescue.py -q
     if [ $? -eq 0 ]; then report 'pytest 擂台基线' PASS; else report 'pytest 擂台基线' FAIL; fi
-    # 书稿数值、证据链与微课事实台账自检（site-build job；tests.yml）。
-    "$PY" -m pytest -p no:cacheprovider --basetemp "$gate_pytest_root/book" bms-book/tests book/tests tools/video/tests tools/tests code/course/test_course.py -q
-    if [ $? -eq 0 ]; then report 'pytest 书稿+视频' PASS; else report 'pytest 书稿+视频' FAIL; fi
+    # 与 CI 和 PowerShell 门一致，分进程隔离同名顶层模块（如 assemble）。
+    doc_suites_passed=1
+    for suite in bms-book/tests book/tests tools/video/tests tools/tests code/course/test_course.py; do
+      if ! "$PY" -m pytest -p no:cacheprovider --basetemp "$gate_pytest_root/$suite" "$suite" -q; then
+        doc_suites_passed=0
+      fi
+    done
+    if [ "$doc_suites_passed" -eq 1 ]; then report 'pytest 书稿+视频' PASS; else report 'pytest 书稿+视频' FAIL; fi
   else
     report 'pytest soc' SKIP 'pytest 未安装：pip install -r code/requirements.txt'
     report 'pytest protocol' SKIP '同上'

@@ -15,9 +15,9 @@ gcc -std=c99 -Wall -Wextra -Werror -o hil_replay bms.c hil_replay.c && ./hil_rep
 
 故障快照增加 `measurements_valid`：`false` 时测量字段的零值只是结构体占位，不是采样结果。普通 `pc_bridge` JSON 同步输出 `snapshot_measurements_valid`；24 字节教学遥测载荷结构未变，故障掩码 bit5 分配给 INPUT，bit6 起仍保留。升级后的消费者应识别 bit5；旧版只接受 bit0–4 的解码器可能拒绝或丢弃带 INPUT 的帧，需更新解码器后再接收该故障帧。
 
-> **原理**　每一拍都先评估全部保护，再合并断口。故障态不能跳过评估，否则后出现的过温或过放会被先出现的故障挡住。去抖是为了放过正常尖峰，不是为了把短路拖慢。
+> **原理**　每个有效采样拍都先评估全部保护，再合并断口；无效输入直接触发 INPUT 并双断。故障态收到有效采样时不能跳过评估，否则后出现的过温或过放会被先出现的故障挡住。去抖是为了放过正常尖峰，不是为了把短路拖慢。
 > **证据**　可核验实验：`test_bms`（CI 用 `gcc -Wall -Wextra -Werror` 编译并运行）。状态机对照 [阶段 3 §3.4](../../docs/stages/stage-3-AFE-MCU智能BMS.md) 与 [阶段 6 §6.2](../../docs/stages/stage-6-精通与毕业项目.md)。
-> **延伸阅读**　[LibreSolar bms-firmware](https://github.com/LibreSolar/bms-firmware)（英文，可选）；本次[缺测故障 GitHub 对读记录](../../docs/research/2026-12-03-firmware-input-fail-safe.md)。五天跟着做见 [共学 · 固件](../../docs/共学/03-固件五天.md)。
+> **延伸阅读**　[LibreSolar bms-firmware](https://github.com/LibreSolar/bms-firmware)（英文，可选）。五天跟着做见 [共学 · 固件](../../docs/共学/03-固件五天.md)。
 
 这份代码不接电芯、不驱动 MOS。锂电池实验的安全纪律仍在阶段 2。
 
