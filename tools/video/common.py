@@ -372,19 +372,35 @@ def save_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=False) + "\n", encoding="utf-8")
 
 
+def font_source(kind: str) -> tuple[Path, int]:
+    """Keep Windows artwork fonts, with explicit Chinese-capable Linux fallbacks."""
+    table = {
+        "title": ("msyhbd.ttc", "NotoSansCJK-Bold.ttc"),
+        "bold": ("msyhbd.ttc", "NotoSansCJK-Bold.ttc"),
+        "text": ("msyh.ttc", "NotoSansCJK-Regular.ttc"),
+        "mono": ("consola.ttf", "DejaVuSansMono.ttf"),
+        "hei": ("simhei.ttf", "NotoSansCJK-Regular.ttc"),
+        "handwriting": ("simkai.ttf", "NotoSerifCJK-Regular.ttc"),
+    }
+    windows_name, linux_name = table[kind]
+    linux_dir = ("/usr/share/fonts/truetype/dejavu" if kind == "mono"
+                 else "/usr/share/fonts/opentype/noto")
+    # Noto CJK TTC face 2 is Simplified Chinese; the default face is Japanese.
+    for path, index in ((Path("C:/Windows/Fonts") / windows_name, 0),
+                        (Path(linux_dir) / linux_name, 0 if kind == "mono" else 2)):
+        if path.is_file():
+            return path, index
+    raise FileNotFoundError(
+        f"No font for {kind!r}; install fonts-noto-cjk and fonts-dejavu-core on Linux"
+    )
+
+
 @functools.lru_cache(maxsize=64)
 def font(kind: str, size: int):
     from PIL import ImageFont
 
-    table = {
-        "title": ("msyhbd.ttc", 0),      # 微软雅黑 Bold
-        "bold": ("msyhbd.ttc", 0),
-        "text": ("msyh.ttc", 0),         # 微软雅黑 Regular
-        "mono": ("consola.ttf", 0),      # 数字打点用等宽，读秒/读数不跳
-        "hei": ("simhei.ttf", 0),
-    }
-    name, index = table[kind]
-    return ImageFont.truetype(str(Path("C:/Windows/Fonts") / name), size, index=index)
+    path, index = font_source(kind)
+    return ImageFont.truetype(str(path), size, index=index)
 
 
 def have_tmp_disk(path: Path, need_mb: int) -> None:

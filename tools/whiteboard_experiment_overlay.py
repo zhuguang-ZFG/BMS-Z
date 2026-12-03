@@ -10,10 +10,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from video.common import font as media_font, font_source
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT/'tmp/srt-whiteboard-animation/scripts/stream_render.py'
-FONT = Path('C:/Windows/Fonts/simkai.ttf')
+FONT, FONT_INDEX = font_source('handwriting')
 RC_REPORT = ROOT/'bms-book/assets/evidence/identifiability-report.json'
 OPAMP_CONFIG = ROOT/'analog/assets/labs/opamp-limits/config.json'
 OPAMP_REPORT = ROOT/'analog/assets/labs/opamp-limits/report.json'
@@ -34,7 +35,7 @@ WORDS = (('短窗难分','电阻翻倍','先锁参数','独立验证','另留数
 
 @lru_cache(maxsize=256)
 def label(text,size=34,color=INK):
-    font = ImageFont.truetype('C:/Windows/Fonts/msyhbd.ttc',size)
+    font = media_font('bold',size)
     box = font.getbbox(text)
     im = Image.new('RGBA',(box[2]-box[0]+8,box[3]-box[1]+8))
     ImageDraw.Draw(im).text((4-box[0],4-box[1]),text,font=font,fill=(*color,255))
@@ -146,11 +147,11 @@ def annotate_circuits(rgb,scene,t,bounds=(0,0,1920,920)):
 
 
 class Handwriting:
-    """Trace each printed Kai glyph's skeleton; do not imply canonical stroke order."""
+    """Trace each printed glyph's skeleton; do not imply canonical stroke order."""
     def __init__(self,words):
         sys.path.insert(0,str(ENGINE.parent))
         import stream_render as engine
-        font = ImageFont.truetype(str(FONT),76)
+        font = ImageFont.truetype(str(FONT),76,index=FONT_INDEX)
         self.width,self.height = len(words)*78+14,86
         im = Image.new('L',(self.width,self.height))
         points=[]

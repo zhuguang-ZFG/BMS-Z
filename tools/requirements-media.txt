@@ -1,0 +1,8 @@
+# Shared media regression/runtime dependencies; full TTS models remain optional.
+# Linux also needs fonts-noto-cjk and fonts-dejavu-core. Handwriting tests use
+# tmp/srt-whiteboard-animation at the commit pinned in render_whiteboard_labs.py.
+numpy>=1.26,<3
+Pillow>=10,<13
+imageio-ffmpeg==0.6.0
+av==19.0.2
+opencv-python-headless==5.0.0.93
