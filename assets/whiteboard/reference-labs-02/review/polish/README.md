@@ -1,6 +1,8 @@
 # 小电讲电路 · 60 秒审阅版
 
-[打开播放器](index.html) · [固定中文字幕视频](reference-labs-02-polished-captioned.mp4) · [可开关字幕视频](reference-labs-02-polished.mp4) · [SRT](reference-labs-02-polished.srt)
+[审阅页快照](index.html) · [SRT](reference-labs-02-polished.srt) · [可播放的正式图解](../../../../../docs/public/whiteboard-media/batch-02.html)
+
+本目录保留制作过程和验收记录。审阅页引用的 `reference-labs-02-polished-captioned.mp4` 与 `reference-labs-02-polished.mp4` 是本机大文件，未随仓库保存；审阅页快照需这些本地文件才能播放。
 
 本轮重写十句旁白，用“你看”“咱们”“记得”等自然措辞陪观众看实验，减少命令式讲解。继续使用普通话女声 `zh-CN-XiaoxiaoNeural`（AI 合成），按原速重新生成配音和字幕，句间保留约 0.8～2.4 秒停顿。语气通过文案、标点和留白调整；`direction` 是编辑说明，不是传给语音服务的情绪参数。
 

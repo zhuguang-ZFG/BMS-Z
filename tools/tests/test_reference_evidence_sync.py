@@ -57,3 +57,35 @@ def test_canonical_rounding_keeps_displayed_precision_and_rejects_nonfinite():
         'value': 3.14159265359, 'rows': [0.0, True]}
     with pytest.raises(ValueError):
         json.dumps(m.canonical_report({'bad': float('nan')}), allow_nan=False)
+
+
+def test_report_check_accepts_measured_linux_libm_noise_without_rewriting(monkeypatch, tmp_path):
+    import json
+    path = tmp_path / 'report.json'
+    windows = {'cost': 0.699543731113, 'singular': 0.060623518297, 'ratio': 86.9895462328}
+    linux = {'cost': 0.699543731112, 'singular': 0.060623518299, 'ratio': 86.9895462291}
+    original = json.dumps(windows)
+    path.write_text(original, encoding='utf-8')
+    monkeypatch.setattr(m, 'ROOT', tmp_path)
+    monkeypatch.setattr(m, 'generated_files', lambda: iter([(path, json.dumps(linux))]))
+    assert m.synchronize() == []
+    assert path.read_text() == original
+
+
+@pytest.mark.parametrize('change', [
+    {'value': 0.699544, 'seed': 1313, 'kind': 'synthetic'},
+    {'value': 0.699543731113, 'seed': 1314, 'kind': 'synthetic'},
+    {'value': 0.699543731113, 'seed': True, 'kind': 'synthetic'},
+    {'value': 0.699543731113, 'seed': 1313, 'kind': 'hardware'},
+    {'value': float('nan'), 'seed': 1313, 'kind': 'synthetic'},
+    {'value': 0.699543731113, 'seed': 1313},
+])
+def test_report_check_still_rejects_changed_numbers_metadata_or_schema(monkeypatch, tmp_path, change):
+    import json
+    path = tmp_path / 'report.json'
+    original = json.dumps({'value': 0.699543731113, 'seed': 1313, 'kind': 'synthetic'})
+    path.write_text(original, encoding='utf-8')
+    monkeypatch.setattr(m, 'ROOT', tmp_path)
+    monkeypatch.setattr(m, 'generated_files', lambda: iter([(path, json.dumps(change))]))
+    assert m.synchronize() == ['report.json']
+    assert path.read_text() == original

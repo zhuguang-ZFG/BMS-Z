@@ -14,6 +14,8 @@ on:
   workflow_dispatch:
 
 jobs:
+  # 白板发布页在本 PR 中新增：URL 映射到当前检出的发布目录，仍检查缺文件。
+  # 仅排除 polish 下两份本机播放器快照（视频未入库）；其余记录和正式交付照常检查。
   lychee:
     # 镜像与 action 大版本策略同 tests.yml 顶部注释（Ubuntu 26 迁移 / Node 20 弃用）。
     # lychee-action 是 composite action，不受 Node 版本影响，留在 v2。
@@ -30,7 +32,7 @@ jobs:
         with:
           # 卷 I 有自己的巡检 job（域名排除清单不同，见下）；这里把 analog/ 整树
           # 排除，否则卷 I 的 doi.org / ti.com 等条目会按卷 II 的 accept 表误报。
-          args: --config .lychee.toml --no-progress --root-dir "${{ github.workspace }}/docs/public" --exclude-path 'analog' --exclude-path 'analog/**' './**/*.md' './**/*.html'
+          args: --config .lychee.toml --no-progress --root-dir "${{ github.workspace }}/docs/public" --exclude-path 'analog' --exclude-path 'analog/**' --exclude-path 'assets/whiteboard/reference-labs-02/review/polish/index.html' --exclude-path 'assets/whiteboard/reference-labs-02/review/polish/before-rich/index.html' --remap '^https://zhuguang-zfg\.github\.io/BMS-Z/whiteboard-media/ file://${{ github.workspace }}/docs/public/whiteboard-media/' './**/*.md' './**/*.html'
           output: lychee-report-1.md
           fail: true
       - name: 等上游恢复（仅第 1 轮红时）
@@ -59,7 +61,7 @@ jobs:
         if: steps.round1.outcome == 'failure'
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --config .lychee.toml --no-progress --root-dir "${{ github.workspace }}/docs/public" --exclude-path 'analog' --exclude-path 'analog/**' './**/*.md' './**/*.html'
+          args: --config .lychee.toml --no-progress --root-dir "${{ github.workspace }}/docs/public" --exclude-path 'analog' --exclude-path 'analog/**' --exclude-path 'assets/whiteboard/reference-labs-02/review/polish/index.html' --exclude-path 'assets/whiteboard/reference-labs-02/review/polish/before-rich/index.html' --remap '^https://zhuguang-zfg\.github\.io/BMS-Z/whiteboard-media/ file://${{ github.workspace }}/docs/public/whiteboard-media/' './**/*.md' './**/*.html'
           output: lychee-report-2.md
           fail: true
 
@@ -81,6 +83,7 @@ jobs:
             --timeout 25
             --max-retries 3
             --exclude-loopback
+            --remap '^https://zhuguang-zfg\.github\.io/BMS-Z/whiteboard-media/ file://${{ github.workspace }}/docs/public/whiteboard-media/'
             --exclude 'doi\.org'
             --exclude 'onsemi\.com'
             --exclude 'microchip\.com'

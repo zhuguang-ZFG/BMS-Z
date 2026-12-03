@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -68,12 +69,40 @@ def generated_files():
             yield ROOT / 'bms-book/assets' / module.FIGURE_NAME, module.render_svg(report)
 
 
+def same_numeric_report(current, expected):
+    """Allow libm/LAPACK roundoff while retaining exact schema and metadata.
+
+    Windows and Linux differ by 3.7e-9 in the finite-difference condition ratio
+    (about 87), even after canonical rounding. The relative tolerance is below
+    the precision displayed by every generated table/figure; those artifacts
+    still require exact text equality. Integers, strings and booleans stay exact.
+    """
+    if type(current) is not type(expected):
+        return False
+    if isinstance(current, float):
+        return (math.isfinite(current) and math.isfinite(expected)
+                and math.isclose(current, expected, rel_tol=1e-10, abs_tol=1e-12))
+    if isinstance(current, dict):
+        return current.keys() == expected.keys() and all(
+            same_numeric_report(current[key], expected[key]) for key in current)
+    if isinstance(current, list):
+        return len(current) == len(expected) and all(
+            same_numeric_report(a, b) for a, b in zip(current, expected, strict=True))
+    return current == expected
+
+
 def synchronize(*, write=False):
     mismatches = []
     # Compute all outputs before mutation, so missing markers cannot half-write.
     outputs = list(generated_files())
     for path, expected in outputs:
         current = path.read_text(encoding='utf-8') if path.exists() else None
+        if current != expected and current is not None and path.suffix == '.json':
+            try:
+                if same_numeric_report(json.loads(current), json.loads(expected)):
+                    continue
+            except json.JSONDecodeError:
+                pass
         if current != expected:
             mismatches.append(str(path.relative_to(ROOT)))
             if write:
