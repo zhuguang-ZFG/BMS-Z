@@ -7,11 +7,15 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
 import xml.etree.ElementTree as ET
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import motion_style
+
 LEDGER = ROOT / "tools/video/microcourses/m04-precharge-gate.FACTS.json"
 ASSETS = ROOT / "docs/circuits/assets"
 PREFIX = "m04-precharge-"
@@ -292,15 +296,16 @@ def energy_scene() -> str:
 
 
 def sources() -> dict[str,str]:
-    return {PREFIX+'question.svg':fault_scene(question=True),
-            PREFIX+'curve.svg':curve_scene(), PREFIX+'permit.svg':permit_scene(),
-            PREFIX+'evidence.svg':evidence_scene(), PREFIX+'energy.svg':energy_scene(),
-            PREFIX+'timeout.svg':fault_scene()}
+    diagrams = {PREFIX+'question.svg':fault_scene(question=True),
+                PREFIX+'curve.svg':curve_scene(), PREFIX+'permit.svg':permit_scene(),
+                PREFIX+'evidence.svg':evidence_scene(), PREFIX+'energy.svg':energy_scene(),
+                PREFIX+'timeout.svg':fault_scene()}
+    return {name: motion_style.decorate(svg) for name, svg in diagrams.items()}
 
 
 def main() -> None:
     for name,svg in sources().items():
-        (ASSETS/name).write_text(svg,encoding='utf-8')
+        (ASSETS/name).write_text(svg,encoding='utf-8',newline='\n')
         print(name)
 
 

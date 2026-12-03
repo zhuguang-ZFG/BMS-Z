@@ -130,7 +130,10 @@ jobs:
       - name: 书稿、微课事实链、课程生成与构建回归
         run: |
           python bms-book/check.py
-          python -m pytest bms-book/tests book/tests tools/video/tests tools/tests -q
+          python -m pytest bms-book/tests -q
+          python -m pytest book/tests -q
+          python -m pytest tools/video/tests -q
+          python -m pytest tools/tests -q
           node --test bms-book/tests/test_reader.mjs
       - name: HPPC 独立预测、EKF 回放与工程册图稿
         run: |
