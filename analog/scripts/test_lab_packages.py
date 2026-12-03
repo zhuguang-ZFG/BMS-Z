@@ -12,7 +12,7 @@ from unittest.mock import patch
 import zipfile
 
 import build_lab_packages
-from build_lab_packages import IDS, LABS, build_packages
+from build_lab_packages import IDS, SPICE_IDS, LABS, build_packages, files_for
 
 
 class LabPackageTests(unittest.TestCase):
@@ -34,7 +34,7 @@ class LabPackageTests(unittest.TestCase):
             with self.subTest(lab=lab):
                 self.assertEqual(expected, (LABS / f'{lab}-lab.zip').read_bytes())
                 with zipfile.ZipFile(io.BytesIO(expected)) as archive:
-                    self.assertEqual({'README.md', 'LICENSE', 'circuit.cir', 'bom.csv', 'reference.csv', 'measurements.csv'}, set(archive.namelist()))
+                    self.assertEqual({'README.md', 'LICENSE', *files_for(lab)}, set(archive.namelist()))
                     instructions = archive.read('README.md').decode('utf-8')
                     self.assertIn('模型边界', instructions)
                     self.assertIn('验收', instructions)
@@ -46,7 +46,7 @@ class LabPackageTests(unittest.TestCase):
     def test_spice_output_matches_reference_voltages(self):
         executable = os.environ.get('NGSPICE') or shutil.which('ngspice') or shutil.which('ngspice_con')
         self.assertTrue(executable, 'Install ngspice or set NGSPICE to its executable; simulations must actually run.')
-        for lab in IDS:
+        for lab in SPICE_IDS:
             with self.subTest(lab=lab), tempfile.TemporaryDirectory(prefix='analog-spice-') as folder:
                 work = Path(folder)
                 shutil.copyfile(LABS / lab / 'circuit.cir', work / 'circuit.cir')

@@ -1,0 +1,107 @@
+{
+  "kind": "probe-loading",
+  "evidence": "synthetic linear RC model",
+  "numeric_precision": "outputs: 12 decimal places then 12 significant digits; source config preserved",
+  "config": {
+    "kind": "probe-loading",
+    "source_ohm": 100000.0,
+    "scope_ohm": 1000000.0,
+    "scope_farad": 2e-11,
+    "frequencies_hz": [
+      100.0,
+      100000.0
+    ],
+    "cases": [
+      {
+        "name": "direct",
+        "tip_ohm": 0.0,
+        "tip_farad": 0.0,
+        "display_factor": 1.0
+      },
+      {
+        "name": "under",
+        "tip_ohm": 9000000.0,
+        "tip_farad": 1e-12,
+        "display_factor": 10.0
+      },
+      {
+        "name": "matched",
+        "tip_ohm": 9000000.0,
+        "tip_farad": 2.222222222222222e-12,
+        "display_factor": 10.0
+      },
+      {
+        "name": "over",
+        "tip_ohm": 9000000.0,
+        "tip_farad": 4e-12,
+        "display_factor": 10.0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "case": "direct",
+      "frequency_hz": 100.0,
+      "node_gain": 0.909090315877,
+      "indicated_gain": 0.909090315877,
+      "indication_error_percent": 0.0,
+      "phase_deg": -0.06545451698
+    },
+    {
+      "case": "direct",
+      "frequency_hz": 100000.0,
+      "node_gain": 0.598776985549,
+      "indicated_gain": 0.598776985549,
+      "indication_error_percent": 0.0,
+      "phase_deg": -48.8026481115
+    },
+    {
+      "case": "under",
+      "frequency_hz": 100.0,
+      "node_gain": 0.990098965808,
+      "indicated_gain": 0.9900449901,
+      "indication_error_percent": -0.005451546699,
+      "phase_deg": -0.359971443566
+    },
+    {
+      "case": "under",
+      "frequency_hz": 100000.0,
+      "node_gain": 0.988069243133,
+      "indicated_gain": 0.476124251771,
+      "indication_error_percent": -51.8126634262,
+      "phase_deg": -8.60606626816
+    },
+    {
+      "case": "matched",
+      "frequency_hz": 100.0,
+      "node_gain": 0.990099002238,
+      "indicated_gain": 0.990099002238,
+      "indication_error_percent": 0.0,
+      "phase_deg": -0.007128712835
+    },
+    {
+      "case": "matched",
+      "frequency_hz": 100000.0,
+      "node_gain": 0.982523378967,
+      "indicated_gain": 0.982523378967,
+      "indication_error_percent": 0.0,
+      "phase_deg": -7.09226613045
+    },
+    {
+      "case": "over",
+      "frequency_hz": 100.0,
+      "node_gain": 0.99009889808,
+      "indicated_gain": 0.990260958801,
+      "indication_error_percent": 0.016368134668,
+      "phase_deg": 0.505965461293
+    },
+    {
+      "case": "over",
+      "frequency_hz": 100000.0,
+      "node_gain": 0.969015697712,
+      "indicated_gain": 1.61223306256,
+      "indication_error_percent": 66.3784256915,
+      "phase_deg": -10.0288629957
+    }
+  ]
+}

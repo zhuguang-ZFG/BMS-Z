@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 800 552"
+ role="img" aria-labelledby="title description" data-duration="10" data-facts="m04-precharge-gate.FACTS.json">
+ <title id="title">合闸许可和动作确认，分开两拍</title><desc id="description">负极已接通的简化回路。全部许可先成立，再发 K1 命令，独立证据确认动作后才断 K2。</desc>
+ <style>
+ svg{font-family:"Microsoft YaHei","Noto Sans SC",sans-serif}
+ .paper{fill:#fffdf5} .ink,.label,.title,.big,.small,.hand{fill:#293b3a}
+ .label{font-size:25px} .title{font-size:33px;font-weight:700} .big{font-size:44px;font-weight:700}
+ .small{font-size:20px;fill:#626d65} .hand{font-family:KaiTi,"Microsoft YaHei",sans-serif;font-size:32px;font-weight:700}
+ .muted{fill:#626d65} .blue{fill:#176b73} .ochre{fill:#926717} .red{fill:#b84745}
+ .wire,.curve,.gold-line,.axis,.ghost{fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .wire{stroke:#425756;stroke-width:4} .curve{stroke:#176b73;stroke-width:5}
+ .gold-line{stroke:#b88420;stroke-width:4} .axis{stroke:#83908b;stroke-width:1.5}
+ .ghost{stroke:#a6b5af;stroke-width:3;stroke-dasharray:9 8}
+ .wash{fill:#f7f2e5} .marker{fill:#fbefc7} .node{fill:#fffdf5;stroke:#425756;stroke-width:3}
+ .pen,.motion-only{pointer-events:none} .static-only{display:none}
+ /* Keep the approved paper drawing in dark readers, with a dimmer paper tone. */
+ @media (prefers-color-scheme: dark){
+   .paper{fill:#f1eadb} .node{fill:#f1eadb}
+   .small{fill:#54655d} .axis{stroke:#788881}
+ }
+ @media(prefers-reduced-motion:reduce),print{.live-scene,.animated-scene,.motion-only{display:none} .static-only{display:inline}}
+ </style><style id="bms-motion">
+    /* bms-motion: 手帐式动效注记（纯装饰，不改技术几何与既有 SMIL 时序） */
+    .bms-marker { fill: #fbefc7; opacity: .78; }
+    .bms-under { fill: none; stroke: #926717; stroke-width: 2.4; stroke-linecap: round; opacity: .9; }
+    .bms-spark-line { fill: none; stroke: #926717; stroke-width: 1.9; stroke-linecap: round; }
+    .bms-spark-fill { fill: #926717; }
+    .bms-spark-soft { fill: #176b73; opacity: .8; }
+    .bms-sticker { fill: none; stroke: #926717; stroke-width: 2; stroke-dasharray: 7 5; stroke-linecap: round; opacity: .85; }
+    .bms-halo { fill: none; stroke: #926717; stroke-width: 2; }
+    .bms-marker, .bms-under, .bms-sticker, .bms-halo,
+    .bms-spark, .bms-success, .bms-doodle { pointer-events: none; }
+    circle:has(> animateMotion) { filter: drop-shadow(0 0 2px rgba(146,103,23,.5)) drop-shadow(0 0 5px rgba(196,145,52,.45)); }
+    rect:has(> animateMotion) { filter: drop-shadow(0 0 3px rgba(196,145,52,.75)); }
+    g:has(> circle):has(> path.stroke-check) { filter: drop-shadow(0 0 5px rgba(55,123,96,.5)); }
+    @media (prefers-color-scheme: dark) {
+      .bms-marker { fill: #453e2b; opacity: .85; }
+      .bms-under { stroke: #dfbd78; }
+      .bms-spark-line { stroke: #dfbd78; }
+      .bms-spark-fill { fill: #dfbd78; }
+      .bms-spark-soft { fill: #7ec5c5; }
+      .bms-sticker { stroke: #dfbd78; }
+      .bms-halo { stroke: #dfbd78; }
+      circle:has(> animateMotion) { filter: drop-shadow(0 0 2px rgba(223,189,120,.8)) drop-shadow(0 0 7px rgba(223,189,120,.9)); }
+      rect:has(> animateMotion) { filter: drop-shadow(0 0 6px rgba(223,189,120,.8)); }
+      g:has(> circle):has(> path.stroke-check) { filter: drop-shadow(0 0 6px rgba(143,199,162,.7)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .bms-spark, .bms-success, .bms-doodle { display: none; } }
+</style>
+ <g transform="scale(.8)"><rect class="paper" width="1000" height="690" rx="20"/>
+ <path d="M30 86 Q520 80 970 86" stroke="#d7ccb8" fill="none"/>
+ <rect class="bms-marker" aria-hidden="true" x="28.0" y="24.3" width="476.0" height="35.6" rx="7.9" transform="rotate(-.5 28.0 42.1)"/><path class="bms-under" aria-hidden="true" d="M34.0 63.0 q 24.0 -2.4 48.0 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0"/><text x="34" y="55" class="title" >合闸许可和动作确认，分开两拍</text><text x="966" y="55" class="small" text-anchor="end">小电讲电路</text>
+ <g class="live-scene"><text x="35" y="115" class="small" >顺序示意 · 不代表动作时限</text><g class="animated-scene"><path class="wire" d="M130 240 H360 M460 240 H850 V350 M850 380 V480 H130 V365 M130 335 V240
+      M240 240 V165 H350 M450 165 H530 M650 165 H730 V240"/>
+    <path class="wire" d="M105 335 H155 M116 365 H144 M825 350 H875 M825 380 H875"/>
+    <path class="gold-line" d="M530 165 l10 -13 18 26 18 -26 18 26 18 -26 18 26 20 -13"/>
+    <circle class="node" cx="360" cy="240" r="6"/><circle class="node" cx="460" cy="240" r="6"/>
+    <circle class="node" cx="350" cy="165" r="6"/><circle class="node" cx="450" cy="165" r="6"/>
+    <g id="k1-contact"><animateTransform attributeName="transform" type="rotate" values="-23 360 240;-23 360 240;0 360 240;0 360 240" keyTimes="0;.46;.64;1" dur="10s" calcMode="discrete" repeatCount="1" fill="freeze"/><path class="curve" d="M360 240 H460"/></g>
+    <g id="k2-contact"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.64;.82;1" calcMode="discrete" dur="10s" repeatCount="1" fill="freeze"/><path class="curve" d="M350 165 L437 130"/></g><g id="" opacity="0"><animate attributeName="opacity" values="1;0;0" keyTimes="0.0;0.82;1.0" calcMode="discrete" dur="10s" repeatCount="1" fill="freeze"/><path id="k2-closed" class="curve" d="M350 165 H450"/></g><text x="30" y="350" class="label" >400 V</text><text x="630" y="370" class="label" >Cdc = 1 mF</text><text x="520" y="128" class="label ochre" >Rpre = 170 Ω</text><text x="370" y="128" class="label blue" >K2</text><text x="390" y="292" class="label blue" >K1 主闸</text><text x="245" y="457" class="small" >负极回路已接通，图中省略负极接触器</text><g id="phase-0" opacity="0"><animate attributeName="opacity" values="1;0;0" keyTimes="0.0;0.3;1.0" calcMode="discrete" dur="10s" repeatCount="1" fill="freeze"/><text x="500" y="545" class="big blue" text-anchor="middle">许可待核对</text><text x="500" y="590" class="label" text-anchor="middle">K1 命令：未发 / 主触点：未确认</text></g><g id="phase-1" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0;0.3;0.46;1.0" calcMode="discrete" dur="10s" repeatCount="1" fill="freeze"/><text x="500" y="545" class="big blue" text-anchor="middle">全部许可成立</text><text x="500" y="590" class="label" text-anchor="middle">含压差、有效测量、过程、保护与器件限制</text></g><g id="phase-2" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0;0.46;0.64;1.0" calcMode="discrete" dur="10s" repeatCount="1" fill="freeze"/><text x="500" y="545" class="big blue" text-anchor="middle">发出 K1 合闸命令</text><text x="500" y="590" class="label" text-anchor="middle">主路径动作仍待确认；K2 保持闭合</text></g><g id="phase-3" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0;0.64;0.82;1.0" calcMode="discrete" dur="10s" repeatCount="1" fill="freeze"/><text x="500" y="545" class="big blue" text-anchor="middle">主路径动作已确认</text><text x="500" y="590" class="label" text-anchor="middle">辅助反馈与有效电压、电流、时序交叉核对</text></g><g id="phase-4" opacity="1"><animate attributeName="opacity" values="0;1;1" keyTimes="0.0;0.82;1.0" calcMode="discrete" dur="10s" repeatCount="1" fill="freeze"/><text x="500" y="545" class="big blue" text-anchor="middle">再断 K2，核对反馈</text><text x="500" y="590" class="label" text-anchor="middle">交接完成；K1 承载主路径</text></g></g><g class="static-only"><text x="65" y="210" class="label" >合 K2 → 核对全部许可 → 发 K1 命令</text><text x="65" y="290" class="label" >→ 主路径动作确认 → 断 K2 并核对反馈</text><text x="65" y="390" class="label" >命令、辅助触点与主路径观测分别留证据</text></g></g><g class="static-only"><g><text x="35" y="115" class="small">顺序示意 · 不代表动作时限</text><g class="animated-scene"><path class="wire" d="M130 240 H360 M460 240 H850 V350 M850 380 V480 H130 V365 M130 335 V240       M240 240 V165 H350 M450 165 H530 M650 165 H730 V240" />
+    <path class="wire" d="M105 335 H155 M116 365 H144 M825 350 H875 M825 380 H875" />
+    <path class="gold-line" d="M530 165 l10 -13 18 26 18 -26 18 26 18 -26 18 26 20 -13" />
+    <circle class="node" cx="360" cy="240" r="6" /><circle class="node" cx="460" cy="240" r="6" />
+    <circle class="node" cx="350" cy="165" r="6" /><circle class="node" cx="450" cy="165" r="6" />
+    <g id="still-k1-contact"><path class="curve" d="M360 240 H460" /></g>
+    <g id="still-k2-contact"><path class="curve" d="M350 165 L437 130" /></g><g id="" opacity="0"><path id="still-k2-closed" class="curve" d="M350 165 H450" /></g><text x="30" y="350" class="label">400 V</text><text x="630" y="370" class="label">Cdc = 1 mF</text><text x="520" y="128" class="label ochre">Rpre = 170 Ω</text><text x="370" y="128" class="label blue">K2</text><text x="390" y="292" class="label blue">K1 主闸</text><text x="245" y="457" class="small">负极回路已接通，图中省略负极接触器</text><g id="still-phase-0" opacity="0"><text x="500" y="545" class="big blue" text-anchor="middle">许可待核对</text><text x="500" y="590" class="label" text-anchor="middle">K1 命令：未发 / 主触点：未确认</text></g><g id="still-phase-1" opacity="0"><text x="500" y="545" class="big blue" text-anchor="middle">全部许可成立</text><text x="500" y="590" class="label" text-anchor="middle">含压差、有效测量、过程、保护与器件限制</text></g><g id="still-phase-2" opacity="0"><text x="500" y="545" class="big blue" text-anchor="middle">发出 K1 合闸命令</text><text x="500" y="590" class="label" text-anchor="middle">主路径动作仍待确认；K2 保持闭合</text></g><g id="still-phase-3" opacity="0"><text x="500" y="545" class="big blue" text-anchor="middle">主路径动作已确认</text><text x="500" y="590" class="label" text-anchor="middle">辅助反馈与有效电压、电流、时序交叉核对</text></g><g id="still-phase-4" opacity="1"><text x="500" y="545" class="big blue" text-anchor="middle">再断 K2，核对反馈</text><text x="500" y="590" class="label" text-anchor="middle">交接完成；K1 承载主路径</text></g></g><g class="static-only"><text x="65" y="210" class="label">合 K2 → 核对全部许可 → 发 K1 命令</text><text x="65" y="290" class="label">→ 主路径动作确认 → 断 K2 并核对反馈</text><text x="65" y="390" class="label">命令、辅助触点与主路径观测分别留证据</text></g></g></g>
+ <text x="35" y="666" class="small" >教学示意 · 400 V / 1 mF / 170 Ω · 不是产品阈值</text></g>
+ </svg>

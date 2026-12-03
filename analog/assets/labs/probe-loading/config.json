@@ -1,0 +1,36 @@
+{
+  "kind": "probe-loading",
+  "source_ohm": 100000.0,
+  "scope_ohm": 1000000.0,
+  "scope_farad": 2e-11,
+  "frequencies_hz": [
+    100.0,
+    100000.0
+  ],
+  "cases": [
+    {
+      "name": "direct",
+      "tip_ohm": 0.0,
+      "tip_farad": 0.0,
+      "display_factor": 1.0
+    },
+    {
+      "name": "under",
+      "tip_ohm": 9000000.0,
+      "tip_farad": 1e-12,
+      "display_factor": 10.0
+    },
+    {
+      "name": "matched",
+      "tip_ohm": 9000000.0,
+      "tip_farad": 2.222222222222222e-12,
+      "display_factor": 10.0
+    },
+    {
+      "name": "over",
+      "tip_ohm": 9000000.0,
+      "tip_farad": 4e-12,
+      "display_factor": 10.0
+    }
+  ]
+}
