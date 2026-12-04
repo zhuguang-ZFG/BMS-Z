@@ -394,20 +394,38 @@ export function mountCalmReader(root = document) {
   const store = () => {
     try { localStorage.setItem(READER_STORAGE_KEY, JSON.stringify(preferences)) } catch {}
   }
+  let positionFrame = 0
+  let readingPlace
+  const cancelPositionRestore = () => {
+    if (positionFrame) window.cancelAnimationFrame(positionFrame)
+    positionFrame = 0
+    if (readingPlace) {
+      doc.documentElement.style.overflowAnchor = readingPlace.overflowAnchor
+      readingPlace = undefined
+    }
+  }
   const preserveReadingPlace = change => {
-    const candidates = [...doc.querySelectorAll(
-      '.chapter :is(h2,h3,h4,p,li), .book-reading .vp-doc :is(h1,h2,h3,h4,p,li)'
-    )]
-    const anchor = candidates.find(element => element.getBoundingClientRect().bottom > window.innerHeight * 0.28)
-    const top = anchor?.getBoundingClientRect().top
-    const previousOverflowAnchor = doc.documentElement.style.overflowAnchor
-    doc.documentElement.style.overflowAnchor = 'none'
+    if (!readingPlace) {
+      const candidates = [...doc.querySelectorAll(
+        '.chapter :is(h2,h3,h4,p,li), .book-reading .vp-doc :is(h1,h2,h3,h4,p,li)'
+      )]
+      const anchor = candidates.find(element => element.getBoundingClientRect().bottom > window.innerHeight * 0.28)
+      readingPlace = { anchor, top: anchor?.getBoundingClientRect().top,
+        overflowAnchor: doc.documentElement.style.overflowAnchor }
+      doc.documentElement.style.overflowAnchor = 'none'
+    }
+    if (positionFrame) window.cancelAnimationFrame(positionFrame)
     change()
-    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
-      if (anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top - top)
-      doc.documentElement.style.overflowAnchor = previousOverflowAnchor
-      updateProgress()
-    }))
+    positionFrame = window.requestAnimationFrame(() => {
+      positionFrame = window.requestAnimationFrame(() => {
+        const { anchor, top } = readingPlace
+        if (anchor?.isConnected && Number.isFinite(top)) {
+          window.scrollBy(0, anchor.getBoundingClientRect().top - top)
+        }
+        cancelPositionRestore()
+        updateProgress()
+      })
+    })
   }
   const render = () => {
     doc.documentElement.classList.toggle('book-calm', preferences.calm)
@@ -457,6 +475,7 @@ export function mountCalmReader(root = document) {
    * 这两项是从 localStorage 读出来的用户偏好，不是本次挂载的副作用，留着才是对的。
    */
   return () => {
+    cancelPositionRestore()
     calmButton.removeEventListener('click', toggleCalm)
     smallerButton.removeEventListener('click', onSmaller)
     largerButton.removeEventListener('click', onLarger)
