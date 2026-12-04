@@ -138,6 +138,14 @@
   html[data-book-volume="I"] .md-typeset .chapter-hero > .callout-warn {
     --co: var(--edition-danger);
   }
+  @media (prefers-color-scheme: dark) {
+    html[data-book-volume="I"] .md-typeset .callout {
+      --co: var(--edition-accent);
+    }
+    html[data-book-volume="I"] .md-typeset .callout-warn {
+      --co: var(--edition-danger);
+    }
+  }
   html[data-book-volume="I"] .md-typeset {
     --md-default-fg-color: var(--edition-ink);
     --md-default-fg-color--light: var(--edition-muted);

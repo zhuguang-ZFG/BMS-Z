@@ -14,14 +14,13 @@ figcaption, caption, .table-caption { text-align: left; font-size: .9em; line-he
 table { width: 100%; table-layout: fixed; max-width: 100%; break-inside: auto; }
 th, td { border-color: #cfc6b2; overflow-wrap: anywhere; word-wrap: break-word; }
 th { font-family: sans-serif; }
-pre, code, th, blockquote { background: #f7f2e5; color: inherit; }
+pre, code, th, blockquote { background: transparent; color: inherit; }
 pre code { background: transparent; }
 img, svg { max-width: 100%; }
+img.math, img.math-display, img.epub-equation { background: #fff; box-shadow: 0 0 0 2px #fff; border-radius: 2px; }
+.math-fallback { color: inherit; }
 pre { box-sizing: border-box; max-width: 100%; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; }
 code { overflow-wrap: anywhere; }
 @media (prefers-color-scheme: dark) {
   html { color: #edf0e5; background: #192727; }
-  pre, code, th, blockquote { background: #223333; }
-  .math-fallback { color: #f2c3a3; }
-  img.math, img.math-display, img.epub-equation { background: #fff; border: 2px solid #fff; border-radius: 2px; }
 }
