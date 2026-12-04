@@ -668,7 +668,12 @@ mjx-container[display="true"] { display:block; }
   body { box-shadow:none; }
   .cover, .part-divider { border:0; border-left:6px solid var(--accent); }
   .cover::before, .part-divider::after { display:none; }
-  pre { background:#f4f1ea; color:#2b2823; border-color:var(--border-strong); }
+  .chapter-ribbon { color:var(--ink); }
+  .cover .cover-eyebrow { color:var(--accent); }
+  .cover .cover-eyebrow::before { content:"从模拟电路到 BMS · 卷 II　"; }
+  .cover-rule { background:var(--accent); }
+  .cover h1, .chapter :is(h2,h3,h4,th) { font-family:var(--sans); }
+  pre { background:var(--surface); color:var(--ink); border-color:var(--border-strong); }
   @page { size:A4; margin:17mm 16mm; }
   body { max-width:none; padding:0; font-size:10.2pt; line-height:1.62; letter-spacing:.015em; }
   p, li { text-align:justify; }

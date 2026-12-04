@@ -74,7 +74,7 @@ src:url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");}
 body{font-family:"Noto Serif SC",serif;color:#16202b;
 background:#fdf8ea;line-height:1.75;margin:0 1.2em;}
 h1,h2,h3,h4{color:#16202b;line-height:1.35;margin:1.4em 0 .6em;}
-h1{font-size:1.5em;border-bottom:2px solid #a4630f;padding-bottom:.3em;}
+h1{font-size:1.5em;border-bottom:2px solid #925f16;padding-bottom:.3em;}
 h2{font-size:1.25em;}h3{font-size:1.1em;}
 a{color:#1f5d7a;text-decoration:none;}
 img{max-width:100%;height:auto;}
@@ -92,7 +92,7 @@ pre code{background:none;padding:0;border:none;}
 table{border-collapse:collapse;width:100%;font-size:.8em;margin:1em 0;}
 th,td{border:1px solid #c9bb9d;padding:.4em .55em;text-align:left;vertical-align:top;}
 th{background:#f6eedb;}
-blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid #a4630f;
+blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid #925f16;
 background:#f6eedb;color:#37424e;}
 details{margin:1em 0;border:1px solid #e0d3b8;border-radius:8px;padding:.6em;}
 summary{font-weight:700;color:#1f5d7a;cursor:pointer;}
@@ -353,23 +353,24 @@ def ncx(meta: dict, pages: list[dict]) -> str:
             '  <navMap>\n' + "\n".join(points) + "\n  </navMap>\n</ncx>\n")
 
 
-def render_cover() -> bytes:
+def render_cover(meta: dict) -> bytes:
     from playwright.sync_api import sync_playwright
 
     html = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:1080px;height:1440px;}
-body{background:linear-gradient(180deg,#fdf8ea,#f6eedb);color:#16202b;
-font-family:"Noto Serif SC","Microsoft YaHei",serif;display:flex;
-flex-direction:column;justify-content:center;padding:0 110px;box-sizing:border-box;}
-.rule{height:6px;background:#a4630f;border-radius:3px;width:220px;margin:34px 0;}
-h1{font-size:88px;line-height:1.3;margin:0;}
-.sub{font-size:34px;color:#37424e;margin-top:26px;line-height:1.7;}
-.tag{font-size:26px;color:#8b8272;margin-top:64px;}
-</style></head><body>
-<div class="rule"></div>
-<h1>通往模拟电路<br/>之路</h1>
-<div class="sub">从欧姆定律到芯片内部结构</div>
-<div class="tag">视觉优先彻底改造稿 · 2026-11</div>
+body{background:#fffdf5;color:#293b3a;font-family:"Microsoft YaHei",sans-serif;
+display:flex;flex-direction:column;justify-content:space-between;padding:75px 88px;box-sizing:border-box;}
+.series{color:#925f16;font-size:30px;font-weight:bold;border-top:6px solid;padding-top:20px;}
+.art{height:630px;background:#293b3a;text-align:center;}
+.art svg{width:100%;height:100%;}
+h1{font-size:78px;line-height:1.3;margin:0;}
+.sub{font:36px/1.5 "Noto Serif SC",serif;margin:15px 0;}
+.tag{font-size:27px;color:#626d65;border-top:2px solid #cfc6b2;padding-top:22px;}
+</style></head><body>""" + f"""
+<div class="series">从模拟电路到 BMS · 卷 I</div>
+<div class="art">{bb._cover_art()}</div>
+<div><h1>{escape(meta['title'])}</h1><p class="sub">{escape(meta['subtitle'])}</p></div>
+<div class="tag">{escape(meta['author'])} · {escape(meta['version'])} · {escape(meta['date'])}</div>
 </body></html>"""
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
@@ -397,7 +398,8 @@ def package(out_path: Path, meta: dict, parts: list[dict], pages: list[dict],
                     "</container>\n")
         zf.writestr("OEBPS/content.opf", opf(meta, pages, assets))
         zf.writestr("OEBPS/toc.ncx", ncx(meta, pages))
-        zf.writestr("OEBPS/css/book.css", CSS)
+        reader_css = (ROOT.parent / "book/assets/epub-reader.css").read_text(encoding="utf-8")
+        zf.writestr("OEBPS/css/book.css", CSS + "\n" + reader_css)
         zf.writestr("OEBPS/nav.xhtml", nav_doc(parts))
         zf.writestr("OEBPS/images/cover.png", cover)
         for page in pages:
@@ -462,7 +464,7 @@ def main() -> int:
         page["html"] = html
 
     stats = typeset(pages, assets)
-    cover = render_cover()
+    cover = render_cover(meta)
     package(args.out, meta, parts, pages, assets, cover)
     validate(args.out)
 

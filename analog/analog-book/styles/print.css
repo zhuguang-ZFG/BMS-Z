@@ -6,26 +6,26 @@
 @page :right { margin: 20mm 18mm 20mm 22mm; }
 
 :root {
-  --ink: #16202b;
-  --navy: #1d2b38;
+  --ink: #293b3a;
+  --navy: #293b3a;
   --navy-2: #2a3a48;
-  --amber: #a4630f;
-  --amber-2: #c08a45;
+  --amber: #925f16;
+  --amber-2: #e0bd82;
   --teal: #0f766e;
   --rust: #b42318;
   --indigo: #3730a3;
   --green: #166534;
   --lime: #4d7c0f;
-  --muted: #52606d;
-  --rule: #c9bb9d;
+  --muted: #626d65;
+  --rule: #cfc6b2;
   --rule-soft: #e0d3b8;
-  --panel: #f6eedb;
+  --panel: #f7f2e5;
   --print-ink: var(--ink);
   --print-muted: var(--muted);
   --print-rule: var(--rule);
 }
 
-html, body { background: #fffdf8 !important; }
+html, body { background: #fff !important; }
 body {
   margin: 0; color: var(--ink);
   font-family: "Book Serif", "Noto Serif SC", "Songti SC", serif;
@@ -183,19 +183,11 @@ body {
   position: relative; isolation: isolate; overflow: hidden;
   margin: 0 0 6.5mm; padding: 5mm 6.5mm 4.6mm;
   border: 0.2mm solid var(--rule);
-  border-top: 1.2mm solid var(--navy);
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(180, 83, 9, .10), transparent 55%),
-    linear-gradient(135deg, #fbf7f1 0%, #fffdf8 55%, #f3f8f7 100%);
+  border-top: 1.2mm solid var(--amber);
+  background: #fff;
   break-inside: avoid;
 }
-.book .chapter-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background-image: radial-gradient(rgba(20, 33, 61, .14) .22mm, transparent .24mm);
-  background-size: 4mm 4mm;
-  -webkit-mask-image: linear-gradient(135deg, #000, transparent 68%);
-  mask-image: linear-gradient(135deg, #000, transparent 68%);
-}
+.book .chapter-hero::before { content: none; }
 .book .chapter-hero::after {
   content: ""; position: absolute; right: 0; top: 0;
   width: 26mm; height: 0.8mm; background: var(--amber);
@@ -423,7 +415,7 @@ body {
   border: 0.2mm solid var(--rule); padding: 1.2mm 1.6mm;
   overflow-wrap: anywhere; vertical-align: top;
 }
-.book .md-typeset th { background: #f2f4f7; font-family: "Book Sans", sans-serif; }
+.book .md-typeset th { background: var(--panel); font-family: "Book Sans", sans-serif; }
 .book .book-table { margin: 3mm 0 0; break-inside: auto; }
 .book .book-table .table-caption { break-after: avoid; }
 .book .md-typeset .table-caption {
@@ -443,7 +435,7 @@ body {
 .book .book-table thead {
   display: table-header-group; background: var(--navy); color: #fff;
 }
-.book .book-table th {
+.book .md-typeset .book-table th {
   border: 0; background: transparent; color: #fff;
   font: 700 7.6pt/10.5pt "Book Sans", sans-serif;
   letter-spacing: .04em; text-align: left; vertical-align: bottom;

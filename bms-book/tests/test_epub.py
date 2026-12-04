@@ -43,12 +43,27 @@ def test_epub_preserves_text_math_images_and_navigation(tmp_path):
         ns = {"opf": "http://www.idpf.org/2007/opf"}
         assert package.find("opf:spine/opf:itemref", ns) is not None
         content = archive.read("EPUB/book.xhtml").decode()
+        reader_css = (ROOT.parent / "book/assets/epub-reader.css").read_text(encoding="utf-8")
+        assert archive.read("EPUB/book.css").decode().endswith(reader_css)
+        for path in ("EPUB/book.xhtml", "EPUB/nav.xhtml"):
+            root = ET.fromstring(archive.read(path))
+            assert root.find(f".//{{{module.XHTML}}}link").get("href") == "book.css"
         assert "条件不能删" in content and "https://example.org/map#kp-x-l3" in content
         assert "播放" not in content and "<script" not in content
         assert "调节电阻" not in content and "答题反馈" not in content
         assert "默认电流 40 mA" in content
         assert 'id="ch-01"' in content and 'id="ch-02"' in content
         assert len([name for name in archive.namelist() if name.endswith(".svg")]) == 2
+
+
+def test_explicit_stylesheet_replaces_default_reader_styles(tmp_path):
+    module = epub_module()
+    output = tmp_path / "custom.epub"
+    stylesheet = "body { font-family: monospace; }"
+    module.package_html('<body><h2 id="ch">正文</h2></body>', output,
+                        {"title": "Book", "version": "1.0.0"}, stylesheet=stylesheet)
+    with zipfile.ZipFile(output) as archive:
+        assert archive.read("EPUB/book.css").decode() == stylesheet
 
 
 def test_epub_keeps_the_real_ocv_lesson_and_omits_interactive_questions(tmp_path):
