@@ -56,6 +56,14 @@ for (const file of splitChapterFiles) {
   })
 }
 
+test('首次阅读主线不超过 9000 个源码字符', () => {
+  for (const route of readingRoutes()) {
+    if (!/^\d{2}-/.test(route.params.chapter) || route.params.chapter.endsWith('-进阶')) continue
+    const chars = route.content.length
+    assert.ok(chars <= 9000, `${route.params.chapter} 首次阅读 ${chars} 字符`)
+  }
+})
+
 test('第 27 章主线不含矩阵推导', () => {
   const file = '27-EKF的六个矩阵.md'
   const source = readFileSync(path.join(repoRoot, 'bms-book', 'book', file), 'utf8')

@@ -1357,6 +1357,13 @@
       "authority": "开源示例，固定提交",
       "accessed": "2026-11-30",
       "scope": "BSD-3-Clause；源码阅读，未运行上游 notebook；本书用原创一阶 RC 合成实验说明实际可辨识性"
+    },
+    "foxbms-soc-units-issue-91": {
+      "title": "foxBMS 2 issue #91：状态估计与历史均衡的 SOC 单位契约报告",
+      "authority": "社区原始问题报告；版本特定，未据此推断当前状态",
+      "url": "https://github.com/foxBMS/foxbms-2/issues/91",
+      "accessed": "2026-12-05",
+      "scope": "报告针对 foxBMS 2 v1.11.0，指出历史均衡路径将 mV 转成 V 后传给 mV 接口，并将百分数当作 0–1 小数；作为接口单位审查案例，不作为当前版本缺陷结论。"
     }
   },
   "book_sources": [
@@ -1535,7 +1542,8 @@
       "bmsz-gongxue-11",
       "bmsz-soc-realdata",
       "bmsz-prepare-nasa",
-      "nasa-pcoe-repository"
+      "nasa-pcoe-repository",
+      "foxbms-soc-units-issue-91"
     ],
     "22-开源架构.md": [
       "foxbms-2",
