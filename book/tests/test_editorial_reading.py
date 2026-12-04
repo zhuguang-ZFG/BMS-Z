@@ -75,6 +75,7 @@ class EditorialReadingTests(unittest.TestCase):
             self.page.add_style_tag(content=css.read_text(encoding="utf-8"))
         self.page.add_style_tag(path=ROOT / "analog/analog-book/styles/book.css")
         self.page.add_style_tag(path=ROOT / "book/assets/editorial.css")
+        self.page.evaluate("() => Promise.all(document.getAnimations().map(animation => animation.finished))")
 
     def test_volume_one_dark_search_matches_are_readable(self):
         self.volume_one_dark_page(
