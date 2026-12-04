@@ -356,7 +356,6 @@ figcaption { margin-top:.8rem; padding:.75rem .15rem .05rem; border-top:1px soli
 .chapter > h2:first-of-type { margin:.2rem 0 1rem; padding:0 5.5rem .9rem 0;
   color:var(--ink); border-bottom:1px solid color-mix(in srgb,var(--accent) 48%,var(--border));
   font-size:2.45rem; font-weight:650; line-height:1.28; letter-spacing:.005em; }
-.chapter :is(h2,h3,h4):focus { outline:none; }
 /* 章节构成用「·」分隔的一行小字，不是一排药丸：它是元信息，不该抢正文的注意力。 */
 .chapter-meta { display:flex; flex-wrap:wrap; gap:0; margin:.4rem 0 1.7rem;
                 color:var(--muted); font:.78rem/1.4 var(--sans); }
@@ -596,8 +595,6 @@ figcaption { margin-top:.8rem; padding:.75rem .15rem .05rem; border-top:1px soli
    被侧栏、水印、色块拽走注意力」。开关与字号存在浏览器本地，不进正文。 */
 html.book-calm body { line-height:2; }
 html.book-calm .chapter[data-chapter-no]::before { display:none; }
-html.book-calm .chapter-meta { opacity:.48; }
-html.book-calm .chapter-ribbon { opacity:.58; }
 html.book-calm .chapter > :is(p,ul,ol,blockquote,h3,h4) { max-width:40rem; }
 html.book-calm :is(.callout,.reading-bet,.chapter-compass,.chapter-route,.source-anchors,.book-lab) {
   box-shadow:none; background:var(--paper); }
@@ -671,7 +668,12 @@ mjx-container[display="true"] { display:block; }
   body { box-shadow:none; }
   .cover, .part-divider { border:0; border-left:6px solid var(--accent); }
   .cover::before, .part-divider::after { display:none; }
-  pre { background:#f4f1ea; color:#2b2823; border-color:var(--border-strong); }
+  .chapter-ribbon { color:var(--ink); }
+  .cover .cover-eyebrow { color:var(--accent); }
+  .cover .cover-eyebrow::before { content:"从模拟电路到 BMS · 卷 II　"; }
+  .cover-rule { background:var(--accent); }
+  .cover h1, .chapter :is(h2,h3,h4,th) { font-family:var(--sans); }
+  pre { background:var(--surface); color:var(--ink); border-color:var(--border-strong); }
   @page { size:A4; margin:17mm 16mm; }
   body { max-width:none; padding:0; font-size:10.2pt; line-height:1.62; letter-spacing:.015em; }
   p, li { text-align:justify; }
@@ -1020,14 +1022,15 @@ def main(fit: dict[str, int] | None = None) -> None:
     shared_front = render_shared_front()
     cover_image = ROOT.parent / 'docs/public/illustrations/bms-scrapbook.svg'
     cover_src = base64.b64encode(cover_image.read_bytes()).decode('ascii')
+    editorial_css = (ROOT.parent / "book/assets/editorial.css").read_text(encoding="utf-8")
     doc = f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-book-volume="II" data-book-format="html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BMS 实战：从一颗电芯到一套证据链</title>
 <script>{boot_script}</script>
-<style>{CSS}{VISUAL_CSS}{(ROOT / 'balance-lab.css').read_text(encoding='utf-8')}{(ROOT / 'ocv-lab.css').read_text(encoding='utf-8')}</style>
+<style>{CSS}{VISUAL_CSS}{(ROOT / 'balance-lab.css').read_text(encoding='utf-8')}{(ROOT / 'ocv-lab.css').read_text(encoding='utf-8')}{editorial_css}</style>
 </head>
 <body>
 <a class="skip-link" href="#contents">跳到目录</a>

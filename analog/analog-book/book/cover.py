@@ -206,7 +206,7 @@ def cover_html(manifest: dict, pages: int, fonts_css: str = "") -> str:
 <section class="cover-panel {spine_class}">{spine_text}</section>
 <section class="cover-panel cover-front">
 <header class="front-head">
-<span class="front-wordmark">ANALOG CIRCUIT ROADMAP</span>
+<span class="front-wordmark">从模拟电路到 BMS · 卷 I<br>ANALOG CIRCUIT ROADMAP</span>
 <span class="front-edition">{_e(manifest["edition"])}</span>
 </header>
 <div class="front-art">{_cover_art()}</div>

@@ -192,15 +192,16 @@ function ensureTitle(source, title) {
   return promoted ? lines.join('\n') : `# ${title}\n\n${source}`
 }
 
-function pageFrontmatter(title, searchable = true) {
+function pageFrontmatter(title, searchable = true, reading = false) {
   const search = searchable ? '' : 'search: false\n'
-  return `---\n${search}description: ${JSON.stringify(`${title}：模拟电路之路卷一。`)}\neditLink: false\n---\n\n`
+  const pageClass = reading ? 'pageClass: book-reading book-volume-i\n' : ''
+  return `---\n${search}${pageClass}description: ${JSON.stringify(`${title}：模拟电路之路卷一。`)}\neditLink: false\n---\n\n`
 }
 
 export function buildPageContent(page) {
   const body = ensureTitle(
     transformPage(page.source, path.join(volumeOneDocs, page.file)), page.title)
-  const front = pageFrontmatter(page.title, page.file !== 'p9-12-changelog.md')
+  const front = pageFrontmatter(page.title, page.file !== 'p9-12-changelog.md', true)
   return `${front}${body.trim()}\n\n${marker}\n`
 }
 

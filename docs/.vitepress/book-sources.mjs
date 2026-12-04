@@ -80,7 +80,7 @@ export function siteChapter(chapter, index, deep = false) {
     ? { text: other.title, link: `/book/${other.slug}.html` }
     : { text: '书籍与阅读路线', link: '/reading.html' }
   const frontmatter = {
-    pageClass: `book-reading book-part-${chapter.part.id}`,
+    pageClass: `book-reading book-part-${chapter.part.id} book-volume-ii`,
     description: `${chapter.title}${deep ? '进阶与复算' : ''}：BMS 实战伴读书。`,
     prev: deep ? navigation(chapter) : navigation(bookChapters[index - 1]),
     next: navigation(bookChapters[index + 1]),

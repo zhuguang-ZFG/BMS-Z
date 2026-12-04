@@ -39,6 +39,21 @@ class SharedPagesTests(unittest.TestCase):
 
 
 class FigureContentTests(unittest.TestCase):
+    def test_packaged_reader_styles_follow_embedded_font_faces(self):
+        from build_epub import bb, package
+        page = {"file": "sample.xhtml", "title": "样章", "html": "<h1>正文</h1>"}
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "sample.epub"
+            package(output, bb.load_manifest(), [{"title": "导读", "pages": [page]}],
+                    [page], {}, b"cover")
+            with zipfile.ZipFile(output) as archive:
+                stylesheet = archive.read("OEBPS/css/book.css").decode()
+                shared = Path(__file__).resolve().parents[2] / "book/assets/epub-reader.css"
+                self.assertTrue(stylesheet.endswith(shared.read_text(encoding="utf-8")))
+                self.assertIn("NotoSerifSC-Regular.woff2", stylesheet)
+                self.assertIn(b'../css/book.css', archive.read("OEBPS/text/sample.xhtml"))
+                self.assertIn(b'css/book.css', archive.read("OEBPS/nav.xhtml"))
+
     def test_legacy_alignment_preserves_layout_with_css(self):
         from lxml import etree
         from build_epub import xhtml

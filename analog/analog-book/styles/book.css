@@ -279,17 +279,30 @@ html, body {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+    --book-ink: #293b3a; --book-muted: #626d65; --book-brand: #925f16;
+    --book-line: #cfc6b2; --book-paper: #fff; --book-code: #f7f2e5;
+  }
   .book-header, .book-footer, .book-page-nav, .reading-nav,
   .book-search, .book-top, .book-progress, .book-skip { display: none !important; }
   .book { max-width: none; padding: 0; }
-  .book .md-typeset { font-size: 10.5pt; line-height: 1.65; }
+  .book .md-typeset {
+    font-family: "Book Serif", "Noto Serif SC", "Songti SC", SimSun, serif;
+    font-size: 10.5pt; line-height: 1.65;
+  }
+  .book .md-typeset :is(h1, h2, h3, h4, th), .book-cover-title {
+    font-family: "Book Sans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  .book .md-typeset figcaption { color: var(--book-muted); text-align: left; }
   /* A4 可印区高 259mm；封面锁死在一页，避免插图把版权页挤到第 3 页。 */
   .book-cover {
     height: 238mm; min-height: 0; padding: 12mm 14mm; gap: 8px;
-    overflow: hidden;
+    overflow: hidden; border-color: var(--book-line); border-radius: 0;
   }
+  .book-cover-kicker::before { content: "从模拟电路到 BMS · 卷 I　"; }
   .book-cover-art {
-    flex: none; width: 116mm; height: 122mm; margin-bottom: 0;
+    flex: none; width: 116mm; height: 122mm; margin-bottom: 0; background: var(--book-ink);
   }
   .book-cover-art svg { width: 100%; height: 100%; }
   .book-cover-title { font-size: 44px; }

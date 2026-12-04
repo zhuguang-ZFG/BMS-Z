@@ -221,6 +221,7 @@ def package_html(source: str, output: Path, metadata: dict, *, stylesheet: str |
     nav = ET.Element(q(XHTML, "html"), {"lang": "zh-CN"})
     nav_head = ET.SubElement(nav, q(XHTML, "head"))
     ET.SubElement(nav_head, q(XHTML, "title")).text = "目录"
+    ET.SubElement(nav_head, q(XHTML, "link"), {"rel": "stylesheet", "type": "text/css", "href": "book.css"})
     nav_body = ET.SubElement(nav, q(XHTML, "body"))
     toc = ET.SubElement(nav_body, q(XHTML, "nav"), {q(EPUB, "type"): "toc", "id": "toc"})
     ET.SubElement(toc, q(XHTML, "h1")).text = "目录"
@@ -247,7 +248,10 @@ def package_html(source: str, output: Path, metadata: dict, *, stylesheet: str |
         ET.SubElement(manifest, q(OPF, "item"), {"id": f"asset-{index}", "href": name, "media-type": mime})
     spine = ET.SubElement(package, q(OPF, "spine"))
     ET.SubElement(spine, q(OPF, "itemref"), {"idref": "book"})
-    files = {"META-INF/container.xml": xml_bytes(container), "EPUB/package.opf": xml_bytes(package), "EPUB/book.xhtml": xml_bytes(html), "EPUB/nav.xhtml": xml_bytes(nav), "EPUB/book.css": (CSS if stylesheet is None else stylesheet).encode()}
+    if stylesheet is None:
+        reader_css = (ROOT.parent / "book/assets/epub-reader.css").read_text(encoding="utf-8")
+        stylesheet = CSS + "\n" + reader_css
+    files = {"META-INF/container.xml": xml_bytes(container), "EPUB/package.opf": xml_bytes(package), "EPUB/book.xhtml": xml_bytes(html), "EPUB/nav.xhtml": xml_bytes(nav), "EPUB/book.css": stylesheet.encode()}
     files.update({f"EPUB/{name}": data for name, (data, _) in assets.items()})
     problems = validate_files(files)
     if problems:

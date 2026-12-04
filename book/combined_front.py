@@ -11,6 +11,10 @@ TITLE = "从模拟电路到 BMS（两卷合集）"
 VOL1_TITLE = "卷一　通往模拟电路之路"
 VOL2_TITLE = "卷二　BMS 实战：从一颗电芯到一套证据链"
 NO_LINE_START = "，。；：？！、）》】」』”’"
+PAPER = (1, 253 / 255, 245 / 255)
+INK = (41 / 255, 59 / 255, 58 / 255)
+OCHRE = (146 / 255, 95 / 255, 22 / 255)
+TEAL = (23 / 255, 107 / 255, 115 / 255)
 GUIDE = [
     (
         "读下一页前，先记下猜测",
@@ -93,7 +97,7 @@ def text(
     x: float,
     y: float,
     size: float = 11,
-    color=(0.12, 0.22, 0.25),
+    color=INK,
     width: float = 490,
 ) -> float:
     """按真实字宽换行，返回下一行基线；不裁剪中文。"""
@@ -124,14 +128,14 @@ def cover(doc, volume: int = 0):
     import fitz
 
     page = doc.new_page(width=595.28, height=841.89)
-    cream, ink, teal, orange = (
-        (0.98, 0.97, 0.93),
+    ink, teal, orange = (
         (0.12, 0.22, 0.25),
         (0.09, 0.42, 0.4),
         (0.72, 0.31, 0.13),
     )
-    page.draw_rect(page.rect, fill=cream, color=cream)
-    page.draw_line((48, 60), (548, 60), color=ink, width=1.3)
+    accent = OCHRE if volume == 1 else TEAL
+    page.draw_rect(page.rect, fill=PAPER, color=PAPER)
+    page.draw_line((48, 60), (548, 60), color=accent, width=1.3)
     text(page, "BMS-Z  /  硬件自学与工程实践", 48, 48, 10)
     text(
         page,
@@ -139,7 +143,7 @@ def cover(doc, volume: int = 0):
         48,
         108,
         13,
-        teal,
+        accent,
     )
     if not volume:
         text(page, "从模拟电路", 45, 181, 46)
@@ -233,21 +237,21 @@ def cover(doc, volume: int = 0):
                 page.draw_polyline([(x + 108, 462), (x + 120, 460),
                                     (x + 116, 456)], color=orange, width=1.4)
         text(page, "卷二把测量值、模型判断与验证记录连在一起。", 96, 562, 11)
-    text(page, "I  通往模拟电路之路", 48, 651, 15)
-    text(page, "II  BMS 实战：从一颗电芯到一套证据链", 48, 685, 15)
-    page.draw_line((48, 737), (548, 737), color=ink, width=1)
+    text(page, "I  通往模拟电路之路", 48, 651, 15, OCHRE)
+    text(page, "II  BMS 实战：从一颗电芯到一套证据链", 48, 685, 15, TEAL)
+    page.draw_line((48, 737), (548, 737), color=INK, width=1)
     text(page, "zhuguang-ZFG 与贡献者", 48, 771, 11)
-    text(page, "中文 · 开源教学用书", 48, 796, 10, color=teal)
+    text(page, "中文 · 开源教学用书", 48, 796, 10, color=accent)
     return page
 
 
 def prose_page(doc, title: str, sections: list[tuple[str, str]]):
     page = doc.new_page(width=595.28, height=841.89)
-    text(page, "从模拟电路到 BMS", 48, 45, 10, color=(0.09, 0.42, 0.4))
+    text(page, "从模拟电路到 BMS", 48, 45, 10, color=TEAL)
     text(page, title, 48, 100, 25)
     y = 151
     for heading, paragraph in sections:
-        y = text(page, heading, 48, y, 14, color=(0.09, 0.42, 0.4)) + 6
+        y = text(page, heading, 48, y, 14, color=TEAL) + 6
         y = text(page, paragraph, 48, y, 11, width=495) + 24
     if y > 805:
         raise ValueError(f"卷首文字溢出: {title} ({y})")

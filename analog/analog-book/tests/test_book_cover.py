@@ -139,7 +139,7 @@ class CoverHtmlTests(unittest.TestCase):
         self.assertLess(self.html.rindex('class="crop-mark-halo"'),
                         self.html.index('class="crop-mark"'))
         css = (config.COVER_DIR / "cover.css").read_text(encoding="utf-8")
-        self.assertRegex(css, r"\.crop-mark-halo\s*\{[^}]*#fffdf8")
+        self.assertRegex(css, r"\.crop-mark-halo\s*\{[^}]*#fffdf5")
         self.assertRegex(css, r"\.crop-mark\s*\{[^}]*stroke-width:\s*\.18")
 
     def test_crop_geometry_stays_on_bleed_lines_and_short(self):
@@ -292,13 +292,11 @@ class CoverHtmlTests(unittest.TestCase):
 
     def test_low_contrast_labels_are_raised(self):
         css = (config.COVER_DIR / "cover.css").read_text(encoding="utf-8")
-        self.assertRegex(css, r"\.front-spec\s*\{[^}]*#a9b7c6")
-        self.assertRegex(css, r"\.back-kicker\s*\{[^}]*#b45309")
-        self.assertNotIn("#8a94a0", css)
-        self.assertAlmostEqual(
-            6.35, contrast_ratio("#52606d", "#fffdf8"), delta=0.01)
-        self.assertGreater(contrast_ratio("#a9b7c6", "#0e1b2b"), 7.0)
-        self.assertGreater(contrast_ratio("#f2b84b", "#0e1b2b"), 7.0)
+        for selector, background in (("front-spec", "#293b3a"), ("front-wordmark", "#293b3a"),
+                                     ("back-kicker", "#fffdf5"), ("back-audience", "#fffdf5")):
+            foreground = re.search(r"\." + selector + r"\s*\{[^}]*?color:\s*(#[0-9a-f]{6})", css)
+            self.assertIsNotNone(foreground)
+            self.assertGreaterEqual(contrast_ratio(foreground[1], background), 4.5)
         author_rule = re.search(r"\.spine-author\s*\{([^}]*)\}", css)
         self.assertIsNotNone(author_rule)
         self.assertNotIn("opacity", author_rule.group(1))

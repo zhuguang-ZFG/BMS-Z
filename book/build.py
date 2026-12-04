@@ -215,7 +215,8 @@ _VOLUME_SOURCE_FILES = {
         "analog/analog-book/manifest.json",
     ),
 }
-_SHARED_BUILD_FILES = ("book/assemble.py", "book/pdf.py", "book/epub.py")
+_SHARED_BUILD_FILES = ("book/assemble.py", "book/pdf.py", "book/epub.py",
+                       "book/assets/editorial.css", "book/assets/epub-reader.css")
 _IGNORED_SOURCE_DIRS = {
     ".git", ".local", ".pytest_cache", ".ruff_cache", ".venv", "__pycache__",
     "build", "dist", "node_modules", "superpowers", "tests", "tmp",
