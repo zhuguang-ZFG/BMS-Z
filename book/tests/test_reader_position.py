@@ -1,5 +1,8 @@
 import unittest
+import runpy
+import sys
 from pathlib import Path
+from unittest.mock import patch
 
 try:
     from playwright.sync_api import sync_playwright
@@ -18,6 +21,8 @@ class ReaderPositionTests(unittest.TestCase):
         cls.addClassCleanup(cls.playwright.stop)
         cls.browser = cls.playwright.chromium.launch()
         cls.addClassCleanup(cls.browser.close)
+        with patch.object(sys, "path", [str(ROOT / "bms-book"), *sys.path]):
+            cls.standalone_css = runpy.run_path(str(ROOT / "bms-book/build_html.py"))["CSS"]
 
     def setUp(self):
         self.page = self.browser.new_page(viewport={"width": 390, "height": 640})
@@ -37,6 +42,10 @@ class ReaderPositionTests(unittest.TestCase):
             markup = '<html><body><main class="book-reading"><div class="vp-doc"><div>'
             markup += f"<h1>测量条件</h1>{paragraphs}</div></div></main></body></html>"
         self.page.set_content("<!doctype html>" + markup)
+        if standalone:
+            self.page.add_style_tag(content=self.standalone_css)
+        else:
+            self.page.add_style_tag(path=ROOT / "docs/.vitepress/theme/custom.css")
         self.page.add_style_tag(content="body { margin: 0; } main { padding: 20px; }")
         self.page.add_style_tag(path=ROOT / "book/assets/editorial.css")
         source = (ROOT / "bms-book/reader.js").read_text(encoding="utf-8")
@@ -114,3 +123,20 @@ class ReaderPositionTests(unittest.TestCase):
         self.finish_frames()
         self.assertEqual(expected, self.page.evaluate("window.scrollY"))
         self.assertEqual("", self.page.evaluate("document.documentElement.style.overflowAnchor"))
+
+    def test_calm_and_font_changes_share_the_original_reading_place(self):
+        for standalone in (False, True):
+            for previous_anchor in ("", "auto", "none"):
+                with self.subTest(standalone=standalone, previous_anchor=previous_anchor):
+                    top = self.prepare_reader(standalone)
+                    before = self.page.locator("#paragraph-30").evaluate("element => getComputedStyle(element).lineHeight")
+                    self.page.evaluate("""previousAnchor => {
+                        document.documentElement.style.overflowAnchor = previousAnchor;
+                        document.querySelector('[data-reader-calm]').click();
+                        advanceFrame();
+                        document.querySelector('[data-reader-larger]').click();
+                    }""", previous_anchor)
+                    self.finish_frames()
+                    self.assertNotEqual(before, self.page.locator("#paragraph-30").evaluate("element => getComputedStyle(element).lineHeight"))
+                    self.assertAlmostEqual(top, self.page.locator("#paragraph-30").bounding_box()["y"], delta=1)
+                    self.assertEqual(previous_anchor, self.page.evaluate("document.documentElement.style.overflowAnchor"))
