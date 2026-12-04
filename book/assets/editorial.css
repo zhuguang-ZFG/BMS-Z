@@ -127,6 +127,17 @@
     box-sizing: border-box;
     padding-inline: 32px;
   }
+  html[data-book-volume="I"] body { color-scheme: inherit; }
+  html[data-book-volume="I"] .md-typeset :is(.chapter-hero, .part-hero) {
+    background: var(--edition-surface);
+    border-color: var(--edition-rule);
+  }
+  html[data-book-volume="I"] .md-typeset .chapter-hero > .callout {
+    --co: var(--edition-accent);
+  }
+  html[data-book-volume="I"] .md-typeset .chapter-hero > .callout-warn {
+    --co: var(--edition-danger);
+  }
   html[data-book-volume="I"] .md-typeset {
     --md-default-fg-color: var(--edition-ink);
     --md-default-fg-color--light: var(--edition-muted);

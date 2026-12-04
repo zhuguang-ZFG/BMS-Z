@@ -50,13 +50,28 @@ class EditorialReadingTests(unittest.TestCase):
         self.assertEqual("14px", self.style("p", "fontSize"))
 
     def test_volume_one_standalone_print_typography(self):
-        self.page.set_content('<html data-book-volume="I"><body><main class="book">'
-                              '<article class="md-typeset"><h1>章题</h1><p>正文</p></article>'
+        self.page.set_content('<html data-book-volume="I"><body data-md-color-scheme="default"><main class="book">'
+                              '<article class="md-typeset"><header class="chapter-hero"><h1>章题</h1>'
+                              '<div class="callout callout-scene"><p><strong>场景</strong></p></div>'
+                              '</header><p>正文</p></article>'
                               '</main></body></html>')
+        self.page.add_style_tag(content='[data-md-color-scheme="default"] { color-scheme: light; }')
+        self.page.add_style_tag(path=ROOT / "analog/scripts/site_media/typography.css")
         self.page.add_style_tag(path=ROOT / "analog/analog-book/styles/book.css")
         self.page.add_style_tag(path=ROOT / "book/assets/editorial.css")
         self.assertIn("Book Serif", self.style("p", "fontFamily"))
         self.assertEqual("17px", self.style("p", "fontSize"))
+        for scheme, ink, paper, surface, label in (
+            ("light", "rgb(41, 59, 58)", "rgb(255, 253, 245)", "rgb(247, 242, 229)", "rgb(146, 95, 22)"),
+            ("dark", "rgb(237, 240, 229)", "rgb(25, 39, 39)", "rgb(34, 51, 51)", "rgb(224, 189, 130)"),
+        ):
+            with self.subTest(scheme=scheme):
+                self.page.emulate_media(color_scheme=scheme)
+                self.assertEqual(ink, self.style("h1", "color"))
+                self.assertEqual(ink, self.style("article > p", "color"))
+                self.assertEqual(paper, self.style("body", "backgroundColor"))
+                self.assertEqual(surface, self.style(".chapter-hero", "backgroundColor"))
+                self.assertEqual(label, self.style(".callout strong", "color"))
         self.page.emulate_media(media="print")
         self.assertEqual("14px", self.style("p", "fontSize"))
         self.page.emulate_media(media="screen")
