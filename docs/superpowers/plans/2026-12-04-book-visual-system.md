@@ -57,7 +57,7 @@ Use existing repository-root constants instead of introducing inconsistent roots
 
 ## Task 2: EPUB, covers and print consistency
 
-**Ownership:** `book/assets/epub-reader.css`, `analog/scripts/build_epub.py`, `bms-book/build_epub.py`, `analog/analog-book/styles/print.css`, `analog/analog-book/cover/cover.css`, `analog/analog-book/book/cover.py` if necessary, `book/combined_front.py`, `book/combined_epub.py`, related tests. Do not change Task 1 files without controller coordination.
+**Ownership:** `book/assets/epub-reader.css`, `analog/scripts/build_epub.py`, `bms-book/build_epub.py`, `analog/analog-book/styles/print.css`, `analog/analog-book/cover/cover.css`, `analog/analog-book/book/cover.py` if necessary, `book/combined_front.py`, `book/combined_epub.py`, related tests. After Task 1 review, this task also owns necessary print-only rules in `book/assets/editorial.css` or `analog/analog-book/styles/book.css`, and print/cover presentation in `bms-book/build_html.py`; preserve the reviewed screen behavior.
 
 **Consumes:** Approved palette and shared editorial conventions from Task 1. Actual body sizes and print geometry stay format-specific.
 
@@ -90,4 +90,4 @@ Use existing repository-root constants instead of introducing inconsistent roots
 - User approved the complete A design on 2026-12-04.
 - Baseline desktop/mobile HTML and A4 samples captured in `tmp/book-visual-baseline`; these are existing pre-refactor outputs, not final validation.
 - Firmware PR #144 is tracked independently; the visual branch currently descends from its head. Once #144 merges, transplant visual commits onto updated main without dropping their patches.
-- The user supplied `dmoshehun-prog/learn-from-materials`; its intended use is being clarified. Existing A-design implementation remains authorized and independent.
+- The user supplied `dmoshehun-prog/learn-from-materials` and confirmed its use as a book-learning-experience reference. The approved A design remains the visual specification.
