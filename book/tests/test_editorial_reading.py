@@ -1,6 +1,7 @@
 import unittest
 import runpy
 import sys
+from importlib.resources import files
 from pathlib import Path
 from unittest.mock import patch
 
@@ -29,6 +30,86 @@ class EditorialReadingTests(unittest.TestCase):
     def style(self, selector, property_name):
         return self.page.locator(selector).first.evaluate(
             "(element, property) => getComputedStyle(element)[property]", property_name)
+
+    def contrast(self, element):
+        return element.evaluate(
+            """element => {
+              const context = document.createElement('canvas').getContext('2d');
+              const backgrounds = [];
+              for (let current = element; current; current = current.parentElement) {
+                backgrounds.unshift(getComputedStyle(current).backgroundColor);
+              }
+              const luminance = () => {
+                const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data]
+                  .slice(0, 3)
+                  .map(value => {
+                    const channel = value / 255;
+                    return channel <= 0.04045 ? channel / 12.92
+                      : ((channel + 0.055) / 1.055) ** 2.4;
+                  });
+                return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+              };
+              for (const color of backgrounds) {
+                context.fillStyle = color;
+                context.fillRect(0, 0, 1, 1);
+              }
+              const background = luminance();
+              context.fillStyle = getComputedStyle(element).color;
+              context.fillRect(0, 0, 1, 1);
+              const foreground = luminance();
+              return (Math.max(foreground, background) + 0.05)
+                / (Math.min(foreground, background) + 0.05);
+            }"""
+        )
+
+    def volume_one_dark_page(self, markup):
+        self.page.emulate_media(color_scheme="dark")
+        self.page.set_content(
+            '<!doctype html><html data-book-volume="I"><body data-md-color-scheme="default">'
+            f"{markup}</body></html>"
+        )
+        styles = files("material").joinpath("templates/assets/stylesheets")
+        for name in ("main.", "palette."):
+            css = next(path for path in styles.iterdir() if path.name.startswith(name)
+                       and path.name.endswith(".min.css"))
+            self.page.add_style_tag(content=css.read_text(encoding="utf-8"))
+        self.page.add_style_tag(path=ROOT / "analog/analog-book/styles/book.css")
+        self.page.add_style_tag(path=ROOT / "book/assets/editorial.css")
+
+    def test_volume_one_dark_search_matches_are_readable(self):
+        self.volume_one_dark_page(
+            '<header class="book-header"><div class="book-search"><div class="book-search-panel">'
+            '<ul class="book-search-results" role="listbox">'
+            '<li role="option" aria-selected="true">'
+            '<span class="book-search-hit"><mark>电阻</mark>分压</span>'
+            '<span class="book-search-snippet">两个<mark>电阻</mark>串联</span>'
+            '</li></ul></div></div></header>'
+        )
+        for selector in (".book-search-hit mark", ".book-search-snippet mark"):
+            with self.subTest(selector=selector):
+                self.assertGreaterEqual(self.contrast(self.page.locator(selector)), 4.5)
+
+    def test_volume_one_dark_syntax_tokens_are_readable(self):
+        self.volume_one_dark_page(
+            '<main class="book"><article class="md-typeset">'
+            '<div class="highlight"><pre><code><span class="hll">'
+            '<span class="k">def</span> <span class="nf">measure</span><span class="p">():</span>'
+            '</span>\n'
+            '<span class="c1"># measure output</span>\n'
+            '<span class="nv">vout</span> <span class="o">=</span> <span class="mi">2</span>\n'
+            '<span class="nb">print</span>(<span class="s2">"voltage</span>'
+            '<span class="se">\\n</span>", <span class="n">vout</span>)\n'
+            '<span class="go">2</span>'
+            '</code></pre></div></article></main>'
+        )
+        tokens = self.page.locator(".highlight code span:not(.hll)")
+        self.assertEqual(12, tokens.count())
+        for token in tokens.all():
+            with self.subTest(token=token.get_attribute("class")):
+                self.assertGreaterEqual(self.contrast(token), 4.5)
+        colored_tokens = (".k", ".nf", ".mi", ".nb", ".s2", ".se")
+        colors = {self.style(f".highlight {selector}", "color") for selector in colored_tokens}
+        self.assertEqual(len(colored_tokens), len(colors))
 
     def test_epub_surfaces_keep_reader_theme_contrast(self):
         self.page.set_viewport_size({"width": 320, "height": 640})
@@ -61,35 +142,7 @@ class EditorialReadingTests(unittest.TestCase):
             )
             theme = f"OS {system_theme} / reader {reader_theme}"
             for selector in ("pre", "pre code", "p code", "th", "blockquote p", ".math-fallback"):
-                contrast = self.page.locator(selector).evaluate(
-                    """element => {
-                      const context = document.createElement('canvas').getContext('2d');
-                      const backgrounds = [];
-                      for (let current = element; current; current = current.parentElement) {
-                        backgrounds.unshift(getComputedStyle(current).backgroundColor);
-                      }
-                      const luminance = () => {
-                        const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data]
-                          .slice(0, 3)
-                          .map(value => {
-                            const channel = value / 255;
-                            return channel <= 0.04045 ? channel / 12.92
-                              : ((channel + 0.055) / 1.055) ** 2.4;
-                          });
-                        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-                      };
-                      for (const color of backgrounds) {
-                        context.fillStyle = color;
-                        context.fillRect(0, 0, 1, 1);
-                      }
-                      const background = luminance();
-                      context.fillStyle = getComputedStyle(element).color;
-                      context.fillRect(0, 0, 1, 1);
-                      const foreground = luminance();
-                      return (Math.max(foreground, background) + 0.05)
-                        / (Math.min(foreground, background) + 0.05);
-                    }"""
-                )
+                contrast = self.contrast(self.page.locator(selector))
                 if contrast < 4.5:
                     failures.append(f"{theme}, {selector}: {contrast:.2f}:1")
             for selector in ("img.math", "img.epub-equation"):

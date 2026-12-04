@@ -145,6 +145,27 @@
     html[data-book-volume="I"] .md-typeset .callout-warn {
       --co: var(--edition-danger);
     }
+    html[data-book-volume="I"] .book-search-results mark {
+      background: var(--edition-accent);
+      color: var(--edition-paper);
+    }
+    html[data-book-volume="I"] .md-typeset {
+      /* The standalone document retains Material's default color scheme. */
+      --md-code-hl-color: var(--edition-accent);
+      --md-code-hl-color--light: color-mix(in srgb, var(--edition-accent) 10%, transparent);
+      --md-code-hl-number-color: #f39b91;
+      --md-code-hl-special-color: #f5a0bc;
+      --md-code-hl-function-color: #e2a6ec;
+      --md-code-hl-constant-color: #c0b0ff;
+      --md-code-hl-keyword-color: #9bc3ff;
+      --md-code-hl-string-color: #8cdbad;
+      --md-code-hl-name-color: var(--edition-ink);
+      --md-code-hl-operator-color: var(--edition-muted);
+      --md-code-hl-punctuation-color: var(--edition-muted);
+      --md-code-hl-comment-color: var(--edition-muted);
+      --md-code-hl-generic-color: var(--edition-muted);
+      --md-code-hl-variable-color: var(--edition-muted);
+    }
   }
   html[data-book-volume="I"] .md-typeset {
     --md-default-fg-color: var(--edition-ink);
