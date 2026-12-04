@@ -75,6 +75,8 @@ SOC 0.5 时手算 3.7500 V，代码算出的也是 3.7500 V；SOC 0.05 处斜率
 <figcaption>图 10-2　模型不是真身，是按约定替真身出场的四位替身：OCV 给基准、R0 管立刻压降、RC 对管拖尾、电容管缓慢漂移。替身只承诺这四条规矩，其余行为一概不负责。用模型之前，先想清楚你让它替的是哪一段。</figcaption>
 </figure>
 
+### 第二遍：改变 OCV 参数并比较误差
+
 <section class="book-lab ocv-lab" data-book-lab="ocv" v-book-lab aria-label="OCV 曲线与电压误差交互实验">
 <p class="ocv-kicker">亲手试一试 · 一样的误差，两种结果</p>
 <h4>同样差 5 mV，SOC 会差多少？</h4>

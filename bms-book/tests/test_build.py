@@ -148,22 +148,54 @@ def test_open_source_reference_links_are_separate(artifact):
 
 
 def test_book_exposes_curriculum_retrieval_tasks_before_hidden_checks(artifact):
-    """Readers can attempt L3 in the offline book before revealing its rubric."""
+    """Opening second-pass reading reveals tasks, but not their answer rubrics."""
     _, text = artifact
     curriculum = json.loads((ROOT.parent / "curriculum/concepts.json").read_text(encoding="utf-8"))
-    details = re.findall(r"<details\b([^>]*)>(.*?)</details>", text, re.S)
-    hidden = [body for attrs, body in details if not re.search(r"\bopen\b", attrs)]
+
+    class RetrievalContent(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.details = []
+            self.visible = []
+            self.rubrics = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "details":
+                attrs = dict(attrs)
+                classes = attrs.get("class", "").split()
+                rubric = "kp-retrieval-check" in classes
+                if rubric:
+                    assert "open" not in attrs, "answer rubric must start closed"
+                    self.rubrics.append([])
+                # The reader may open a chapter's second pass without revealing answers.
+                hidden = "open" not in attrs and "chapter-deep" not in classes
+                self.details.append((hidden, rubric))
+
+        def handle_endtag(self, tag):
+            if tag == "details":
+                self.details.pop()
+
+        def handle_data(self, data):
+            if not any(hidden for hidden, _ in self.details):
+                self.visible.append(data)
+            if any(rubric for _, rubric in self.details):
+                self.rubrics[-1].append(data)
+
+    content = RetrievalContent()
+    content.feed(text)
 
     def words(fragment):
-        return re.sub(r"\s+", "", unescape(re.sub(r"<[^>]+>", "", fragment)))
+        # HTMLParser has already decoded entities; literal < and > are math text.
+        return re.sub(r"\s+", "", fragment)
 
-    visible = words(re.sub(r"<details\b[^>]*>.*?</details>", "", text, flags=re.S))
+    visible = words("".join(content.visible))
+    hidden = [words("".join(body)) for body in content.rubrics]
     for concept in curriculum["concepts"]:
         if concept.get("status") != "active":
             continue
         level = concept["ladder"]["L3"]
         assert words(level["retrieve_task"]) in visible, concept["id"]
-        assert any(words(level["pass_check"]) in words(body) for body in hidden), concept["id"]
+        assert any(words(level["pass_check"]) in body for body in hidden), concept["id"]
 
 
 def test_curriculum_backlinks_survive_download_relocation(artifact):

@@ -102,6 +102,7 @@ class ArtifactFreshnessTests(unittest.TestCase):
 
     def test_newer_shared_content_marks_volume_ii_artifact_stale(self):
         inputs = (
+            "bms-book/balance-lab.css",
             "bms-book/ocv-lab.css",
             "book/assets/editorial.css",
             "book/assets/epub-reader.css",

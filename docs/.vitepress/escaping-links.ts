@@ -16,6 +16,7 @@ import path from 'node:path'
 import type MarkdownIt from 'markdown-it'
 import type { StateCore } from 'markdown-it/index.js'
 import { bookChapters } from './book-sources.mjs'
+import { createChapterReadingResolver } from './book-reading-links.mjs'
 
 /** 仓库在 GitHub 上的位置；站点外的文件一律链到这里。 */
 const BLOB_BASE = 'https://github.com/zhuguang-ZFG/BMS-Z/blob/main'
@@ -69,7 +70,8 @@ function isExternal(href: string): boolean {
 export function resolveEscapingLink(
   href: string,
   pageAbsPath: string,
-  siteAssets: SiteAssets
+  siteAssets: SiteAssets,
+  chapterReadingSlug = (chapter: { slug: string }, _fragment?: string) => chapter.slug
 ): string | null {
   if (isExternal(href)) return null
 
@@ -102,6 +104,11 @@ export function resolveEscapingLink(
   // 对应物，也改指回 GitHub blob，保持「源码写法不动」的纪律。
   const toDocs = path.relative(docsDir, abs)
   if (!toDocs.startsWith('..') && !path.isAbsolute(toDocs)) {
+    const chapter = bookChapters.find((item) =>
+      `book/${item.file}` === toDocs.split(path.sep).join('/').replace(/\.html$/, '.md'))
+    if (chapter && frag) {
+      return `/book/${encodeURIComponent(chapterReadingSlug(chapter, frag))}.html#${frag}`
+    }
     if (
       existsSync(abs) &&
       path.extname(abs) !== '.md' &&
@@ -125,7 +132,7 @@ export function resolveEscapingLink(
   const bookSource = normalized.replace(/\.html$/, '.md')
   const chapter = bookChapters.find((item) => `bms-book/book/${item.file}` === bookSource)
   if (chapter) {
-    const url = `/book/${encodeURIComponent(chapter.slug)}.html`
+    const url = `/book/${encodeURIComponent(chapterReadingSlug(chapter, frag))}.html`
     return frag ? `${url}#${frag}` : url
   }
   if (bookSource === 'BMS书籍清单.md') {
@@ -159,6 +166,7 @@ function docsRootOf(pageAbsPath: string): string | null {
 
 export function escapingLinksToGitHub(siteAssets: SiteAssets): (md: MarkdownIt) => void {
   return (md: MarkdownIt) => {
+    const chapterReadingSlug = createChapterReadingResolver(md)
     md.core.ruler.push('bms-escaping-links', (state: StateCore) => {
       const env = state.env as { path?: string; relativePath?: string } | undefined
       const pageAbs = env?.path ?? env?.relativePath
@@ -169,7 +177,7 @@ export function escapingLinksToGitHub(siteAssets: SiteAssets): (md: MarkdownIt) 
           if (child.type !== 'link_open') continue
           const idx = child.attrIndex('href')
           if (idx < 0) continue
-          const rewritten = resolveEscapingLink(child.attrs![idx][1], pageAbs, siteAssets)
+          const rewritten = resolveEscapingLink(child.attrs![idx][1], pageAbs, siteAssets, chapterReadingSlug)
           if (rewritten) child.attrs![idx][1] = rewritten
         }
       }

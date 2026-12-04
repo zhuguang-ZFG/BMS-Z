@@ -17,10 +17,11 @@ test('读者页包含四项任务且不泄露判分答案', () => {
     '任务 4：自己找下一步',
   ]) assert.match(task, new RegExp(title))
 
-  for (const leaked of ['约 362 V', '约 2.7 V', '照片中没有被测 BMS', '顺序扫描造成时间差']) {
+  for (const leaked of ['约 362 V', '约 2.7 V', '400 × e', '顺序扫描造成时间差', '照片中没有被测 BMS']) {
     assert.doesNotMatch(task, new RegExp(leaked), `读者页泄露完成标准：${leaked}`)
   }
   assert.match(task, /不要接真电池/)
+  assert.doesNotMatch(task, /新手起始公式|粘连判断表|首先找到台架/)
 })
 
 test('主持页保留完成标准、逐字记录和安全门槛', () => {

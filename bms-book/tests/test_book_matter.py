@@ -36,6 +36,16 @@ def test_front_matter_contains_book_identity_and_reader_contract():
     assert "实测 / 合成 / 参考 / 独立真值" in text
 
 
+def test_chapter_19_timeout_summary_keeps_health_and_fault_clocks_distinct():
+    chapter = (ROOT / "book" / "19-总线全景.md").read_text(encoding="utf-8")
+    summary = chapter.split("<!-- newcomer-defs -->", 1)[1].split(
+        "<!-- /newcomer-defs -->", 1
+    )[0]
+    assert "健康事务预算上界为 1.20 ms" in summary
+    assert "六跳后才发现沉默节点的时间为 2.30 ms" in summary
+    assert "六跳健康链路的应答时间为 2.30 ms" not in summary
+
+
 def test_index_html_lists_terms_once_and_reserves_number_column():
     text = build_html._index_html(["SOC", "NIS"])
 
@@ -385,3 +395,12 @@ def test_index_extracts_radical_text_and_stamps_literal_expected_page(monkeypatc
             assert target is not None and target[0] == 3
         assert build_html._stamp_index_refs(document, fitz, terms) == {"协方差": [1], "故障注入": [1]}
         assert _index_findings(document, terms) == []
+
+
+def test_chapter_21_documents_external_unit_contract_case_once():
+    chapter = (ROOT / "book" / "21-数据准备.md").read_text(encoding="utf-8")
+    assert chapter.count("**表 21-4**") == 1
+    assert "foxBMS 2 issue #91" in chapter
+    assert "3780 mV → 64%" in chapter
+    assert "1 − 64/100 = 0.36" in chapter
+    assert "不代表当前版本仍有该缺陷" in chapter
