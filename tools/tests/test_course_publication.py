@@ -71,7 +71,8 @@ def test_default_book_epub_identity_is_unchanged(tmp_path):
         package = ET.fromstring(archive.read('EPUB/package.opf'))
         namespaces = {'dc': module.DC, 'opf': module.OPF}
         assert package.find('opf:metadata/dc:identifier', namespaces).text == 'urn:bms-z:book:0.6.10'
-        assert archive.read('EPUB/book.css').decode() == module.CSS
+        reader_css = (ROOT / 'book/assets/epub-reader.css').read_text(encoding='utf-8')
+        assert archive.read('EPUB/book.css').decode() == module.CSS + '\n' + reader_css
 
 
 @pytest.mark.skipif(not shutil.which('node') or not (ROOT / 'node_modules/vitepress').exists(),

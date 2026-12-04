@@ -6,7 +6,7 @@
 @page :right { margin: 20mm 18mm 20mm 22mm; }
 
 :root {
-  --ink: #293b3a;
+  --ink: #263735;
   --navy: #293b3a;
   --navy-2: #2a3a48;
   --amber: #925f16;
@@ -25,7 +25,7 @@
   --print-rule: var(--rule);
 }
 
-html, body { background: #fff !important; }
+html, body { background: #ffffff !important; }
 body {
   margin: 0; color: var(--ink);
   font-family: "Book Serif", "Noto Serif SC", "Songti SC", serif;
