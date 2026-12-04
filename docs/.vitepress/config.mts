@@ -16,6 +16,7 @@ import { reducedMotionAssetsPlugin, reducedMotionImageRenderer } from './reduced
 import { pausableHandrawImages } from './pausable-handraw'
 import { multiSidebar } from './sidebar'
 import { bookChapters } from './book-sources.mjs'
+import { githubSlugify } from './book-reading-links.mjs'
 import { SITE_OUT_DIR } from './site-paths.mjs'
 import { READER_BOOT_SCRIPT } from '../../bms-book/reader.js'
 import { publishEngineering } from './engineering-publication.mjs'
@@ -39,17 +40,6 @@ if (!existsSync(path.join(DOCS_DIR, 'stages'))) {
 // 这份实现是 .github/scripts/check_docs.py 里 slugify() 的 JS 孪生体：那里的 `\w` 认
 // 中文、也认 ①⑳ 这类带圈数字，所以这里用 Unicode 属性类别而不是只认 ASCII 的 JS `\w`。
 // 两边必须同步改——deploy workflow 里的 Pages 锚点对账会拦住漂移。
-const KEEP = /[^\p{L}\p{N}\p{M}\s_-]/gu
-
-function githubSlugify(heading: string): string {
-  return heading
-    .normalize('NFC')
-    .trim()
-    .toLowerCase()
-    .replace(KEEP, '')
-    .replace(/ /g, '-')
-}
-
 // 仓库根上由站点自己托管的文件：正文照旧写 `../BMS学习路径.html`（GitHub 与 Obsidian
 // 都靠这个相对路径），构建后拷进 site-dist，Pages 上指向站点内的绝对 URL。
 // 清单只有 site-assets.json 这一份，config 与 copy-site-assets.mjs 共用，不会各说各话。

@@ -5,9 +5,37 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { splitBookReading, splitChapterFiles } from './book-reading-split.mjs'
-import { readingRoutes } from './book-sources.mjs'
+import { bookChapters, readingRoutes } from './book-sources.mjs'
+import { createMarkdownRenderer } from 'vitepress'
+import { createChapterReadingResolver } from './book-reading-links.mjs'
+import { resolveEscapingLink } from './escaping-links.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const chapterReadingSlug = createChapterReadingResolver(await createMarkdownRenderer(repoRoot))
+
+test('拆章后的引用按目标小节进入主线或进阶页', () => {
+  const chapter = bookChapters.find((chapter) => chapter.file === '23-PyBaMM.md')
+  assert.equal(chapterReadingSlug(chapter), '23-PyBaMM')
+  assert.equal(chapterReadingSlug(chapter, '234-用仿真当裁判给-ecm-打分'), '23-PyBaMM-进阶')
+  assert.equal(chapterReadingSlug(chapter, encodeURIComponent('234-用仿真当裁判给-ecm-打分')), '23-PyBaMM-进阶')
+  assert.equal(chapterReadingSlug(chapter, 'missing-anchor'), '23-PyBaMM')
+  const main = chapter.source.match(/^## (23\.1 .+)$/m)[1]
+  assert.equal(chapterReadingSlug(chapter, main.toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, '').replace(/ /g, '-')), '23-PyBaMM')
+})
+
+test('课程地图、跨章引用和站内页面使用同一个进阶锚点', () => {
+  const fragment = '234-用仿真当裁判给-ecm-打分'
+  const expected = `/book/${encodeURIComponent('23-PyBaMM-进阶')}.html#${fragment}`
+  for (const [page, href] of [
+    ['核心问题地图.md', `../bms-book/book/23-PyBaMM.md#${fragment}`],
+    ['stages/stage-4-SOC-SOH算法.md', `../../bms-book/book/23-PyBaMM.html#${fragment}`],
+    ['book/22-开源架构.md', `./23-PyBaMM.md#${fragment}`],
+  ]) {
+    assert.equal(resolveEscapingLink(href, path.join(repoRoot, 'docs', page), {}, chapterReadingSlug), expected)
+  }
+  assert.equal(resolveEscapingLink('https://example.com/book/23-PyBaMM.html#x',
+    path.join(repoRoot, 'docs', 'reading.md'), {}), null)
+})
 
 test('全部书稿图片在生成页面中使用站点可解析的路径', () => {
   for (const route of readingRoutes()) {
