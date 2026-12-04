@@ -287,6 +287,11 @@ html.dark { color-scheme: dark; }
 .book-reading .frame-trace__steps p { margin: 4px 0; }
 .book-reading .frame-trace__steps small { display: block; margin-top: 6px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.55; }
 .book-reading .frame-trace__steps small code { padding: 0; border: 0; background: transparent; }
+@media screen and (max-width: 720px) {
+  .book-reading .vp-doc div[class*="language-"],
+  .book-reading .vp-doc .vp-code-group { margin-inline: 0; }
+}
+
 @media (max-width: 600px) {
   .book-reading .reading-bet ol { grid-template-columns: 1fr; }
   .book-reading .chapter-route li { grid-template-columns: 1fr; gap: 2px; }
