@@ -17,7 +17,7 @@ ALLOWED = {
     ".github/workflows/deploy-pages.yml", "book/refresh_collection.py",
     "book/build_combined.py", "book/combined_epub.py", "book/combined_pdf.py",
     "book/combined_front.py", "book/reading_lab.py", "book/download_page.py",
-    "book/assets/download.css", "book/assets/download.js", "book/assets/epub-reader.css",
+    "book/assets/download.css", "book/assets/download.js",
     "book/downloads.py", "book/epub_standard.py", "book/check_compatibility.py",
     "book/README.md", "book/REFERENCE_REVIEW.md",
 }

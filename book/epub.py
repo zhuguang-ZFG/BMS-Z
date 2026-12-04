@@ -9,7 +9,10 @@ from epub_standard import check as check_standard
 def build_epub(volume: str, no_build: bool) -> None:
     out = VOLUME_DIR[volume]
     if volume == "I":
-        run([PY, "scripts/build_epub.py"], cwd=ROOT / "analog")
+        cmd = [PY, "scripts/build_epub.py"]
+        if not no_build:
+            cmd.append("--rebuild-site")
+        run(cmd, cwd=ROOT / "analog")
         produced = ROOT / "analog/analog-book/dist/analog-circuit-book.epub"
         check_standard(produced)
         copy_artifact(produced, out / "book.epub")
