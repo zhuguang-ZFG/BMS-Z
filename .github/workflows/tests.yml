@@ -167,7 +167,7 @@ jobs:
           python book/build.py combined
           python bms-book/check_pdf.py book/dist/volume-2/book-a4.pdf
       # 16K 版心与分册只在发布流程生成会让 PR 无法发现纸面回归。
-      # 这里复用正式构建器，并由统一审计检查四本 16K PDF 的新鲜度与页数上限。
+      # 这里复用正式构建器，并由统一审计检查三本 16K PDF 的新鲜度与页数上限。
       - name: 两卷 16K 印刷构建与定向门禁
         run: |
           python book/build.py pdf --volume all --format 16k
