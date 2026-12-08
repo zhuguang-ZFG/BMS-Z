@@ -1596,7 +1596,8 @@ FIGURES = {
     "22-open-architecture.svg": fig_22_open_stack,
     "24-ai-in-loop.svg": fig_24_ai_in_loop,
     "25-egas-layers.svg": fig_25_egas_layers,
-    "26-threshold-gate.svg": fig_26_threshold_gate,
+    # Chapter 26 now uses docs/stages/assets/s6-evidence-review.svg.
+    # Keep the old gate artwork archived instead of regenerating an unused asset.
     "32-insulation-leak.svg": fig_32_insulation_leak,
     "32-measure-window.svg": fig_32_measure_window,
     "31-recovery-switch.svg": fig_31_recovery_switch,

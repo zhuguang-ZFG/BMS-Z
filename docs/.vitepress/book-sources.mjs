@@ -102,6 +102,8 @@ export function siteChapter(chapter, index, deep = false) {
     // 书稿里按仓库相对写的回链 `../../docs/x.md`（check_docs 按书稿所在目录解析，
     // 必须这么写）进站点时降一层：书页在 docs/book/，`../x.md` 正好指回 docs/x.md。
     .replace(/\]\(\.\.\/\.\.\/docs\//g, '](../')
+    .replace(/<img\b([^>]*?)\ssrc="\.\.\/\.\.\/docs\/stages\/assets\/([^"]+)"([^>]*)>/g,
+      (_, before, file, after) => `<img${before} src="../stages/assets/${file}"${after.replace(/\sloading="[^"]*"/g, '')} loading="lazy">`)
     .replace(/^::: (story|principle|trap|lab)\s*([^\n]*)/gm, (_, kind, title) =>
       `::: ${{ story: 'info', principle: 'tip', trap: 'warning', lab: 'tip' }[kind]} ${title || '实验'}`)
     .replace(/<img src="\.\.\/assets\/([^"]+)" alt="([^"]*)"([^>]*)>/g,

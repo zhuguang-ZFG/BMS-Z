@@ -141,8 +141,6 @@ Figure 4 从左到右是四线测量、TL431 被动均衡、电流旁路。全�
 
 右边是 Hijazi 2023 那篇软包实验的两条线：3.80 V 保持更好，4.00 V 正极副反应更重，条件是 C/5、40°C。黄点在这两条线之间移动。这张是示意图。
 
-**练完你会怎样**：你能用上面那句口诀，把这张图讲给别人听。
-
 ![博物馆里的 Faradion 钠离子电池](../circuits/assets/photos/faradion-sodium-ion-museum.jpg)
 
 伦敦科学博物馆能源展厅里的 Faradion 钠离子电池，藏品号 2023-357。展签写着 Sodium-ion battery 和 Faradion Limited。看的是展品外形。电压窗口和保护阈值不在这张照片上，见下一节的电芯规格书。来源见 [照片来源](../circuits/assets/photos/PHOTOS.md)。

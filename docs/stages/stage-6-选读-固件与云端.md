@@ -41,8 +41,6 @@ gcc -std=c99 -Wall -Wextra -Werror -o hil_replay bms.c hil_replay.c && ./hil_rep
 
 可编程电源、故障注入、被测 BMS 和上位机在同一张里的实拍仍然没有。可以放进仓库的是仿真器表征台，两篇都是 CC BY 4.0。Verani 等 Electronics 2023 的 Figure 4 是模块化电池仿真器的表征布置：TTi QPX1200SP、仿真器机架、Keithley 2460 和笔记本。Di Rienzo 等 Electronics 2022 的 Figure 3，图注写的是电芯仿真器表征用的实验布置。两张画面里都没有被测 BMS。
 
-**练完你会怎样**：你能用上面那句口诀，把这张图讲给别人听。
-
 ![电池仿真器表征台，2023](../circuits/assets/photos/verani-2023-emulator-bench.jpg)
 
 Verani、Di Rienzo、Baronti、Roncella、Saletti，[Electronics 2023, 12, 1232](https://doi.org/10.3390/electronics12051232)，Figure 4。开源电池仿真器表征台。没有被测 BMS。
@@ -81,8 +79,6 @@ BMS 上的教训：回放读的是冻结帧，不是当前 ADC。注入清单至
 > **证据**　可核验命令见本节。`hil_replay` 只链接现有 `bms.c`。开线与真过放的差别见 [详解④ §3.4](../circuits/04-系统安全与量产.md#34-采样链的可信度断线检测-分析)。台架思路见 [EEVblog 电芯模拟器讨论](https://www.eevblog.com/forum/projects/lithium-battery-cell-simulatoremulator-for-bms-testing/)。
 > **延伸阅读**　快照五要素在 [§6.2.2](stage-6-精通与毕业项目.md#622-故障管理dtc-体系-应用)。功能安全的失效注入在 [§6.4.1](stage-6-精通与毕业项目.md#641-过充案例开线被当成过充-评价)。只有电脑时，把这一节走完的五天在 [共学 · 固件](../共学/03-固件五天.md)。
 
-**练完你会怎样**：你能用上面那句口诀，把这张图讲给别人听。
-
 ## 6.2.6 云端诊断停在包外 [评价]
 
 车队平台看的是报上来的帧：电压、温度、报警、SOC。它适合看一批车的漂移、哪一批电芯先老化、标定要不要改。它不在切断回路里。
@@ -104,8 +100,6 @@ BMS 上的教训：回放读的是冻结帧，不是当前 ADC。注入清单至
 金点沿 80 ms 那条走。包上的比较器不等云上那 30 s。这张不是平台截图。
 
 2026-10-05 检索过车队监控和 telematics。公共汽车 GPS 控制室、车队定位平台的界面图、车展上的车载通信展台，画面里没有电池单体电压和包内 DTC，没有收。可转载的仪表盘是 OVMS 的网页：单车 SOC、续航、电池电压、电流、温度和 SOH。项目许可 MIT。它是开源车载监控，不是商业车队云的后台，也不在切断回路里。
-
-**练完你会怎样**：你能用上面那句口诀，把这张图讲给别人听。
 
 ![OVMS 网页仪表盘](../circuits/assets/photos/ovms-dashboard.jpg)
 

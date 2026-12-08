@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="load-title load-desc">
+  <title id="load-title">同一次带载与撤载，电压分两段变化</title>
+  <desc id="load-desc">教学合成示例：充分静置为3.720伏，20安电流经过15毫欧快速等效电阻，接载瞬间降到3.420伏；极化再降低80毫伏到3.340伏。撤载先回到3.640伏，充分恢复后回到3.720伏。横轴只表示事件顺序，不表示恢复时间；回弹不代表充入电量。</desc>
+  <style>
+    text{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;fill:#293b3a}
+    .paper{fill:#fffdf5}.title{font-size:26px;font-weight:700}.label{font-size:20px}.small{font-size:16px;fill:#53645f}
+    .axis{fill:none;stroke:#53645f;stroke-width:2}.guide{fill:none;stroke:#8d9c95;stroke-dasharray:5 6}
+    .curve{fill:none;stroke:#176b73;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.dot{fill:#176b73}
+    .drop{fill:none;stroke:#b84745;stroke-width:2}.rise{fill:none;stroke:#377b60;stroke-width:2}
+    .red{fill:#9b3534}.green{fill:#286046}
+    @media(prefers-color-scheme:dark){text{fill:#edf0e5}.paper{fill:#1e3030}.small{fill:#bdccc3}.axis{stroke:#bdccc3}.guide{stroke:#71908c}.curve{stroke:#7ec5c5}.dot{fill:#7ec5c5}.red{fill:#f39b91}.green{fill:#8fc7a2}.drop{stroke:#f39b91}.rise{stroke:#8fc7a2}}
+  </style>
+  <rect class="paper" width="960" height="560" rx="14"/>
+  <text x="40" y="45" class="title">负载接上又撤去，电压为什么掉下去再回来？</text>
+  <text x="40" y="77" class="small">教学合成：20 A × 15 mΩ = 0.300 V；极化压降另计 0.080 V</text>
+  <path class="axis" d="M95 125V380H910"/>
+  <text x="40" y="117" class="small">端电压</text>
+  <path class="guide" d="M95 150H900 M95 345H900"/>
+  <path class="curve" d="M115 150H245V305C295 315 335 345 425 345H555V190C655 172 735 150 865 150"/>
+  <circle class="dot" cx="175" cy="150" r="5"/><circle class="dot" cx="245" cy="305" r="5"/>
+  <circle class="dot" cx="425" cy="345" r="5"/><circle class="dot" cx="555" cy="190" r="5"/><circle class="dot" cx="865" cy="150" r="5"/>
+  <text x="130" y="135" class="label">3.720 V</text>
+  <text x="255" y="292" class="label">3.420 V</text>
+  <text x="385" y="329" class="label">3.340 V</text>
+  <text x="565" y="218" class="label">3.640 V</text>
+  <text x="795" y="135" class="label">3.720 V</text>
+  <path class="drop" d="M220 166V285m-6-8 6 8 6-8"/>
+  <text x="112" y="235" class="small red">快速下降</text><text x="112" y="258" class="small red">0.300 V</text>
+  <path class="rise" d="M530 329V209m-6 8 6-8 6 8"/>
+  <text x="590" y="285" class="small green">先回升 0.300 V</text>
+  <text x="682" y="240" class="small green">再缓慢恢复 0.080 V</text>
+  <text x="120" y="411" class="label">静置</text><text x="228" y="411" class="label">接载</text>
+  <text x="380" y="411" class="label">持续带载</text><text x="540" y="411" class="label">撤载</text>
+  <text x="792" y="411" class="label">充分恢复</text>
+  <path class="axis" d="M95 454H910"/>
+  <text x="100" y="490" class="label">回弹反映压降消退，不能据此认定电池充入了电量。</text>
+  <text x="100" y="526" class="small">横轴为事件顺序，未按时间比例绘制；本图不规定真实电芯的静置时长。</text>
+</svg>

@@ -370,16 +370,15 @@ def book_block(members: list[dict], table_no: str | None, figure_start: int = 1)
     标题且按出现顺序连续编号，所以生成时把序号算准（None 表示该章不吃这条规则）。
     """
     lines = [
-        f"本章服务 {len(members)} 个知识点；每条都能回到"
-        "[核心问题地图](../../docs/核心问题地图.md)的 L1–L5 五级入口。"
-        "这一节由 `curriculum/concepts.json` 的 `book` 字段生成。",
+        f"下面用 {len(members)} 个问题检查本章的理解；需要补课时，可从"
+        "[核心问题地图](../../docs/核心问题地图.md)查找对应讲解与实验。",
         "",
     ]
     if table_no is not None:
         lines.append(f"**表 {table_no}**　本章服务的知识点与其梯子入口")
         lines.append("")
     lines += [
-        "| 知识点 ID | 标题 | 阶段 | 梯子到 | 握证 |",
+        "| 知识点 ID | 标题 | 阶段 | 学习层级 | 提交记录 |",
         "|---|---|---:|---|---|",
     ]
     for row in members:
@@ -392,7 +391,7 @@ def book_block(members: list[dict], table_no: str | None, figure_start: int = 1)
         if not (explanation := row.get("explanation")):
             continue
         lines += ["", f"**{row['title']}：{row['question']}**", "", explanation["mechanism"], "",
-                  "**教学算例：沿着这组输入做一遍**", ""]
+                  "**推演**", ""]
         lines += [f"{i}. {step}" for i, step in enumerate(explanation["worked_steps"], 1)]
         lines += ["", f"**边界与反例**　{explanation['boundary']}", "",
                   f"**看图任务**　{explanation['watch_for']}", ""]
@@ -408,7 +407,6 @@ def book_block(members: list[dict], table_no: str | None, figure_start: int = 1)
             figure_no += 1
         retrieve = row["ladder"]["L3"]
         lines += [f"**先自己判断**　{retrieve['retrieve_task']}", "",
-                  "完成后再展开标准；先保留自己的计算、判断或运行记录。", "",
                   '<details class="kp-retrieval-check">', "<summary>核对通过标准</summary>", "",
                   retrieve["pass_check"], "", "</details>", ""]
     return "\n".join(lines) + "\n"

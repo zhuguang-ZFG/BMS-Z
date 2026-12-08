@@ -247,7 +247,7 @@ W2 已按主线小节逐条核对完；下表补齐当时留白的 6 条，草�
 | [`overcharge-two-root-causes`](核心问题地图.md#kp-overcharge-two-root-causes) | 6 | 过充与开线分流 | [`stage-6-主线-高压与安全.md`](stages/stage-6-主线-高压与安全.md#641-过充案例开线被当成过充-评价) | 无 | 无 | P1 | active | draft s6-04 |
 | [`production-state-machine`](核心问题地图.md#kp-production-state-machine) | 6 | 量产状态机三铁律 | [`stage-6-主线-量产与毕业.md`](stages/stage-6-主线-量产与毕业.md#621-量产状态机-应用) | 无 | 无 | P2 | active | draft s6-05 |
 | [`dtc-snapshot-freeze`](核心问题地图.md#kp-dtc-snapshot-freeze) | 6 | DTC五要素与快照 | [`stage-6-主线-量产与毕业.md`](stages/stage-6-主线-量产与毕业.md#622-故障管理dtc-体系-应用) | 无 | 无 | P2 | active | draft s6-06 |
-| [`ota-ab-rollback`](核心问题地图.md#kp-ota-ab-rollback) | 6 | A/B升级与回滚 | [`stage-6-主线-量产与毕业.md`](stages/stage-6-主线-量产与毕业.md#623-参数与标定系统-应用) | 无 | 无 | P2 | active | draft s6-07 |
+| [`ota-ab-rollback`](核心问题地图.md#kp-ota-ab-rollback) | 6 | A/B升级与回滚 | [`stage-6-主线-量产与毕业.md`](stages/stage-6-主线-量产与毕业.md#624-bootloader-与-ota-应用) | 无 | 无 | P2 | active | draft s6-07 |
 | [`eol-static-current`](核心问题地图.md#kp-eol-static-current) | 6 | EOL与静态功耗 | [`stage-6-主线-量产与毕业.md`](stages/stage-6-主线-量产与毕业.md#65-量产与测试-评价) | 无 | 无 | P1 | active | draft s6-08 |
 | [`trace-chain-identity`](核心问题地图.md#kp-trace-chain-identity) | 6 | 追溯链与错芯 | [`stage-6-主线-量产与毕业.md`](stages/stage-6-主线-量产与毕业.md#651-产线追溯错芯和贴错标-评价) | 无 | 无 | P1 | active | draft s6-09 |
 | [`capstone-rubric-evidence`](核心问题地图.md#kp-capstone-rubric-evidence) | 6 | 毕业项目与量规 | [`stage-6-主线-量产与毕业.md`](stages/stage-6-主线-量产与毕业.md#66b-毕业项目评审量规-评价) | 无 | 无 | P1 | active | draft s6-10 |
