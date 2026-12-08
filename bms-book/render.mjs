@@ -135,6 +135,14 @@ const chapters = bookChapters.map((chapter, index) => {
     }
     throw new Error(`不支持的书内插图格式：${file}`)
   })
+  body = body.replace(/<img\b([^>]*?)\ssrc="\.\.\/\.\.\/docs\/stages\/assets\/([^"/]+\.svg)"([^>]*)>/g,
+    (_, before, file, after) => {
+      const asset = readFileSync(path.join(bookRoot, '../docs/stages/assets', file))
+      const [, width, height] = asset.toString('utf8').match(/viewBox="[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)"/) ?? []
+      if (!width || !height) throw new Error('阶段插图缺少尺寸：' + file)
+      const attrs = (before + after).replace(/\s(?:width|height|loading)="[^"]*"/g, '')
+      return '<img src="data:image/svg+xml;base64,' + asset.toString('base64') + '"' + attrs + ' width="' + width + '" height="' + height + '" loading="lazy">'
+    })
   body = body.replace(/<img\b([^>]*?)\ssrc="\.\.\/\.\.\/docs\/circuits\/assets\/photos\/([^"]+)"([^>]*)>/g,
     (_, before, file, after) => {
       const attrs = before + after

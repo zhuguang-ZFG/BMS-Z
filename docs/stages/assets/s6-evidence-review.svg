@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="review-title review-desc">
+  <title id="review-title">评审沿需求追到记录，证据缺口留空</title>
+  <desc id="review-desc">三条教学评审路径：保护要求连接故障注入与动作日志；采样要求连接输入对照与误差记录；独立保护要求缺少目标板验证时，在证据处留空并记为未验证。只有可追溯的条件、版本、输入与结果才能支持对应判定，文档页数不能填补缺口。</desc>
+  <style>
+    text{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;fill:#293b3a}
+    .paper{fill:#fffdf5}.title{font-size:26px;font-weight:700}.label{font-size:20px}.small{font-size:17px;fill:#53645f}
+    .path{fill:none;stroke:#176b73;stroke-width:3}.gap{fill:none;stroke:#b84745;stroke-width:3;stroke-dasharray:7 7}
+    .point{fill:#fffdf5;stroke:#176b73;stroke-width:3}.missing{fill:#fffdf5;stroke:#b84745;stroke-width:3;stroke-dasharray:5 4}
+    .red{fill:#9b3534}.rule{stroke:#a8b0a5;stroke-width:1}
+    @media(prefers-color-scheme:dark){text{fill:#edf0e5}.paper,.point,.missing{fill:#1e3030}.small{fill:#bdccc3}.path,.point{stroke:#7ec5c5}.gap,.missing{stroke:#f39b91}.red{fill:#f39b91}.rule{stroke:#71908c}}
+  </style>
+  <rect class="paper" width="960" height="560" rx="14"/>
+  <text x="40" y="48" class="title">这项“通过”，能追到哪一次验证？</text>
+  <text x="40" y="80" class="small">教学评审示意：每一条要求单独追踪，不用总页数替代记录</text>
+  <text x="90" y="132" class="label">需求</text><text x="360" y="132" class="label">验证动作</text><text x="680" y="132" class="label">证据与判定</text>
+  <path class="rule" d="M40 148H920"/>
+  <path class="path" d="M125 195H735m-12-7 12 7-12 7"/>
+  <circle class="point" cx="125" cy="195" r="9"/><circle class="point" cx="405" cy="195" r="9"/>
+  <text x="65" y="232" class="label">保护动作要求</text><text x="335" y="232" class="label">注入规定故障</text><text x="650" y="232" class="label">记录动作与反馈</text>
+  <path class="path" d="M125 285H735m-12-7 12 7-12 7"/>
+  <circle class="point" cx="125" cy="285" r="9"/><circle class="point" cx="405" cy="285" r="9"/>
+  <text x="65" y="322" class="label">采样误差要求</text><text x="335" y="322" class="label">已知输入对照</text><text x="650" y="322" class="label">记录误差与条件</text>
+  <path class="path" d="M125 375H405"/><path class="gap" d="M414 375H735"/>
+  <circle class="point" cx="125" cy="375" r="9"/><circle class="missing" cx="405" cy="375" r="11"/>
+  <text x="65" y="412" class="label">独立保护要求</text><text x="335" y="412" class="label red">缺目标板验证</text><text x="650" y="412" class="label red">未验证，不能填通过</text>
+  <path class="rule" d="M40 446H920"/>
+  <text x="65" y="485" class="label">每份记录写明版本、输入、条件和结果，并能由他人复核。</text>
+  <text x="65" y="524" class="small">量规用于评估已有证据；项目需求与验收条件仍须事先确定。</text>
+</svg>

@@ -8,7 +8,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const source = readFileSync(path.resolve(here, '../stages/stage-1-认识BMS.md'), 'utf8')
 
 test('阶段 1 主线低于 1.5 万字符', () => {
-  assert.ok(source.length < 20000, `stage-1-认识BMS.md: ${source.length}`)
+  assert.ok(source.length < 15000, `stage-1-认识BMS.md: ${source.length}`)
 })
 
 test('阶段 1 保留完整任务链和视觉证据', () => {

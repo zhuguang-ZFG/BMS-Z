@@ -374,7 +374,7 @@ prev:
 | [23-spm-ecm](../../bms-book/assets/23-spm-ecm.svg) | `sim-referee-not-signoff`：[L1](../核心问题地图.md#kp-sim-referee-not-signoff-l1) |
 | [hppc-pulse](../../bms-book/assets/print/hppc-pulse.webp) | `param-window-reporting`：[L1](../核心问题地图.md#kp-param-window-reporting-l1) / [L4](../核心问题地图.md#kp-param-window-reporting-l4) |
 | [referee-window-rmse](../../bms-book/assets/print/referee-window-rmse.svg) | `sim-referee-not-signoff`：[L2](../核心问题地图.md#kp-sim-referee-not-signoff-l2) / [L4](../核心问题地图.md#kp-sim-referee-not-signoff-l4) |
-| [afe-register-read](../circuits/assets/afe-register-read.svg) | `afe-mcu-split`：[L1](../核心问题地图.md#kp-afe-mcu-split-l1) / [L3](../核心问题地图.md#kp-afe-mcu-split-l3)；`afe-crc-register-read`：[L1](../核心问题地图.md#kp-afe-crc-register-read-l1) / [L2](../核心问题地图.md#kp-afe-crc-register-read-l2) / [L3](../核心问题地图.md#kp-afe-crc-register-read-l3) |
+| [afe-register-read](../circuits/assets/afe-register-read.svg) | `afe-crc-register-read`：[L1](../核心问题地图.md#kp-afe-crc-register-read-l1) / [L2](../核心问题地图.md#kp-afe-crc-register-read-l2) / [L3](../核心问题地图.md#kp-afe-crc-register-read-l3) |
 | [afe-scan-budget](../circuits/assets/afe-scan-budget.svg) | `mux-scan-budget`：[L3](../核心问题地图.md#kp-mux-scan-budget-l3) / [L5](../核心问题地图.md#kp-mux-scan-budget-l5) |
 | [ai-role-map](../circuits/assets/ai-role-map.svg) | `ai-role-circles`：[L1](../核心问题地图.md#kp-ai-role-circles-l1) / [L2](../核心问题地图.md#kp-ai-role-circles-l2) / [L3](../核心问题地图.md#kp-ai-role-circles-l3) / [L5](../核心问题地图.md#kp-ai-role-circles-l5) |
 | [ai-signoff-split](../circuits/assets/ai-signoff-split.svg) | `ai-boundary`：[L1](../核心问题地图.md#kp-ai-boundary-l1) / [L4](../核心问题地图.md#kp-ai-boundary-l4) |
@@ -408,7 +408,7 @@ prev:
 | [k-value-rest](../circuits/assets/k-value-rest.svg) | `trace-chain-identity`：[L3](../核心问题地图.md#kp-trace-chain-identity-l3) / [L5](../核心问题地图.md#kp-trace-chain-identity-l5) |
 | [kalman-gain](../circuits/assets/kalman-gain.svg) | `ekf-gain-trust`：[L1](../核心问题地图.md#kp-ekf-gain-trust-l1) |
 | [kelvin-vs-twowire](../circuits/assets/kelvin-vs-twowire.svg) | `pcb-five-disciplines`：[L1](../核心问题地图.md#kp-pcb-five-disciplines-l1) / [L3](../核心问题地图.md#kp-pcb-five-disciplines-l3) |
-| [li-ion-working](../circuits/assets/li-ion-working.svg) | `ion-electron-paths`：[L1](../核心问题地图.md#kp-ion-electron-paths-l1) / [L2](../核心问题地图.md#kp-ion-electron-paths-l2) / [L5](../核心问题地图.md#kp-ion-electron-paths-l5) |
+| [li-ion-working](../circuits/assets/li-ion-working.svg) | `ion-electron-paths`：[L1](../核心问题地图.md#kp-ion-electron-paths-l1) / [L2](../核心问题地图.md#kp-ion-electron-paths-l2) / [L3](../核心问题地图.md#kp-ion-electron-paths-l3) / [L5](../核心问题地图.md#kp-ion-electron-paths-l5) |
 | [mcu-loop-slack](../circuits/assets/mcu-loop-slack.svg) | `loop-slack-watchdog`：[L1](../核心问题地图.md#kp-loop-slack-watchdog-l1) / [L3](../核心问题地图.md#kp-loop-slack-watchdog-l3) / [L5](../核心问题地图.md#kp-loop-slack-watchdog-l5) |
 | [modbus-rtu-silence](../circuits/assets/modbus-rtu-silence.svg) | `rs485-modbus-framing`：[L3](../核心问题地图.md#kp-rs485-modbus-framing-l3) / [L4](../核心问题地图.md#kp-rs485-modbus-framing-l4) |
 | [mos-rdson-heating](../circuits/assets/mos-rdson-heating.svg) | `mos-drive-and-heat`：[L3](../核心问题地图.md#kp-mos-drive-and-heat-l3) / [L5](../核心问题地图.md#kp-mos-drive-and-heat-l5) |
@@ -423,7 +423,7 @@ prev:
 | [rs485-modbus-frame](../circuits/assets/rs485-modbus-frame.svg) | `rs485-modbus-framing`：[L1](../核心问题地图.md#kp-rs485-modbus-framing-l1) / [L2](../核心问题地图.md#kp-rs485-modbus-framing-l2) |
 | [sei-sqrt-plating](../circuits/assets/sei-sqrt-plating.svg) | `temp-derate-charge`：[L2](../核心问题地图.md#kp-temp-derate-charge-l2) / [L3](../核心问题地图.md#kp-temp-derate-charge-l3) |
 | [series-parallel-pack](../circuits/assets/series-parallel-pack.svg) | `series-parallel-taps`：[L1](../核心问题地图.md#kp-series-parallel-taps-l1) / [L5](../核心问题地图.md#kp-series-parallel-taps-l5) |
-| [short-circuit-timeline](../circuits/assets/short-circuit-timeline.svg) | `protection-accident-origin`：[L1](../核心问题地图.md#kp-protection-accident-origin-l1)；`multicell-floating-channels`：[L1](../核心问题地图.md#kp-multicell-floating-channels-l1) / [L3](../核心问题地图.md#kp-multicell-floating-channels-l3) |
+| [short-circuit-timeline](../circuits/assets/short-circuit-timeline.svg) | `protection-accident-origin`：[L1](../核心问题地图.md#kp-protection-accident-origin-l1) |
 | [short-i2t-window](../circuits/assets/short-i2t-window.svg) | `oc-tiers-i2t`：[L3](../核心问题地图.md#kp-oc-tiers-i2t-l3) |
 | [shunt-kelvin](../circuits/assets/shunt-kelvin.svg) | `board-parts-id`：[L2](../核心问题地图.md#kp-board-parts-id-l2) / [L3](../核心问题地图.md#kp-board-parts-id-l3) |
 | [shunt-offset-tempco](../circuits/assets/shunt-offset-tempco.svg) | `shunt-offset-tempco`：[L1](../核心问题地图.md#kp-shunt-offset-tempco-l1) / [L2](../核心问题地图.md#kp-shunt-offset-tempco-l2) / [L4](../核心问题地图.md#kp-shunt-offset-tempco-l4) / [L5](../核心问题地图.md#kp-shunt-offset-tempco-l5) |
@@ -435,7 +435,7 @@ prev:
 | [temp-ichg-derate](../circuits/assets/temp-ichg-derate.svg) | `temp-derate-charge`：[L1](../核心问题地图.md#kp-temp-derate-charge-l1) / [L4](../核心问题地图.md#kp-temp-derate-charge-l4) / [L5](../核心问题地图.md#kp-temp-derate-charge-l5) |
 | [temp-window-protect](../circuits/assets/temp-window-protect.svg) | `ntc-placement-temp-window`：[L3](../核心问题地图.md#kp-ntc-placement-temp-window-l3) / [L5](../核心问题地图.md#kp-ntc-placement-temp-window-l5) |
 | [topology-scan-time](../circuits/assets/topology-scan-time.svg) | `bms-three-forms`：[L1](../核心问题地图.md#kp-bms-three-forms-l1) / [L2](../核心问题地图.md#kp-bms-three-forms-l2) / [L3](../核心问题地图.md#kp-bms-three-forms-l3) |
-| [uart-byte-machine](../circuits/assets/uart-byte-machine.svg) | `protocol-resync`：[L1](../核心问题地图.md#kp-protocol-resync-l1) / [L3](../核心问题地图.md#kp-protocol-resync-l3) |
+| [uart-byte-machine](../circuits/assets/uart-byte-machine.svg) | `protocol-resync`：[L1](../核心问题地图.md#kp-protocol-resync-l1) |
 | [uds-sec-access](../circuits/assets/uds-sec-access.svg) | `comm-write-lockdown`：[L1](../核心问题地图.md#kp-comm-write-lockdown-l1) / [L2](../核心问题地图.md#kp-comm-write-lockdown-l2) / [L3](../核心问题地图.md#kp-comm-write-lockdown-l3) / [L4](../核心问题地图.md#kp-comm-write-lockdown-l4) / [L5](../核心问题地图.md#kp-comm-write-lockdown-l5) |
 | [wake-sleep-budget](../circuits/assets/wake-sleep-budget.svg) | `eol-static-current`：[L2](../核心问题地图.md#kp-eol-static-current-l2) / [L3](../核心问题地图.md#kp-eol-static-current-l3) |
 | [watchdog-window-saw](../circuits/assets/watchdog-window-saw.svg) | `loop-slack-watchdog`：[L2](../核心问题地图.md#kp-loop-slack-watchdog-l2) / [L4](../核心问题地图.md#kp-loop-slack-watchdog-l4) |
@@ -456,19 +456,21 @@ prev:
 | [polarization-physics](../circuits/handraw/exports/polarization-physics.webp) | `load-voltage-drop`：[L2](../核心问题地图.md#kp-load-voltage-drop-l2) / [L4](../核心问题地图.md#kp-load-voltage-drop-l4) |
 | [precharge-sequence-curve](../circuits/handraw/exports/precharge-sequence-curve.webp) | `precharge-evidence`：[L1](../核心问题地图.md#kp-precharge-evidence-l1) / [L2](../核心问题地图.md#kp-precharge-evidence-l2) / [L4](../核心问题地图.md#kp-precharge-evidence-l4) |
 | [protection-debounce](../circuits/handraw/exports/protection-debounce.webp) | `protection-debounce`：[L1](../核心问题地图.md#kp-protection-debounce-l1) / [L2](../核心问题地图.md#kp-protection-debounce-l2) |
-| [protocol-resync](../circuits/handraw/exports/protocol-resync.webp) | `protocol-resync`：[L1](../核心问题地图.md#kp-protocol-resync-l1) / [L2](../核心问题地图.md#kp-protocol-resync-l2) / [L4](../核心问题地图.md#kp-protocol-resync-l4)；`field-by-variation`：[L5](../核心问题地图.md#kp-field-by-variation-l5) |
+| [protocol-resync](../circuits/handraw/exports/protocol-resync.webp) | `protocol-resync`：[L1](../核心问题地图.md#kp-protocol-resync-l1) / [L2](../核心问题地图.md#kp-protocol-resync-l2) / [L3](../核心问题地图.md#kp-protocol-resync-l3) / [L4](../核心问题地图.md#kp-protocol-resync-l4)；`field-by-variation`：[L5](../核心问题地图.md#kp-field-by-variation-l5) |
 | [soc-routes](../circuits/handraw/exports/soc-routes.webp) | `soc-anchor-conditions`：[L3](../核心问题地图.md#kp-soc-anchor-conditions-l3) / [L4](../核心问题地图.md#kp-soc-anchor-conditions-l4) |
 | [sop-derating](../circuits/handraw/exports/sop-derating.webp) | `sop-minimum`：[L1](../核心问题地图.md#kp-sop-minimum-l1) / [L2](../核心问题地图.md#kp-sop-minimum-l2) / [L4](../核心问题地图.md#kp-sop-minimum-l4) |
-| [structure-vs-trust](../circuits/handraw/exports/structure-vs-trust.webp) | `frame-structure-vs-trust`：[L4](../核心问题地图.md#kp-frame-structure-vs-trust-l4) / [L5](../核心问题地图.md#kp-frame-structure-vs-trust-l5) |
+| [structure-vs-trust](../circuits/handraw/exports/structure-vs-trust.webp) | `frame-structure-vs-trust`：[L3](../核心问题地图.md#kp-frame-structure-vs-trust-l3) / [L4](../核心问题地图.md#kp-frame-structure-vs-trust-l4) / [L5](../核心问题地图.md#kp-frame-structure-vs-trust-l5) |
 | [thermal-runaway](../circuits/handraw/exports/thermal-runaway.webp) | `overcharge-chain`：[L1](../核心问题地图.md#kp-overcharge-chain-l1) / [L4](../核心问题地图.md#kp-overcharge-chain-l4)；`dtdt-early-warning`：[L1](../核心问题地图.md#kp-dtdt-early-warning-l1) |
 | [weakest-cell-ah](../circuits/handraw/exports/weakest-cell-ah.webp) | `weakest-cell`：[L1](../核心问题地图.md#kp-weakest-cell-l1) / [L4](../核心问题地图.md#kp-weakest-cell-l4) |
+| [s2-multicell-reference](../stages/assets/s2-multicell-reference.svg) | `multicell-floating-channels`：[L1](../核心问题地图.md#kp-multicell-floating-channels-l1) / [L2](../核心问题地图.md#kp-multicell-floating-channels-l2) / [L3](../核心问题地图.md#kp-multicell-floating-channels-l3) / [L5](../核心问题地图.md#kp-multicell-floating-channels-l5) |
+| [s3-sense-chain](../stages/assets/s3-sense-chain.svg) | `afe-mcu-split`：[L1](../核心问题地图.md#kp-afe-mcu-split-l1) / [L3](../核心问题地图.md#kp-afe-mcu-split-l3) |
 | [s3-sense-route](../stages/assets/s3-sense-route.svg) | `pcb-five-disciplines`：[L2](../核心问题地图.md#kp-pcb-five-disciplines-l2) / [L4](../核心问题地图.md#kp-pcb-five-disciplines-l4) / [L5](../核心问题地图.md#kp-pcb-five-disciplines-l5) |
 | [s4-ocv-temp-tables](../stages/assets/s4-ocv-temp-tables.svg) | `soc-engineering-landing`：[L1](../核心问题地图.md#kp-soc-engineering-landing-l1) / [L2](../核心问题地图.md#kp-soc-engineering-landing-l2) |
 | [s4-soc-denominator](../stages/assets/s4-soc-denominator.svg) | `soc-four-troublemakers`：[L1](../核心问题地图.md#kp-soc-four-troublemakers-l1) / [L2](../核心问题地图.md#kp-soc-four-troublemakers-l2) / [L3](../核心问题地图.md#kp-soc-four-troublemakers-l3) |
 | [s5-field-by-variation](../stages/assets/s5-field-by-variation.svg) | `field-by-variation`：[L1](../核心问题地图.md#kp-field-by-variation-l1) / [L2](../核心问题地图.md#kp-field-by-variation-l2) / [L3](../核心问题地图.md#kp-field-by-variation-l3) |
 | [s6-common-cause](../stages/assets/s6-common-cause.svg) | `overcharge-two-root-causes`：[L4](../核心问题地图.md#kp-overcharge-two-root-causes-l4) |
 | [s6-dtc-maturity](../stages/assets/s6-dtc-maturity.svg) | `dtc-snapshot-freeze`：[L2](../核心问题地图.md#kp-dtc-snapshot-freeze-l2) / [L5](../核心问题地图.md#kp-dtc-snapshot-freeze-l5) |
-| [s6-mislabeled-cell](../stages/assets/s6-mislabeled-cell.svg) | `capstone-rubric-evidence`：[L1](../核心问题地图.md#kp-capstone-rubric-evidence-l1) / [L2](../核心问题地图.md#kp-capstone-rubric-evidence-l2) |
+| [s6-evidence-review](../stages/assets/s6-evidence-review.svg) | `capstone-rubric-evidence`：[L1](../核心问题地图.md#kp-capstone-rubric-evidence-l1) / [L2](../核心问题地图.md#kp-capstone-rubric-evidence-l2) |
 | [s6-ota-ab](../stages/assets/s6-ota-ab.svg) | `ota-ab-rollback`：[L1](../核心问题地图.md#kp-ota-ab-rollback-l1) / [L2](../核心问题地图.md#kp-ota-ab-rollback-l2) / [L3](../核心问题地图.md#kp-ota-ab-rollback-l3) / [L4](../核心问题地图.md#kp-ota-ab-rollback-l4) / [L5](../核心问题地图.md#kp-ota-ab-rollback-l5) |
 | [s7-known-quantity-diff](../stages/assets/s7-known-quantity-diff.svg) | `ai-evidence-first`：[L1](../核心问题地图.md#kp-ai-evidence-first-l1) / [L2](../核心问题地图.md#kp-ai-evidence-first-l2) / [L3](../核心问题地图.md#kp-ai-evidence-first-l3) / [L4](../核心问题地图.md#kp-ai-evidence-first-l4) / [L5](../核心问题地图.md#kp-ai-evidence-first-l5) |
 <!-- kp-animation-targets:end -->

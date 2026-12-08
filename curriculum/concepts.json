@@ -83,10 +83,10 @@
           ]
         },
         "L3": {
-          "goal": "手算一组读数：能直接下的结论与仍缺的证据分开写。",
+          "goal": "把直接读数与状态估计分开记录。",
           "entry_path": "docs/stages/stage-0-主线-电池.md#011-一块电池里在发生什么-理解",
-          "retrieve_task": "合上页面，用 16 串 50 Ah 的教学电池包复算标称电压与 1C 电流，并写出两条不能由读数直接得到的结论。",
-          "pass_check": "复算 59.2 V 与 50 A 正确；未知清单至少两条（如 SOH、实际 SOC）。",
+          "retrieve_task": "同一拍记录 3.70 V、0 A、25 °C。列出三项直接观测，再写两项仍不能确定的内部状态及所缺条件。",
+          "pass_check": "直接观测是端电压、外部电流和测点温度；SOC 与 SOH 仍需适用模型、历史与容量等证据。0 A 不证明已充分静置，也不证明内部安全。",
           "media": [
             "bms-book/code/probe_ambiguity.py"
           ]
@@ -814,17 +814,17 @@
       "deliverable": "默画一颗电芯的三明治结构，标出充放电两个方向的离子与电子路径，并写出隔膜被扎穿的后果。",
       "teaching": {
         "hook": "电池对外供电，究竟是谁在替我们干活。",
-        "worked_example": "16 串 50 Ah 教学包：标称 59.2 V、满充 67.2 V，1C 为 50 A，满电功率约 3.36 kW、电量约 3 kWh（示意值）。",
+        "worked_example": "沿一颗放电电芯的内部与外部路径各走一遍，标出离子、电子和负载，再判断隔膜破损改变了哪一条路径。",
         "misconception": "以为电子也能穿过隔膜，或把三明治简化图当成真实电芯的全部结构。"
       },
       "explanation": {
         "mechanism": "放电时，负极释放锂离子和电子。锂离子能在电芯内部穿过电解液和隔膜；电子不能沿这条内部通道通过，只好绕外面的导线，经过负载后到达正极。设备就是在这段外电路中获得能量。隔膜既要让离子通过，又要隔开两极的电子通路；内部一旦出现电子短路，能量可能在电芯里直接变热。",
         "worked_steps": [
-          "16 串教学包按单节标称 3.7 V 相加，得到 59.2 V；每节容量 50 Ah，串后仍是 50 Ah。",
-          "1C 对应 50 A；按单节满充示例 4.2 V，16 串为 67.2 V。",
-          "满充电压下瞬时功率示意为 67.2×50=3360 W；名义能量约 59.2×50=2960 Wh。功率与能量要分开记。"
+          "先画负极、隔膜、正极，并把外部导线和负载连成回路。",
+          "放电时用一条箭头表示锂离子经电解液和隔膜从负极到正极；再用另一条箭头表示电子经负载到正极。",
+          "在隔膜处标一处可能的内部短路：电子有了不经过外部负载的路径，外部 BMS 断开开关也不能直接切断它。"
         ],
-        "boundary": "内部离子路径是机制简图，不包含真实电芯的全部微结构。上面的包级乘法只作额定量级估算，不给出某一工况的真实可用能量。",
+        "boundary": "这是充放电路径的机制简图，不呈现电芯全部微结构；在纸上画图，不通过拆解真实电芯验证。",
         "watch_for": "分别沿电芯内部和外部闭合路径走一遍，找出哪一种粒子经过负载；不要把两个箭头都当成电子。"
       },
       "estimated_minutes": 18,
@@ -875,12 +875,12 @@
           ]
         },
         "L3": {
-          "goal": "算出教学包的量级",
+          "goal": "画出放电时离子与电子的两条路径。",
           "entry_path": "docs/stages/stage-0-主线-电池.md#011-一块电池里在发生什么-理解",
-          "retrieve_task": "16 串 50 Ah、标称 3.7 V/节：算标称包电压、1C 电流、满电功率与电量。",
-          "pass_check": "得到 59.2 V、50 A、约 3.36 kW、约 3 kWh，并注明是示意值不替代规格书。",
+          "retrieve_task": "合上图，画出负极、正极、隔膜与外部负载，分别标出放电时锂离子和电子的路径；再指出隔膜破损可能新增的路径。",
+          "pass_check": "锂离子经内部电解液与隔膜由负极到正极；电子经外部导线和负载到正极，不穿过完好隔膜。破损可能形成内部电子短路；外部开关不能直接切断这个短路点。",
           "media": [
-            "docs/circuits/assets/energy-vs-power.svg"
+            "docs/circuits/assets/li-ion-working.svg"
           ]
         },
         "L4": {
@@ -1462,10 +1462,10 @@
           ]
         },
         "L3": {
-          "goal": "手算一笔采样时间账：串数增加时扫描时间怎么涨。",
+          "goal": "区分量化步长、固定偏置与平均后的随机波动。",
           "entry_path": "docs/stages/stage-3-主线-AFE与采样.md#32-afe-精读以-bq769x0x2-为线-分析",
-          "retrieve_task": "合上页面，用 5 串 0.50 ms 与 16 串 1.60 ms 复算每串增量，并说明它怎么限制保护周期。",
-          "pass_check": "算出每串约 0.10 ms；说明扫描时间必须塞进保护周期预算。",
+          "retrieve_task": "5 V 量程、12 位 ADC，每次读数均有 +24 mV 固定偏置。算 1 LSB 与偏置约占几格；平均 16 次后，偏置会变成多少？随机噪声的标准差在独立同分布条件下变成多少倍？",
+          "pass_check": "1 LSB≈1.22 mV，24 mV 约占 19.7 格；平均后的固定偏置仍为 +24 mV。独立同分布随机噪声的标准差缩为原来的 1/4，不能把这项改善算到固定偏置上。",
           "media": [
             "bms-book/code/measurement_budget.py",
             "docs/circuits/handraw/exports/error-budget-waterfall.webp"
@@ -2945,12 +2945,12 @@
           ]
         },
         "L3": {
-          "goal": "手算一笔位时间账，并判断波特率对帧间隔的影响。",
+          "goal": "解释坏帧之后如何找回好帧。",
           "entry_path": "docs/stages/stage-5-主线-串口与Modbus.md#52-uart帧结构与状态机-应用",
-          "retrieve_task": "合上页面，用 10 位一字节复算 9600 与 115200 的字节时间。",
-          "pass_check": "算出 1.042 ms 与 0.087 ms；说明波特率翻倍不等于帧间隔减半这么简单。",
+          "retrieve_task": "缓存里一段候选帧 CRC 错误，其内部又出现一段完整好帧。比较清空缓存与从下一字节继续寻找帧头的结果；说明长度越界时是否还应等待载荷。",
+          "pass_check": "清空缓存会丢掉内部好帧；逐字节重新寻找并验证长度与 CRC 才可能救回它。长度超过协议上限应立即拒绝该候选并继续重同步，不能按异常长度无限等待。",
           "media": [
-            "docs/circuits/assets/uart-byte-machine.svg"
+            "docs/circuits/handraw/exports/protocol-resync.webp"
           ]
         },
         "L4": {
@@ -3708,7 +3708,7 @@
         "label": "第 8 章 · 硬件失效与二次保护"
       },
       "animations": [
-        "docs/circuits/assets/short-circuit-timeline.svg"
+        "docs/stages/assets/s2-multicell-reference.svg"
       ],
       "video": {
         "spec": "tools/video/specs/ep03-protection-board.json",
@@ -3732,7 +3732,7 @@
           "retrieve_task": "说出多串保护 IC 的检测通道结构，以及 SEL、CDT、CCT 各管什么。",
           "pass_check": "每通道跨接一节悬空比较；SEL 选串数，CDT 管过放与过流 1，CCT 管过充。",
           "media": [
-            "docs/circuits/assets/short-circuit-timeline.svg"
+            "docs/stages/assets/s2-multicell-reference.svg"
           ]
         },
         "L2": {
@@ -3750,7 +3750,7 @@
           "retrieve_task": "4 串板：说出需要几个检测通道、几针采样插头，并指出哪些延时可以靠外接电容调、哪些不行。",
           "pass_check": "4 通道、5 针；CDT/CCT 可调且过放与过流 1 固定 10:1，过流 2 与短路内部固定。",
           "media": [
-            "docs/circuits/assets/short-circuit-timeline.svg"
+            "docs/stages/assets/s2-multicell-reference.svg"
           ]
         },
         "L4": {
@@ -4288,7 +4288,7 @@
         "label": "第 6 章 · AFE"
       },
       "animations": [
-        "docs/circuits/assets/afe-register-read.svg"
+        "docs/stages/assets/s3-sense-chain.svg"
       ],
       "video": {
         "spec": "tools/video/specs/ep04-smart-bms.json",
@@ -4312,7 +4312,7 @@
           "retrieve_task": "说出 AFE 干哪四件粗活，MCU 干哪五件细活。",
           "pass_check": "AFE：多串电压、温度、硬件保护、均衡开关驱动；MCU：保护策略、SOC、均衡调度、通信、故障记录。",
           "media": [
-            "docs/circuits/assets/afe-register-read.svg"
+            "docs/stages/assets/s3-sense-chain.svg"
           ]
         },
         "L2": {
@@ -4330,7 +4330,7 @@
           "retrieve_task": "从电芯写到对外通信，按顺序列出整条链上每一级做什么。",
           "pass_check": "RC 滤波、AFE 采样与硬件保护、I2C/SPI、MCU 策略、MOS/继电器、对外总线六级不漏不乱。",
           "media": [
-            "docs/circuits/assets/afe-register-read.svg"
+            "docs/stages/assets/s3-sense-chain.svg"
           ]
         },
         "L4": {
@@ -6862,12 +6862,12 @@
           ]
         },
         "L3": {
-          "goal": "算字节时间",
+          "goal": "分别核对帧的结构、语义与新鲜度。",
           "entry_path": "docs/stages/stage-5-主线-串口与Modbus.md#52-uart帧结构与状态机-应用",
-          "retrieve_task": "按 10 位一字节算 9600 与 115200 的字节时间，并说明曲线为什么是弯的。",
-          "pass_check": "1.042 ms 与 0.087 ms；时间与波特率成反比，低速端边际收益更大。",
+          "retrieve_task": "两帧长度与 CRC 均正确：甲帧是过期数据，乙帧的字段缩放属于另一协议版本。分别指出还缺哪项检查，以及能否直接用于当前控制。",
+          "pass_check": "甲帧缺新鲜度检查，乙帧缺版本与字段语义检查；二者都不能仅凭 CRC 正确用于当前控制。保留拒收原因，再按系统约定采取降级或故障动作。",
           "media": [
-            "docs/circuits/assets/uart-byte-machine.svg"
+            "docs/circuits/handraw/exports/structure-vs-trust.webp"
           ]
         },
         "L4": {
@@ -8301,19 +8301,19 @@
       "deliverable": "设计升级与参数方案：画出 A/B 分区与标记切换流程、回滚判据，并说明参数区的版本号/CRC/双备份布局。",
       "teaching": {
         "hook": "升级写到一半断电，机器为什么还开得起来。",
-        "worked_example": "参数区落点：Flash 独立扇区，结构体+版本号+CRC+双备份；标定项含电流零漂（出厂必做，不做 SOC 出厂就偏几个点）、电压增益、NTC 偏移；写次数计数加磨损均衡防写穿。",
+        "worked_example": "A 为旧镜像、B 为备用区：依次在写 B、更新启动选择记录、B 自检三个位置中断，记录可恢复的信息与下一次启动结果。",
         "misconception": "让 OTA 能覆盖 bootloader，或原地擦写运行区——断电即变砖。"
       },
       "explanation": {
         "mechanism": "空中升级 OTA 只是传来新固件，怎样安全换上它还要设计。若直接擦掉正在运行的唯一副本，写到一半断电就可能启动不了。A/B 方案保留旧副本，先把新副本写进备用区，再校验内容与来源，最后更新启动选择记录。引导程序 bootloader 负责选哪份启动；新版本自检失败时回旧区，但这依赖旧副本和选择记录仍然完好。",
         "worked_steps": [
-          "画分区：bootloader、A区、B区、参数区各自独立。",
-          "新固件写B，整包校验，标记切B，重启自检。",
-          "自检失败则标记回A，并记录回滚原因。",
-          "参数结构体带版本号、CRC与双备份，更新先写备份区再切标记。"
+          "A 区保留旧镜像，B 区接收新镜像；本例更新流程不覆盖引导程序。",
+          "新镜像通过内容与来源校验后，写入可恢复的启动选择记录，安排试启动 B。",
+          "B 自检失败则回滚 A；通过后才记录接受新镜像。标记写入也要能处理中途断电。",
+          "参数独立保存版本号、CRC 与备份；更新先写备用副本，校验后再切换。固件与参数版本仍须兼容。"
         ],
         "boundary": "回滚依赖旧镜像与标记区仍完好；bootloader被覆盖或标记单份损坏时A/B救不回，需只读保护与备份。",
-        "watch_for": "盯切换是否发生在校验之后；断电落在写B或改标记时，重启应仍进A。"
+        "watch_for": "沿写入、校验、试启动和确认的顺序看；分别找写入中断与自检失败的回路。启动记录也可能半写，恢复要依据可校验的备份记录。"
       },
       "estimated_minutes": 32,
       "prerequisites": [
@@ -8365,10 +8365,10 @@
           ]
         },
         "L3": {
-          "goal": "排标定项",
-          "entry_path": "docs/stages/stage-6-主线-量产与毕业.md#623-参数与标定系统-应用",
-          "retrieve_task": "列出出厂必做的标定项，并说明漏做电流零漂的后果。",
-          "pass_check": "电流零漂、电压增益、NTC 偏移；零漂不标 SOC 出厂即偏几个点并随时间累积。",
+          "goal": "沿更新过程判断断电后的启动与恢复。",
+          "entry_path": "docs/stages/stage-6-主线-量产与毕业.md#624-bootloader-与-ota-应用",
+          "retrieve_task": "A 区是旧镜像、B 区正在接收新镜像。分别考虑写 B 时断电、更新启动标记时断电、试运行 B 自检失败：恢复时必须检查什么，何时才能确认 B 生效？",
+          "pass_check": "写 B 中断时保留 A 旧镜像。标记更新中断时，引导程序须从可校验、可恢复的选择记录确定有效镜像，不能盲信半写标记。B 自检失败回滚 A；自检通过并完成确认后才接受 B。旧镜像、引导程序或恢复记录损坏时不能保证回滚。",
           "media": [
             "docs/stages/assets/s6-ota-ab.svg"
           ]
@@ -8544,7 +8544,7 @@
           "身份对不上就停用该台，不用加大均衡掩盖。"
         ],
         "boundary": "0.0239mV/h只属于张赫坤等那条中试线Figure 4，不是通用报废线；没有公开分档表时不写差多少毫伏必须报废。",
-        "watch_for": "盯“这一节先过充、邻居仍低”；加大均衡后压差仍在，就不是均衡不足。"
+        "watch_for": "在追溯图中从包序列号查到单体身份与分容记录，再在 K 值图比较两条斜率；总电压和压差都不能单独证明装入了正确档位的电芯。"
       },
       "estimated_minutes": 36,
       "prerequisites": [
@@ -8676,7 +8676,7 @@
         "label": "第 26 章 · 从原型到产品"
       },
       "animations": [
-        "docs/stages/assets/s6-mislabeled-cell.svg"
+        "docs/stages/assets/s6-evidence-review.svg"
       ],
       "video": {
         "spec": "tools/video/specs/ep07-engineering-capstone.json",
@@ -8701,7 +8701,7 @@
           "retrieve_task": "说出需求模板要先写死的八项。",
           "pass_check": "串数与化学体系、持续与峰值电流、保护清单、均衡、算法、通信、结构，外加安全边界。",
           "media": [
-            "docs/stages/assets/s6-mislabeled-cell.svg"
+            "docs/stages/assets/s6-evidence-review.svg"
           ]
         },
         "L2": {
@@ -8710,7 +8710,7 @@
           "retrieve_task": "解释为什么每个里程碑都要可验证，并举两个判定标准。",
           "pass_check": "不可验证的里程碑无法判完成；如保护项全部实测通过、SOC 恒流误差 <5%。",
           "media": [
-            "docs/stages/assets/s6-mislabeled-cell.svg"
+            "docs/stages/assets/s6-evidence-review.svg"
           ]
         },
         "L3": {
@@ -8892,7 +8892,7 @@
           "内圈例：AFE阈值寄存器写操作、短路切断硬件通路，模型不伸手。"
         ],
         "boundary": "三圈分法来自本仓库实践，不是芯片手册或标准条文；换项目要按错误成本重划，不能照抄。",
-        "watch_for": "盯黄点在哪一圈停下；内圈停下表示审批等级，不是模型出错概率低。"
+        "watch_for": "按任务出错的后果区分三圈：内圈任务不交给模型决定，不能把多一道审批当成允许模型控制保护的理由。"
       },
       "estimated_minutes": 28,
       "prerequisites": [

@@ -223,6 +223,10 @@ class EditorialReadingTests(unittest.TestCase):
         self.assertIn("Book Sans", self.style("h2", "fontFamily"))
         self.assertIn("Book Serif", self.style("p", "fontFamily"))
         self.page.locator("[data-reader-larger]").click()
+        # Font changes restore the reading position across animation frames.
+        # Finish that interaction before scrolling to inspect the last paragraph.
+        self.page.wait_for_function(
+            "document.documentElement.style.overflowAnchor === ''")
         self.assertGreater(float(self.style("p", "fontSize")[:-2]), 17)
         toc = self.page.locator(".back-to-toc").bounding_box()
         for control in self.page.locator(".reader-tools button").all():
