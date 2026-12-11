@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"D:/Users/BMS-Z/.codex/hooks/gsd-check-update.cmd\"",
+            "commandWindows": "\"D:/Users/BMS-Z/.codex/hooks/gsd-check-update.cmd\""
+          }
+        ]
+      }
+    ]
+  }
+}
