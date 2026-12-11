@@ -1,3 +1,7 @@
+---
+search: false
+---
+
 # 智能体文本审计结果
 
 审计日期：2026-12-11。实验标准与评分门槛见 [预注册](PRE-REGISTRATION.md)。完整文件和字节清单见 [inventory.tsv](inventory.tsv)；逐条分类账（gzip 压缩）见 [claim-classification.tsv.gz](claim-classification.tsv.gz)；实验中的主动打开/搜索记录见 [experiment-access.tsv](experiment-access.tsv)；从未被记录为主动打开的文件见 [never-directly-opened.tsv](never-directly-opened.tsv)。
