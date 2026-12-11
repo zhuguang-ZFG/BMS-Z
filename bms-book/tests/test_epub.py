@@ -87,8 +87,8 @@ def test_epub_marks_the_cover_for_readers_and_preserves_its_title_hierarchy(tmp_
         css = archive.read("EPUB/book.css").decode()
         assert "break-after:page" in css and ".cover-title-sub" in css
         assert "@supports(display:grid)" in css and ".cover{display:block" in css
-        assert "max-width: 44rem" in css and "table-layout: auto" in css
-        assert "table-layout: fixed" not in css
+        assert "max-width: 44rem" in css and "table-layout: fixed" in css
+        assert "table-layout: auto" not in css
         assert "border-left: 3px solid #176b73" in css and "background: #f1ece4" in css
 
 
