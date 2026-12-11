@@ -87,7 +87,7 @@ user_setup:
     dashboard_config:
       - task: "Create webhook endpoint"
         location: "Stripe Dashboard → Developers → Webhooks → Add endpoint"
-        details: "URL: https://[your-domain]/api/webhooks/stripe, Events: checkout.session.completed, customer.subscription.*"
+        details: "URL: https://your-domain.example/api/webhooks/stripe, Events: checkout.session.completed, customer.subscription.*"
     local_dev:
       - "Run: stripe listen --forward-to localhost:3000/api/webhooks/stripe"
       - "Use the webhook secret from CLI output for local testing"
@@ -144,7 +144,7 @@ Complete these items for Stripe integration to function.
 
 - [ ] **Create webhook endpoint**
   - Location: Stripe Dashboard → Developers → Webhooks → Add endpoint
-  - Endpoint URL: `https://[your-domain]/api/webhooks/stripe`
+  - Endpoint URL: `https://your-domain.example/api/webhooks/stripe`
   - Events to send:
     - `checkout.session.completed`
     - `customer.subscription.created`
