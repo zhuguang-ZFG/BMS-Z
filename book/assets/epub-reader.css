@@ -9,7 +9,7 @@ h3 { font-size: 1.12em; }
 p { orphans: 2; widows: 2; }
 a { color: inherit; text-decoration: underline; }
 figcaption, caption, .table-caption { text-align: left; font-size: .9em; line-height: 1.5; }
-table { width: 100%; max-width: 100%; break-inside: auto; }
+table { width: 100%; table-layout: fixed; max-width: 100%; break-inside: auto; }
 th, td { border-color: #cfc6b2; overflow-wrap: anywhere; word-wrap: break-word; }
 th { font-family: sans-serif; }
 pre, code, th, blockquote { background: transparent; color: inherit; }
@@ -23,7 +23,7 @@ code { overflow-wrap: anywhere; }
 .chapter h3 { margin-top: 2.4em; padding-top: .7em; border-top: 1px solid #cfc6b2; }
 .chapter figure { margin: 1.5em 0; padding: .7em; border: 1px solid #cfc6b2; break-inside: avoid; }
 .chapter figcaption, .chapter .table-caption { color: #626d65; font-size: .84em; line-height: 1.6; }
-table { table-layout: auto; margin: 1.2em 0; font-size: .9em; }
+table { margin: 1.2em 0; font-size: .9em; }
 th { background: #f7f2e5; }
 th, td { padding: .45em .55em; vertical-align: top; }
 code { padding: .08em .24em; border-radius: .2em; background: #f1ece4; color: #293b3a; }
