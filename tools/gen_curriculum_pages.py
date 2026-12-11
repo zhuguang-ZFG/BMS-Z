@@ -369,11 +369,9 @@ def book_block(members: list[dict], table_no: str | None, figure_start: int = 1)
     `table_no` 是本章的表格序号：`bms-book/check.py` 要求每张表都带 `**表 N-k**`
     标题且按出现顺序连续编号，所以生成时把序号算准（None 表示该章不吃这条规则）。
     """
-    lines = [
-        f"下面用 {len(members)} 个问题检查本章的理解；需要补课时，可从"
-        "[核心问题地图](../../docs/核心问题地图.md)查找对应讲解与实验。",
-        "",
-    ]
+    # The generated backlink table is a lookup aid. The generic “下面用 N 个问题…”
+    # sentence repeated at the end of every chapter and added no chapter-specific guidance.
+    lines: list[str] = []
     if table_no is not None:
         lines.append(f"**表 {table_no}**　本章服务的知识点与其梯子入口")
         lines.append("")

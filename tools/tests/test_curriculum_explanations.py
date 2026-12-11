@@ -29,6 +29,7 @@ def test_book_explanation_keeps_build_metadata_out_of_reading_flow():
     assert 'curriculum/concepts.json' not in rendered
     assert '握证' not in rendered
     assert '完成后再展开标准；先保留自己的计算、判断或运行记录。' not in rendered
+    assert '下面用 1 个问题检查本章的理解' not in rendered
     assert '<details class="kp-retrieval-check">' in rendered
 
 
