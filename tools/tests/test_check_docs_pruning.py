@@ -27,3 +27,35 @@ def test_root_tmp_tree_is_pruned():
 
 def test_regular_docs_are_not_pruned():
     assert not check_docs.is_pruned(ROOT / "docs" / "README.md")
+
+
+def test_markdown_walk_prunes_codex_and_tmp_but_keeps_agent_docs(tmp_path, monkeypatch):
+    monkeypatch.setattr(check_docs, "ROOT", tmp_path)
+    monkeypatch.setattr(check_docs, "TMP_ROOT", tmp_path / "tmp")
+    monkeypatch.setattr(check_docs, "CODEX_ROOT", tmp_path / ".codex")
+
+    markdown = {
+        ".codex/README.md",
+        ".codex/skills/example/SKILL.md",
+        ".agents/skills/example/SKILL.md",
+        ".trellis/spec/frontend/evidence.md",
+        ".codex-export/README.md",
+        "tmp/pytest-basetemp/book-artifact.md",
+        "docs/README.md",
+    }
+    for relative in markdown:
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# fixture\n", encoding="utf-8")
+
+    included = {
+        path.relative_to(tmp_path).as_posix()
+        for path in check_docs.iter_md(tmp_path)
+    }
+
+    assert included == {
+        ".agents/skills/example/SKILL.md",
+        ".trellis/spec/frontend/evidence.md",
+        ".codex-export/README.md",
+        "docs/README.md",
+    }

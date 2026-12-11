@@ -56,8 +56,6 @@ def is_pruned(path: Path) -> bool:
         # 顺手漏掉。仓根 tmp/ 是本机 pytest 的 --basetemp，见 .gitignore。
         or path == TMP_ROOT
         or TMP_ROOT in path.parents
-        # Codex 的项目级技能目录可包含第三方安装器生成的运行时文件；其文档链接
-        # 相对于上游仓库布局，在本项目里并不适用。
         or path == CODEX_ROOT
         or CODEX_ROOT in path.parents
     )
