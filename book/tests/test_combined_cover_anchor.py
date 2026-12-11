@@ -1,4 +1,5 @@
 """Regression coverage for the combined EPUB's volume cover navigation."""
+import importlib
 import sys
 from pathlib import Path
 
@@ -6,7 +7,7 @@ from lxml import etree as ET
 
 BOOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BOOK))
-import combined_epub
+combined_epub = importlib.import_module("combined_epub")
 
 
 def test_simplified_volume_cover_keeps_its_navigation_anchor():
