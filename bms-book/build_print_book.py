@@ -22,7 +22,7 @@ REPLACEMENTS = (
     (A4_PAGE, PAGE_16K),
     ("font-size:10.2pt; line-height:1.62;", "font-size:9.6pt; line-height:1.6;"),
     ("min-height:245mm;", "min-height:230mm;"),
-    ("max-width:85mm; max-height:64mm;", "max-width:75mm; max-height:56mm;"),
+    ("max-width:70mm; max-height:58mm;", "max-width:65mm; max-height:50mm;"),
     ("min-height:243mm;", "min-height:228mm;"),
     ("padding:16mm 12mm;", "padding:14mm 11mm;"),
     ("figure img { max-height:150mm;", "figure img { max-height:125mm;"),

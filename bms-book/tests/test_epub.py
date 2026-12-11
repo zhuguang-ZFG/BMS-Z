@@ -1,4 +1,5 @@
 """EPUB consumer contracts; new regression coverage requires review."""
+import base64
 import importlib.util
 from pathlib import Path
 import sys
@@ -54,6 +55,51 @@ def test_epub_preserves_text_math_images_and_navigation(tmp_path):
         assert "默认电流 40 mA" in content
         assert 'id="ch-01"' in content and 'id="ch-02"' in content
         assert len([name for name in archive.namelist() if name.endswith(".svg")]) == 2
+
+
+def test_epub_marks_the_cover_for_readers_and_preserves_its_title_hierarchy(tmp_path):
+    module = epub_module()
+    image = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>'
+    encoded = base64.b64encode(image.encode()).decode()
+    html = f'''<html><body>
+    <header class="cover"><div class="cover-copy">
+      <p class="cover-eyebrow">BMS-Z 开源社区</p>
+      <h1><span class="cover-title-main">BMS 实战</span><span class="cover-title-sub">从一颗电芯<br>到一套证据链</span></h1>
+    </div><img class="cover-illustration" src="data:image/svg+xml;base64,{encoded}" alt="电芯与证据链插画"></header>
+    <section class="chapter"><h2 id="ch-01">第一章</h2></section></body></html>'''
+    output = tmp_path / "cover.epub"
+    module.package_html(html, output, {"title": "BMS 实战", "version": "1.0.0"})
+
+    with zipfile.ZipFile(output) as archive:
+        package = ET.fromstring(archive.read("EPUB/package.opf"))
+        manifest = package.find(module.q(module.OPF, "manifest"))
+        cover_items = [item for item in manifest.findall(module.q(module.OPF, "item"))
+                       if "cover-image" in item.get("properties", "").split()]
+        assert len(cover_items) == 1
+        assert cover_items[0].get("media-type") == "image/svg+xml"
+        assert f"EPUB/{cover_items[0].get('href')}" in archive.namelist()
+
+        content = ET.fromstring(archive.read("EPUB/book.xhtml"))
+        cover = content.find(f".//{{{module.XHTML}}}header")
+        assert cover.get(module.q(module.EPUB, "type")) == "cover"
+        assert "cover-title-main" in content.find(f".//{{{module.XHTML}}}h1").find(
+            f".//{{{module.XHTML}}}span").get("class")
+        css = archive.read("EPUB/book.css").decode()
+        assert "break-after:page" in css and ".cover-title-sub" in css
+        assert "@supports(display:grid)" in css and ".cover{display:block" in css
+        assert "max-width: 44rem" in css and "table-layout: fixed" in css
+        assert "table-layout: auto" not in css
+        assert "border-left: 3px solid #176b73" in css and "background: #f1ece4" in css
+
+
+def test_epub_rejects_a_cover_image_property_on_non_image_content(reading_order_package):
+    module, files, package = reading_order_package
+    manifest = package.find(module.q(module.OPF, "manifest"))
+    book = next(item for item in manifest.findall(module.q(module.OPF, "item"))
+                if item.get("id") == "book")
+    book.set("properties", "cover-image")
+    files["EPUB/package.opf"] = module.xml_bytes(package)
+    assert any("cover-image" in problem for problem in module.validate_files(files))
 
 
 def test_explicit_stylesheet_replaces_default_reader_styles(tmp_path):

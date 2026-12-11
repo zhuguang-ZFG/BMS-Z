@@ -466,22 +466,28 @@ figcaption { margin-top:.8rem; padding:.75rem .15rem .05rem; border-top:1px soli
                  color:var(--ink); font-family:var(--sans); column-span:all; }
 .toc a { color:var(--ink); }
 
-.cover { min-height:92vh; display:flex; flex-direction:column; justify-content:center;
-         padding:3.4rem 2.4rem; margin:-44px -26px 0; position:relative; overflow:hidden;
+.cover { min-height:84vh; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+         align-items:center; gap:clamp(1.5rem,4vw,3.5rem);
+         padding:clamp(2.5rem,7vw,5.2rem) clamp(1.5rem,6vw,4.6rem);
+         margin:-44px -26px 0; position:relative; overflow:hidden;
          color:var(--feature-ink); background:var(--feature-paper);
-         border-left:10px solid var(--accent); }
-.cover::before { content:""; position:absolute; right:1.8rem; top:2rem; width:5rem; height:1.5rem;
-  border:1px dashed var(--border-strong); background:var(--note-yellow); transform:rotate(5deg); }
-.cover > * { position:relative; z-index:1; }
-.cover-illustration { display:block; width:23rem; max-width:100%; height:auto; margin:1.4rem auto .5rem; }
-.cover :is(.cover-eyebrow,.meta) { text-align:left; }
-.cover-eyebrow { margin:0; color:var(--feature-muted); font:600 .72rem/1 var(--sans); letter-spacing:.28em; }
-.cover-rule { width:5.5rem; height:1px; background:var(--border-strong); margin:1.6rem 0; }
+         border-block:1px solid var(--feature-border); border-left:8px solid var(--accent); }
+.cover-copy { min-width:0; }
+.cover-eyebrow { margin:0 0 1.2rem; padding-left:.7rem; border-left:3px solid var(--accent);
+                 color:var(--feature-muted); font:650 .76rem/1.4 var(--sans); letter-spacing:.1em; }
+.cover-edition { margin:0 0 .55rem; color:var(--accent); font:750 .78rem/1.4 var(--sans); letter-spacing:.07em; }
 .cover h1 { max-width:18ch; border:none; color:var(--feature-ink);
             font-family:Georgia,"Noto Serif SC","Songti SC","SimSun",serif;
-            font-size:2.9rem; font-weight:650; line-height:1.24; margin:0 0 1.4rem; letter-spacing:.02em; }
-.cover .sub { color:var(--feature-muted); font-size:1.05rem; max-width:34rem; line-height:1.9; }
-.cover .meta { margin-top:2.2rem; color:var(--feature-muted); font-size:.88rem; }
+            font-size:clamp(2.5rem,5.1vw,3.65rem); font-weight:650; line-height:1.16; margin:0 0 1.15rem; letter-spacing:.01em; }
+.cover-title-main, .cover-title-sub { display:block; }
+.cover-title-main { letter-spacing:.035em; }
+.cover-title-sub { max-width:14ch; margin-top:.3em; font-size:.58em; font-weight:600; line-height:1.42; letter-spacing:.015em; }
+.cover .sub { color:var(--feature-muted); font-size:.98rem; max-width:32rem; line-height:1.82; }
+.cover .meta { margin:1.6rem 0 0; color:var(--feature-muted); font:500 .76rem/1.75 var(--sans); }
+.cover-illustration { display:block; width:100%; max-width:27rem; max-height:22rem; height:auto; margin:auto;
+                      padding:.45rem; border:1px solid var(--feature-border);
+                      border-radius:18px 7px 15px 7px; background:var(--paper);
+                      box-shadow:0 16px 36px rgba(64,52,37,.08); }
 
 .front-matter { break-before:page; page-break-before:always; min-height:78vh;
                 display:flex; flex-direction:column; justify-content:center; padding:2.2rem; }
@@ -605,10 +611,13 @@ body { box-shadow:0 0 0 1px rgba(91,77,58,.06),0 24px 70px rgba(64,52,37,.08); }
 mjx-container { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden;
                 vertical-align:middle; }
 mjx-container[display="true"] { display:block; }
-@media (max-width:600px) {
+@media (max-width:680px) {
   body { padding:20px 16px 140px; }
-  .cover { margin:-20px -16px 0; padding:2rem 1rem; min-height:75vh; }
-  .cover h1 { font-size:2rem; }
+  .cover { min-height:0; grid-template-columns:1fr; gap:1.4rem;
+           margin:-20px -16px 0; padding:2.5rem 1.25rem 2rem; }
+  .cover h1 { font-size:clamp(2.35rem,11vw,3.1rem); }
+  .cover-title-sub { max-width:15ch; }
+  .cover-illustration { width:min(100%,30rem); max-height:none; }
   .part-divider { min-height:35vh; padding:1.2rem; }
   h2 { font-size:1.6rem; }
   .chapter { padding-left:.5rem; }
@@ -667,12 +676,11 @@ mjx-container[display="true"] { display:block; }
   .back-to-toc, .skip-link, .chapter-nav, .reader-tools, .reader-progress { display:none; }
   body { box-shadow:none; }
   .cover, .part-divider { border:0; border-left:6px solid var(--accent); }
-  .cover::before, .part-divider::after { display:none; }
+  .part-divider::after { display:none; }
   .chapter-ribbon { color:var(--ink); }
   .cover .cover-eyebrow { color:var(--accent); }
-  .cover .cover-eyebrow::before { content:"从模拟电路到 BMS · 卷 II　"; }
-  .cover-rule { background:var(--accent); }
-  .cover h1, .chapter :is(h2,h3,h4,th) { font-family:var(--sans); }
+  .cover p { text-align:left; }
+  .chapter :is(h2,h3,h4,th) { font-family:var(--sans); }
   pre { background:var(--surface); color:var(--ink); border-color:var(--border-strong); }
   @page { size:A4; margin:17mm 16mm; }
   body { max-width:none; padding:0; font-size:10.2pt; line-height:1.62; letter-spacing:.015em; }
@@ -681,8 +689,10 @@ mjx-container[display="true"] { display:block; }
   .chapter :is(h2,h3,h4) + p, .chapter .table-caption + p,
   .chapter :is(.callout,.reader-map,.chapter-route,.source-anchors) p,
   .chapter li p { text-indent:0; }
-  .cover { min-height:245mm; margin:0; padding:2.5rem 1.5rem; page-break-after:always; }
-  .cover-illustration { max-width:85mm; max-height:64mm; margin:1rem auto; }
+  .cover { min-height:245mm; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+           gap:8mm; margin:0; padding:16mm 10mm; page-break-after:always; break-after:page; }
+  .cover h1 { font-size:28pt; }
+  .cover-illustration { max-width:70mm; max-height:58mm; margin:auto; box-shadow:none; }
   .part-art { width:96mm; }
   figure, .callout, .book-lab, .chapter-compass, .chapter-route { box-shadow:none; }
   .part-divider { min-height:243mm; padding:2.4rem; border-radius:0; }
@@ -877,6 +887,20 @@ def _reader_boot_script(reader_source: str) -> str:
     return script
 
 
+def _cover_markup(cover_src: str, version: str) -> str:
+    """Cross-format cover content; print/mobile layout is handled by the shared styles."""
+    return f'''<header class="cover" aria-labelledby="book-title">
+  <div class="cover-copy">
+    <p class="cover-eyebrow">BMS-Z 开源社区 · 教学用书</p>
+    <p class="cover-edition">卷 II · 深度阅读本</p>
+    <h1 id="book-title"><span class="cover-title-main">BMS 实战</span><span class="cover-title-sub">从一颗电芯<br>到一套证据链</span></h1>
+    <p class="sub">参考 BMS-Z 开源教程、foxBMS、PyBaMM 与社区实践：把“为什么”讲到能复现，把“谁签字”写进流程。</p>
+    <p class="meta">v{version} · 中文 · CC BY-SA 4.0（正文） / MIT（代码）</p>
+  </div>
+  <img class="cover-illustration" src="data:image/svg+xml;base64,{cover_src}" width="640" height="480" alt="手绘插画：剖开的电芯里在搬运离子，梯上的小人和抱着记录纸的人把结果送到左边的小桌，桌边的人盖章归档">
+</header>'''
+
+
 def main(fit: dict[str, int] | None = None) -> None:
     """生成单文件 HTML；fit 为章号（data-chapter-no）→紧排级别，由 PDF 逐级排版回填。"""
     fit = fit or {}
@@ -1034,15 +1058,7 @@ def main(fit: dict[str, int] | None = None) -> None:
 </head>
 <body>
 <a class="skip-link" href="#contents">跳到目录</a>
-<header class="cover">
-  <p class="cover-eyebrow">BMS-Z 开源社区 · 教学用书</p>
-  <img class="cover-illustration" src="data:image/svg+xml;base64,{cover_src}" width="640" height="480" alt="手绘插画：剖开的电芯里在搬运离子，梯上的小人和抱着记录纸的人把结果送到左边的小桌，桌边的人盖章归档">
-  <div class="cover-rule" aria-hidden="true"></div>
-  <h1>BMS 实战<br>从一颗电芯到一套证据链</h1>
-  <p class="sub">参考 BMS-Z 开源教程、foxBMS、PyBaMM 与社区实践：把“为什么”讲到能复现，把“谁签字”写进流程。</p>
-  <div class="cover-rule" aria-hidden="true"></div>
-  <p class="meta">v{MANIFEST["version"]} · 2026-10 · 中文 · CC BY-SA 4.0（正文） / MIT（代码）</p>
-</header>
+{_cover_markup(cover_src, MANIFEST["version"])}
 <main>
 {shared_front}
 {_front_matter_html()}

@@ -33,7 +33,27 @@ EPUB = "http://www.idpf.org/2007/ops"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 SKIP = {"script", "style", "button", "input", "mjx-assistive-mml"}
 SVG_CASE = {"viewbox": "viewBox", "preserveaspectratio": "preserveAspectRatio", "textlength": "textLength", "lengthadjust": "lengthAdjust", "gradientunits": "gradientUnits", "gradienttransform": "gradientTransform", "markerwidth": "markerWidth", "markerheight": "markerHeight", "refx": "refX", "refy": "refY", "patternunits": "patternUnits", "clippathunits": "clipPathUnits"}
-CSS = """body{font-family:serif;line-height:1.65;margin:1em;color:#182626;word-wrap:break-word;overflow-wrap:anywhere}h1,h2,h3{line-height:1.3;break-after:avoid}h2{break-before:page}p{orphans:2;widows:2}img{max-width:100%;height:auto}figure{margin:1em 0}.book-component-photo{display:block;width:auto;max-height:110px;margin:0 auto}figcaption{font-size:.85em}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border-bottom:1px solid #899;padding:.4em;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:monospace;font-size:.9em}blockquote,aside{border-left:2px solid #688;padding-left:.8em}a{color:#17626b}.epub-equation{max-width:100%;vertical-align:middle}.epub-lab-note{font-size:.85em;font-style:italic}nav ol{padding-left:1.5em}"""
+CSS = """\
+:root{--cover-paper:#f7f2e5;--cover-ink:#293b3a;--cover-muted:#626d65;--cover-line:#cfc6b2;--cover-accent:#176b73}
+body{font-family:serif;line-height:1.65;margin:1em auto;max-width:54rem;padding:0 1em;color:#182626;word-wrap:break-word;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.3;break-after:avoid}h2{break-before:page}p{orphans:2;widows:2}
+.cover{display:block;min-height:82vh;margin:-1em -1em 2em;padding:3em 2.5em;color:var(--cover-ink);background:var(--cover-paper);border-left:.5em solid var(--cover-accent);break-after:page;page-break-after:always}
+.cover-copy{min-width:0}.cover-eyebrow{margin:0 0 1.1em;padding-left:.7em;border-left:.25em solid var(--cover-accent);color:var(--cover-muted);font:600 .78em/1.4 sans-serif;letter-spacing:.08em}
+.cover-copy{max-width:34em}.cover .cover-illustration{width:min(100%,27em);margin:1.5em auto 0}
+.cover-edition{margin:0 0 .6em;color:var(--cover-accent);font:700 .78em/1.4 sans-serif;letter-spacing:.06em}
+.cover h1{margin:0 0 .7em;border:0;color:var(--cover-ink);font-family:serif;font-size:2.65em;line-height:1.2}
+.cover-title-main,.cover-title-sub{display:block}.cover-title-sub{max-width:14em;margin-top:.35em;font-size:.58em;line-height:1.45;font-weight:600}
+.cover .sub{max-width:30em;color:var(--cover-muted);font-size:.95em;line-height:1.8}.cover .meta{margin:1.7em 0 0;color:var(--cover-muted);font: .76em/1.7 sans-serif}
+.cover .cover-illustration{display:block;width:min(100%,27em);max-width:27em;height:auto;margin:1.5em auto 0;border:1px solid var(--cover-line);border-radius:1em;background:#fffdf5}
+@supports(display:grid){@media(min-width:42.001em){.cover{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:1.5em}.cover-copy{max-width:none}.cover .cover-illustration{width:100%;margin:auto}}}
+.chapter{break-before:page;page-break-before:always}.chapter>h2:first-of-type{margin:.2em 0 1em;padding:0 0 .45em;border-bottom:1px solid #9aab9f;color:#233b3b;font-size:1.75em}
+img{max-width:100%;height:auto}figure{margin:1em 0}.book-component-photo{display:block;width:auto;max-height:110px;margin:0 auto}figcaption{font-size:.85em}
+table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border-bottom:1px solid #cfc6b2;padding:.45em .5em;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{font-family:sans-serif}
+pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:monospace;font-size:.9em}blockquote,aside{border-left:2px solid #688;padding-left:.8em}
+a{color:#17626b}.epub-equation{max-width:100%;vertical-align:middle}.epub-lab-note{font-size:.85em;font-style:italic}nav ol{padding-left:1.5em}
+@media(max-width:42em){body{padding:0 .75em}.cover{display:block;min-height:0;margin:-1em -.75em 2em;padding:2.5em 1.35em 2em}.cover h1{font-size:2.35em}.cover-illustration{width:min(100%,27em);margin:1.5em auto 0}}
+@media(prefers-color-scheme:dark){.cover{--cover-paper:#223333;--cover-ink:#edf0e5;--cover-muted:#b0beb3;--cover-line:#496160;--cover-accent:#7ec5c5}}
+"""
 
 
 def q(ns: str, tag: str) -> str:
@@ -95,6 +115,8 @@ class BookParser(HTMLParser):
                 continue
             key = q(XLINK, key[6:]) if key.startswith("xlink:") else q("http://www.w3.org/XML/1998/namespace", "lang") if key == "xml:lang" else SVG_CASE.get(key, key) if ns == SVG else key
             attrs[key] = value if value is not None else key
+        if tag == "header" and "cover" in attrs.get("class", "").split():
+            attrs[q(EPUB, "type")] = "cover"
         if tag == "summary":
             attrs["class"] = (attrs.get("class", "") + " epub-summary").strip()
         element = ET.SubElement(parent, q(ns, mapped), attrs)
@@ -162,7 +184,10 @@ def package_html(source: str, output: Path, metadata: dict, *, stylesheet: str |
         assets[name] = (payload, mime)
         return name
 
+    cover_asset: str | None = None
+
     def normalize(parent):
+        nonlocal cover_asset
         for child in list(parent):
             if child.tag == q(XHTML, "figure"):
                 # EPUB's figure content model allows its caption only first or last.
@@ -205,7 +230,12 @@ def package_html(source: str, output: Path, metadata: dict, *, stylesheet: str |
                 extension = {"image/svg+xml": "svg", "image/png": "png", "image/jpeg": "jpg"}.get(mime)
                 if extension is None:
                     raise ValueError(f"EPUB image media type is unsupported: {mime}")
-                child.set("src", asset(payload, extension, mime))
+                image_name = asset(payload, extension, mime)
+                if "cover-illustration" in child.get("class", "").split():
+                    if cover_asset is not None and cover_asset != image_name:
+                        raise ValueError("EPUB has more than one cover illustration")
+                    cover_asset = image_name
+                child.set("src", image_name)
             normalize(child)
     normalize(parser.root)
     html = ET.Element(q(XHTML, "html"), {"lang": "zh-CN", q("http://www.w3.org/XML/1998/namespace", "lang"): "zh-CN"})
@@ -245,7 +275,10 @@ def package_html(source: str, output: Path, metadata: dict, *, stylesheet: str |
     ET.SubElement(manifest, q(OPF, "item"), {"id": "nav", "href": "nav.xhtml", "media-type": "application/xhtml+xml", "properties": "nav"})
     ET.SubElement(manifest, q(OPF, "item"), {"id": "css", "href": "book.css", "media-type": "text/css"})
     for index, (name, (_, mime)) in enumerate(sorted(assets.items())):
-        ET.SubElement(manifest, q(OPF, "item"), {"id": f"asset-{index}", "href": name, "media-type": mime})
+        attrs = {"id": f"asset-{index}", "href": name, "media-type": mime}
+        if name == cover_asset:
+            attrs["properties"] = "cover-image"
+        ET.SubElement(manifest, q(OPF, "item"), attrs)
     spine = ET.SubElement(package, q(OPF, "spine"))
     ET.SubElement(spine, q(OPF, "itemref"), {"idref": "book"})
     if stylesheet is None:
@@ -293,6 +326,17 @@ def validate_files(files: dict[str, bytes]) -> list[str]:
             else:
                 manifest_items = {item.get("id"): item for item in manifests[0].findall(q(OPF, "item"))
                                   if item.get("id")}
+                cover_items = [item for item in manifest_items.values()
+                               if "cover-image" in item.get("properties", "").split()]
+                if len(cover_items) > 1:
+                    problems.append(f"multiple cover-image items {name}")
+                for cover_item in cover_items:
+                    if not (cover_item.get("media-type") or "").startswith("image/"):
+                        problems.append(f"cover-image is not an image {name}: {cover_item.get('id')}")
+                    href = cover_item.get("href") or ""
+                    cover_path = (PurePosixPath(name).parent / unquote(href)).as_posix()
+                    if not href or cover_path not in files:
+                        problems.append(f"missing cover-image {name}: {href!r}")
                 # This publisher emits XHTML content and an optional separate
                 # navigation document. Manifest order has no reading semantics;
                 # the spine must retain every content document exactly once.
