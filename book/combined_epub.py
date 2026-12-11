@@ -371,6 +371,20 @@ def make_ncx(nav_data):
     return serialize(root)
 
 
+def simplify_volume_cover(node):
+    """Keep the cover's public title anchor when replacing its full artwork."""
+    title_id = next(
+        (element.get("id") for element in node.iter(X + "h1") if element.get("id")),
+        "book-title",
+    )
+    node.clear()
+    node.set("class", "cover")
+    node.set("aria-labelledby", title_id)
+    ET.SubElement(node, X + "p").text = "从模拟电路到 BMS · 卷 II"
+    ET.SubElement(node, X + "h1", id=title_id).text = "BMS 实战"
+    ET.SubElement(node, X + "p").text = "从一颗电芯到一套证据链"
+
+
 def build(vol1: Path, vol2: Path, output: Path) -> dict:
     from reading_lab import lab_xhtml
 
@@ -410,10 +424,7 @@ def build(vol1: Path, vol2: Path, output: Path) -> dict:
     # 原独立卷封面改为简洁的分卷扉页，保留正文的版本与版权页。
     for node in list(v2.iter(X + "header")):
         if "cover" in node.get("class", "").split():
-            node.clear()
-            ET.SubElement(node, X + "p").text = "从模拟电路到 BMS · 卷 II"
-            ET.SubElement(node, X + "h1").text = "BMS 实战"
-            ET.SubElement(node, X + "p").text = "从一颗电芯到一套证据链"
+            simplify_volume_cover(node)
     files["v2/book.xhtml"] = serialize(v2)
     nav1 = nav_list(files["v1/nav.xhtml"], "v1/", removed)
     nav2 = nav_list(files["v2/nav.xhtml"], "v2/", removed)
