@@ -31,6 +31,7 @@ PRUNED_DIRS = {
     ".git", "dist", ".local",
 }
 TMP_ROOT = ROOT / "tmp"
+CODEX_ROOT = ROOT / ".codex"
 
 # 卷 I（analog/）有自己的文档门：src 相对链接按 MkDocs 站点解析（test_docs_links /
 # test_readme_links），这里的 VitePress 口径会把它们误报成死链。两库门各跑各的，
@@ -55,6 +56,10 @@ def is_pruned(path: Path) -> bool:
         # 顺手漏掉。仓根 tmp/ 是本机 pytest 的 --basetemp，见 .gitignore。
         or path == TMP_ROOT
         or TMP_ROOT in path.parents
+        # Codex 的项目级技能目录可包含第三方安装器生成的运行时文件；其文档链接
+        # 相对于上游仓库布局，在本项目里并不适用。
+        or path == CODEX_ROOT
+        or CODEX_ROOT in path.parents
     )
 
 

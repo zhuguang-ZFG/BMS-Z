@@ -533,7 +533,7 @@ user_setup:
     dashboard_config:
       - task: "Create webhook endpoint"
         location: "Stripe Dashboard → Developers → Webhooks → Add endpoint"
-        details: "URL: https://your-domain.example/api/webhooks/stripe"
+        details: "URL: https://[your-domain]/api/webhooks/stripe"
     local_dev:
       - "stripe listen --forward-to localhost:3000/api/webhooks/stripe"
 ```
