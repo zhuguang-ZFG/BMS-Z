@@ -376,6 +376,32 @@ def test_cover_illustration_is_embedded_and_accessible_offline(artifact):
     assert not any(node.get("href", "").startswith(("http:", "https:")) for node in svg.iter())
 
 
+def test_cover_has_a_clear_title_art_and_publication_hierarchy_on_each_format():
+    sys.path.insert(0, str(ROOT))
+    try:
+        spec = importlib.util.spec_from_file_location("book_layout", ROOT / "build_html.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cover = module._cover_markup("PHN2Zy8+", "0.6.16")
+    finally:
+        sys.path.pop(0)
+    assert '<div class="cover-copy">' in cover
+    assert '<span class="cover-title-main">BMS 实战</span>' in cover
+    assert '<span class="cover-title-sub">从一颗电芯<br>到一套证据链</span>' in cover
+    assert 'class="cover-illustration"' in cover
+    assert 'class="meta"' in cover
+
+    css = _css_text()
+    cover_rule = re.search(r"\.cover\s*\{([^}]*)\}", css)[1]
+    assert "grid-template-columns" in cover_rule and "min-height" in cover_rule
+    assert "@media (max-width:680px)" in css
+    mobile = _block(css, "@media (max-width:680px) {")
+    assert re.search(r"\.cover\s*\{[^}]*grid-template-columns:\s*1fr", mobile, re.S)
+    printed = _block(css, "@media print {")
+    assert "page-break-after:always" in _block(printed, ".cover {")
+    assert ".cover p { text-align:left; }" in printed
+
+
 def test_formulas_and_figures_work_offline(artifact):
     doc, text = artifact
     assert "mjx-container" in text

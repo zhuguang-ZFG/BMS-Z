@@ -59,6 +59,12 @@ docs/.vitepress/volume-1-generated/
 book/dist/
 # 本地技能安装（npx skills add 装进工作树，含 runtime/站点素材，勿入库）
 .agents/
+!.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/technical-writing-humanizer-zh/
+!.agents/skills/technical-writing-humanizer-zh/**
 .claude/skills/
 skills-lock.json
 .venv-os01/
