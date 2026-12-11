@@ -24,18 +24,15 @@ code { overflow-wrap: anywhere; }
 .chapter figure { margin: 1.5em 0; padding: .7em; border: 1px solid #cfc6b2; break-inside: avoid; }
 .chapter figcaption, .chapter .table-caption { color: #626d65; font-size: .84em; line-height: 1.6; }
 table { margin: 1.2em 0; font-size: .9em; }
-th { background: #f7f2e5; }
 th, td { padding: .45em .55em; vertical-align: top; }
 code { padding: .08em .24em; border-radius: .2em; background: #f1ece4; color: #293b3a; }
 pre { padding: .8em 1em; border-left: 3px solid #176b73; background: #f1ece4; color: #293b3a; }
 pre code { padding: 0; background: transparent; color: inherit; }
-blockquote, aside { margin: 1em 0; padding: .6em .9em; background: #f7f2e5; }
+blockquote, aside { margin: 1em 0; padding: .6em .9em; border-left: 2px solid currentColor; }
 @media (prefers-color-scheme: dark) {
   html { color: #edf0e5; background: #192727; }
-  th { background: #223333; }
   code, pre { background: #223333; color: #edf0e5; }
   pre code { background: transparent; color: inherit; }
-  blockquote, aside { background: #223333; }
   .chapter h3, .chapter figure, th, td { border-color: #496160; }
   .chapter figcaption, .chapter .table-caption { color: #b0beb3; }
 }
