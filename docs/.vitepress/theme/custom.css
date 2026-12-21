@@ -518,6 +518,14 @@ html.dark { color-scheme: dark; }
   overflow-wrap: anywhere;
 }
 
+/* 深色模式下实拍照片与手绘静态帧仍是浅纸底；压一档亮度，免得暗页里整块发白。
+   SVG 自带深浅两套配色，链接缩略图保留悬停反馈，都不参与这层过滤。 */
+@media screen {
+  html.dark .Layout:not(.book-reading) .VPDoc .vp-doc figure:is(.bms-figure:not(.bms-figure--linked), .book-motion) img:not([src$='.svg']) {
+    filter: brightness(0.88);
+  }
+}
+
 .Layout:not(.book-reading) .VPDoc .vp-doc figure.book-motion > button {
   display: inline-flex;
   align-items: center;
