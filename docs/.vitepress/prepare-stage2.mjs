@@ -42,10 +42,11 @@ function uniqueIndex(source, token) {
 }
 
 export function extractSegment(source, [start, end]) {
-  const from = uniqueIndex(source, start)
-  const to = uniqueIndex(source, end)
+  const normalized = source.replace(/\r\n/g, '\n')
+  const from = uniqueIndex(normalized, start)
+  const to = uniqueIndex(normalized, end)
   if (from >= to) throw new Error(`阶段 2 拆分顺序错误：${start}`)
-  return source.slice(from, to).trim()
+  return normalized.slice(from, to).trim()
 }
 
 const pageSpecs = [

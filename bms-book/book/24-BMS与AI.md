@@ -480,7 +480,7 @@ A 得可复核证据；B 只在抓包后列候选；C 凭空补齐测量与地�
 - BMS-Z 阶段 7（BMS × AI）：https://github.com/zhuguang-ZFG/BMS-Z/blob/main/docs/stages/stage-7-BMS与AI.md
 - BMS-Z 第 3 练 · 审一段 AI 改过的 diff（含参考答案：五类问题六处、最小修复顺序）：https://github.com/zhuguang-ZFG/BMS-Z/blob/main/challenges/03-ai-review/README.md
 - NIST《AI Risk Management Framework 1.0》（NIST AI 100-1，2023）。可信 AI 的 Govern/Map/Measure/Manage 框架，24.1 框架对读的依据：https://www.nist.gov/itl/ai-risk-management-framework
-- BatteryML：An Open-Source Tool for Machine Learning on Battery Degradation（Microsoft，ICLR 2024，MIT 许可）：https://github.com/microsoft/BatteryML —— 研究性对照，基准分数不能直接进入签字链；并按电芯／批次留出验证。
+- BatteryML：An Open-Source Tool for Machine Learning on Battery Degradation（Microsoft，ICLR 2024，MIT 许可）：<https://github.com/microsoft/BatteryML>。研究性对照，基准分数不能直接进入签字链；并按电芯／批次留出验证。
 
 <details class="term-reference">
 <summary>本页术语速查（需要时展开）</summary>
@@ -517,7 +517,7 @@ A 得可复核证据；B 只在抓包后列候选；C 凭空补齐测量与地�
 
 **标定** 按规定工况测量并确定参数或修正系数；记录量程、条件、方法和版本，不能把某次标定值视为普适常数。
 
-**欧姆内阻** 电流一上来就出现的那一下压降，不挑方向；它还是参数的「放大镜」——R0 错 10 倍，新息中位从 3.64 mV 涨到 6.41 mV。
+**欧姆内阻** 电流一上来就出现的那一下压降，不挑方向；它还是参数的「放大镜」：R0 错 10 倍，新息中位从 3.64 mV 涨到 6.41 mV。
 
 **状态机** 用有限状态和明确迁移表达控制逻辑；把迁移集中管理，便于审查进入条件、动作和恢复条件。
 

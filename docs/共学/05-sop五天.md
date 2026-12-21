@@ -22,7 +22,7 @@ next:
 
 ## 第 1 天：三个约束，取最紧的那个
 
-**读**　[阶段 4 §4.7](../stages/stage-4-SOC-SOH算法.md#47-sop电池此刻能出多大力-分析) 开头那条约束清单：电压、电流、SOC、温度——SOP 是它们取最小值，不是挑一个最好的。
+**读**　[阶段 4 §4.7](../stages/stage-4-SOC-SOH算法.md#47-sop电池此刻能出多大力-分析) 开头那条约束清单：电压、电流、SOC、温度；SOP 是它们取最小值，不是挑一个最好的。
 
 **看**　[SOP 多约束降额动画](../circuits/handraw/exports/sop-derating.webp)。红线永远卡在最矮的柱子上：能出多大力，看最短的那条约束。
 
@@ -64,14 +64,14 @@ python code/soc/sop_demo.py
 <details>
 <summary>先自己答再展开</summary>
 
-33.9 A 只过了电压这一关。系统电流帽 15 A 是另一条约束，SOP 取最小——闭式除法天生只看电压，别的柱子它不管。
+33.9 A 只过了电压这一关。系统电流帽 15 A 是另一条约束，SOP 取最小；闭式除法天生只看电压，别的柱子它不管。
 </details>
 
 ## 第 2 天：闭式除法：一条代数式算到底
 
 **读**　[§4.7](../stages/stage-4-SOC-SOH算法.md#47-sop电池此刻能出多大力-分析) 的电压约束公式：$|I_{\text{放}}| \le \dfrac{U_{oc} + U_{RC} - U_{min}}{R_0}$。静置出发时 $U_{RC}=0$，整条式子只剩一次除法。
 
-**看**　[电压限位下的峰值电流](../circuits/assets/sop-voltage-limit.svg)。平台上电流几乎不动，快放空就掉到零——分子（OCV 减下限）决定一切。
+**看**　[电压限位下的峰值电流](../circuits/assets/sop-voltage-limit.svg)。平台上电流几乎不动，快放空就掉到零，分子（OCV 减下限）决定一切。
 
 **跑**（手算对账：SOC 0.50、OCV 3.75 V、下限 3.00 V、R0 33 mΩ）：
 
@@ -101,9 +101,9 @@ python -c "import sys; sys.path.insert(0,'code/soc'); import sop_demo; print(rou
 
 ## 第 3 天：闭式偏乐观：它看不见未来
 
-**读**　[§4.7](../stages/stage-4-SOC-SOH算法.md#47-sop电池此刻能出多大力-分析) 里新加的那段演示对照：闭式只看此刻的 OCV 和内阻；二分每猜一个电流，就把一阶 RC 模型向前仿真 ΔT 秒——极化还在积累，SOC 还在掉。
+**读**　[§4.7](../stages/stage-4-SOC-SOH算法.md#47-sop电池此刻能出多大力-分析) 里新加的那段演示对照：闭式只看此刻的 OCV 和内阻；二分每猜一个电流，就把一阶 RC 模型向前仿真 ΔT 秒，极化还在积累，SOC 还在掉。
 
-**看**　[阶跃 R0 与 RC 尾巴](../circuits/assets/rc-step-r0-tail.svg)。电流一加 R0 立刻压降，RC 慢慢跟上——闭式只算了第一下，没算尾巴。
+**看**　[阶跃 R0 与 RC 尾巴](../circuits/assets/rc-step-r0-tail.svg)。电流一加 R0 立刻压降，RC 慢慢跟上，闭式只算了第一下，没算尾巴。
 
 **跑**（0.15 点、闭式 vs 三档时间窗的二分）：
 
@@ -143,7 +143,7 @@ python -c "import sys; sys.path.insert(0,'code/soc'); import sop_demo; h=sop_dem
 
 **读**　[ECE5720 Notes06 中文导读 §五](../ece5720-notes06-中文导读.md#五40-串的例子65)：二分法加了 SOC 边界，低 SOC 时简单法差得远；按乐观值放电，有的工况会过放。
 
-**看**　[OCV–SOC 曲线](../circuits/assets/ocv-soc-curve.svg) 的左端：快放空时 OCV 掉头向下，跌破下限后闭式直接给 0——但墙其实更早就在那儿了（可用电荷除以窗长）。
+**看**　[OCV–SOC 曲线](../circuits/assets/ocv-soc-curve.svg) 的左端：快放空时 OCV 掉头向下，跌破下限后闭式直接给 0，但墙其实更早就在那儿了（可用电荷除以窗长）。
 
 **跑**（0.12 点、30 s 窗，闭式 vs 二分）：
 
@@ -163,7 +163,7 @@ python -c "import sys; sys.path.insert(0,'code/soc'); import sop_demo; print(f'h
 hppc 13.3 A vs bisect 7.19 A (SOC墙)
 ```
 
-墙的账：SOC 0.12 距墙 0.10 还有 0.02，3 Ah 电芯就是 216 库仑；30 s 窗最多放 216/30 = 7.2 A。闭式报 13.3 A——按它放电，窗还没走完就穿墙过放。
+墙的账：SOC 0.12 距墙 0.10 还有 0.02，3 Ah 电芯就是 216 库仑；30 s 窗最多放 216/30 = 7.2 A。闭式报 13.3 A。按它放电，窗还没走完就穿墙过放。
 
 **交**　贴输出，再自己算一遍 0.12 点的墙电流（0.02 × 3 Ah × 3600 s/h ÷ 30 s），写一句你的数和脚本的差多少。
 
@@ -173,9 +173,9 @@ hppc 13.3 A vs bisect 7.19 A (SOC墙)
 
 ## 第 5 天：充电侧是同一道题
 
-**读**　[§4.7b 充电地图](../stages/stage-4-SOC-SOH算法.md#47b-充电地图把析锂温度sop-合成一条允许电流-应用) 的那张四行表：析锂边界、温度窗口、电压限幅、SOP 与老化——四个数取最小。充电侧的电压限幅是 $|I_{\text{充}}| \le (U_{max} - U_{oc}) / R_0$，和放电同型。
+**读**　[§4.7b 充电地图](../stages/stage-4-SOC-SOH算法.md#47b-充电地图把析锂温度sop-合成一条允许电流-应用) 的那张四行表：析锂边界、温度窗口、电压限幅、SOP 与老化，四个数取最小。充电侧的电压限幅是 $|I_{\text{充}}| \le (U_{max} - U_{oc}) / R_0$，和放电同型。
 
-**看**　[充电电流随温度降额](../circuits/assets/temp-ichg-derate.svg)。低温硬充容易析锂，0 °C 以下直接归零——充电侧比放电侧多一堵电化学的墙。
+**看**　[充电电流随温度降额](../circuits/assets/temp-ichg-derate.svg)。低温硬充容易析锂，0 °C 以下直接归零；充电侧比放电侧多一堵电化学的墙。
 
 **跑**（手算对账：SOC 0.90、上限 4.20 V、OCV 4.12 V、R0 33 mΩ；仓库演示刻意留白充电侧，这题你自己算）：
 
