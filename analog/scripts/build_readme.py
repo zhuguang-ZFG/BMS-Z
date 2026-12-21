@@ -34,7 +34,7 @@ PORTAL = """
 
 - [完整单文件版 BOOK.md](BOOK.md)（由 docs/ 全量拼合；文件较大，适合下载与本地检索）
 - [分页源文件 docs/](docs/)（逐页阅读、编辑与审读的源头）
-- [在线知识站](https://aliyun-hutuji.donglicao.com/analog-circuit-roadmap/)
+- [在线知识站](https://zhuguang-zfg.github.io/BMS-Z/volume-1/)
 - [16K 印刷构建说明](analog-book/README.md)
 """
 

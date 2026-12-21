@@ -25,7 +25,7 @@ Windows 也可用 `py -3` 代替 `python`。随仓库提供的小样本已完成
 
 ## 2. 数据来自哪里
 
-来源：[NASA PCoE 数据目录](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/)中的 Randomized Battery Usage，以及 [Zenodo 固定记录 15277374](https://zenodo.org/records/15277374)。记录许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+来源：[NASA PCoE 数据目录](https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/)中的 Randomized Battery Usage，以及 [Zenodo 固定记录 15277374](https://zenodo.org/records/15277374)。记录许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
 署名：Brian Bole、Chetan Kulkarni、Matthew Daigle，NASA Ames Research Center。原始归档要求引用其 2014 年论文 *Adaptation of an Electrochemistry-based Li-Ion Battery Model to Account for Deterioration Observed Under Randomized Use*。
 

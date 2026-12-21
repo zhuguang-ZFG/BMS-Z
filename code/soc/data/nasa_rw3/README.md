@@ -2,7 +2,7 @@
 
 这些是外部实验的测量数据，许可为 **CC BY 4.0**，不适用本仓库源代码的 MIT 许可。
 
-来源：[NASA PCoE](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/) · [固定数据记录](https://zenodo.org/records/15277374) · [许可](https://creativecommons.org/licenses/by/4.0/)。
+来源：[NASA PCoE](https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/) · [固定数据记录](https://zenodo.org/records/15277374) · [许可](https://creativecommons.org/licenses/by/4.0/)。
 
 署名：Brian Bole、Chetan Kulkarni、Matthew Daigle，NASA Ames Research Center。请引用其 2014 年论文 *Adaptation of an Electrochemistry-based Li-Ion Battery Model to Account for Deterioration Observed Under Randomized Use*，以及 *Randomized Battery Usage Data Set*。
 

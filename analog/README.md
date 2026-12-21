@@ -5,7 +5,7 @@
 
 > 从欧姆定律到芯片内部结构，一份把原理推导、器件剖析、故障分析和动画演示连起来的模拟电路学习指南。
 
-**<img src="assets/icons/book-open.svg" class="inline-icon" alt="打开的书"> [在线免费阅读](https://aliyun-hutuji.donglicao.com/analog-circuit-roadmap/)**（国内直连，无需构建）
+**<img src="assets/icons/book-open.svg" class="inline-icon" alt="打开的书"> [在线免费阅读](https://zhuguang-zfg.github.io/BMS-Z/volume-1/)**
 
 **<img src="assets/icons/book-stack.svg" class="inline-icon" alt="一摞书"> 离线整书**：单文件 HTML + A4 PDF，断网可读，内置 `Ctrl+K` 全文搜索与 400+ 页书签导航；[直接下载](https://github.com/zhuguang-ZFG/BMS-Z/releases/tag/v2.0.0)，构建方式见 [analog-book](https://github.com/zhuguang-ZFG/analog-circuit-roadmap/tree/main/analog-book)。
 
@@ -295,5 +295,5 @@ Windows 无 `make` 时用 `mingw32-make <目标>`，或直接运行 `Makefile` �
 
 - [完整单文件版 BOOK.md](BOOK.md)（由 docs/ 全量拼合；文件较大，适合下载与本地检索）
 - [分页源文件 docs/](docs/)（逐页阅读、编辑与审读的源头）
-- [在线知识站](https://aliyun-hutuji.donglicao.com/analog-circuit-roadmap/)
+- [在线知识站](https://zhuguang-zfg.github.io/BMS-Z/volume-1/)
 - [16K 印刷构建说明](analog-book/README.md)

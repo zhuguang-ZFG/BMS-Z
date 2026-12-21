@@ -36,6 +36,7 @@ def cover_size_mm(pages: int, manifest: dict) -> tuple[float, float]:
     return round(width, 2), round(height, 2)
 
 
+
 def qr_svg(data: str) -> str:
     try:
         import qrcode
@@ -46,10 +47,26 @@ def qr_svg(data: str) -> str:
                         box_size=10, border=2)
     text = image.to_string().decode("utf-8")
     svg = text[text.index("<svg"):]
-    # qrcode 对每个码都输出 id="qr-path"；封面上有两个码，重复 ID 无效。
+    # qrcode 8.3 移除了共用 path id；封面合并两个码时仍为各自的 path 分配稳定 ID。
     unique_id = "qr-path-" + hashlib.sha256(
         data.encode("utf-8")).hexdigest()[:10]
-    svg = svg.replace('id="qr-path"', f'id="{unique_id}"')
+    path_start = svg.find("<path")
+    path_tag = "<path"
+    if path_start == -1:
+        path_start = svg.find("<svg:path")
+        path_tag = "<svg:path"
+    if path_start == -1:
+        raise BookError("封面二维码 SVG 缺少 path")
+    path_end = svg.find(">", path_start)
+    if path_end == -1:
+        raise BookError("封面二维码 SVG 的 path 标签未闭合")
+    path_markup = svg[path_start:path_end]
+    if 'id="qr-path"' in path_markup:
+        svg = svg[:path_start] + path_markup.replace(
+            'id="qr-path"', f'id="{unique_id}"', 1) + svg[path_end:]
+    else:
+        insert_at = path_start + len(path_tag)
+        svg = svg[:insert_at] + f' id="{unique_id}"' + svg[insert_at:]
     return svg.replace("url(#qr-path)", f"url(#{unique_id})")
 
 
