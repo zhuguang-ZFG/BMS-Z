@@ -11,9 +11,11 @@ import { compactSearchIndexPlugin } from './compact-search-index.mjs'
 import { escapingLinksToGitHub } from './escaping-links'
 import { INTERNAL_DOC_GLOBS } from './internal-docs.mjs'
 import { lazyImagesWithDimensions } from './lazy-images'
+import { ignoreManualOutline } from './manual-outline'
 import { installMathJaxPageCache, mathJaxSvgStyle } from './mathjax-page-cache.mjs'
 import { reducedMotionAssetsPlugin, reducedMotionImageRenderer } from './reduced-motion-assets.mjs'
 import { pausableHandrawImages } from './pausable-handraw'
+import { proseFigures } from './prose-figures'
 import { multiSidebar } from './sidebar'
 import { bookChapters } from './book-sources.mjs'
 import { githubSlugify } from './book-reading-links.mjs'
@@ -179,8 +181,10 @@ export default defineConfig({
       // 手绘导出在渲染期补「播放 / 停止」控件：正文照常写 ![]()，
       // 否则每处约 390 字符的可暂停标记会顶穿阶段页的字符预算。
       md.use(pausableHandrawImages())
+      md.use(proseFigures())
+      md.use(ignoreManualOutline())
       reducedMotionImageRenderer(md, BASE)
-      // 排最后：这条 core 规则要在 VitePress 与上面两条之后跑，那时 inline token
+      // 排最后：这条 core 规则要在 VitePress 与上面几条之后跑，那时 inline token
       // 已经切好，- [ ] 才会以「一个 text token 打头」的形状出现。
       md.use(checklistTaskItems())
     },
@@ -223,6 +227,15 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        // 渲染期从 alt 生成的插图图注（bms-figure-caption）不进检索正文：
+        // 检索口径本来就不收图片替代文字，且 464 处图注全量收录会把移动端
+        // 搜索索引顶过 1200 KiB 预算。书稿里手写的 figcaption 照旧收录。
+        // 下划线键由 VitePress 的 serializeFunctions 跳过，只留在构建端。
+        _render(src, env, md) {
+          const html = md.render(src, env)
+          if (env.frontmatter?.search === false) return ''
+          return html.replace(/<figcaption class="bms-figure-caption">[\s\S]*?<\/figcaption>/g, '')
+        },
         miniSearch: {
           // 索引端（CI 的 Node）与查询端（访客浏览器）必须用同一个分词函数，
           // 否则词条和查询词对不上，搜索会整体失灵。VitePress 会把 themeConfig

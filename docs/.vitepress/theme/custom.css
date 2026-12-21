@@ -393,6 +393,22 @@ html.dark { color-scheme: dark; }
   background: var(--vp-c-bg-alt);
 }
 
+/* 篇末翻页卡：和表格行、侧栏当前项用同一种浅底提示整块可点。 */
+.VPDocFooter .pager-link {
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.VPDocFooter .pager-link .desc {
+  letter-spacing: 0.04em;
+}
+
 /* —— 引文与口诀块 —— */
 
 /* 站里 blockquote 主要承载「口诀 / 原理 / 证据」这类要背下来的句子，
@@ -433,6 +449,124 @@ html.dark { color-scheme: dark; }
 
 .vp-doc img:not([src$='.svg']) {
   border: 1px solid var(--vp-c-divider);
+}
+
+/* 正文插图与手绘动画统一成「图版」：浅纸底、细边、圆角，图注压在图下。
+   只认渲染期生成的 .bms-figure 与手绘动画的 .book-motion，伴读书与卷一
+   自带的 figure 样式不受影响。 */
+.Layout:not(.book-reading) .VPDoc .vp-doc figure:is(.bms-figure, .book-motion) {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.9rem auto;
+  padding: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  break-inside: avoid;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure:is(.bms-figure, .book-motion) > img,
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.bms-figure > picture,
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.bms-figure--linked > a > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 6px;
+}
+
+/* 整段链接缩略图（如视频封面）：照样收成图版，链接可点、悬停有反馈。 */
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.bms-figure--linked > a {
+  display: block;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.bms-figure--linked > a > img {
+  transition: filter 0.15s ease;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.bms-figure--linked > a:hover > img {
+  filter: brightness(0.95);
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.bms-figure--linked > a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-2);
+  outline-offset: 3px;
+}
+
+/* 小图收成紧凑图版；竖拍的实物照片限高，避免一张占满整屏。 */
+.Layout:not(.book-reading) .VPDoc .vp-doc figure:is(.bms-figure, .book-motion) > img:not([src$='.svg']),
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.bms-figure--linked > a > img:not([src$='.svg']) {
+  width: auto;
+  height: auto;
+  max-height: 560px;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure:is(.bms-figure, .book-motion) img {
+  border: 0;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure:is(.bms-figure, .book-motion) figcaption {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.75;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.book-motion > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 7px 14px;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 8px;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.book-motion > button::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 7px solid currentColor;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.book-motion > button[aria-pressed='true']::before {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  background: currentColor;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.book-motion > button:hover {
+  color: var(--vp-c-bg);
+  background: var(--vp-c-brand-1);
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.book-motion > button:focus-visible {
+  outline: 2px solid var(--vp-c-brand-2);
+  outline-offset: 2px;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc figure.book-motion > button[hidden] {
+  display: none;
 }
 
 /* 两张复杂示意图在手机上保留原始绘图宽度，并把横向浏览限制在图框内；
@@ -561,6 +695,12 @@ html.dark { color-scheme: dark; }
   line-height: 1.5;
 }
 
+/* 标题下第一段是全文导语：字号略抬一档，与正文分开，又不抢标题。 */
+.Layout:not(.book-reading) .VPDoc .vp-doc > div > h1 + p {
+  font-size: 1.08em;
+  line-height: 1.85;
+}
+
 .VPDoc .vp-doc h2 {
   margin-top: 48px;
   padding-top: 24px;
@@ -601,6 +741,23 @@ html.dark { color-scheme: dark; }
   background: var(--bms-accent);
 }
 
+.Layout:not(.book-reading) .VPDoc .vp-doc h3 {
+  position: relative;
+  padding-inline-start: 14px;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc h3::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bms-accent);
+  opacity: 0.6;
+}
+
 .VPDoc .vp-doc h3 {
   margin-top: 32px;
   font-size: 19px;
@@ -617,8 +774,100 @@ html.dark { color-scheme: dark; }
   border-radius: 0 4px 4px 0;
 }
 
+/* 引文块的首词（口诀 / 原理 / 安全条件 / 先读后读）用青色立起，扫读时先认块类型。 */
+.Layout:not(.book-reading) .VPDoc .vp-doc blockquote > p:first-child > strong:first-child {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 参考答案与核对块：收起时只占一行标题，展开后内文留出与正文一致的边距。
+   白板视频折叠块另有自己的浅底样式，不套这层卡片。 */
+.vp-doc details:not(.book-whiteboard-video) {
+  margin: 1.4rem 0;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  border-radius: var(--bms-card-corners);
+  background: var(--vp-c-bg-soft);
+  break-inside: avoid;
+}
+
+.vp-doc details:not(.book-whiteboard-video) > summary {
+  position: relative;
+  padding: 11px 16px 11px 34px;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  line-height: 1.6;
+  list-style: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.vp-doc details:not(.book-whiteboard-video) > summary::-webkit-details-marker {
+  display: none;
+}
+
+.vp-doc details:not(.book-whiteboard-video) > summary::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 15px;
+  inset-block-start: 1.02em;
+  width: 0;
+  height: 0;
+  border-left: 5px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  transform-origin: 28% 50%;
+  transition: transform 0.15s ease;
+}
+
+.vp-doc details:not(.book-whiteboard-video)[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.vp-doc details:not(.book-whiteboard-video)[open] > summary {
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc details:not(.book-whiteboard-video) > summary:hover {
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg);
+  border-radius: var(--bms-card-corners) var(--bms-card-corners) 0 0;
+}
+
+.vp-doc details:not(.book-whiteboard-video) > summary:focus-visible {
+  border-radius: var(--bms-card-corners);
+  outline: 2px solid var(--vp-c-brand-2);
+  outline-offset: 2px;
+}
+
+.vp-doc details:not(.book-whiteboard-video) > :not(summary) {
+  margin-inline: 16px;
+}
+
+.vp-doc details:not(.book-whiteboard-video) > summary + * {
+  margin-top: 12px;
+}
+
+.vp-doc details:not(.book-whiteboard-video) > :not(summary):last-child {
+  margin-bottom: 14px;
+}
+
 .VPDoc .vp-doc :is(th, td) {
   padding: 12px 16px;
+}
+
+/* 表格继承正文 1.9 行高时行高过大（四列表格一行近 90 px）；表内收回到 1.65，
+   正文段落节奏不变，速查表与术语表能多看到几行。 */
+.Layout:not(.book-reading) .VPDoc .vp-doc :is(th, td) {
+  line-height: 1.65;
+}
+
+/* 列表记号沿用章节标记的青色，长清单扫读时层级更清楚；任务清单没有记号不参与。 */
+.Layout:not(.book-reading) .VPDoc .vp-doc :is(ul, ol):not(.contains-task-list) > li::marker {
+  color: var(--vp-c-brand-1);
 }
 
 .VPNavBar .title {
@@ -673,6 +922,17 @@ html.dark { color-scheme: dark; }
 
 .group-name {
   letter-spacing: 0.04em;
+}
+
+/* 右侧「本页目录」默认单行省略：中文长标题一多，半屏都是「…」。
+   放开换行，行高与内边距仍保持单行 32 px 的节奏，当前项指示条继续对齐首行。 */
+.VPDocAsideOutline .outline-link {
+  padding-block: 5px;
+  line-height: 1.55;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
 }
 
 /* 当前页在侧栏里只换个字色，长目录里扫不到；补一层底色。
@@ -736,7 +996,12 @@ html.dark { color-scheme: dark; }
   .pack-cell,
   .pack-cell__fill,
   .vp-doc .checklist-label,
-  .vp-doc tbody tr {
+  .vp-doc tbody tr,
+  .VPDocFooter .pager-link,
+  .vp-doc details:not(.book-whiteboard-video) > summary,
+  .vp-doc details:not(.book-whiteboard-video) > summary::before,
+  .vp-doc figure.bms-figure--linked > a > img,
+  .vp-doc figure.book-motion > button {
     transition: none;
   }
 }
@@ -793,6 +1058,7 @@ html.dark { color-scheme: dark; }
 
   .vp-doc pre,
   .vp-doc blockquote,
+  .vp-doc details,
   .vp-doc figure,
   .vp-doc table,
   .vp-doc .custom-block {
@@ -1139,6 +1405,15 @@ html.dark { color-scheme: dark; }
   letter-spacing: .13em;
 }
 
+/* 伴读书里的核对折叠卡沿用分部色，不把全站青色带进各分部。 */
+.book-reading .vp-doc details:not(.book-whiteboard-video) {
+  border-color: var(--book-line);
+  border-left-color: var(--book-accent);
+  background: var(--book-paper-soft);
+}
+.book-reading .vp-doc details:not(.book-whiteboard-video) > summary { color: var(--book-accent); }
+.book-reading .vp-doc details:not(.book-whiteboard-video)[open] > summary { border-bottom-color: var(--book-line); }
+
 .book-reading .vp-doc figure {
   margin: 34px 0;
   padding: 16px;
@@ -1346,21 +1621,6 @@ html.book-calm .book-reading .VPDoc.has-aside .content-container { max-width: 46
   .book-reading .vp-doc { font-size: 10.5pt; line-height: 1.65; }
 }
 
-/* Course answers stay out of the first attempt and retain a legible paper inset. */
-.vp-doc details.course-check {
-  margin: 1.4rem 0;
-  padding: .8rem 1rem;
-  border: 1px solid var(--vp-c-divider);
-  border-left: 3px solid var(--vp-c-brand-1);
-  border-radius: 4px;
-  background: var(--vp-c-bg-soft);
-}
-.vp-doc details.course-check > summary {
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-  cursor: pointer;
-}
-.vp-doc details.course-check > p:last-child { margin-bottom: .2rem; }
 /* Whiteboard lessons keep a static figure in all modes; video is opt-in. */
 .book-whiteboard-video { margin: 1rem 0; padding: .75rem; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
 .book-whiteboard-video summary { cursor: pointer; font-weight: 600; }
