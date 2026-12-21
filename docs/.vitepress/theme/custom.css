@@ -568,6 +568,38 @@ html.dark { color-scheme: dark; }
   font-weight: 500;
   line-height: 1.6;
 }
+/* 教程标题沿用纸墨配色：标题底线加一段短青线，章节标题用刻度线起笔。
+   伴读书已有分部色与章节横线，不叠加这套标记。 */
+.Layout:not(.book-reading) .VPDoc .vp-doc h1 {
+  position: relative;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc h1::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: -1px;
+  width: 3.25rem;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--bms-accent);
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc h2 {
+  position: relative;
+  padding-inline-start: 18px;
+}
+
+.Layout:not(.book-reading) .VPDoc .vp-doc h2::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 32px;
+  width: 3px;
+  height: 1em;
+  border-radius: 999px;
+  background: var(--bms-accent);
+}
 
 .VPDoc .vp-doc h3 {
   margin-top: 32px;
