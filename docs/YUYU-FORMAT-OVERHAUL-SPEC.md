@@ -1,3 +1,7 @@
+---
+search: false
+---
+
 # 《从模拟电路到 BMS》yuyu 合集格式改造 SPEC（2026-11-13）
 
 > 参考系：`D:\Users\claude` 的 yuyu 合集格式（currentColor 线描章徽/篇题/封面层 + 六要素章节结构 + 契约化门禁）。
