@@ -2,6 +2,12 @@
 
 .vp-doc picture { display: contents; }
 .vp-doc img { max-width: 100%; height: auto; }
+/* 卷一正文里独占一段的器件照片是裸 <img width="…">（不是 <figure>）：
+   沿用 MkDocs 版 `.md-typeset img { display:block; margin:1em auto }` 的居中摆放。 */
+.Layout.book-volume-i .VPDoc .vp-doc > div > img {
+  display: block;
+  margin: 1em auto;
+}
 .vp-doc img.inline-icon {
   width: 1.05em;
   height: 1.05em;

@@ -48,10 +48,11 @@ function uniqueIndex(source, token) {
 }
 
 export function extractSegment(source, [start, end]) {
-  const from = uniqueIndex(source, start)
-  const to = uniqueIndex(source, end)
+  const normalized = source.replace(/\r\n/g, '\n')
+  const from = uniqueIndex(normalized, start)
+  const to = uniqueIndex(normalized, end)
   if (from >= to) throw new Error(`阶段 6 拆分顺序错误：${start}`)
-  return source
+  return normalized
     .slice(from, to)
     .trim()
     .replace(/^### /gm, '## ')
@@ -71,6 +72,7 @@ const pageSpecs = [
     title: '阶段 6 主线：量产与毕业',
     description: '用状态机、DTC、标定、OTA、EOL 和追溯组织工程交付材料，并明确仍需独立验证的部分。',
     intro: '这一篇沿着“固件可控 → 产线可测 → 问题可追 → 项目可验收”往下走。自测题、法规全文和云端诊断放在选读页，不堵住第一次阅读。',
+    lead: '现场（教学示例）：同一块板在实验室运行正常，到了产线却出现偶发通信异常和贴标错误；这一篇沿着固件状态、产线测试、问题追溯和项目验收往下走。',
     segments: ['firmwareCore', 'production', 'graduation', 'acceptance'],
     next: '[返回：高压与安全](./stage-6-主线-高压与安全.md)',
   },
@@ -112,7 +114,8 @@ export function buildStage6Pages(source) {
       '[选读：故障回放与云端](./stage-6-选读-固件与云端.md) · ' +
       '[选读：算法、法规与自测](./stage-6-选读-算法法规与自测.md)'
     const navigation = `${page.next} · [完整讲义与原有锚点](./${sourceFile})\n\n${optional}`
-    const content = `${frontmatter}\n\n# ${page.title}\n\n${page.intro}\n\n> **阅读边界**　这是一条短路径，不删公式、阈值和适用条件；需要旁支时再打开文末选读。\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
+    const lead = page.lead ? `${page.lead}\n\n` : ''
+    const content = `${frontmatter}\n\n# ${page.title}\n\n${lead}${page.intro}\n\n> **阅读边界**　这是一条短路径，不删公式、阈值和适用条件；需要旁支时再打开文末选读。\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
     return { ...page, content }
   })
 }

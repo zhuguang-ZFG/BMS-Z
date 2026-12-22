@@ -285,6 +285,26 @@ const beginnerEntries = [
   <span>{{ resource.details }}</span>
 </a>
 </nav>
+
+<section class="workshop-follow" aria-labelledby="follow-title">
+  <div class="workshop-follow-heading">
+    <p class="workshop-section-number">07 / 关注更新</p>
+    <h2 id="follow-title">在别处接着学</h2>
+  </div>
+  <div class="workshop-follow-links">
+    <a href="https://space.bilibili.com/409227896" target="_blank" rel="noopener noreferrer">
+      <span class="workshop-follow-kind">B 站</span>
+      <strong>小电讲电路 <span aria-hidden="true">↗</span></strong>
+      <span>60 秒一集电路动画，逐章精讲与共学更新。</span>
+    </a>
+    <div>
+      <span class="workshop-follow-kind">公众号</span>
+      <strong>SiAi小宇宙</strong>
+      <span>微信搜一搜，回复「路线」获取学习路线。</span>
+    </div>
+  </div>
+</section>
+
 <p class="workshop-safety">实物实验前，先读<a :href="pageLink('/stages/stage-2-主线-实测与验收')">安全条件与测量方法</a>。本站阈值为教学示例，器件选型与实际设计应核对电芯和芯片手册。</p>
 </div>
 </template>

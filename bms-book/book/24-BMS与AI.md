@@ -1,7 +1,7 @@
 # 第 24 章 BMS × AI：能解释，不能签字
 
 ::: story 可复现代码审查
-BMS-Z 的 `challenges/03-ai-review` 提供了一段 AI 修改过的通信接收程序。公开测试全部通过；审查者再输入四种边界数据，四项检查都失败。
+BMS-Z 的 `challenges/03-ai-review` 提供了一段 AI 修改过的通信接收程序。公开测试全部通过；审查者再输入四种边界数据，四项检查都失败，四类异常随即暴露。
 
 失败分别是：坏数据没有计数；坏数据中夹着的好数据没找回来；二进制内容解码失败后被直接丢掉；长度刚好 64 字节的合法数据被误判为非法。这份改动和测试放在 BMS-Z 的 `challenges/03-ai-review`，可以逐项复现。
 
@@ -133,7 +133,7 @@ challenges/03-ai-review 的机制可以整套抄回自己的项目：
 
 <figure>
 <img src="../assets/24-ai-hidden-checks.svg" alt="可见层全绿、隐藏层全红：同一份 AI 改过的 diff 的两层，判定要看红的，不看绿的">
-<figcaption>图 24-6　同一份 diff 的两层结果：可见测试全绿，隐藏检查全红。绿的那层是被改宽的门槛，红的那层才是判据；`verify.py` 退出码 0 只证明夹具完整。</figcaption>
+<figcaption>图 24-6　同一份 diff 的两层结果：可见测试全绿，隐藏检查全红。绿的那层是被改宽的门槛，红的那层才是判据；<code>verify.py</code> 退出码 0 只证明夹具完整。</figcaption>
 </figure>
 
 夹具里埋的六处，正好按五看各归各位，每处各有判定：
@@ -480,7 +480,7 @@ A 得可复核证据；B 只在抓包后列候选；C 凭空补齐测量与地�
 - BMS-Z 阶段 7（BMS × AI）：https://github.com/zhuguang-ZFG/BMS-Z/blob/main/docs/stages/stage-7-BMS与AI.md
 - BMS-Z 第 3 练 · 审一段 AI 改过的 diff（含参考答案：五类问题六处、最小修复顺序）：https://github.com/zhuguang-ZFG/BMS-Z/blob/main/challenges/03-ai-review/README.md
 - NIST《AI Risk Management Framework 1.0》（NIST AI 100-1，2023）。可信 AI 的 Govern/Map/Measure/Manage 框架，24.1 框架对读的依据：https://www.nist.gov/itl/ai-risk-management-framework
-- BatteryML：An Open-Source Tool for Machine Learning on Battery Degradation（Microsoft，ICLR 2024，MIT 许可）：https://github.com/microsoft/BatteryML —— 研究性对照，基准分数不能直接进入签字链；并按电芯／批次留出验证。
+- BatteryML：An Open-Source Tool for Machine Learning on Battery Degradation（Microsoft，ICLR 2024，MIT 许可）：<https://github.com/microsoft/BatteryML>。研究性对照，基准分数不能直接进入签字链；并按电芯／批次留出验证。
 
 <details class="term-reference">
 <summary>本页术语速查（需要时展开）</summary>
@@ -517,7 +517,7 @@ A 得可复核证据；B 只在抓包后列候选；C 凭空补齐测量与地�
 
 **标定** 按规定工况测量并确定参数或修正系数；记录量程、条件、方法和版本，不能把某次标定值视为普适常数。
 
-**欧姆内阻** 电流一上来就出现的那一下压降，不挑方向；它还是参数的「放大镜」——R0 错 10 倍，新息中位从 3.64 mV 涨到 6.41 mV。
+**欧姆内阻** 电流一上来就出现的那一下压降，不挑方向；它还是参数的「放大镜」：R0 错 10 倍，新息中位从 3.64 mV 涨到 6.41 mV。
 
 **状态机** 用有限状态和明确迁移表达控制逻辑；把迁移集中管理，便于审查进入条件、动作和恢复条件。
 

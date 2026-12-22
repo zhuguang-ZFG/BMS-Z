@@ -42,10 +42,11 @@ function uniqueIndex(source, token) {
 }
 
 export function extractSegment(source, [start, end]) {
-  const from = uniqueIndex(source, start)
-  const to = uniqueIndex(source, end)
+  const normalized = source.replace(/\r\n/g, '\n')
+  const from = uniqueIndex(normalized, start)
+  const to = uniqueIndex(normalized, end)
   if (from >= to) throw new Error(`阶段 2 拆分顺序错误：${start}`)
-  return source.slice(from, to).trim()
+  return normalized.slice(from, to).trim()
 }
 
 const pageSpecs = [
@@ -69,7 +70,7 @@ const pageSpecs = [
     title: '阶段 2 主线：多节保护与接口',
     description: '理解多串采样、级联风险、MOS 驱动以及 NTC 和 ID 接口。',
     intro: '单节方案不能直接复制到多串电池包。这一篇把采样线顺序、公共端、MOS 选型、温度检测和身份识别放到同一条硬件链上。',
-    lead: '现场（教学示例）：总电压看似正常，某一节电芯却先碰到保护边界；多串系统必须逐节采样并核对接口状态。',
+    lead: '现场（教学示例）：总电压读数看似正常，某一节电芯却先碰到保护边界；多串系统必须逐节采样并核对接口状态。',
     definitions: [
       '**NTC** 负温度系数热敏电阻：温度升高时阻值通常下降；若接在分压器下臂，中点电压也随温度升高而下降。',
     ],
@@ -111,11 +112,11 @@ export function buildStage2Pages(source) {
       '[选读：完整自测](./stage-2-选读-完整自测.md)'
     const safety =
       '> **安全条件**　短路和过流测试只用限流可调电源或电芯模拟器。不要用真电芯短接；操作区使用防火垫并佩戴护目镜。'
-    const lead = page.lead ? `\n\n${page.lead}` : ''
+    const lead = page.lead ? `${page.lead}\n\n` : ''
     const definitions = page.definitions?.length
       ? `\n\n<!-- newcomer-defs -->\n${page.definitions.join('\n')}\n<!-- /newcomer-defs -->`
       : ''
-    const content = `${frontmatter}\n\n# ${page.title}\n\n${page.intro}${lead}${definitions}\n\n${safety}\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
+    const content = `${frontmatter}\n\n# ${page.title}\n\n${lead}${page.intro}${definitions}\n\n${safety}\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
     return { ...page, content }
   })
 }

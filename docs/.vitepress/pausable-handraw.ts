@@ -70,11 +70,13 @@ export function pausableHandrawImages(): (md: MarkdownIt) => void {
 
         const token = new state.Token('html_block', '', 0)
         token.map = state.tokens[index].map
+        const caption = block.alt.trim()
         token.content =
           `<figure class="book-motion" data-animation="${block.slug}.webp" data-mode="static">\n` +
           `<img src="${block.dir}${block.slug}-start.webp" width="${size.width}" height="${size.height}"` +
           ` loading="lazy" alt="${escapeAttr(block.alt)}" data-motion-src="${block.dir}${block.slug}.webp">\n` +
           `<button type="button" data-book-motion v-book-motion aria-pressed="false" hidden>播放动画</button>\n` +
+          (caption ? `<figcaption class="bms-figure-caption">${escapeAttr(caption)}</figcaption>\n` : '') +
           `</figure>`
         out.push(token)
         index += 2 // 吃掉同段的 paragraph_open / inline / paragraph_close

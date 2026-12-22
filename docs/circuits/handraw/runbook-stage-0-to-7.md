@@ -65,4 +65,4 @@ python -m pytest bms-book/tests/test_handraw_spotcheck.py -q --basetemp=.tmp-pyt
 
 - **未说「出图」只交 prompts**：不渲染、不调用图像生成、不提交位图。
 - 已授权出图也不得把静态帧伪装成 SMIL 动画；导出物必须可暂停、首末帧可单独阅读。
-- 本 runbook 不覆盖「全库 167 张一次跑完」——按批次推进，每批过门后再开下一批。
+- 本 runbook 不覆盖「全库 167 张一次跑完」，按批次推进，每批过门后再开下一批。

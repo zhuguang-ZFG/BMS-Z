@@ -64,6 +64,7 @@ const pageSpecs = [
     title: '阶段 4 主线：SOC 估算',
     description: '从安时积分的累计误差走到 OCV 校正，先弄清 SOC 怎样走偏、什么电压才可信。',
     intro: '第一篇只回答两个问题：电流账本为什么越记越偏，什么时候可以用开路电压把它拉回来。读完再进入动态模型。',
+    lead: '现场（教学示例）：运行中仪表的 SOC 读数越跑越偏，静置后也不会自动回到真实值；先查安时积分的累计误差，再判断什么时候能用开路电压校正。',
     segments: ['problem', 'coulomb', 'ocv'],
     next: '[下一篇：模型与校正](./stage-4-主线-模型与校正.md)',
   },
@@ -72,6 +73,7 @@ const pageSpecs = [
     title: '阶段 4 主线：模型与校正',
     description: '用等效电路分开欧姆压降与极化，再用卡尔曼滤波把电压证据送回 SOC 估计。',
     intro: '电流还在流时，端电压不能直接查 OCV 表。这一篇先分离动态压降，再看 EKF 怎样按可信度修正积分。',
+    lead: '现场（教学示例）：同一颗电芯静置时电压读数正常，一加载电流端电压就明显下跌，卸载后又缓慢回升；先分离欧姆压降与极化，再用电压证据校正 SOC。',
     segments: ['model', 'kalman'],
     next: '[下一篇：SOH 与 SOP](./stage-4-主线-SOH与SOP.md)',
   },
@@ -80,6 +82,7 @@ const pageSpecs = [
     title: '阶段 4 主线：SOH 与 SOP',
     description: '同时看容量衰减、内阻增长和多约束功率边界，并完成阶段 4 的动手验收。',
     intro: 'SOC 回答还剩多少，SOH 回答老了多少，SOP 回答此刻还能安全地出多少功率。最后用代码、数据和验收清单把三件事接起来。',
+    lead: '现场（教学示例）：电池包还能充满，但续航变短，低温大电流放电时电压读数骤降；这一篇把容量衰减、内阻增长和当前允许功率分开判断。',
     segments: ['soh', 'sop', 'engineering', 'tasks', 'acceptance'],
     next: '[返回：SOC 估算](./stage-4-主线-SOC估算.md)',
   },
@@ -112,7 +115,8 @@ export function buildStage4Pages(source) {
       '[选读：参数、老化与充电地图](./stage-4-选读-参数老化与充电地图.md) · ' +
       '[选读：完整自测](./stage-4-选读-完整自测.md)'
     const navigation = `${page.next} · [完整讲义与原有锚点](./${sourceFile})\n\n${optional}`
-    const content = `${frontmatter}\n\n# ${page.title}\n\n${page.intro}\n\n> **阅读边界**　正文保留公式、数值和适用条件；旁支内容放在文末选读。\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
+    const lead = page.lead ? `${page.lead}\n\n` : ''
+    const content = `${frontmatter}\n\n# ${page.title}\n\n${lead}${page.intro}\n\n> **阅读边界**　正文保留公式、数值和适用条件；旁支内容放在文末选读。\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
     return { ...page, content }
   })
 }
