@@ -133,7 +133,7 @@ challenges/03-ai-review 的机制可以整套抄回自己的项目：
 
 <figure>
 <img src="../assets/24-ai-hidden-checks.svg" alt="可见层全绿、隐藏层全红：同一份 AI 改过的 diff 的两层，判定要看红的，不看绿的">
-<figcaption>图 24-6　同一份 diff 的两层结果：可见测试全绿，隐藏检查全红。绿的那层是被改宽的门槛，红的那层才是判据；`verify.py` 退出码 0 只证明夹具完整。</figcaption>
+<figcaption>图 24-6　同一份 diff 的两层结果：可见测试全绿，隐藏检查全红。绿的那层是被改宽的门槛，红的那层才是判据；<code>verify.py</code> 退出码 0 只证明夹具完整。</figcaption>
 </figure>
 
 夹具里埋的六处，正好按五看各归各位，每处各有判定：
