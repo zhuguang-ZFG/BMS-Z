@@ -65,6 +65,13 @@
     line-height: inherit;
   }
 
+  /* 章首眉题是 12px 小字，若套上面 40em 的段落行宽会被缩成 480px 居中，
+     和左对齐的大标题错位；与标题同起点排齐。 */
+  .book-reading .vp-doc > div > p.book-kicker {
+    max-inline-size: none;
+    margin-inline: 0;
+  }
+
   :is(.book-reading .vp-doc > div, html[data-book-volume] .md-typeset, html[data-book-volume] .chapter)
   > p:not([class]) { margin-block: var(--edition-paragraph-gap); }
 
