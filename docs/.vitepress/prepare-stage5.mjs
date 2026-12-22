@@ -57,6 +57,7 @@ const pageSpecs = [
     title: '阶段 5 主线：串口与 Modbus',
     description: '区分物理层、帧和寄存器映射，用状态机解析 UART 与 Modbus RTU。',
     intro: '先把通信拆成三层，再分别处理字节怎样传、帧怎样分界、数据怎样映射。读完应能写出带 CRC 和坏帧恢复的串口解析器。',
+    lead: '现场（教学示例）：上位机每隔几帧就收到一条校验失败的异常帧，重开串口后又短暂恢复正常；先把物理层、帧边界和寄存器映射拆开，再定位坏帧。',
     segments: ['levels', 'uart', 'modbus'],
     next: '[下一篇：CAN 与外部接口](./stage-5-主线-CAN与外部接口.md)',
   },
@@ -65,6 +66,7 @@ const pageSpecs = [
     title: '阶段 5 主线：CAN 与外部接口',
     description: '理解 CAN 仲裁、DBC 信号解码、GB/T 27930 握手，以及 SMBus 与 BLE 的边界。',
     intro: '这一篇从 CAN 物理总线走到报文信号，再用充电握手说明超时和状态为什么必须成对设计。最后对照 SMBus 与 BLE 的适用场景。',
+    lead: '现场（教学示例）：充电机与 BMS 握手时，报文读数还在刷新，状态却停在超时故障；这一篇从 CAN 仲裁、DBC 信号解码走到充电握手的成对状态。',
     segments: ['can', 'smbus'],
     next: '[下一篇：协议逆向与安全](./stage-5-主线-协议逆向与安全.md)',
   },
@@ -73,6 +75,7 @@ const pageSpecs = [
     title: '阶段 5 主线：协议逆向与安全',
     description: '从抓帧、差分和 CRC 验证恢复未知协议，并限制写操作与升级入口。',
     intro: '没有协议文档时，先固定实验变量，再比较帧、验证长度与校验。读操作跑通后，还要把写命令、诊断和升级入口纳入权限与审计。',
+    lead: '现场（教学示例）：手里只有一串周期性 HEX 帧，改了一个已知量后读数却没按预期变化；先固定变量、比较帧并验证校验与长度，再把写命令和升级入口纳入权限审计。',
     segments: ['reverse', 'security', 'tasks', 'acceptance'],
     next: '[返回：串口与 Modbus](./stage-5-主线-串口与Modbus.md)',
   },
@@ -96,7 +99,8 @@ export function buildStage5Pages(source) {
     const navigation =
       `${page.next} · [完整讲义与原有锚点](./${sourceFile})\n\n` +
       '[选读：完整自测](./stage-5-选读-完整自测.md)'
-    const content = `${frontmatter}\n\n# ${page.title}\n\n${page.intro}\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
+    const lead = page.lead ? `${page.lead}\n\n` : ''
+    const content = `${frontmatter}\n\n# ${page.title}\n\n${lead}${page.intro}\n\n${body}\n\n---\n\n${navigation}\n\n${marker}\n`
     return { ...page, content }
   })
 }
