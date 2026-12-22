@@ -165,6 +165,12 @@ html.dark {
     --bms-gold: #dfbd78;
     --bms-purple: #baa4cf;
   }
+
+  /* 深色模式下实拍照片与手绘静态帧仍是浅纸底；压一档亮度，免得暗页里整块发白。
+     SVG 自带深浅两套配色，链接缩略图保留悬停反馈，都不参与这层过滤。 */
+  html.dark .Layout:not(.book-reading) .VPDoc .vp-doc figure:is(.bms-figure:not(.bms-figure--linked), .book-motion) img:not([src$='.svg']) {
+    filter: brightness(0.88);
+  }
 }
 
 /* 插图与动画里的 prefers-color-scheme 读的是宿主 color-scheme，不是站点手动主题。
@@ -516,14 +522,6 @@ html.dark { color-scheme: dark; }
   line-height: 1.75;
   text-align: left;
   overflow-wrap: anywhere;
-}
-
-/* 深色模式下实拍照片与手绘静态帧仍是浅纸底；压一档亮度，免得暗页里整块发白。
-   SVG 自带深浅两套配色，链接缩略图保留悬停反馈，都不参与这层过滤。 */
-@media screen {
-  html.dark .Layout:not(.book-reading) .VPDoc .vp-doc figure:is(.bms-figure:not(.bms-figure--linked), .book-motion) img:not([src$='.svg']) {
-    filter: brightness(0.88);
-  }
 }
 
 .Layout:not(.book-reading) .VPDoc .vp-doc figure.book-motion > button {
