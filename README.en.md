@@ -10,6 +10,8 @@ An open, Chinese-language learning handbook for battery management systems (BMS)
 
 > The primary text is Chinese. This page is an English entry point for readers who want to evaluate, cite, or navigate the project; it is not a full translation.
 
+**Follow updates**: [Bilibili · 小电讲电路](https://space.bilibili.com/409227896) (short circuit animations and chapter-by-chapter lessons) · WeChat Official Account **SiAi小宇宙** (search in WeChat, reply 「路线」 for the learning roadmap).
+
 ## What this is
 
 BMS-Z is the source of the two-volume open book **_From Analog Circuits to BMS_**:
@@ -20,8 +22,8 @@ BMS-Z is the source of the two-volume open book **_From Analog Circuits to BMS_*
 The repository also contains:
 
 - a 24-lesson zero-basics course built around one virtual 4S pack;
-- 7 stage guides from beginner to product-level;
-- 177 animated circuit figures;
+- 8 stage guides (stages 0–7; stage 7 is the BMS × AI continuation);
+- 183 animated circuit figures;
 - an 8-episode video series (7 main episodes + 1 sequel) with portrait versions and short clips;
 - three PC-runnable code packages (`soc`, `protocol`, `firmware`).
 
@@ -34,6 +36,8 @@ The repository also contains:
 | Start from zero | [24-lesson course](docs/course/index.md) (Chinese) |
 | Pick a route by goal | [Route by goal](docs/stages/按目标选路线.md) (Chinese) |
 | Read the companion book | [Volume II](bms-book/README.md) · [Volume I](analog/README.md) (Chinese) |
+| Watch on Bilibili | [小电讲电路](https://space.bilibili.com/409227896) |
+| Follow the WeChat account | **SiAi小宇宙** (search in WeChat; reply 「路线」 for the learning roadmap) |
 | Run code | [Code packages](code/README.md) |
 | Ask or contribute | [Discussions](https://github.com/zhuguang-ZFG/BMS-Z/discussions) · [Contributing](CONTRIBUTING.md) |
 

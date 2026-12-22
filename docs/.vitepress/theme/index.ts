@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import type { EnhanceAppContext } from 'vitepress'
 
+import Layout from './Layout.vue'
 import { readChecklistStore, writeChecklistStore } from '../checklist'
 import './custom.css'
 import './home.css'
@@ -38,6 +39,7 @@ function restore(el: HTMLElement): void {
 }
 
 export default {
+  Layout,
   extends: DefaultTheme,
   // extends 而不是覆盖：DefaultTheme 自己的 enhanceApp 注册了 Badge 等全局组件，
   // 直接写 enhanceApp 会把它们一起丢掉，正文里所有 <Badge> 当场变成未知组件。

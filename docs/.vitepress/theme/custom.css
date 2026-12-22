@@ -415,6 +415,83 @@ html.dark { color-scheme: dark; }
   letter-spacing: 0.04em;
 }
 
+/* 文末关注条：每篇文档末尾交代作者的两个更新入口，和篇末翻页卡同一张纸。 */
+.site-follow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding: 16px 20px;
+  border: 1px solid var(--bms-line);
+  border-radius: var(--bms-card-corners);
+  background: var(--bms-surface);
+  color: var(--bms-muted);
+  font-family: var(--vp-font-family-base);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.site-follow-title {
+  color: var(--bms-ink);
+  font-weight: 600;
+}
+
+.site-follow-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: baseline;
+}
+
+.site-follow-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  color: var(--bms-ink);
+  text-decoration: none;
+}
+
+.site-follow-kind {
+  color: var(--bms-accent);
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.site-follow-note {
+  color: var(--bms-muted);
+  font-size: 12px;
+}
+
+a.site-follow-link:hover {
+  color: var(--bms-accent);
+}
+
+a.site-follow-link .site-follow-arrow {
+  color: var(--bms-accent);
+}
+
+a.site-follow-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--bms-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .site-follow {
+    margin-top: 24px;
+    padding: 14px 16px;
+  }
+
+  .site-follow-links {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
 /* —— 引文与口诀块 —— */
 
 /* 站里 blockquote 主要承载「口诀 / 原理 / 证据」这类要背下来的句子，
@@ -1028,6 +1105,7 @@ html.dark { color-scheme: dark; }
   .VPDocAside,
   .VPFooter,
   .VPDocFooter,
+  .site-follow,
   .vp-doc .header-anchor,
   .vp-doc .print-hint {
     display: none !important;
