@@ -75,7 +75,7 @@
 | [阶段 5 主线：串口与 Modbus](docs/stages/stage-5-主线-串口与Modbus.md) | 串口 → [CAN 与外部接口](docs/stages/stage-5-主线-CAN与外部接口.md) → [协议逆向与安全](docs/stages/stage-5-主线-协议逆向与安全.md) | 14 | 2–4 周 |
 | [阶段 6 主线：高压与安全](docs/stages/stage-6-主线-高压与安全.md) | 高压与安全 → [量产与毕业](docs/stages/stage-6-主线-量产与毕业.md)；旁支另列选读 | 29 | 持续 |
 
-- **续集**　[阶段 7 · BMS × AI](docs/stages/stage-7-BMS与AI.md) —— 大模型边界、证据与判定链、失败模式；动画 **4 张**，边用边学。
+- **续集**　[阶段 7 · BMS × AI](docs/stages/stage-7-BMS与AI.md)：大模型边界、证据与判定链、失败模式；动画 **4 张**，边用边学。
 
 「本章动画」按各阶段完整讲义中嵌入的 `docs/circuits/assets/*.svg` 与 `docs/circuits/handraw/exports/*.webp` 动画按 slug 去重统计，`-start`／`-end` 静态帧归并到同一动画；阶段页自带的静态手绘机制图（`docs/stages/assets/s<N>-*.svg`）不计入。七篇合计 130；续集阶段 7 另有 4 张。仓库里一共 183 张，其余在电路详解和专题里，总表见 [动画索引](docs/circuits/README.md#一百八十三张动画与电路图)。
 
@@ -83,7 +83,7 @@
 
 主阵地是 [B 站 · 小电讲电路](https://space.bilibili.com/409227896)，课堂笔记与学习路线同步在公众号 **SiAi小宇宙**（微信搜一搜，回复「路线」）。B 站合集里有 8 集阶段总课、20 集模拟电路动画课与逐章精讲；逐章精讲的进度与课单见 [`tools/video/COLLECTION.md`](tools/video/COLLECTION.md)。
 
-阶段 0–7 各一集（正片 7 集 + 续集 1 集），每集有横屏 1920×1080 与竖屏 1080×1920 两条成片；另按 beat 边界切出 8 条抖音竖屏切片（60–90 秒正片 + 4 秒片尾卡）。分镜 [`tools/video/specs/`](tools/video/specs/) 是唯一真源——旁白、动画引用、音效、BGM 与 B 站 / 小红书 / 抖音 / 知乎的发布文案都从它和实测时间轴生成；成片是可重算产物，落在 `media/`（不入库）。
+阶段 0–7 各一集（正片 7 集 + 续集 1 集），每集有横屏 1920×1080 与竖屏 1080×1920 两条成片；另按 beat 边界切出 8 条抖音竖屏切片（60–90 秒正片 + 4 秒片尾卡）。分镜 [`tools/video/specs/`](tools/video/specs/) 是唯一真源：旁白、动画引用、音效、BGM 与 B 站 / 小红书 / 抖音 / 知乎的发布文案都从它和实测时间轴生成；成片是可重算产物，落在 `media/`（不入库）。
 
 | 集 | 阶段 | 时长 |
 |---|---|---:|
@@ -149,7 +149,7 @@
 ## 参与共建
 
 - **不知道从哪下手**：[共建任务板](docs/共建任务板.md)列出欢迎读者认领的任务；错别字、死链与表述问题可以直接提 PR。
-- **内容纠错 / 建议**：[Issue 模板](https://github.com/zhuguang-ZFG/BMS-Z/issues/new/choose)——纠错、内容建议、读者贡献、共学打卡、晒作品与代码交付单。
+- **内容纠错 / 建议**：[Issue 模板](https://github.com/zhuguang-ZFG/BMS-Z/issues/new/choose)，含纠错、内容建议、读者贡献、共学打卡、晒作品与代码交付单。
 - **直接提 PR**：先读 [CONTRIBUTING.md](CONTRIBUTING.md)（风格约定 / 外链纪律 / 本地门禁）。
 - **晒作品**：到[讨论区](https://github.com/zhuguang-ZFG/BMS-Z/discussions)「作品展示」分类发帖，或使用「晒作品」Issue 模板；必须是你自己的，并署名、附截图或仿真输出。[作品墙](docs/作品墙.md)收录核对后的投稿。
 

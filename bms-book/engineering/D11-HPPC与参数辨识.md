@@ -161,7 +161,7 @@ python bms-book/code/identifiability_evidence.py --out tmp/identifiability-evide
 
 <!-- newcomer-defs -->
 
-**EKF** 预测+修正，谁可信多听谁，本页按此定义使用。
+**EKF** 扩展卡尔曼滤波：按预测与观测各自的方差分配修正权重，线性化带来模型误差。
 
 **HPPC** 打电流脉冲辨识 R0/R1/C1 的标准方法。
 
@@ -169,7 +169,6 @@ python bms-book/code/identifiability_evidence.py --out tmp/identifiability-evide
 
 **SOC** 荷电状态：还剩多少电（分母是**当前**满充容量）。
 
-**参数共享合同** 的写法因此是固定的：每个参数一行，注明“共享/逐工况自由”及物理理由。
 
 **残差** 实测值减预测值；持续偏大提示模型、测量链、输入/工况或时序假设可能失配，应结合创新序列、传感器诊断和滤波器一致性检查定位。
 

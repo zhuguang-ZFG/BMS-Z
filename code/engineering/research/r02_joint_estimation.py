@@ -19,8 +19,8 @@ Contract rules (validate_report):
   a point estimate alone is not an uncertainty claim.
 - C4 ``empty_assumptions``: the assumption list must be non-empty.
 - C5 ``uncited_formula``: every source citation needs a locator.
-- C6 ``external_dependency`` (warning): declaring an external library is
-  allowed but flagged — the teaching benchmark stays standard-library only.
+- C6 ``external_dependency`` (error): declaring an external library fails
+  the teaching contract; the benchmark stays standard-library only.
 
 evaluate(report, observation) fails closed per check: validation-window
 residual within tolerance, and every estimate's std must sit inside its
