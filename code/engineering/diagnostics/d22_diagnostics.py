@@ -43,14 +43,14 @@ def default_events() -> list[dict[str, object]]:
     latches FAULT, service clear + heals walk the lifecycle back to NORMAL,
     then a programming session flashes gen 42."""
 
-    def ev(t, monitor, ok, soc, mv, ma, counter, session=1, image_gen=None):
+    def ev(t, monitor, ok, soc, mv, current_a, counter, session=1, image_gen=None):
         return {
             "t_ms": float(t),
             "monitor": monitor,
             "ok": ok,
             "soc_pp": float(soc),
             "pack_v_mv": float(mv),
-            "pack_current_a": float(ma),
+            "pack_current_a": float(current_a),
             "counter": counter,
             "session": session,
             "image_gen": image_gen,
@@ -58,21 +58,21 @@ def default_events() -> list[dict[str, object]]:
 
     rows: list[dict[str, object]] = []
     rows += [
-        ev(20, "stale_data", False, 60.5, 51250, 12000, 1),
-        ev(40, "stale_data", False, 60.8, 51280, 12100, 2),
-        ev(60, "stale_data", False, 61.0, 51300, 12200, 3),
+        ev(20, "stale_data", False, 60.5, 51250, 12.0, 1),
+        ev(40, "stale_data", False, 60.8, 51280, 12.1, 2),
+        ev(60, "stale_data", False, 61.0, 51300, 12.2, 3),
     ]
     rows += [
-        ev(80, "missing_slots", False, 61.2, 51320, 12300, 4),
-        ev(100, "missing_slots", False, 61.4, 51340, 12400, 5),
-        ev(120, "missing_slots", False, 61.6, 51360, 12500, 6),
+        ev(80, "missing_slots", False, 61.2, 51320, 12.3, 4),
+        ev(100, "missing_slots", False, 61.4, 51340, 12.4, 5),
+        ev(120, "missing_slots", False, 61.6, 51360, 12.5, 6),
     ]
-    rows += [ev(t, "stale_data", True, 61.8 + i * 0.1, 51380, 12600, 7 + i) for i, t in enumerate((140, 160, 180, 200, 220))]
-    rows.append(ev(240, SERVICE_CLEAR, True, 62.5, 51400, 12700, 12))
-    rows += [ev(t, "missing_slots", True, 62.8 + i * 0.1, 51420, 12800, 13 + i) for i, t in enumerate((260, 280, 300, 320, 340))]
-    rows.append(ev(360, PROGRAMMING_ENTER, True, 63.5, 51450, 12900, 18))
-    rows.append(ev(370, FLASH, True, 63.5, 51450, 12900, 18, image_gen=42))
-    rows.append(ev(380, PROGRAMMING_EXIT, True, 63.6, 51460, 12910, 18))
+    rows += [ev(t, "stale_data", True, 61.8 + i * 0.1, 51380, 12.6, 7 + i) for i, t in enumerate((140, 160, 180, 200, 220))]
+    rows.append(ev(240, SERVICE_CLEAR, True, 62.5, 51400, 12.7, 12))
+    rows += [ev(t, "missing_slots", True, 62.8 + i * 0.1, 51420, 12.8, 13 + i) for i, t in enumerate((260, 280, 300, 320, 340))]
+    rows.append(ev(360, PROGRAMMING_ENTER, True, 63.5, 51450, 12.9, 18))
+    rows.append(ev(370, FLASH, True, 63.5, 51450, 12.9, 18, image_gen=42))
+    rows.append(ev(380, PROGRAMMING_EXIT, True, 63.6, 51460, 12.91, 18))
     return rows
 
 

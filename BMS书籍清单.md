@@ -139,15 +139,15 @@
 
 ## 六、免费资源
 
-- **Plett 的 UCCS BMS 课程站**：http://mocha-java.uccs.edu/BMS1 —— 卷 I 官方配套页（卷 II/III 为 /BMS2、/BMS3 同款路径）。
+- **Plett 的 UCCS BMS 课程站**：http://mocha-java.uccs.edu/BMS1 （卷 I 官方配套页；卷 II/III 为 /BMS2、/BMS3 同款路径）。
   - **已下载到本仓库**（`books/uccs-ece5710/`，官方免费公开）：ECE5710《Modeling, Simulation, and Identification of Battery Dynamics》全套讲义 Notes00–07，对应卷 I 全部 7 章（Battery Boot Camp、等效电路模型、微观/连续介质模型、状态空间与 DRA、降阶模型、热建模）＋ 卷 I 官方勘误表 `BMS1_errata.pdf`；**中文导读见 [路径](docs/uccs-中文导读路径.md)：Notes01–07 均有导读**（`docs/ece5710-notes01-中文导读.md` 至 `docs/ece5710-notes07-中文导读.md`）。页面上另有 1.2 GB 的 ESC 模型 MATLAB/Python 工具箱（[GitHub 开源版](https://github.com/batterysim/esctoolbox-python)）与 180 MB 降阶模型工具箱，体积大未镜像，需要时按页面链接自取。
   - **已下载到本仓库**（`books/uccs-ece5720/`，官方免费公开）：ECE5720《Battery Management and Control》全套讲义 Notes00–07，对应卷 II（BMS 需求、电池包仿真、**SOC 估计 KF/EKF/SPKF/bar-delta**、SOH 估计与参数辨识、均衡、功率限制、物理最优控制）＋ 卷 II 官方勘误表 `BMS2_errata.pdf`；**中文导读见 [路径](docs/uccs-中文导读路径.md)：Notes01–07 均有导读**（`docs/ece5720-notes01-中文导读.md` 至 `docs/ece5720-notes07-中文导读.md`）。
   - 版权 © University of Colorado Colorado Springs（课程页声明），仅供个人学习使用，勿二次分发。
-- **TI BMS 白皮书**：《设计更安全、更智能、互联程度更高的电池管理系统》（zhcy204）——**已下载** `books/vendor/TI-BMS-whitepaper-zhcy204.pdf`。
-- **Davide Andrea 的 BMS 站**：https://book.liionbms.com/ —— 书中概念的白皮书与 BMS 设计文章。
-- **Mastering STM32**（Carmine Noviello，Leanpub 免费/自定价）：[leanpub.com/mastering-stm32](https://leanpub.com/mastering-stm32) —— STM32 外设逐项实战（HAL 为主、穿插 LL），配 [STM32 专题](docs/stm32-bms专题.md) 食用；2026-10-05 实测可达。
-- **Mastering the FreeRTOS Real Time Kernel**（Real Time Engineers 官方免费 PDF）：[freertos.org/Documentation/RTOS_book.html](https://www.freertos.org/Documentation/RTOS_book.html) —— 任务/队列/事件组的官方手册，[ESP32 专题](docs/esp32-bms专题.md) §3 的底层读物；2026-10-05 实测可达。
-- **ESP-IDF 编程指南**（乐鑫官方中文文档，持续更新）：[docs.espressif.com/projects/esp-idf/zh_CN/latest](https://docs.espressif.com/projects/esp-idf/zh_CN/latest/) —— ESP32 开发的权威参考（API、低功耗、OTA 分区表）；2026-10-05 实测可达。
+- **TI BMS 白皮书**：《设计更安全、更智能、互联程度更高的电池管理系统》（zhcy204），**已下载** `books/vendor/TI-BMS-whitepaper-zhcy204.pdf`。
+- **Davide Andrea 的 BMS 站**：https://book.liionbms.com/ （书中概念的白皮书与 BMS 设计文章）。
+- **Mastering STM32**（Carmine Noviello，Leanpub 免费/自定价）：[leanpub.com/mastering-stm32](https://leanpub.com/mastering-stm32)，STM32 外设逐项实战（HAL 为主、穿插 LL），配 [STM32 专题](docs/stm32-bms专题.md) 阅读；2026-10-05 实测可达。
+- **Mastering the FreeRTOS Real Time Kernel**（Real Time Engineers 官方免费 PDF）：[freertos.org/Documentation/RTOS_book.html](https://www.freertos.org/Documentation/RTOS_book.html)，任务/队列/事件组的官方手册，[ESP32 专题](docs/esp32-bms专题.md) §3 的底层读物；2026-10-05 实测可达。
+- **ESP-IDF 编程指南**（乐鑫官方中文文档，持续更新）：[docs.espressif.com/projects/esp-idf/zh_CN/latest](https://docs.espressif.com/projects/esp-idf/zh_CN/latest/)，ESP32 开发的官方参考（API、低功耗、OTA 分区表）；2026-10-05 实测可达。
 - **GB/T 标准**（非书籍，工程必读）：《电动汽车用电池管理系统技术条件》（CATARC 官网征求意见稿：[catarc.org.cn](https://www.catarc.org.cn/upload/201810/12/201810121446048718.pdf)；2026-10-04 该站全站 502 宕机，未能镜像。2026-10-05 复查仍 502，排除名单不移出。2026-10-09 复查已恢复：同一 URL 连续 3 次 200（391306 B），真实浏览器可直接打开该 PDF，已按当初预定的「恢复后再移出」从 `.lychee.toml` 排除名单移出、重新受链接巡检；能否稳定下载仍以你自己那次的网络为准）。
 
 ## 七、视频资源

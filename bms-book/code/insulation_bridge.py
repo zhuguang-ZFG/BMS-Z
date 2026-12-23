@@ -28,7 +28,7 @@ Model (synthetic teaching values, not any real pack's spec):
     >= 5*tau before each
     second sample, otherwise U2 is still crawling and the solve is wrong.
 
-Cases (400 V system; GB/T 18384 teaching threshold 100 ohm/V -> 40 kohm,
+Cases (400 V system; GB 18384 teaching threshold 100 ohm/V -> 40 kohm,
 see chapter 32 for the "check the current standard text itself" caveat):
     A normal      R+ = 500 kohm, R- = inf
     B borderline  R+ = 40 kohm,  R- = inf

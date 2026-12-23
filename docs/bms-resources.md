@@ -144,7 +144,7 @@ flowchart LR
 - 【进阶｜外链不入库｜英文】 [TI《BQ76952EVM 用户指南》SLUUC33](https://www.ti.com/lit/ug/sluuc33a/sluuc33a.pdf) — 官方评估板手册。照片不转载
 - 【进阶｜外链不入库｜英文｜原站确认】 [ADI DC2792B](https://www.analog.com/en/resources/evaluation-hardware-and-software/evaluation-boards-kits/dc2792b.html) — isoSPI 评估板页。线束实拍不转载
 - 【进阶｜公有领域｜英文｜源码可读】 [kevinxusz/BMS-bq76940](https://github.com/kevinxusz/BMS-bq76940) — DIY BQ76940，仓库里的板名叫 EvalBoard。不是 TI 官方 EVM
-3. 【工程｜初读 1–2 小时｜英文为主｜源码可读】 [foxBMS 官方文档](https://foxbms.org/) — Fraunhofer 工业级平台，文档本身就是 BMS 架构教材；源码 [foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2)
+3. 【工程｜初读 1–2 小时｜英文为主｜源码可读】 [foxBMS 官方文档](https://github.com/foxBMS/foxbms-2/tree/master/docs) — Fraunhofer 工业级平台，文档本身就是 BMS 架构教材；源码 [foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2)
 4. 【进阶｜初读 30–60 分钟｜英文为主｜源码可读】 [BotoX 小米滑板车 M365 兼容固件](https://github.com/BotoX/xiaomi-m365-compatible-bms)— 量产级固件（ATmega328P + BQ769x0），看真实产品怎么写
 5. 【进阶｜初读 30–60 分钟｜中英｜原站确认】 [TI《储能系统 BMS 方案》](https://www.ti.com.cn/solution/zh-cn/ess-battery-management-system-bms)（中文）+ [TI E2E 电源管理论坛](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum) — 参考设计 + 实战答疑
 6. 【进阶｜初读 30–60 分钟｜英文为主｜原站确认】 [EEVblog《自建 BMS 的学习路径》](https://www.eevblog.com/forum/beginners/learning-path-for-buiding-my-own-bms/)（Learning Path for building my own BMS）、[EEVblog《BMS 设计求评帖》](https://www.eevblog.com/forum/projects/seeking-constructive-criticism-on-bms-design/) — 设计评审类长帖
