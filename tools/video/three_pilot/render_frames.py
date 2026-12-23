@@ -36,7 +36,7 @@ VIDEO_TOOLS = ROOT / "tools" / "video"
 sys.path.insert(0, str(VIDEO_TOOLS))
 
 
-def _narration(timeline: dict, out: Path) -> Path:
+def _narration(timeline: dict, out: Path, engine: str = "edge") -> Path:
     import numpy as np
 
     import assemble
@@ -46,7 +46,7 @@ def _narration(timeline: dict, out: Path) -> Path:
     sr = common.SAMPLE_RATE
     chunks = []
     for beat in timeline["beats"]:
-        key = common.voice_cache_key(beat["vo"], beat["voice"], beat["rate"], "sapi")
+        key = common.voice_cache_key(beat["vo"], beat["voice"], beat["rate"], engine)
         src = common.TTS / f"{key}.wav"
         if not src.is_file():
             raise SystemExit(f"missing narration for {beat['id']}: run narrate.py first ({src})")
@@ -173,7 +173,11 @@ def main(argv: list[str] | None = None) -> int:
             work.mkdir(parents=True, exist_ok=True)
             (work / f"{timeline['slug']}-timeline.json").write_text(
                 json.dumps(timeline, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            audio = _narration(timeline, work / f"{timeline['slug']}-narration.wav")
+            meta_path = ROOT / "media" / "video" / "work" / "episodes" / timeline["slug"] / "narrate.json"
+            engine = "edge"
+            if meta_path.is_file():
+                engine = json.loads(meta_path.read_text(encoding="utf-8")).get("engine", engine)
+            audio = _narration(timeline, work / f"{timeline['slug']}-narration.wav", engine)
         assemble(frames_dir, args.out, args.fps, audio)
         print(f"rendered {total} frames ({total / args.fps:.1f} s) -> {args.out}")
     finally:

@@ -49,6 +49,10 @@
                    background: rgba(120,100,70,.12); }
   .hud .progress span { display: block; height: 100%; width: 0;
                         background: #1f6f6a; }
+  .hud .scope { position: absolute; right: 44px; top: 118px; width: 320px; height: 150px;
+                background: rgba(255,252,244,.88); border: 1px solid #c9bda2;
+                border-radius: 8px; }
+  .portrait .hud .scope { right: 60px; top: 300px; width: 320px; height: 150px; }
   .portrait .hud .title { left: 60px; top: 54px; font-size: 44px; width: 900px; }
   .portrait .hud .sub { left: 62px; top: 116px; font-size: 18px; }
   .portrait .hud .meter { right: 60px; top: 180px; font-size: 18px; }
@@ -77,6 +81,7 @@
     <div class="soc" id="soc">SOC 65.5% · 估算值不变</div>
     <div class="chips" id="chips"></div>
     <div class="big" id="big"></div>
+    <canvas class="scope" id="scope" width="320" height="150"></canvas>
     <div class="quiz" id="quiz"><div class="q" id="q"></div><ol id="opts"></ol></div>
     <div class="foot">合成场景 · 数字来自 m01 分镜 · 非实测</div>
     <div class="progress"><span id="bar"></span></div>
@@ -323,6 +328,8 @@ const quizEl = document.getElementById('quiz');
 const qEl = document.getElementById('q');
 const optsEl = document.getElementById('opts');
 const barEl = document.getElementById('bar');
+const scopeEl = document.getElementById('scope');
+const sctx = scopeEl.getContext('2d');
 const titleEl = document.querySelector('.title');
 const subEl = document.querySelector('.sub');
 const smooth = (a, b, x) => {
@@ -367,6 +374,7 @@ function updateDemo(seconds) {
   chipsEl.innerHTML = '';
   bigEl.style.opacity = '0';
   quizEl.style.display = 'none';
+  scopeEl.style.display = 'none';
   barEl.style.width = `${Math.min(100, seconds / SECONDS * 100)}%`;
 
   if (seconds < 1.0) {
@@ -382,7 +390,7 @@ function updateDemo(seconds) {
   socEl.textContent = `SOC 65.5% · 估算值${loadFactor > 0.15 ? '不随电压跳变' : '不变'}`;
 }
 
-function updateEpisode(t) {
+function stateAt(t) {
   const beats = episode.beats;
   let beat = beats[beats.length - 1];
   for (const b of beats) {
@@ -391,17 +399,6 @@ function updateEpisode(t) {
   const idx = beats.indexOf(beat);
   const p = Math.min(1, Math.max(0, (t - beat.start) / Math.max(beat.dur, 1e-6)));
   const local = t - beat.start;
-  const halfW = VIEW.portrait ? 3.8
-    : (beat.layout === 'number' ? 5.5
-      : (beat.layout === 'figure' || beat.layout === 'split' ? 6.3 : 7.6));
-  camera.left = -halfW; camera.right = halfW;
-  camera.top = halfW * VIEW.h / VIEW.w; camera.bottom = -camera.top;
-  const shift = beat.layout === 'number' ? (VIEW.portrait ? -1.0 : -1.6) : 0;
-  const dy = VIEW.portrait ? -1.2 : 0;
-  camera.position.set(8.5 + shift, 7.2 + dy, 10.5);
-  camera.lookAt(shift, 0.75 + dy, 0);
-  camera.updateProjectionMatrix();
-
   let load = 0;
   let rint = 20;
   let cold = 0;
@@ -414,9 +411,61 @@ function updateEpisode(t) {
   } else if (idx === 7) {
     load = Math.max(0, 1 - local / 2.5);
   }
-  setCircuitState(load, rint, cold, t);
+  return { beat, idx, p, local, load, rint, cold, vTerm: 3.9 - (rint === 120 ? 2.4 : 0.4) * load };
+}
 
-  const vTerm = 3.9 - (rint === 120 ? 2.4 : 0.4) * load;
+function drawScope(t) {
+  const w = scopeEl.width, h = scopeEl.height;
+  sctx.clearRect(0, 0, w, h);
+  sctx.strokeStyle = 'rgba(160,145,115,.30)';
+  sctx.lineWidth = 1;
+  for (let y = 40; y < h - 16; y += 30) {
+    sctx.beginPath(); sctx.moveTo(10, y); sctx.lineTo(w - 10, y); sctx.stroke();
+  }
+  sctx.fillStyle = '#6a7a74';
+  sctx.font = '12px "Microsoft YaHei", "Noto Sans SC", sans-serif';
+  sctx.fillText('端电压 · 最近 14 s', 10, 16);
+
+  const vmin = 1.3, vmax = 4.1, x0 = 10, x1 = w - 10, y0 = 26, y1 = h - 12;
+  const mapY = (v) => y1 - (v - vmin) / (vmax - vmin) * (y1 - y0);
+  sctx.strokeStyle = '#1f6f6a';
+  sctx.lineWidth = 2;
+  sctx.beginPath();
+  let started = false;
+  const span = 14;
+  for (let x = x0; x <= x1; x++) {
+    const tt = t - span + (x - x0) / (x1 - x0) * span;
+    if (tt < 0) continue;
+    const y = mapY(stateAt(tt).vTerm);
+    if (!started) { sctx.moveTo(x, y); started = true; } else { sctx.lineTo(x, y); }
+  }
+  sctx.stroke();
+  const vNow = stateAt(t).vTerm;
+  sctx.fillStyle = '#1f6f6a';
+  sctx.beginPath(); sctx.arc(x1, mapY(vNow), 4, 0, Math.PI * 2); sctx.fill();
+  sctx.fillStyle = '#b3542f';
+  sctx.font = '600 13px "Microsoft YaHei", "Noto Sans SC", sans-serif';
+  sctx.fillText(vNow.toFixed(2) + ' V', x1 - 58, mapY(vNow) - 9);
+}
+
+function updateEpisode(t) {
+  const { beat, p, load, rint, cold, vTerm } = stateAt(t);
+  const halfW = VIEW.portrait ? 3.8
+    : (beat.layout === 'number' ? 5.5
+      : (beat.layout === 'figure' || beat.layout === 'split' ? 6.3 : 7.6));
+  camera.left = -halfW; camera.right = halfW;
+  camera.top = halfW * VIEW.h / VIEW.w; camera.bottom = -camera.top;
+  const shift = beat.layout === 'number' ? (VIEW.portrait ? -1.0 : -1.6) : 0;
+  const dy = VIEW.portrait ? -1.2 : 0;
+  const driftX = 0.22 * Math.sin(t * 0.24);
+  const driftZ = 0.18 * Math.cos(t * 0.20);
+  camera.position.set(8.5 + shift + driftX, 7.2 + dy, 10.5 + driftZ);
+  camera.lookAt(shift, 0.75 + dy, 0);
+  camera.updateProjectionMatrix();
+
+  setCircuitState(load, rint, cold, t);
+  drawScope(t);
+
   vEl.textContent = vTerm.toFixed(2) + ' V';
   vEl.classList.toggle('warn', load > 0.15);
   subEl.textContent = `${beat.seg} · ${beat.seg_title} · ${beat.id}`;
@@ -468,6 +517,7 @@ window.setEpisode = (tl) => {
   episode = tl;
   titleEl.textContent = tl.title;
   subEl.textContent = tl.series_line;
+  scopeEl.style.display = 'block';
   window.TOTAL_FRAMES = Math.ceil(tl.duration * FPS);
 };
 
