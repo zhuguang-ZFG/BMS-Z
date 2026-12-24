@@ -39,6 +39,10 @@ jobs:
           python-version: "3.12"
       - name: SVG count + relative links + code paths
         run: python .github/scripts/check_docs.py
+      # 数值与单位之间留一个空格（analog/docs/p0-11-conventions.md:18）。
+      # 只统计散文：代码、公式、标签先切掉，紧凑写法在那里是合法的。
+      - name: 数值与单位之间的空格
+        run: python .github/scripts/check_unit_spacing.py --gate
       # 加强覆盖：导航生成物不可手改漂移；新增 runner 输入，需审阅。
       - name: Curriculum navigation drift
         run: python tools/gen_curriculum_pages.py --check
