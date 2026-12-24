@@ -468,7 +468,7 @@ Falstad 交互：`Circuits → 555 Timer Chip → Astable Multivibrator`
 
 <p align="center"><img src="assets/svg/datasheet-params.svg" width="720" alt="Datasheet六参数SVG动画"></p>
 
-**看点**：六个参数按「会咬人」排序，每个都标出咬点与选型公式，五十页只读这六行。→ 正文 [6.3 Datasheet 参数](p1-07-ch6.md#ch6)
+**看点**：六个参数按风险排序，每个都标出风险点与选型公式，五十页只读这六行。→ 正文 [6.3 Datasheet 参数](p1-07-ch6.md#ch6)
 
 ## 5.72 运放选型地图：速度 × 精度 <a id="demo72"></a>
 
