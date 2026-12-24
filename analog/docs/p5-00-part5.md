@@ -21,7 +21,7 @@
 | §10 第 10 章 555 定时器：最经典的混合信号芯片 | [5.1](p5-00-part5.md#demo1) · [5.6](p5-00-part5.md#demo6) · [5.30](p5-00-part5.md#demo30) · [5.58](p5-00-part5.md#demo58) · [5.77](p5-00-part5.md#demo77) · [5.86](p5-00-part5.md#demo86)  · [5.140](p5-00-part5.md#demo140) · [5.141](p5-00-part5.md#demo141) |
 | §11 第 11 章 放大电路拓扑：三种组态与四大积木 | [5.8](p5-00-part5.md#demo8) · [5.9](p5-00-part5.md#demo9) · [5.13](p5-00-part5.md#demo13) · [5.16](p5-00-part5.md#demo16) · [5.48](p5-00-part5.md#demo48) · [5.64](p5-00-part5.md#demo64) · [5.111](p5-00-part5.md#demo111) · [5.113](p5-00-part5.md#demo113)  · [5.142](p5-00-part5.md#demo142) · [5.143](p5-00-part5.md#demo143) |
 | §12 第 12 章 运放应用电路族：两条公理推演一切 | [5.10](p5-00-part5.md#demo10) · [5.15](p5-00-part5.md#demo15) · [5.17](p5-00-part5.md#demo17) · [5.24](p5-00-part5.md#demo24) · [5.27](p5-00-part5.md#demo27) · [5.32](p5-00-part5.md#demo32) · [5.33](p5-00-part5.md#demo33) · [5.34](p5-00-part5.md#demo34) · [5.52](p5-00-part5.md#demo52) · [5.59](p5-00-part5.md#demo59) · [5.104](p5-00-part5.md#demo104)  · [5.144](p5-00-part5.md#demo144) · [5.145](p5-00-part5.md#demo145) |
-| §13 第 13 章 电源与信号产生电路 | [5.11](p5-00-part5.md#demo11) · [5.12](p5-00-part5.md#demo12) · [5.14](p5-00-part5.md#demo14) · [5.18](p5-00-part5.md#demo18) · [5.19](p5-00-part5.md#demo19) · [5.23](p5-00-part5.md#demo23) · [5.26](p5-00-part5.md#demo26) · [5.28](p5-00-part5.md#demo28) · [5.29](p5-00-part5.md#demo29) · [5.65](p5-00-part5.md#demo65) · [5.105](p5-00-part5.md#demo105) · [5.106](p5-00-part5.md#demo106) · [5.114](p5-00-part5.md#demo114)  · [5.146](p5-00-part5.md#demo146) · [5.147](p5-00-part5.md#demo147) |
+| §13 第 13 章 电源与信号产生电路 | [5.11](p5-00-part5.md#demo11) · [5.12](p5-00-part5.md#demo12) · [5.14](p5-00-part5.md#demo14) · [5.18](p5-00-part5.md#demo18) · [5.19](p5-00-part5.md#demo19) · [5.23](p5-00-part5.md#demo23) · [5.26](p5-00-part5.md#demo26) · [5.28](p5-00-part5.md#demo28) · [5.29](p5-00-part5.md#demo29) · [5.65](p5-00-part5.md#demo65) · [5.80](p5-00-part5.md#demo80) · [5.105](p5-00-part5.md#demo105) · [5.106](p5-00-part5.md#demo106) · [5.114](p5-00-part5.md#demo114)  · [5.146](p5-00-part5.md#demo146) · [5.147](p5-00-part5.md#demo147) |
 | §14 第 14 章 电路设计方法论 | [5.42](p5-00-part5.md#demo42) · [5.88](p5-00-part5.md#demo88) · [5.98](p5-00-part5.md#demo98) · [5.107](p5-00-part5.md#demo107) · [5.108](p5-00-part5.md#demo108)  · [5.148](p5-00-part5.md#demo148) |
 | §15 第 15 章 PCB 绘制注意事项 | [5.7](p5-00-part5.md#demo7) · [5.90](p5-00-part5.md#demo90) · [5.96](p5-00-part5.md#demo96) · [5.100](p5-00-part5.md#demo100)  · [5.149](p5-00-part5.md#demo149) · [5.150](p5-00-part5.md#demo150) |
 | §16 第 16 章 排故五步法 | [5.38](p5-00-part5.md#demo38) · [5.49](p5-00-part5.md#demo49) · [5.99](p5-00-part5.md#demo99)  · [5.151](p5-00-part5.md#demo151) |
@@ -194,11 +194,17 @@ Falstad 交互：`Circuits → 555 Timer Chip → Astable Multivibrator`
 
 **看点**：先扣掉基极电流，剩下的才是齐纳管的电流；负载从空载加到 500 mA，稳压还能不能维持，就看这一笔。→ 正文 [9.1 齐纳](p1-10-ch9.md#ch9)
 
-## 5.26 恒流源：电压横扫，电流平躺（含合规电压） <a id="demo26"></a>
+## 5.26 恒流源：电压横扫，电流平躺 <a id="demo26"></a>
 
 <p align="center"><img src="assets/svg-v2/ch13-current-compliance-v2.svg" width="720" alt="负载电压用尽余量后电流再也保持不住；供电 2.8 V 一组，要回查输出级边界。"></p>
 
 **看点**：负载电压用尽余量后，电流再也保持不住；供电 2.8 V 这一组，要回查输出级边界从哪里开始塌。→ 正文 [13.5 恒流源](p2-03-ch13.md#ch13)
+
+## 5.80 恒流源的合规电压 <a id="demo80"></a>
+
+<p align="center"><img src="assets/svg-v2/ch13-current-compliance-v2.svg" width="720" alt="横轴扫过负载电压：超过合规上限后，电流才开始往下掉。"></p>
+
+**看点**：同一条 V-I 曲线换个读法：横轴推到负载电压，就能读出合规电压落在哪一格，以及越界后电流怎么塌。→ 正文 [13.5 恒流源家族](p2-03-ch13.md#ch13)
 
 ## 5.27 峰值检测：单向记忆 <a id="demo27"></a>
 
