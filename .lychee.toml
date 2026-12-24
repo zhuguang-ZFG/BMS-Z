@@ -197,10 +197,17 @@
 #   龙威 /product/177.html 两轮返回 430，本机同页与首页也返回 430，HTTPS 另报
 #   主机名不匹配；尚未取得产品正文，不把它认定为正常活页或确定下架。
 #   临时仅排这两个路径，月查分别复验 TLS 和产品正文；恢复后移出，其他路径继续受检。
-# exclude 当前为 24 个域名 + 11 条按路径排（glossary-merged.md 为 prepare-book.mjs
+# doi.org 两条 + link.springer.com 三本专著（2026-12-24，PR #163 merge cd03a945，
+#   links run 51609433725，PR 侧 51597861035）：BMS书籍清单.md、bms-resources.md、
+#   stage-0 两页共 7 处两轮都 503。本机家宽复验（裸 UA 与完整 Chrome UA 各一次）：
+#   两条 doi.org 302，三本专著的 DOI 在 doi.org 同样 302，而 link.springer.com 首页
+#   本身 503——按来源 IP 的域名级拦截，既不是 404，也没有下架证据。
+#   只排这 5 条路径，doi.org 与 link.springer.com 的其他条目继续受检；正文引用全部
+#   保留。T2 月查点验，源站恢复后移出重检并记 run 号。
+# exclude 当前为 24 个域名 + 16 条按路径排（glossary-merged.md 为 prepare-book.mjs
 # 构建期物化，检出态不存在；与 check_docs.py 同口径，成品站点由 check_pages 兜底）。
 accept = ["200..=299", "401", "403", "412", "418", "429", "440"]
-exclude = ['nxp\.com', 'analog\.com', 'eet-china\.com', 'dangdang\.com', 'szlib\.org\.cn', 'st\.com', 'e2e\.ti\.com', 'ptacts\.uspto\.gov', 'batterydesign\.net', 'doc\.embedfire\.com', 'tao\.hvcis\.com', '912688\.com', 'faradion\.co\.uk', 'aibangsib\.com', 'epever\.com\.cn', 'sigrok\.org', 'youtube\.com', 'youtube-nocookie\.com', 'opac\.app\.nbpu\.edu\.cn', 'mocha-java\.uccs\.edu', 'highstar\.com', 'batteryarchive\.org', 'meters\.uni-trend\.com', 'gdzrlj\.com', 'github\.com/zhuguang-ZFG/BMS-Z/blob/', 'doi\.org/10\.1149/1\.2113792', 'doi\.org/10\.1149/1\.2221597', 'doi\.org/10\.1016/j\.joule\.2022\.02\.007', 'doi\.org/10\.1149/1945-7111/ace4fa', 'www\.gnu\.org/licenses/gpl-faq\.html', 'www\.jk-bms\.com/Upload/2023-11-28/1721585163\.pdf', 'www\.21ic\.com/tags/bms', 'docs/glossary-merged\.md', 'openstd\.samr\.gov\.cn/bzgk/std/newGbInfo', 'www\.hklongwei\.com/product/177\.html']
+exclude = ['nxp\.com', 'analog\.com', 'eet-china\.com', 'dangdang\.com', 'szlib\.org\.cn', 'st\.com', 'e2e\.ti\.com', 'ptacts\.uspto\.gov', 'batterydesign\.net', 'doc\.embedfire\.com', 'tao\.hvcis\.com', '912688\.com', 'faradion\.co\.uk', 'aibangsib\.com', 'epever\.com\.cn', 'sigrok\.org', 'youtube\.com', 'youtube-nocookie\.com', 'opac\.app\.nbpu\.edu\.cn', 'mocha-java\.uccs\.edu', 'highstar\.com', 'batteryarchive\.org', 'meters\.uni-trend\.com', 'gdzrlj\.com', 'github\.com/zhuguang-ZFG/BMS-Z/blob/', 'doi\.org/10\.1149/1\.2113792', 'doi\.org/10\.1149/1\.2221597', 'doi\.org/10\.1016/j\.joule\.2022\.02\.007', 'doi\.org/10\.1149/1945-7111/ace4fa', 'www\.gnu\.org/licenses/gpl-faq\.html', 'www\.jk-bms\.com/Upload/2023-11-28/1721585163\.pdf', 'www\.21ic\.com/tags/bms', 'docs/glossary-merged\.md', 'openstd\.samr\.gov\.cn/bzgk/std/newGbInfo', 'www\.hklongwei\.com/product/177\.html', 'doi\.org/10\.1038/s41560-023-01208-9', 'doi\.org/10\.1557/mrs\.2014\.234', 'link\.springer\.com/book/10\.1007/978-1-4020-6945-1', 'link\.springer\.com/book/10\.1007/978-3-662-53071-9', 'link\.springer\.com/book/10\.1007/978-981-15-0248-4']
 
 timeout = 20
 retry_wait_time = 4
