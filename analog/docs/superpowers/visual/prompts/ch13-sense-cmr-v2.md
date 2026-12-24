@@ -34,7 +34,10 @@ numbers:
 - value: '110'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 共模误差预算随抑制比分贝换算；CMRR=70 dB至CMRR=110 dB。
+- value: '3.8'
+  label: 示意
+  reason: 对应正文模型的扫描取点、对数底数或按图示精度舍入的临界值，不作器件保证。
+zh_prompt: 共模误差预算随抑制比分贝换算。CMRR=70 dB CMRR=80 dB CMRR≈95.56 dB CMRR=110 dB
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. sense cmr
 ---

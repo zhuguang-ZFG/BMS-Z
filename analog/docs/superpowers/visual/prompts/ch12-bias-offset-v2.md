@@ -40,7 +40,7 @@ numbers:
 - value: '100'
   label: 示意
   reason: 正文模型的参数扫描取点，或拐点与交越频率按图示精度舍入；用于曲线比较而非器件保证。
-zh_prompt: 偏置误差先按电阻源模型计算。输入电流流经源阻，产生直流电压误差。一兆欧下分别为二十毫伏与一微伏；不是器件家族保证。
+zh_prompt: 偏置误差先按电阻源模型计算。输入电流流经源阻，产生直流电压误差。1 MΩ 下分别为 20 mV 与 1 µV；不是器件家族保证。
 en_prompt: Four model-derived causal frames, physical axes, moving state marker and
   explicit boundary. bias offset
 ---

@@ -34,7 +34,7 @@ numbers:
 - value: '10'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 起振增长与稳幅是两件事；小噪声种子至趋向稳态幅度。
+zh_prompt: 起振增长与稳幅是两件事。小噪声种子 小信号增长 非线性减小增长率 趋向稳态幅度
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. wien amplitude
 ---

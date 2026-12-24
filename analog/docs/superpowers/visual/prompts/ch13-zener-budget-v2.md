@@ -37,7 +37,7 @@ numbers:
 - value: '500'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 先扣基流，再看齐纳管还能否稳压；空载至负载 500 mA。
+zh_prompt: 先扣基流，再看齐纳管还能否稳压。空载 负载 100 mA 负载 300 mA 负载 500 mA
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. zener budget
 ---

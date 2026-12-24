@@ -43,7 +43,7 @@ numbers:
 - value: '4'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 反相 Buck-Boost 的极性来自放电连接；D=0.2至D=0.7。
+zh_prompt: 反相 Buck-Boost 的极性来自放电连接。D=0.2 D=0.4 D=0.5 D=0.7
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. inverting ratio
 ---

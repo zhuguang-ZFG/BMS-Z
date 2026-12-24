@@ -31,7 +31,7 @@ numbers:
 - value: '4'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 升压的关断阶段才把电感电流送往输出；导通储能至回到周期起点。
+zh_prompt: 升压的关断阶段才把电感电流送往输出。导通储能 即将关断 输入与电感共同供能 回到周期起点
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. boost cycle
 ---

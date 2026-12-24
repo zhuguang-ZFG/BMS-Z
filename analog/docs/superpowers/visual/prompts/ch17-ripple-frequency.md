@@ -3,10 +3,10 @@ id: ch17-ripple-frequency
 generator: deterministic-svg-v1
 reference_policy: none
 numbers:
-- 100Hz
-- 50Hz
-- 400mV
-- 3.1V
+- 100 Hz
+- 50 Hz
+- 400 mV
+- 3.1 V
 - 三成
 zh_prompt: |
   风格名称：几何图式叙事。主题色：象牙白（Ivory）、佩恩灰（Payne's grey）、赭石（Ochre）。

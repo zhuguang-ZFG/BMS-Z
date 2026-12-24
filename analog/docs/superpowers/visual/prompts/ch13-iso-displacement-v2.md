@@ -31,7 +31,7 @@ numbers:
 - value: '100'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 无直流通路仍会有跨屏障位移电流；1 kV/µs至100 kV/µs。
+zh_prompt: 无直流通路仍会有跨屏障位移电流。1 kV/µs 10 kV/µs 50 kV/µs 100 kV/µs
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. iso displacement
 ---

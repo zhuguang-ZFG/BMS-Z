@@ -34,7 +34,7 @@ numbers:
 - value: '4'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 逐位试探时保持输入不变；试 0.5：保留至试 0.6875：撤回。
+zh_prompt: 逐位试探时保持输入不变。试 0.5：保留 试 0.75：撤回 试 0.625：保留 试 0.6875：撤回
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. sar trials
 ---

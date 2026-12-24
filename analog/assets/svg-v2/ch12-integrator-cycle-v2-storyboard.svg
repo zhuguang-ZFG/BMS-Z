@@ -157,9 +157,9 @@ text[fill="#6b3f63"]{fill:#c4a2bf}
 <circle cx="305" cy="104.143" r="5" fill="#16202b"/>
 </g>
 <text x="26" y="724" font-size="18" fill="#2a2927" text-anchor="start">1. 正输入产生负的输出斜率。</text>
-<text x="26" y="756" font-size="18" fill="#2a2927" text-anchor="start">2. 五百微秒后下降五伏，这是峰峰值。</text>
+<text x="26" y="756" font-size="18" fill="#2a2927" text-anchor="start">2. 500 µs 后下降 5 V，这是峰峰值。</text>
 <text x="26" y="788" font-size="18" fill="#2a2927" text-anchor="start">3. 输入反号，斜率反向，输出沿直线回升。</text>
-<text x="26" y="820" font-size="18" fill="#2a2927" text-anchor="start">4. 初值零给出零到负五伏；零均值时应为正负二点五伏。</text>
+<text x="26" y="820" font-size="18" fill="#2a2927" text-anchor="start">4. 初值零给出 0 到 −5 V；零均值时应为 ±2.5 V。</text>
 <text x="26" y="880" font-size="18" fill="#2a2927" text-anchor="start">示意 Rin=10 kΩ、C=10 nF，输入 ±1 V、周期 1 ms；</text>
 <text x="26" y="908" font-size="18" fill="#2a2927" text-anchor="start">初始输出 0 V。</text>
 </svg>

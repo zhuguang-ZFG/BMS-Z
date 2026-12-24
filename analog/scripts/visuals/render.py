@@ -190,6 +190,8 @@ def write(tl: Timeline, layers: list[Layer], out_dir: str | Path,
         ET.fromstring(markup)  # 不输出一半成功、一半 XML 损坏的三件套。
     for suffix, markup in outputs:
         path = out / f"{stem}{suffix}.svg"
-        path.write_text(markup, encoding="utf-8")
+        # newline="\n"：Windows 默认把 \n 翻成 \r\n，会让同一份源码产出不同字节，
+        # 既污染 diff，也让 build_planned_animations 的"未变则保留审核状态"永远判否。
+        path.write_text(markup, encoding="utf-8", newline="\n")
         written.append(path)
     return written

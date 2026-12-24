@@ -12,14 +12,15 @@
 面板口径：宽 ≥40、高 ≥44 的 `<rect>` 才算面板（更扁的是进度条与分隔带，
 标签本来就在条外）。完整落在某个框内的文字属于那个框，不再对它报越界。
 
-三个资产目录各有一套检查口径（`DIRS`）：
+四个资产目录各有一套检查口径（`DIRS`）：
   assets/figures-v2  静态合成图，四项全查；
   assets/figures     静态手绘图，四项全查；
   assets/svg         SMIL 动画图，**只查出画布**——分节拍出现的文字在时间轴上
-                     并不共存，互压与越界面板会整片误报。
+                     并不共存，互压与越界面板会整片误报；
+  assets/svg-v2      同样口径的 SMIL 动画图（正文播放器的源动画），只查出画布。
 
 用法：
-  python scripts/audit_visual_geometry.py                # 审计三个目录全部资产
+  python scripts/audit_visual_geometry.py                # 审计四个目录全部资产
   python scripts/audit_visual_geometry.py id1 id2 ...    # 只审计指定图（裸 id 按
                                                          # figures-v2→figures→svg 找）
   python scripts/audit_visual_geometry.py --dir svg      # 只审计某个目录
@@ -39,6 +40,7 @@ DIRS = {
     'figures-v2': (ROOT / 'assets' / 'figures-v2', False),
     'figures': (ROOT / 'assets' / 'figures', False),
     'svg': (ROOT / 'assets' / 'svg', True),
+    'svg-v2': (ROOT / 'assets' / 'svg-v2', True),
 }
 FULLWIDTH = '，。、；：（）「」“”？！℃'
 # 楷体把这些符号按近似全角出：按 0.55 em 算会低估右边界，实测会漏掉真溢出。

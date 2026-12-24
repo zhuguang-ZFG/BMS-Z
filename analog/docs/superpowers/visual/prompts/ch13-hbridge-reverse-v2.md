@@ -37,7 +37,10 @@ numbers:
 - value: '10'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 电压可以换向，电感电流必须连续；刚换向至负电流逐步建立。
+- value: '1.44'
+  label: 示意
+  reason: 对应正文模型的扫描取点、对数底数或按图示精度舍入的临界值，不作器件保证。
+zh_prompt: 电压可以换向，电感电流必须连续。刚换向 电流仍为正 电流过零 负电流逐步建立
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. hbridge reverse
 ---
