@@ -40,7 +40,7 @@ numbers:
 - value: '0.7'
   label: 示意
   reason: 对应正文模型的扫描取点、对数底数或按图示精度舍入的临界值，不作器件保证。
-zh_prompt: 占空比越接近一，升压电流代价越大；D=0.2至D=0.8。
+zh_prompt: 占空比越接近一，升压电流代价越大。D=0.2 D=0.5 D=0.7 D=0.8
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. boost stress
 ---

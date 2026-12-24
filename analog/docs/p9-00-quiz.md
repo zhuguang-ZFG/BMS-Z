@@ -25,12 +25,12 @@
 
 [← 返回第 0 章复习](p1-01-ch0.md#ch0) · [卡住先查公式：速查表·直流基础](p0-08-cheatsheet.md#dc)
 
-1. <a id="q-ch0-01" data-quiz-question="true"></a>12V 电源串 3kΩ（上臂）与 6kΩ（下臂）分压，空载输出是多少？在下臂并联一个 6kΩ 负载后又变成多少？
+1. <a id="q-ch0-01" data-quiz-question="true"></a>12 V 电源串 3 kΩ（上臂）与 6 kΩ（下臂）分压，空载输出是多少？在下臂并联一个 6 kΩ 负载后又变成多少？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    空载 8V（12×6/9）；并 6kΩ 后下臂等效变成 3kΩ → 12×3/6 = **6V**，塌陷 25%。这就是"带载就塌"。见 [0.3 分压器](p1-01-ch0.md#sec-0-3)。
+    空载 8 V（12×6/9）；并 6 kΩ 后下臂等效变成 3 kΩ → 12×3/6 = **6 V**，塌陷 25%。这就是"带载就塌"。见 [0.3 分压器](p1-01-ch0.md#sec-0-3)。
 
     </details>
 
@@ -52,7 +52,7 @@
 
     </details>
 
-4. <a id="q-ch0-04" data-quiz-question="true"></a>10kΩ 电阻与 100µF 电容组成 RC 电路，时间常数是多少？请用基本单位算一遍。
+4. <a id="q-ch0-04" data-quiz-question="true"></a>10 kΩ 电阻与 100 µF 电容组成 RC 电路，时间常数是多少？请用基本单位算一遍。
 
     <details markdown="1">
     <summary>答案</summary>
@@ -61,34 +61,34 @@
 
     </details>
 
-5. <a id="q-ch0-05" data-quiz-question="true"></a>12V 加在 1kΩ、1/4W 电阻上，功耗多少？按 50% 降额，这只电阻合格吗？应该换多大？
+5. <a id="q-ch0-05" data-quiz-question="true"></a>12 V 加在 1 kΩ、1/4 W 电阻上，功耗多少？按 50% 降额，这只电阻合格吗？应该换多大？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $I=12\text{V}/1\text{k}\Omega=12\,\text{mA}$，$P=12\times0.012=144\,\text{mW}$。1/4W 的 50% 降额限值是 125mW，144mW 超限，**不合格**；换 1/2W（降额后 250mW，144mW 占 57.6%）才合格。见 [0.9](p1-01-ch0.md#sec-0-9)。
+    $I=12\text{V}/1\text{k}\Omega=12\,\text{mA}$，$P=12\times0.012=144\,\text{mW}$。1/4 W 的 50% 降额限值是 125 mW，144 mW 超限，**不合格**；换 1/2 W（降额后 250 mW，144 mW 占 57.6%）才合格。见 [0.9](p1-01-ch0.md#sec-0-9)。
 
     </details>
 
-6. <a id="q-ch0-06" data-quiz-question="true"></a>一只 VCCS 的跨导为 2mS，控制电压 1V，输出接 3kΩ 负载。输出电流和负载电压各是多少？
+6. <a id="q-ch0-06" data-quiz-question="true"></a>一只 VCCS 的跨导为 2mS，控制电压 1 V，输出接 3 kΩ 负载。输出电流和负载电压各是多少？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $I_{out}=g_mV_{in}=2\,\text{mS}\times1\,\text{V}=2\,\text{mA}$；负载电压 $2\,\text{mA}\times3\,\text{k}\Omega=6\,\text{V}$。注意输出电压 6V 由负载决定，换个负载，电压就变。见 [0.8](p1-01-ch0.md#sec-0-8)。
+    $I_{out}=g_mV_{in}=2\,\text{mS}\times1\,\text{V}=2\,\text{mA}$；负载电压 $2\,\text{mA}\times3\,\text{k}\Omega=6\,\text{V}$。注意输出电压 6 V 由负载决定，换个负载，电压就变。见 [0.8](p1-01-ch0.md#sec-0-8)。
 
     </details>
 
-7. <a id="q-ch0-07" data-quiz-question="true"></a>一段地线电阻 0.1Ω，流过 1A 电流，两端产生多大压差？这对毫伏级测量意味着什么？
+7. <a id="q-ch0-07" data-quiz-question="true"></a>一段地线电阻 0.1 Ω，流过 1 A 电流，两端产生多大压差？这对毫伏级测量意味着什么？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $V=IR=1\,\text{A}\times0.1\,\Omega=0.1\,\text{V}=100\,\text{mV}$。如果模拟电路以这段地线为参考，100mV 的误差足以淹没毫伏级信号；大电流回路与小信号回路要分开走地，最后单点汇合。见 [0.4](p1-01-ch0.md#sec-0-4)。
+    $V=IR=1\,\text{A}\times0.1\,\Omega=0.1\,\text{V}=100\,\text{mV}$。如果模拟电路以这段地线为参考，100 mV 的误差足以淹没毫伏级信号；大电流回路与小信号回路要分开走地，最后单点汇合。见 [0.4](p1-01-ch0.md#sec-0-4)。
 
     </details>
 
-8. <a id="q-ch0-08" data-quiz-question="true"></a>5V 电源内阻 50Ω，接 1kΩ 负载，负载上的实际电压是多少？
+8. <a id="q-ch0-08" data-quiz-question="true"></a>5 V 电源内阻 50 Ω，接 1 kΩ 负载，负载上的实际电压是多少？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -97,7 +97,7 @@
 
     </details>
 
-9. <a id="q-ch0-09" data-quiz-question="true"></a>9V、500mAh 电池供 10mA 负载，理想续航多少小时？按 80% 可用容量呢？
+9. <a id="q-ch0-09" data-quiz-question="true"></a>9 V、500 mAh 电池供 10 mA 负载，理想续航多少小时？按 80% 可用容量呢？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -120,12 +120,12 @@
 
 [← 返回第 1 章复习](p1-02-ch1.md#ch1) · [卡住先查公式：速查表·无源与频域](p0-08-cheatsheet.md#passive)
 
-1. <a id="q-ch1-01" data-quiz-question="true"></a>10µF 电解电容在 1MHz 为什么"不像电容"？
+1. <a id="q-ch1-01" data-quiz-question="true"></a>10 µF 电解电容在 1 MHz 为什么"不像电容"？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    自谐振频率（通常 0.1~1MHz）以上 **ESL 接管**，阻抗随频率上升，它变成了电感。所以高频去耦要靠小容量陶瓷电容并联，见 [1.2](p1-02-ch1.md#sec-1-2)。
+    自谐振频率（通常 0.1~1 MHz）以上 **ESL 接管**，阻抗随频率上升，它变成了电感。所以高频去耦要靠小容量陶瓷电容并联，见 [1.2](p1-02-ch1.md#sec-1-2)。
 
     </details>
 
@@ -157,16 +157,16 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    约 **60mV**（每十倍电流对应 $nV_T \ln 10$，n≈1 时 60mV）。这是"60mV 换十倍电流"的由来，见 [2.2](p1-03-ch2.md#sec-2-2)。
+    约 **60 mV**（每十倍电流对应 $nV_T \ln 10$，n≈1 时 60 mV）。这是"60 mV 换十倍电流"的由来，见 [2.2](p1-03-ch2.md#sec-2-2)。
 
     </details>
 
-2. <a id="q-ch2-02" data-quiz-question="true"></a>12V 交流经桥式整流 + 4700µF 滤波、1A 负载，纹波峰峰值大概多少？
+2. <a id="q-ch2-02" data-quiz-question="true"></a>12 V 交流经桥式整流 + 4700 µF 滤波、1 A 负载，纹波峰峰值大概多少？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $\Delta V \approx I/(2fC) = 1/(2\times50\times4700\mu) \approx$ **2.1Vpp**（全波整流纹波频率 100Hz）。见 [2.6 四拍拆解](p1-03-ch2.md#sec-2-6)。
+    $\Delta V \approx I/(2fC) = 1/(2\times50\times4700\mu) \approx$ **2.1Vpp**（全波整流纹波频率 100 Hz）。见 [2.6 四拍拆解](p1-03-ch2.md#sec-2-6)。
 
     </details>
 
@@ -175,7 +175,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    **限幅动幅度**（削掉超过门限的部分），**钳位动直流分量**（整条波形被垫高/压低，形状不变）。同一个 0.7V，一个是闸门一个是垫脚石。见 [2.7](p1-03-ch2.md#sec-2-7)。
+    **限幅动幅度**（削掉超过门限的部分），**钳位动直流分量**（整条波形被垫高/压低，形状不变）。同一个 0.7 V，一个是闸门一个是垫脚石。见 [2.7](p1-03-ch2.md#sec-2-7)。
 
     </details>
 
@@ -184,16 +184,16 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    引线电感在 ns 级 ESD 前沿上会抬升钳位电压（1nH 在 1A/ns 下就是 1V），离接口 8cm 的 TVS 形同虚设。见 [2.8](p1-03-ch2.md#sec28)。
+    引线电感在 ns 级 ESD 前沿上会抬升钳位电压（1 nH 在 1 A/ns 下就是 1 V），离接口 8cm 的 TVS 形同虚设。见 [2.8](p1-03-ch2.md#sec28)。
 
     </details>
 
-5. <a id="q-ch2-05" data-quiz-question="true"></a>硅二极管的正向压降温度系数约 −2 mV/°C，结温升高 60°C 时，同样电流下的正向压降变化多少？
+5. <a id="q-ch2-05" data-quiz-question="true"></a>硅二极管的正向压降温度系数约 −2 mV/°C，结温升高 60 °C 时，同样电流下的正向压降变化多少？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    约 **−120 mV**（$ -2\text{ mV/°C}\times60\text{°C}$）。压降随温度升高而下降，所以不能用“恒压 0.7V”模型算高温工作点；同理，温度传感器和热失控都从这条系数来。见 [2.9.1](p1-03-ch2.md#sec-2-9-1)。
+    约 **−120 mV**（$ -2\text{ mV/°C}\times60\text{°C}$）。压降随温度升高而下降，所以不能用“恒压 0.7 V”模型算高温工作点；同理，温度传感器和热失控都从这条系数来。见 [2.9.1](p1-03-ch2.md#sec-2-9-1)。
 
     </details>
 
@@ -224,12 +224,12 @@
 
     </details>
 
-9. <a id="q-ch2-09" data-quiz-question="true"></a>一只二极管通过 1 A 平均电流，正向压降 0.9 V，$R_{\theta JA}=40$ °C/W，环境 40°C，结温多少？
+9. <a id="q-ch2-09" data-quiz-question="true"></a>一只二极管通过 1 A 平均电流，正向压降 0.9 V，$R_{\theta JA}=40$ °C/W，环境 40 °C，结温多少？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $P=1\times0.9=0.9\text{ W}$，$T_j=40+0.9\times40=\mathbf{76°C}$。若封装热阻更大，或环境温度更高，结温会迅速逼近 125°C/150°C 上限；桥堆里多只二极管共用散热路径，还要按总损耗重新算。见 [2.12.3](p1-03-ch2.md#sec-2-12-3)。
+    $P=1\times0.9=0.9\text{ W}$，$T_j=40+0.9\times40=\mathbf{76°C}$。若封装热阻更大，或环境温度更高，结温会迅速逼近 125 °C/150 °C 上限；桥堆里多只二极管共用散热路径，还要按总损耗重新算。见 [2.12.3](p1-03-ch2.md#sec-2-12-3)。
 
     </details>
 
@@ -284,7 +284,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    栅氧仅几十 nm、耐压通常 **±20V**，而栅极输入电阻近乎 ∞：感应电荷/ESD 无泄放路径，直接击穿。未用栅极要下拉。见 [4.4](p1-05-ch4.md#sec-4-4)。
+    栅氧仅几十 nm、耐压通常 **±20 V**，而栅极输入电阻近乎 ∞：感应电荷/ESD 无泄放路径，直接击穿。未用栅极要下拉。见 [4.4](p1-05-ch4.md#sec-4-4)。
 
     </details>
 
@@ -311,12 +311,12 @@
 
     </details>
 
-2. <a id="q-ch5-02" data-quiz-question="true"></a>上拉电阻 4.7kΩ 是怎么权衡出来的？
+2. <a id="q-ch5-02" data-quiz-question="true"></a>上拉电阻 4.7 kΩ 是怎么权衡出来的？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    下限由灌电流决定 $R \ge (V_{DD}-V_{OL})/I_{OL}$（3.3V/3mA → ≥1.1kΩ）；上限由上升时间决定 $t_r \approx 0.847RC$，400pF 满载时 4.7k 给 1.6µs（超过标准模式 1µs 上限）→ 长总线要降到 2.2kΩ；总线不长时，4.7kΩ 是速度与功耗的折中。见 [5.3](p1-06-ch5.md#sec-5-3)。
+    下限由灌电流决定 $R \ge (V_{DD}-V_{OL})/I_{OL}$（3.3 V/3 mA → ≥1.1 kΩ）；上限由上升时间决定 $t_r \approx 0.847RC$，400 pF 满载时 4.7k 给 1.6 µs（超过标准模式 1 µs 上限）→ 长总线要降到 2.2 kΩ；总线不长时，4.7 kΩ 是速度与功耗的折中。见 [5.3](p1-06-ch5.md#sec-5-3)。
 
     </details>
 
@@ -343,21 +343,21 @@
 
     </details>
 
-2. <a id="q-ch6-02" data-quiz-question="true"></a>GBW = 1MHz 的运放做 100 倍同相放大，-3dB 带宽是多少？
+2. <a id="q-ch6-02" data-quiz-question="true"></a>GBW = 1 MHz 的运放做 100 倍同相放大，-3 dB 带宽是多少？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    **10kHz**（增益带宽积为常数：$f_{-3dB}=GBW/G$）。见 [6.3](p1-07-ch6.md#sec-6-3)。
+    **10 kHz**（增益带宽积为常数：$f_{-3dB}=GBW/G$）。见 [6.3](p1-07-ch6.md#sec-6-3)。
 
     </details>
 
-3. <a id="q-ch6-03" data-quiz-question="true"></a>压摆率 0.5V/µs 的运放输出 10V 阶跃，最快需要多久？还缺什么参数？
+3. <a id="q-ch6-03" data-quiz-question="true"></a>压摆率 0.5 V/µs 的运放输出 10 V 阶跃，最快需要多久？还缺什么参数？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $t = 10V / 0.5V/µs =$ **20µs**（还可能有线性建立段）；工程上还要看**建立时间**（到 0.01% 所需时间，含热效应尾巴）。见 [6.7](p1-07-ch6.md#sec-6-7)。
+    $t = 10V / 0.5V/µs =$ **20 µs**（还可能有线性建立段）；工程上还要看**建立时间**（到 0.01% 所需时间，含热效应尾巴）。见 [6.7](p1-07-ch6.md#sec-6-7)。
 
     </details>
 
@@ -435,7 +435,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    齐纳 <5V 是齐纳击穿（负温漂）、>5V 是雪崩（正温漂）；**带隙**把 $V_{BE}$ 的负温漂与 $\Delta V_{BE}$（PTAT）的正温漂按权重相加 → 得到 ≈1.25V 的零温漂电压。见 [9.1](p1-10-ch9.md#sec-9-1)。
+    齐纳 <5 V 是齐纳击穿（负温漂）、>5 V 是雪崩（正温漂）；**带隙**把 $V_{BE}$ 的负温漂与 $\Delta V_{BE}$（PTAT）的正温漂按权重相加 → 得到 ≈1.25 V 的零温漂电压。见 [9.1](p1-10-ch9.md#sec-9-1)。
 
     </details>
 
@@ -480,7 +480,7 @@
 
     </details>
 
-3. <a id="q-ch10-03" data-quiz-question="true"></a>555 内部那三个 5kΩ 电阻是干嘛的？（名字的由来）
+3. <a id="q-ch10-03" data-quiz-question="true"></a>555 内部那三个 5 kΩ 电阻是干嘛的？（名字的由来）
 
     <details markdown="1">
     <summary>答案</summary>
@@ -517,7 +517,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    $(1+|A_v|)$ 倍。10pF 在 100 倍增益下等效 1nF 跨接在输入输出之间，直接把带宽压低（并可能在反馈环路里制造极点）。见 [11.5](p2-01-ch11.md#sec-11-5)。
+    $(1+|A_v|)$ 倍。10 pF 在 100 倍增益下等效 1 nF 跨接在输入输出之间，直接把带宽压低（并可能在反馈环路里制造极点）。见 [11.5](p2-01-ch11.md#sec-11-5)。
 
     </details>
 
@@ -594,7 +594,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    $A_v = -R_f/R_i$；输入阻抗 ≈ **$R_i$**（虚地把输入端钉在 0V）。这是反相组态的固有代价。见 [12.2](p2-02-ch12.md#sec-12-2)。
+    $A_v = -R_f/R_i$；输入阻抗 ≈ **$R_i$**（虚地把输入端钉在 0 V）。这是反相组态的固有代价。见 [12.2](p2-02-ch12.md#sec-12-2)。
 
     </details>
 
@@ -607,7 +607,7 @@
 
     </details>
 
-3. <a id="q-ch12-03" data-quiz-question="true"></a>运放跟随器驱动 100nF 长电缆就振荡，最省事的两招是什么？
+3. <a id="q-ch12-03" data-quiz-question="true"></a>运放跟随器驱动 100 nF 长电缆就振荡，最省事的两招是什么？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -644,7 +644,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    死区防止上下管**直通**（先关后开）；恒流源的合规电压是**它能维持恒流的最大输出电压**，超过就退出恒流区（4~20mA 环路要留足裕量）。见 [13.7](p2-03-ch13.md#sec-13-7) / [13.5.1](p2-03-ch13.md#sec-13-5-1)。
+    死区防止上下管**直通**（先关后开）；恒流源的合规电压是**它能维持恒流的最大输出电压**，超过就退出恒流区（4~20 mA 环路要留足裕量）。见 [13.7](p2-03-ch13.md#sec-13-7) / [13.5.1](p2-03-ch13.md#sec-13-5-1)。
 
     </details>
 
@@ -667,7 +667,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    PT100 只有 ~0.385Ω/°C，引线电阻（几欧）会带来十几度的误差；三线/四线用**开尔文接法**把引线电阻抵消掉。见 [14.4](p3-01-ch14.md#sec-14-4)。
+    PT100 只有 ~0.385 Ω/°C，引线电阻（几欧）会带来十几度的误差；三线/四线用**开尔文接法**把引线电阻抵消掉。见 [14.4](p3-01-ch14.md#sec-14-4)。
 
     </details>
 
@@ -689,7 +689,7 @@
 
     </details>
 
-5. <a id="q-ch14-05" data-quiz-question="true"></a>一颗器件 $\theta_{JC}=2$、$\theta_{CS}=1$、$\theta_{SA}=17$（°C/W），$T_A=50$°C，$P=2$W，结温多少？若上限 125°C，余量多少？
+5. <a id="q-ch14-05" data-quiz-question="true"></a>一颗器件 $\theta_{JC}=2$、$\theta_{CS}=1$、$\theta_{SA}=17$（°C/W），$T_A=50$°C，$P=2$W，结温多少？若上限 125 °C，余量多少？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -707,7 +707,7 @@
 
     </details>
 
-7. <a id="q-ch14-07" data-quiz-question="true"></a>测试计划里只写"测 5V 轨"为什么不够？一条完整测试至少写清哪五件事？
+7. <a id="q-ch14-07" data-quiz-question="true"></a>测试计划里只写"测 5 V 轨"为什么不够？一条完整测试至少写清哪五件事？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -716,7 +716,7 @@
 
     </details>
 
-8. <a id="q-ch14-08" data-quiz-question="true"></a>PT100 在 0~100°C 的输出是 38.5mV，ADC 满量程 2.048V 并留 25% 余量，目标信号 1.54V，增益取多少？
+8. <a id="q-ch14-08" data-quiz-question="true"></a>PT100 在 0~100 °C 的输出是 38.5 mV，ADC 满量程 2.048 V 并留 25% 余量，目标信号 1.54 V，增益取多少？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -734,7 +734,7 @@
 
     </details>
 
-10. <a id="q-ch14-10" data-quiz-question="true"></a>为什么在 >100MHz 的高速节点上随便加测试点，可能把信号压坏？该怎么替代？
+10. <a id="q-ch14-10" data-quiz-question="true"></a>为什么在 >100 MHz 的高速节点上随便加测试点，可能把信号压坏？该怎么替代？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -763,7 +763,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    去耦有效性取决于**环路电感**而非容量：每 1mm 走线约 1nH，距离一远，高频电流就先去别处要。见 [15.1](p3-02-ch15.md#sec-15-1)。
+    去耦有效性取决于**环路电感**而非容量：每 1mm 走线约 1 nH，距离一远，高频电流就先去别处要。见 [15.1](p3-02-ch15.md#sec-15-1)。
 
     </details>
 
@@ -804,7 +804,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    它是**并联负载**：×1 档约 1MΩ∥100pF，×10 档约 10MΩ∥十几 pF。在高频/高阻节点上，接上探头就改变了电路（"接上探头振荡消失"= 本来就在临界稳定）。见 [16.3](p4-01-ch16.md#sec163)。
+    它是**并联负载**：×1 档约 1 MΩ∥100 pF，×10 档约 10 MΩ∥十几 pF。在高频/高阻节点上，接上探头就改变了电路（"接上探头振荡消失"= 本来就在临界稳定）。见 [16.3](p4-01-ch16.md#sec163)。
 
     </details>
 
@@ -822,7 +822,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    ×10 档约 10MΩ∥10~15pF，×1 档约 1MΩ∥100pF。以 100kΩ 源阻为例，×10 的直流分压误差约 1%，×1 约 9%；输入电容小十倍，时间常数也从约 9µs 降到约 1µs，带宽提高约九倍。见 [16.6](p4-01-ch16.md#sec-16-6)。
+    ×10 档约 10 MΩ∥10~15 pF，×1 档约 1 MΩ∥100 pF。以 100 kΩ 源阻为例，×10 的直流分压误差约 1%，×1 约 9%；输入电容小十倍，时间常数也从约 9 µs 降到约 1 µs，带宽提高约九倍。见 [16.6](p4-01-ch16.md#sec-16-6)。
 
     </details>
 
@@ -840,7 +840,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    节点是否允许外加电压（会不会改变直流工作点）；注入源阻抗会不会拖住节点；地夹是否接在同一回流路径上。幅度从小到大，先 10mV 量级，避免把后级打进饱和。见 [16.7](p4-01-ch16.md#sec-16-7)。
+    节点是否允许外加电压（会不会改变直流工作点）；注入源阻抗会不会拖住节点；地夹是否接在同一回流路径上。幅度从小到大，先 10 mV 量级，避免把后级打进饱和。见 [16.7](p4-01-ch16.md#sec-16-7)。
 
     </details>
 
@@ -944,12 +944,12 @@
 > v3.23 再加 **§11.5 相位裕度/极点分裂、§11.6 噪声预算、§12.5 Sallen-Key 理论、§12.12 开关电容、§13.6 量化噪声与 ENOB** 五组；
 > v3.28 再加六组：**§1.7 直流偏压降容与铝电解寿命、§12.13 运放输入级三口味与 RRIO、§13.10 晶体振荡器（$C_L$/牵引/负阻）、§13.11 光耦 CTR；§14.8 误差预算与良率、§16.5 排故实战三案例**。全部是能算的题。
 
-1. <a id="q-extra-01" data-quiz-question="true"></a>**§13.8** 12V 电机额定 5A，用 10mΩ 分流电阻做高侧检测、要求 1% 精度：放大器至少要多大的 CMRR？
+1. <a id="q-extra-01" data-quiz-question="true"></a>**§13.8** 12 V 电机额定 5 A，用 10mΩ 分流电阻做高侧检测、要求 1% 精度：放大器至少要多大的 CMRR？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    满量程 $5A\times10m\Omega=50mV$，1% 即 0.5mV 误差预算；分给放大器 0.2mV → $CMRR > 12V/0.2mV = 60000 \approx$ **96dB**。LM358 只有 70dB（12V 共模直接产生 3.8mV ≈ 7.6% 误差），必须用 INA181/INA240 这类电流检测放大器。见 [13.8](p2-03-ch13.md#sec138)。
+    满量程 $5A\times10m\Omega=50mV$，1% 即 0.5 mV 误差预算；分给放大器 0.2 mV → $CMRR > 12V/0.2mV = 60000 \approx$ **96 dB**。LM358 只有 70 dB（12 V 共模直接产生 3.8 mV ≈ 7.6% 误差），必须用 INA181/INA240 这类电流检测放大器。见 [13.8](p2-03-ch13.md#sec138)。
 
     </details>
 
@@ -962,12 +962,12 @@
 
     </details>
 
-3. <a id="q-extra-03" data-quiz-question="true"></a>**§13.9** 8Ω 喇叭输出 10W，B 类功放（实际效率 60%）电源要供多少瓦？有多少变热？
+3. <a id="q-extra-03" data-quiz-question="true"></a>**§13.9** 8 Ω 喇叭输出 10 W，B 类功放（实际效率 60%）电源要供多少瓦？有多少变热？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $P_{supply}=10/0.6=\mathbf{16.7W}$，其中 10W 出声、**6.7W 全变热**。换 D 类（90%）→ 只发热 1.1W，这就是便携音箱用 D 类的原因。见 [13.9](p2-03-ch13.md#sec139)。
+    $P_{supply}=10/0.6=\mathbf{16.7W}$，其中 10 W 出声、**6.7 W 全变热**。换 D 类（90%）→ 只发热 1.1 W，这就是便携音箱用 D 类的原因。见 [13.9](p2-03-ch13.md#sec139)。
 
     </details>
 
@@ -980,7 +980,7 @@
 
     </details>
 
-5. <a id="q-extra-05" data-quiz-question="true"></a>**§14.5** LDO 12V→5V、1A；TO-220 的 $\theta_{JC}=2$、硅脂 $\theta_{CS}=1$、$T_A=40°C$、要求 $T_J\le125°C$：散热器热阻最多多大？
+5. <a id="q-extra-05" data-quiz-question="true"></a>**§14.5** LDO 12 V→5 V、1 A；TO-220 的 $\theta_{JC}=2$、硅脂 $\theta_{CS}=1$、$T_A=40°C$、要求 $T_J\le125°C$：散热器热阻最多多大？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -1016,12 +1016,12 @@
 
     </details>
 
-9. <a id="q-extra-09" data-quiz-question="true"></a>**§5.6** ±12V、8Ω 的推挽若上下管同时导通（直通），电流和瞬时功耗约多少？为什么毫秒级烧管？
+9. <a id="q-extra-09" data-quiz-question="true"></a>**§5.6** ±12 V、8 Ω 的推挽若上下管同时导通（直通），电流和瞬时功耗约多少？为什么毫秒级烧管？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    两管 $R_{CE(sat)}$ 之和按 1Ω → $I=24/1=\mathbf{24A}$，瞬时功耗 $24^2\times0.5=\mathbf{288W}$，远超 TO-220 的 60W 极限。见 [5.6](p1-06-ch5.md#sec-5-6)。
+    两管 $R_{CE(sat)}$ 之和按 1 Ω → $I=24/1=\mathbf{24A}$，瞬时功耗 $24^2\times0.5=\mathbf{288W}$，远超 TO-220 的 60 W 极限。见 [5.6](p1-06-ch5.md#sec-5-6)。
 
     </details>
 
@@ -1030,7 +1030,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    $V_{TH+}=(100k\times2.5+10k\times5)/110k=2.73V$，$V_{TH-}=2.27V$ → 宽度 **0.45V**；幅度小于 0.45V 的毛刺全部免疫。想更宽就把 $R_2$ 改小（但输入可用范围也被压缩）。见 [7.5](p1-08-ch7.md#sec-7-5)。
+    $V_{TH+}=(100k\times2.5+10k\times5)/110k=2.73V$，$V_{TH-}=2.27V$ → 宽度 **0.45 V**；幅度小于 0.45 V 的毛刺全部免疫。想更宽就把 $R_2$ 改小（但输入可用范围也被压缩）。见 [7.5](p1-08-ch7.md#sec-7-5)。
 
     </details>
 
@@ -1043,12 +1043,12 @@
 
     </details>
 
-12. <a id="q-extra-12" data-quiz-question="true"></a>**§12.11** 积分器 $R=10k$、$C=10n$，输入 ±1V 方波（半周期 500µs）：输出三角波峰峰值多少？
+12. <a id="q-extra-12" data-quiz-question="true"></a>**§12.11** 积分器 $R=10k$、$C=10n$，输入 ±1 V 方波（半周期 500 µs）：输出三角波峰峰值多少？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    斜率 $=v_{in}/RC=1V/100\mu s$ → 500µs 走 5V → 峰峰值 **10V**。注意是**直线**不是指数（对电容恒流充电）。见 [12.11](p2-02-ch12.md#sec-12-11)。
+    斜率 $=v_{in}/RC=1V/100\mu s$ → 500 µs 走 5 V → 峰峰值 **10 V**。注意是**直线**不是指数（对电容恒流充电）。见 [12.11](p2-02-ch12.md#sec-12-11)。
 
     </details>
 
@@ -1057,7 +1057,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    Buck 效率高但开关纹波大（几十~几百 kHz），LDO 低频 PSRR 60~80dB 把纹波再压两个数量级：**效率交给 Buck、噪声交给 LDO**。代价是 LDO 上的压差功耗（要过 [14.5 热设计](p3-01-ch14.md#sec145) 这笔账）。见 [14.7](p3-01-ch14.md#sec-14-7)。
+    Buck 效率高但开关纹波大（几十~几百 kHz），LDO 低频 PSRR 60~80 dB 把纹波再压两个数量级：**效率交给 Buck、噪声交给 LDO**。代价是 LDO 上的压差功耗（要过 [14.5 热设计](p3-01-ch14.md#sec145) 这笔账）。见 [14.7](p3-01-ch14.md#sec-14-7)。
 
     </details>
 
@@ -1066,7 +1066,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    面积放大 30 倍 → 辐射约 **+30dB**（辐射正比于回路面积 × $di/dt$）。所以 EMC 整改第一刀永远是**检查关键信号的回流面是否完整**。见 [15.7](p3-02-ch15.md#sec-15-7)。
+    面积放大 30 倍 → 辐射约 **+30 dB**（辐射正比于回路面积 × $di/dt$）。所以 EMC 整改第一刀永远是**检查关键信号的回流面是否完整**。见 [15.7](p3-02-ch15.md#sec-15-7)。
 
     </details>
 
@@ -1079,12 +1079,12 @@
 
     </details>
 
-16. <a id="q-extra-16" data-quiz-question="true"></a>**§1.6** 串联回路 $R=1\Omega$、$L=1mH$、$C=10\mu F$，谐振频率多少？谐振时电感/电容上的电压是多少（电源 1V）？
+16. <a id="q-extra-16" data-quiz-question="true"></a>**§1.6** 串联回路 $R=1\Omega$、$L=1mH$、$C=10\mu F$，谐振频率多少？谐振时电感/电容上的电压是多少（电源 1 V）？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $f_0=\dfrac{1}{2\pi\sqrt{LC}}=\dfrac{1}{2\pi\times10^{-4}}\approx\mathbf{1592Hz}$；谐振时 $X_L=X_C=\sqrt{L/C}=10\Omega$、电流 $I=1V/1\Omega=1A$ → $V_L=V_C=1A\times10\Omega=\mathbf{10V}$：**电源只有 1V，元件上却有 10V**（电压放大 $Q=X_L/R=10$ 倍）。带宽 $BW=f_0/Q\approx159Hz$。见 [1.6](p1-02-ch1.md#sec-1-6)。
+    $f_0=\dfrac{1}{2\pi\sqrt{LC}}=\dfrac{1}{2\pi\times10^{-4}}\approx\mathbf{1592Hz}$；谐振时 $X_L=X_C=\sqrt{L/C}=10\Omega$、电流 $I=1V/1\Omega=1A$ → $V_L=V_C=1A\times10\Omega=\mathbf{10V}$：**电源只有 1 V，元件上却有 10 V**（电压放大 $Q=X_L/R=10$ 倍）。带宽 $BW=f_0/Q\approx159Hz$。见 [1.6](p1-02-ch1.md#sec-1-6)。
 
     </details>
 
@@ -1115,25 +1115,25 @@
 
     </details>
 
-20. <a id="q-extra-20" data-quiz-question="true"></a>**§11.6** 源阻抗 1MΩ、信号带宽 10kHz：源电阻热噪声多大？为什么换"低噪声运放"没用？
+20. <a id="q-extra-20" data-quiz-question="true"></a>**§11.6** 源阻抗 1 MΩ、信号带宽 10 kHz：源电阻热噪声多大？为什么换"低噪声运放"没用？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    噪声带宽 $BW_n=1.57\times10\text{kHz}=15.7\text{kHz}$ → $\sqrt{4kTRB}\approx\mathbf{16.1\mu V}$。而运放电压噪声（$e_n=10\text{nV}/\sqrt{\text{Hz}}$）只有 1.25µV。**源电阻热噪声占了约 99%**，把 $e_n$ 换到 3nV 总噪声几乎不变。要么降源阻、要么压带宽。见 [11.6](p2-01-ch11.md#sec-11-6)。
+    噪声带宽 $BW_n=1.57\times10\text{kHz}=15.7\text{kHz}$ → $\sqrt{4kTRB}\approx\mathbf{16.1\mu V}$。而运放电压噪声（$e_n=10\text{nV}/\sqrt{\text{Hz}}$）只有 1.25 µV。**源电阻热噪声占了约 99%**，把 $e_n$ 换到 3nV 总噪声几乎不变。要么降源阻、要么压带宽。见 [11.6](p2-01-ch11.md#sec-11-6)。
 
     </details>
 
-21. <a id="q-extra-21" data-quiz-question="true"></a>**§11.6** 一阶低通 −3dB 带宽 10kHz，白噪声的等效噪声带宽是多少？
+21. <a id="q-extra-21" data-quiz-question="true"></a>**§11.6** 一阶低通 −3 dB 带宽 10 kHz，白噪声的等效噪声带宽是多少？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $BW_n=\dfrac{\pi}{2}f_H\approx1.57\times10\text{kHz}=\mathbf{15.7kHz}$。滚降段的噪声也被算进去了，**别拿 −3dB 带宽直接乘**。见 [11.6](p2-01-ch11.md#sec-11-6)。
+    $BW_n=\dfrac{\pi}{2}f_H\approx1.57\times10\text{kHz}=\mathbf{15.7kHz}$。滚降段的噪声也被算进去了，**别拿 −3 dB 带宽直接乘**。见 [11.6](p2-01-ch11.md#sec-11-6)。
 
     </details>
 
-22. <a id="q-extra-22" data-quiz-question="true"></a>**§13.6** 满量程正弦输入时，12 位理想 ADC 的理论 SNR 是多少 dB？实际 ADC 在相同条件下测得 SINAD 为 68dB，ENOB 是多少？仅知道不含谐波的 SNR 为 68dB，能否确定 ENOB？
+22. <a id="q-extra-22" data-quiz-question="true"></a>**§13.6** 满量程正弦输入时，12 位理想 ADC 的理论 SNR 是多少 dB？实际 ADC 在相同条件下测得 SINAD 为 68 dB，ENOB 是多少？仅知道不含谐波的 SNR 为 68 dB，能否确定 ENOB？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -1160,7 +1160,7 @@
 
     </details>
 
-25. <a id="q-extra-25" data-quiz-question="true"></a>**§12.12** 1pF 电容 + 100kHz 时钟等效多大电阻？为什么开关电容滤波器前面必须加抗混叠？
+25. <a id="q-extra-25" data-quiz-question="true"></a>**§12.12** 1 pF 电容 + 100 kHz 时钟等效多大电阻？为什么开关电容滤波器前面必须加抗混叠？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -1169,30 +1169,30 @@
 
     </details>
 
-26. <a id="q-extra-26" data-quiz-question="true"></a>**§1.7** 只知道电容标称 10µF / 6.3V、0805、X5R，能确定它在 5V 偏压下的容量吗？若某具体料号在指定测试条件下的曲线显示保持率为 26%，有效容量是多少？若下降的是 50～70%，又剩多少？
+26. <a id="q-extra-26" data-quiz-question="true"></a>**§1.7** 只知道电容标称 10 µF / 6.3 V、0805、X5R，能确定它在 5 V 偏压下的容量吗？若某具体料号在指定测试条件下的曲线显示保持率为 26%，有效容量是多少？若下降的是 50～70%，又剩多少？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    不能仅凭封装、耐压或 X5R 确定偏压降容；要查具体料号在相应温度、频率和交流幅度下的 DC-bias 曲线，必要时带偏压测量。给定保持率 26% 时，$C_{eff}=10\mu F\times26\%=\mathbf{2.6\mu F}$；下降 50～70% 则剩 $10\times(1-0.7)$ 到 $10\times(1-0.5)$，即 **3～5µF**。26% 是本题的假设条件，不是所有 X5R 的通性。见 [1.7](p1-02-ch1.md#cap-dc-bias)。
+    不能仅凭封装、耐压或 X5R 确定偏压降容；要查具体料号在相应温度、频率和交流幅度下的 DC-bias 曲线，必要时带偏压测量。给定保持率 26% 时，$C_{eff}=10\mu F\times26\%=\mathbf{2.6\mu F}$；下降 50～70% 则剩 $10\times(1-0.7)$ 到 $10\times(1-0.5)$，即 **3～5 µF**。26% 是本题的假设条件，不是所有 X5R 的通性。见 [1.7](p1-02-ch1.md#cap-dc-bias)。
 
     </details>
 
-27. <a id="q-extra-27" data-quiz-question="true"></a>**§1.7** 105°C/2000h 的铝电解实际工作在 65°C：预期寿命多少？对"设计寿命 10 年、24h 连续运行"的设备够不够？
+27. <a id="q-extra-27" data-quiz-question="true"></a>**§1.7** 105 °C/2000h 的铝电解实际工作在 65 °C：预期寿命多少？对"设计寿命 10 年、24h 连续运行"的设备够不够？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $L=2000\times2^{(105-65)/10}=2000\times2^4=\mathbf{32000h}\approx3.7$ 年（24h×365）。**不够**。对策：换 105°C/5000h 以上、降低纹波电流（减少内部温升）、或改用固态/聚合物电容。顺带记下失效模式：**钽电容是短路（急性病），铝电解是干涸（慢性病）**。见 [1.7](p1-02-ch1.md#cap-dc-bias)。
+    $L=2000\times2^{(105-65)/10}=2000\times2^4=\mathbf{32000h}\approx3.7$ 年（24h×365）。**不够**。对策：换 105 °C/5000h 以上、降低纹波电流（减少内部温升）、或改用固态/聚合物电容。顺带记下失效模式：**钽电容是短路（急性病），铝电解是干涸（慢性病）**。见 [1.7](p1-02-ch1.md#cap-dc-bias)。
 
     </details>
 
-28. <a id="q-extra-28" data-quiz-question="true"></a>**§12.13** 源阻抗 1MΩ、信号只有 0~10mV。BJT 输入运放 $I_b=20\text{nA}$、CMOS 输入 $I_b=1\text{pA}$：各引入多大偏置误差？选谁？
+28. <a id="q-extra-28" data-quiz-question="true"></a>**§12.13** 源阻抗 1 MΩ、信号只有 0~10 mV。BJT 输入运放 $I_b=20\text{nA}$、CMOS 输入 $I_b=1\text{pA}$：各引入多大偏置误差？选谁？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $V_{err}=I_bR_s$：BJT $=20\text{nA}\times1\text{M}\Omega=\mathbf{20mV}$（比满量程信号还大一倍！）；CMOS $=1\text{pA}\times1\text{M}\Omega=\mathbf{1\mu V}$。**必须选 CMOS/JFET**。而且 $I_b$ 每升 10°C 约翻一倍，高温下 BJT 更糟。选型判据只有一条：**看源阻抗**。低阻挑 $e_n$ 小的 BJT，高阻挑 $I_b$ 小的 CMOS/JFET。见 [12.13](p2-02-ch12.md#sec1213)。
+    $V_{err}=I_bR_s$：BJT $=20\text{nA}\times1\text{M}\Omega=\mathbf{20mV}$（比满量程信号还大一倍！）；CMOS $=1\text{pA}\times1\text{M}\Omega=\mathbf{1\mu V}$。**必须选 CMOS/JFET**。而且 $I_b$ 每升 10 °C 约翻一倍，高温下 BJT 更糟。选型判据只有一条：**看源阻抗**。低阻挑 $e_n$ 小的 BJT，高阻挑 $I_b$ 小的 CMOS/JFET。见 [12.13](p2-02-ch12.md#sec1213)。
 
     </details>
 
@@ -1205,7 +1205,7 @@
 
     </details>
 
-30. <a id="q-extra-30" data-quiz-question="true"></a>**§13.10** 32.768kHz 的 RTC 晶体标称 $C_L=12\text{pF}$，随手焊了两只 22pF（实际 $C_L\approx15\text{pF}$，$C_0=1.5\text{pF}$、$C_1=10\text{fF}$）：每天快慢多少秒？
+30. <a id="q-extra-30" data-quiz-question="true"></a>**§13.10** 32.768 kHz 的 RTC 晶体标称 $C_L=12\text{pF}$，随手焊了两只 22 pF（实际 $C_L\approx15\text{pF}$，$C_0=1.5\text{pF}$、$C_1=10\text{fF}$）：每天快慢多少秒？
 
     <details markdown="1">
     <summary>答案</summary>
@@ -1214,21 +1214,21 @@
 
     </details>
 
-31. <a id="q-extra-31" data-quiz-question="true"></a>**§13.10** 8MHz 晶体 $ESR=80\Omega$、$C_0=3\text{pF}$、$C_L=15\text{pF}$：起振需要的临界跨导 $g_{m,crit}$ 多少？为什么 32.768kHz 的 RTC 振荡器反而能做进 µA 级？
+31. <a id="q-extra-31" data-quiz-question="true"></a>**§13.10** 8 MHz 晶体 $ESR=80\Omega$、$C_0=3\text{pF}$、$C_L=15\text{pF}$：起振需要的临界跨导 $g_{m,crit}$ 多少？为什么 32.768 kHz 的 RTC 振荡器反而能做进 µA 级？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $g_{m,crit}=4\cdot ESR\cdot(2\pi f_0)^2\cdot(C_0+C_L)^2=4\times80\times(2\pi\times8\text{M})^2\times(18\text{p})^2\approx\mathbf{0.26\ mA/V}$。32.768kHz 晶体 $ESR$ 虽高达 35~90kΩ，但 $\omega^2$ 小了约 6 万倍 → $g_{m,crit}\approx\mathbf{1.7\ \mu A/V}$：**它需要的 $g_m$ 本来就极小**，这就是 RTC 省电的根本原因。工程上还要留 **$R_{neg}\ge5\times ESR_{max}$** 的裕度。见 [13.10](p2-03-ch13.md#sec1310)。
+    $g_{m,crit}=4\cdot ESR\cdot(2\pi f_0)^2\cdot(C_0+C_L)^2=4\times80\times(2\pi\times8\text{M})^2\times(18\text{p})^2\approx\mathbf{0.26\ mA/V}$。32.768 kHz 晶体 $ESR$ 虽高达 35~90 kΩ，但 $\omega^2$ 小了约 6 万倍 → $g_{m,crit}\approx\mathbf{1.7\ \mu A/V}$：**它需要的 $g_m$ 本来就极小**，这就是 RTC 省电的根本原因。工程上还要留 **$R_{neg}\ge5\times ESR_{max}$** 的裕度。见 [13.10](p2-03-ch13.md#sec1310)。
 
     </details>
 
-32. <a id="q-extra-32" data-quiz-question="true"></a>**§13.11** 3.3V 逻辑经 PC817 光耦驱动（$V_F=1.2\text{V}$、$R_{in}=1\text{k}\Omega$、该档 CTR 最小 50%、下拉 4.7kΩ 需 $I_C\ge0.7\text{mA}$）：够不够？为什么最终该选 470Ω？
+32. <a id="q-extra-32" data-quiz-question="true"></a>**§13.11** 3.3 V 逻辑经 PC817 光耦驱动（$V_F=1.2\text{V}$、$R_{in}=1\text{k}\Omega$、该档 CTR 最小 50%、下拉 4.7 kΩ 需 $I_C\ge0.7\text{mA}$）：够不够？为什么最终该选 470 Ω？
 
     <details markdown="1">
     <summary>答案</summary>
 
-    $I_F=(3.3-1.2)/1\text{k}=2.1\text{mA}$，按 CTR 50% → $I_C\ge1.05\text{mA}$ 有余量。但 **CTR 会随时间和温度衰减**（100°C、$I_F=20\text{mA}$ 跑 10 年可能掉一半）：若降到 25% → $I_C=0.53\text{mA}$ 拉不动。所以按"**档位最小值 × 老化余量**"设计，选 470Ω（$I_F=4.5\text{mA}$）。另：隔离侧电源必须来自隔离侧，爬电距离要看安规（250V 加强绝缘常要求 ≥5mm + 宽体封装 + 隔离槽）。见 [13.11](p2-03-ch13.md#sec1311)。
+    $I_F=(3.3-1.2)/1\text{k}=2.1\text{mA}$，按 CTR 50% → $I_C\ge1.05\text{mA}$ 有余量。但 **CTR 会随时间和温度衰减**（100 °C、$I_F=20\text{mA}$ 跑 10 年可能掉一半）：若降到 25% → $I_C=0.53\text{mA}$ 拉不动。所以按"**档位最小值 × 老化余量**"设计，选 470 Ω（$I_F=4.5\text{mA}$）。另：隔离侧电源必须来自隔离侧，爬电距离要看安规（250 V 加强绝缘常要求 ≥5mm + 宽体封装 + 隔离槽）。见 [13.11](p2-03-ch13.md#sec1311)。
 
     </details>
 
@@ -1246,7 +1246,7 @@
     <details markdown="1">
     <summary>答案</summary>
 
-    ① 问：开盖/关盖差在**温度 + 屏蔽**，热像仪量到 45°C→68°C；② 看：复位瞬间 3.3V 有 400mV/20ns 的**尖峰**（不是塌陷）→ 是耦合不是供电不足；③ 二分：π 滤波只减半，**铜箔罩住晶振 → 尖峰消失**；④ 单变量：晶振线 12mm、与 SW 节点平行 6mm；⑤ 根因：**温度升 23°C 让晶振负阻裕度下降（起振变勉强）+ SW 的高 dV/dt 经平行走线耦合进来把振荡打停一拍**。两者缺一不可。修复：晶振贴 MCU、走线 <5mm、下方开地、四周地环；SW 面积最小化 + snubber。见 [16.5](p4-01-ch16.md#sec165)。
+    ① 问：开盖/关盖差在**温度 + 屏蔽**，热像仪量到 45 °C→68 °C；② 看：复位瞬间 3.3 V 有 400 mV/20 ns 的**尖峰**（不是塌陷）→ 是耦合不是供电不足；③ 二分：π 滤波只减半，**铜箔罩住晶振 → 尖峰消失**；④ 单变量：晶振线 12mm、与 SW 节点平行 6mm；⑤ 根因：**温度升 23 °C 让晶振负阻裕度下降（起振变勉强）+ SW 的高 dV/dt 经平行走线耦合进来把振荡打停一拍**。两者缺一不可。修复：晶振贴 MCU、走线 <5mm、下方开地、四周地环；SW 面积最小化 + snubber。见 [16.5](p4-01-ch16.md#sec165)。
 
     </details>
 

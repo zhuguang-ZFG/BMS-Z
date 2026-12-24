@@ -46,7 +46,7 @@ numbers:
 - value: '30'
   label: 示意
   reason: 对应正文模型的扫描取点、对数底数或按图示精度舍入的临界值，不作器件保证。
-zh_prompt: 固定占空比进入 DCM 后，输出随负载变化；RL=5 Ω至RL=100 Ω。
+zh_prompt: 固定占空比进入 DCM 后，输出随负载变化。RL=5 Ω 临界约 11.3 Ω RL=30 Ω RL=100 Ω
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. buck dcm
 ---

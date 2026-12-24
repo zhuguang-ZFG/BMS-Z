@@ -40,7 +40,7 @@ numbers:
 - value: '0.8'
   label: 示意
   reason: 对应正文模型的扫描取点、对数底数或按图示精度舍入的临界值，不作器件保证。
-zh_prompt: 量化是固定台阶，不会凭空产生随机抖动；输入 0.1至输入 0.8。
+zh_prompt: 量化是固定台阶，不会凭空产生随机抖动。输入 0.1 输入 0.3 输入 0.5 输入 0.8
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. quantization
 ---

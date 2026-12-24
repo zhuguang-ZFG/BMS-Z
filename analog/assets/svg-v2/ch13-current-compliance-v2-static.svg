@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img" aria-labelledby="figTitle figDesc">
 <title id="figTitle">负载电压用尽余量后，电流再也保持不了</title>
 <desc id="figDesc">示意目标 1 mA、Rs=100 Ω、调整管预留 0.7 V；硬限幅模型。</desc>
-<metadata id="visual-timeline">{&quot;duration&quot;: 12, &quot;beats&quot;: [{&quot;name&quot;: &quot;条件&quot;, &quot;start&quot;: 0, &quot;end&quot;: 3, &quot;caption&quot;: &quot;两千欧负载已经用尽本例电压预算。&quot;}, {&quot;name&quot;: &quot;变化&quot;, &quot;start&quot;: 3, &quot;end&quot;: 6, &quot;caption&quot;: &quot;提高供电到五伏，最大负载变为四点二千欧。&quot;}, {&quot;name&quot;: &quot;比较&quot;, &quot;start&quot;: 6, &quot;end&quot;: 9, &quot;caption&quot;: &quot;十二伏下，预算允许十一点二千欧。&quot;}, {&quot;name&quot;: &quot;结论&quot;, &quot;start&quot;: 9, &quot;end&quot;: 12, &quot;caption&quot;: &quot;还要检查运放共模、驱动与管子耗散，曲线不是器件保证。&quot;}]}</metadata>
+<metadata id="visual-timeline">{&quot;duration&quot;: 12, &quot;beats&quot;: [{&quot;name&quot;: &quot;条件&quot;, &quot;start&quot;: 0, &quot;end&quot;: 3, &quot;caption&quot;: &quot;2 kΩ 负载已经用尽本例电压预算。&quot;}, {&quot;name&quot;: &quot;变化&quot;, &quot;start&quot;: 3, &quot;end&quot;: 6, &quot;caption&quot;: &quot;提高供电到 5 V，最大负载变为 4.2 kΩ。&quot;}, {&quot;name&quot;: &quot;比较&quot;, &quot;start&quot;: 6, &quot;end&quot;: 9, &quot;caption&quot;: &quot;12 V 下，预算允许 11.2 kΩ。&quot;}, {&quot;name&quot;: &quot;结论&quot;, &quot;start&quot;: 9, &quot;end&quot;: 12, &quot;caption&quot;: &quot;还要检查运放共模、驱动与管子耗散，曲线不是器件保证。&quot;}]}</metadata>
 <!-- 节拍：条件、变化、比较、结论；总时长 12s；单次播放 -->
 
 <defs>

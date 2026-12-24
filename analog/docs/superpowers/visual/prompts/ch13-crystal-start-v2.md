@@ -37,7 +37,7 @@ numbers:
 - value: '10'
   label: 示意
   reason: 对应正文模型的扫描取点、对数底数或按图示精度舍入的临界值，不作器件保证。
-zh_prompt: 决定增长速度的是净负阻余量；|Rneg|=25 kΩ至|Rneg|=150 kΩ。
+zh_prompt: 决定增长速度的是净负阻余量。|Rneg|=25 kΩ |Rneg|=50 kΩ |Rneg|=100 kΩ |Rneg|=150 kΩ
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. crystal start
 ---

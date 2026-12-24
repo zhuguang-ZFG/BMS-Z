@@ -36,6 +36,17 @@
 </defs>
 <rect class="page-bg" width="1000" height="700" fill="url(#bgL)"/>
 <rect class="page-grain" width="1000" height="700" fill="url(#dots)"/>
+<defs>
+<pattern id="fiber" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+<path d="M8 18 q16 -2.2 36 -0.4" stroke="#c9bb9d" stroke-width="0.55" fill="none" stroke-opacity="0.55"/>
+<path d="M54 12 q10 1.4 22 0.2" stroke="#c9bb9d" stroke-width="0.45" fill="none" stroke-opacity="0.4"/>
+<path d="M20 52 q14 1.8 30 -0.6" stroke="#c9bb9d" stroke-width="0.5" fill="none" stroke-opacity="0.45"/>
+<path d="M62 66 q12 -1.6 24 0.4" stroke="#c9bb9d" stroke-width="0.45" fill="none" stroke-opacity="0.38"/>
+<path d="M14 84 q18 1.4 34 -0.2" stroke="#c9bb9d" stroke-width="0.5" fill="none" stroke-opacity="0.42"/>
+</pattern>
+</defs>
+<rect class="page-fiber" width="1000" height="700" fill="url(#fiber)" opacity="0.55"/>
+
 <rect class="page-vig" width="1000" height="700" fill="url(#vig)"/>
 <rect class="page-hdr" width="1000" height="72" fill="url(#hdr)"/>
 <style>
@@ -94,32 +105,33 @@ text[fill="#6b3f63"]{fill:#c4a2bf}
 }
 </style>
 
-<text x="52" y="58" font-size="38" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="start">同一电容，谐振点随回路电感移动</text><text x="52" y="94" font-size="22" fill="#37424e" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="400" text-anchor="start">示意 C = 100 nF；忽略 ESR，L 是完整支路的串联电感。</text>
+<polygon class="marker-wash" points="42.4,23.9 293.8,21.8 633.0,24.3 630.0,65.7 270.9,64.8 44.4,65.7" fill="#a4630f" opacity="0.13"/>
+<text x="52" y="58" font-size="38" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="start" style="font-family:'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif;font-weight:400">同一电容，谐振点随回路电感移动</text><text x="52" y="94" font-size="22" fill="#37424e" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="400" text-anchor="start">示意 C = 100 nF；忽略 ESR，L 是完整支路的串联电感。</text>
 <text x="70" y="155" font-size="24" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="start">L / nH</text>
-<text x="560" y="592" font-size="24" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="400" text-anchor="middle">理想串联谐振频率 f₀ / MHz</text>
-<path d="M230 540 Q560.00 538.80 890 540" fill="none" stroke="#37424e" stroke-width="2"/>
-<path d="M230 180 Q230.64 362.50 230 545" fill="none" stroke="#c9bb9d" stroke-dasharray="4 5"/>
+<text x="560" y="606" font-size="24" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="400" text-anchor="middle">理想串联谐振频率 f₀ / MHz</text>
+<path d="M230 540 Q560.00 537.73 890 540" fill="none" stroke="#37424e" stroke-width="2"/>
+<path d="M230 180 Q231.21 362.50 230 545" fill="none" stroke="#c9bb9d" stroke-dasharray="4 5"/>
 <text x="230.0" y="572" font-size="22" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="400" text-anchor="middle">0</text>
-<path d="M413.333 180 Q414.43 362.50 413.333 545" fill="none" stroke="#c9bb9d" stroke-dasharray="4 5"/>
+<path d="M413.333 180 Q415.42 362.50 413.333 545" fill="none" stroke="#c9bb9d" stroke-dasharray="4 5"/>
 <text x="413.33333333333337" y="572" font-size="22" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="400" text-anchor="middle">5</text>
-<path d="M596.667 180 Q596.52 362.50 596.667 545" fill="none" stroke="#c9bb9d" stroke-dasharray="4 5"/>
+<path d="M596.667 180 Q596.39 362.50 596.667 545" fill="none" stroke="#c9bb9d" stroke-dasharray="4 5"/>
 <text x="596.6666666666667" y="572" font-size="22" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="400" text-anchor="middle">10</text>
-<path d="M780 180 Q780.27 362.50 780 545" fill="none" stroke="#c9bb9d" stroke-dasharray="4 5"/>
+<path d="M780 180 Q780.52 362.50 780 545" fill="none" stroke="#c9bb9d" stroke-dasharray="4 5"/>
 <text x="780.0" y="572" font-size="22" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="400" text-anchor="middle">15</text>
 <text x="100" y="218" font-size="26" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="middle">1</text>
-<path d="M230 210 Q521.78 209.00 813.568 210" fill="none" stroke="#1f5d7a" stroke-width="4"/>
+<path d="M230 210 Q521.78 208.10 813.568 210" fill="none" stroke="#1f5d7a" stroke-width="4"/>
 <circle cx="813.5681246702829" cy="210" r="7" fill="#f6eedb" stroke="#1f5d7a" stroke-width="3"/>
 <text x="831.5681246702829" y="218" font-size="23" fill="#1f5d7a" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="start">15.92</text>
 <text x="100" y="304" font-size="26" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="middle">5</text>
-<path d="M230 296 Q360.49 296.22 490.98 296" fill="none" stroke="#1f5d7a" stroke-width="4"/>
+<path d="M230 296 Q360.49 296.43 490.98 296" fill="none" stroke="#1f5d7a" stroke-width="4"/>
 <circle cx="490.979599252965" cy="296" r="7" fill="#f6eedb" stroke="#1f5d7a" stroke-width="3"/>
 <text x="508.979599252965" y="304" font-size="23" fill="#1f5d7a" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="start">7.12</text>
 <text x="100" y="390" font-size="26" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="middle">8</text>
-<path d="M230 382 Q333.16 382.44 436.322 382" fill="none" stroke="#1f5d7a" stroke-width="4"/>
+<path d="M230 382 Q333.16 382.83 436.322 382" fill="none" stroke="#1f5d7a" stroke-width="4"/>
 <circle cx="436.32248911933686" cy="382" r="7" fill="#f6eedb" stroke="#1f5d7a" stroke-width="3"/>
 <text x="454.32248911933686" y="390" font-size="23" fill="#1f5d7a" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="start">5.63</text>
 <text x="100" y="476" font-size="26" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="middle">10</text>
-<path d="M230 468 Q322.27 467.46 414.54 468" fill="none" stroke="#1f5d7a" stroke-width="4"/>
+<path d="M230 468 Q322.27 466.96 414.54 468" fill="none" stroke="#1f5d7a" stroke-width="4"/>
 <circle cx="414.5404443831191" cy="468" r="7" fill="#f6eedb" stroke="#1f5d7a" stroke-width="3"/>
 <text x="432.5404443831191" y="476" font-size="23" fill="#1f5d7a" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="700" text-anchor="start">5.03</text>
 <text x="60" y="635" font-size="22" fill="#16202b" font-family="'KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Noto Serif SC',serif" font-weight="400" text-anchor="start">f₀ = 1 / (2π√LC)；实际阻抗还含 ESR、平面与其他电容。</text>

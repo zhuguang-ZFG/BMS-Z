@@ -34,7 +34,7 @@ numbers:
 - value: '0.6'
   label: 示意
   reason: 正文模型的参数扫描取点，或拐点与交越频率按图示精度舍入；用于曲线比较而非器件保证。
-zh_prompt: 反馈电容改变闭环阻尼与速度。未补偿的二阶模型强烈振铃，不能仅凭它宣布持续振荡。一皮法响应更慢；最终值按噪声、速度与裕度选择。
+zh_prompt: 反馈电容改变闭环阻尼与速度。未补偿的二阶模型强烈振铃，不能仅凭它宣布持续振荡。1 pF 响应更慢；最终值按噪声、速度与裕度选择。
 en_prompt: Four model-derived causal frames, physical axes, moving state marker and
   explicit boundary. tia compensation
 ---

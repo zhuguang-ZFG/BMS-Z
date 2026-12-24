@@ -43,7 +43,7 @@ def decap_resonance():
                 '示意 C = 100 nF；忽略 ESR，L 是完整支路的串联电感。')]
     x0, x1, y0 = 230, 890, 540
     p += [text(70, 155, 'L / nH', 24, weight='700'),
-          text(560, 592, '理想串联谐振频率 f₀ / MHz', 24, anchor='middle')]
+          text(560, 606, '理想串联谐振频率 f₀ / MHz', 24, anchor='middle')]
     p.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}" stroke="{INK2}" stroke-width="2"/>')
     for mhz in (0, 5, 10, 15):
         x = x0 + mhz / 18 * (x1-x0)

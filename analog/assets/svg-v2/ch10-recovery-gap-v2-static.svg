@@ -100,7 +100,7 @@ text[fill="#6b3f63"]{fill:#c4a2bf}
 
 <text x="360" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#16202b">下一次触发，要继承电容尚未放完的电压</text>
 <text x="360" y="54" text-anchor="middle" font-size="12.5" fill="#5b666f">示意：示意 5 V、R=100 kΩ、C=10 µF；放电等效 100 Ω，保留电源馈入。</text>
-<text x="40" y="117" font-size="20" fill="#2a2927" text-anchor="start">不以固定百微秒作保证</text>
+<text x="40" y="117" font-size="20" fill="#2a2927" text-anchor="start">不以固定 100 µs 作保证</text>
 <text x="40" y="149" font-size="20" fill="#2a2927" text-anchor="start">下一拍 / s</text>
 <line x1="100" y1="310" x2="620" y2="310" stroke="#5b666f" stroke-width="1" stroke-dasharray="2 5"/><text x="92" y="316" font-size="20" fill="#2a2927" text-anchor="end">0</text>
 <line x1="100" y1="249.583" x2="620" y2="249.583" stroke="#5b666f" stroke-width="1" stroke-dasharray="2 5"/><text x="92" y="255.583" font-size="20" fill="#2a2927" text-anchor="end">0.5</text>

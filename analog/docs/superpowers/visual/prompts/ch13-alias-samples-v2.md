@@ -34,7 +34,7 @@ numbers:
 - value: '20'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 相干采样把一千赫兹折成相位相关直流；输入 50 Hz至输入 1001 Hz。
+zh_prompt: 相干采样把 1 kHz 折成相位相关直流。输入 50 Hz 输入 950 Hz 输入 1000 Hz 输入 1001 Hz
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. alias samples
 ---

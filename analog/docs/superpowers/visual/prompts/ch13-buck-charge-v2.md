@@ -34,7 +34,7 @@ numbers:
 - value: '4'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 纹波看电荷的峰谷差，整周期净电荷为零；先给负载放电至净电荷回到零。
+zh_prompt: 纹波看电荷的峰谷差，整周期净电荷为零。先给负载放电 电荷到谷值 电荷到峰值 净电荷回到零
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. buck charge
 ---

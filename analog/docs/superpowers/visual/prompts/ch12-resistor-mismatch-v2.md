@@ -46,7 +46,10 @@ numbers:
 - value: '0.5'
   label: 示意
   reason: 正文模型的参数扫描取点，或拐点与交越频率按图示精度舍入；用于曲线比较而非器件保证。
-zh_prompt: 电阻绝对容差不等于比值匹配。极小容差仍只能给有限的共模抑制。百分之一独立电阻在本例角点只有约三十四分贝。
+- value: '34'
+  label: 示意
+  reason: 正文模型的参数扫描取点，或拐点与交越频率按图示精度舍入；用于曲线比较而非器件保证。
+zh_prompt: 电阻绝对容差不等于比值匹配。极小容差仍只能给有限的共模抑制。1% 独立电阻在本例角点只有约 34 dB。
 en_prompt: Four model-derived causal frames, physical axes, moving state marker and
   explicit boundary. resistor mismatch
 ---

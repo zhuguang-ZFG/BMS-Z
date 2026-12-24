@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img" aria-labelledby="figTitle figDesc">
 <title id="figTitle">中点偏置要按阻抗与启动一起算</title>
 <desc id="figDesc">示意 12 V、上下各 100 kΩ、Cmid=1 µF；启动理想阶跃，尚未加载。</desc>
-<metadata id="visual-timeline">{&quot;duration&quot;: 12, &quot;beats&quot;: [{&quot;name&quot;: &quot;条件&quot;, &quot;start&quot;: 0, &quot;end&quot;: 3, &quot;caption&quot;: &quot;电容初始未充电，中点并不会立刻到六伏。&quot;}, {&quot;name&quot;: &quot;变化&quot;, &quot;start&quot;: 3, &quot;end&quot;: 6, &quot;caption&quot;: &quot;等效源阻五十千欧，五十毫秒后到终值约六成。&quot;}, {&quot;name&quot;: &quot;比较&quot;, &quot;start&quot;: 6, &quot;end&quot;: 9, &quot;caption&quot;: &quot;三个时间常数仍有约百分之五的残差。&quot;}, {&quot;name&quot;: &quot;结论&quot;, &quot;start&quot;: 9, &quot;end&quot;: 12, &quot;caption&quot;: &quot;启动时间、偏置电流误差与交流噪声要共同预算。&quot;}]}</metadata>
+<metadata id="visual-timeline">{&quot;duration&quot;: 12, &quot;beats&quot;: [{&quot;name&quot;: &quot;条件&quot;, &quot;start&quot;: 0, &quot;end&quot;: 3, &quot;caption&quot;: &quot;电容初始未充电，中点并不会立刻到 6 V。&quot;}, {&quot;name&quot;: &quot;变化&quot;, &quot;start&quot;: 3, &quot;end&quot;: 6, &quot;caption&quot;: &quot;等效源阻 50 kΩ，50 ms 后到终值约六成。&quot;}, {&quot;name&quot;: &quot;比较&quot;, &quot;start&quot;: 6, &quot;end&quot;: 9, &quot;caption&quot;: &quot;三个时间常数仍有约 5% 的残差。&quot;}, {&quot;name&quot;: &quot;结论&quot;, &quot;start&quot;: 9, &quot;end&quot;: 12, &quot;caption&quot;: &quot;启动时间、偏置电流误差与交流噪声要共同预算。&quot;}]}</metadata>
 <!-- 节拍：条件、变化、比较、结论；总时长 12s；单次播放 -->
 
 <defs>

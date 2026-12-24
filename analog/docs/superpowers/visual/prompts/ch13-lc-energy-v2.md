@@ -28,7 +28,7 @@ numbers:
 - value: '4'
   label: 示意
   reason: 模型坐标、采样序号或展示取点；物理参数与适用条件见正文。
-zh_prompt: 电场能与磁场能交替，理想总能量不变；电容全储能至能量返回电容。
+zh_prompt: 电场能与磁场能交替，理想总能量不变。电容全储能 能量等分 电感全储能 能量返回电容
 en_prompt: Four causal frames from an explicit physical model, axes, moving marker
   and bounded conclusions. lc energy
 ---
