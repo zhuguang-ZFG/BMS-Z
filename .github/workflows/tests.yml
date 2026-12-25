@@ -167,6 +167,18 @@ jobs:
           # SciPy 只有 d11 的交叉核对测试用得到；区间与 bms-book/requirements.txt 一致。
           python -m pip install "scipy>=1.10,<2"
           python -m pytest code/engineering -q
+      # 卷一这六个脱机测试不在任何 Makefile 目标里：合并仓只搬了被引用的那些，
+      # test_figures 就此躺到 2026-12-25——它当场抓到 resistor-band-reading.svg
+      # 还留着旧海军蓝 #003153（不在 handraw 皮肤 token 里），而那张图正被 0.2 节
+      # 引用。合计约 15 秒；numpy 已装，另补两个纯 Python 包。浏览器那个
+      # test_calcs.py 走 make test-browser，不在这一步。
+      - name: 卷一 脚本回归（脱机）
+        working-directory: analog
+        run: |
+          python -m pip install "defusedxml>=0.7,<1" "pyyaml>=6,<7"
+          python -B -m pytest -q scripts/test_curriculum.py scripts/test_figures.py \
+            scripts/test_noise_budget.py scripts/test_references.py \
+            scripts/test_videos.py scripts/test_visual_skin.py
 
   c-firmware:
     needs: docs-consistency
