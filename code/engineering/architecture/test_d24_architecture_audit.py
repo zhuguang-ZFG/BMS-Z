@@ -17,7 +17,7 @@ def test_real_registry_audit_passes_with_frozen_counts():
     assert report["counts"]["units"] == 42
     assert report["counts"]["claims"] == 91
     assert report["counts"]["experiments"] == 35
-    assert report["counts"]["figures"] == 62
+    assert report["counts"]["figures"] == 63
     assert report["verdict"] == "pass"
     assert report["findings"] == []
 

@@ -158,6 +158,15 @@ jobs:
       - name: soc comparison smoke run
         working-directory: code/soc
         run: python compare.py
+      # 工程册的 57 个测试文件（608 条）此前只有 4 个在 site-build 里跑，其余
+      # 53 个从未进 CI：D24 的图版冻结数与 D27 正文的 evidence 计数因此各漂了
+      # 一处，直到手跑整套才暴露。整套约 50 秒、只依赖 numpy 与 pytest（两者这
+      # 里已装好），放在 code 测试这个 job，比排在 17 分钟 site-build 后面早报。
+      - name: engineering slices
+        run: |
+          # SciPy 只有 d11 的交叉核对测试用得到；区间与 bms-book/requirements.txt 一致。
+          python -m pip install "scipy>=1.10,<2"
+          python -m pytest code/engineering -q
 
   c-firmware:
     needs: docs-consistency
@@ -213,9 +222,10 @@ jobs:
           python -m pytest tools/video/tests -q
           python -m pytest tools/tests -q
           node --test bms-book/tests/test_reader.mjs
-      - name: HPPC 独立预测、EKF 回放与工程册图稿
+      # 这四条测试已并入前面 python job 的 engineering slices；这里只留需要
+      # SciPy 的独立交叉核对与工程册指纹。
+      - name: HPPC 独立预测、EKF 回放（含 SciPy 交叉核对）
         run: |
-          python -m pytest code/engineering/identification/test_d11_joint_hppc.py code/engineering/identification/test_d11d12_figures.py code/engineering/identification/test_d13_ekf.py code/engineering/identification/test_d13_figures.py -q
           python tools/check_engineering.py
           python code/engineering/identification/d11_joint_hppc.py --scipy --out /tmp/d11-ci > /tmp/d11-ci-report.json
       - name: 安装固定版本 EPUBCheck
