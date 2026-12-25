@@ -79,6 +79,13 @@ jobs:
           python analog/scripts/build_readme.py --check
           python analog/scripts/build_book_data.py --check
           python analog/scripts/build_lab_packages.py --check
+      # 工程册指纹（bms-book/engineering 的 manifest/claims/figures 与正文绑定）和
+      # 共享术语表都由正文派生；改字漏更新时此前只在 20+ 分钟的 site-build 或部署链
+      # 才报。两项合计约 1.2 秒，纯标准库、只读 Markdown/JSON。
+      - name: 工程册指纹与共享术语表
+        run: |
+          python tools/check_engineering.py
+          python book/build_glossary.py --check
       # 卷 I 的文档链接、无障碍与章节契约此前散在 analog-static（排在 20+ 分钟的
       # site-build 之后）；套话闸与章节契约甚至不在根 CI 里。这些检查全是标准库、
       # 只读 docs，合计约 2 秒：跨页锚点、动画回链、图片 alt/emoji、19 章六槽契约
