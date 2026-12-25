@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="CC-CV 充电：恒流 48 分钟后转恒压，电流衰减到 0.05C 截止">
+<svg aria-labelledby="title" aria-describedby="desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="CC-CV 充电：恒流 48 分钟后转恒压，电流衰减到 0.05C 截止">
+  <title id="title">CC-CV 充电</title>
+  <desc id="desc">CC-CV 充电：恒流 48 分钟后转恒压，电流衰减到 0.05C 截止</desc>
   <rect x="0" y="0" width="960" height="480" fill="#fffdf5"/>
   <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a" letter-spacing="0.5px">CC-CV：一段恒流，一段恒压</text>
   <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">合成教学参数：2 Ah、1C 恒流、4.20 V 钳位、截止 0.05C；跑 code/cccv_charge.py 复算。</text>

@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="FBL/SBL 刷写时序：请求下载、逐块传输、退出、验签、激活或回滚">
+<svg aria-labelledby="title" aria-describedby="desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="FBL/SBL 刷写时序：请求下载、逐块传输、退出、验签、激活或回滚">
+  <title id="title">FBL/SBL 刷写时序</title>
+  <desc id="desc">FBL/SBL 刷写时序：请求下载、逐块传输、退出、验签、激活或回滚</desc>
   <rect x="0" y="0" width="960" height="420" fill="#fffdf5"/>
   <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a" letter-spacing="0.5px">刷写时序：FBL 常驻，SBL 干活</text>
   <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">0x34 协商块长 → 0x36 逐块 CRC → 0x37 退出验签 → 双分区激活或回滚。</text>

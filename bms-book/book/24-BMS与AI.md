@@ -427,7 +427,7 @@ A 得可复核证据；B 只在抓包后列候选；C 凭空补齐测量与地�
 **对应图解**　[ai-context-vs-truth](../../docs/circuits/handraw/exports/ai-context-vs-truth.webp)
 
 <figure>
-<img src="../assets/kp/evidence-signoff.png" alt="手绘原理示意：解释归模型判定归程序" width="960" height="560">
+<img src="../assets/kp/evidence-signoff.png" alt="图 24-9 解释归模型判定归程序 原理示意：沿用本节教学条件，非实拍" width="960" height="560">
 <figcaption>图 24-9　解释归模型判定归程序。原理示意 / 非实拍；数字沿用本节教学条件，不作产品参数。</figcaption>
 </figure>
 

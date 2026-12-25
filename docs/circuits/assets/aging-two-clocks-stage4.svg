@@ -41,7 +41,7 @@
     }
     @media (prefers-reduced-motion: reduce) { .bms-spark, .bms-success, .bms-doodle { display: none; } }
 </style>
-  <g transform="scale(.833333)">
+  <g transform="scale(0.8333333333)"><g transform="scale(.833333)">
   <rect width="960" height="500" rx="24" fill="#f7f2e5"/>
   <text x="42" y="48" font-size="24" font-weight="800">同一辆车，两只老化时钟同时走</text>
   <text x="42" y="76" font-size="14" fill="#626d65">车龄少不了日历损耗；里程和充放电吞吐推动循环损耗。两项要分开建模。</text>
@@ -82,4 +82,4 @@
   <text x="480" y="430" text-anchor="middle" font-size="18" font-weight="800">SOH ≈ 1 − 日历损耗 − 循环损耗</text>
   <text x="480" y="455" text-anchor="middle" font-size="13" fill="#626d65">教学账：15% + 4% 损耗 → SOH 约 81%；不是通用寿命参数</text>
   </g>
-</svg>
+</g></svg>

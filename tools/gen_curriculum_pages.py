@@ -399,7 +399,8 @@ def book_block(members: list[dict], table_no: str | None, figure_start: int = 1)
         ), ""]
         if illustration := explanation.get("illustration"):
             chapter = str(int(Path(row["book"]["path"]).name[:2]))
-            lines += ["<figure>", f'<img src="../assets/{illustration}" alt="手绘原理示意：{row["title"]}" width="960" height="560">',
+            alt_text = f"图 {chapter}-{figure_no} {row['title']} 原理示意：沿用本节教学条件，非实拍"
+            lines += ["<figure>", f'<img src="../assets/{illustration}" alt="{html.escape(alt_text, quote=True)}" width="960" height="560">',
                       f"<figcaption>图 {chapter}-{figure_no}　{row['title']}。原理示意 / 非实拍；数字沿用本节教学条件，不作产品参数。</figcaption>",
                       "</figure>", ""]
             figure_no += 1

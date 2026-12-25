@@ -275,7 +275,7 @@ print(f"SOC 平均 {sum(soc) / len(soc):.0f}%，决定放电边界的是第 {soc
 **对应图解**　[cell-inconsistency-barrel](../../docs/circuits/handraw/exports/cell-inconsistency-barrel.webp) · [weakest-cell-ah](../../docs/circuits/handraw/exports/weakest-cell-ah.webp)
 
 <figure>
-<img src="../assets/kp/weakest-cell.png" alt="手绘原理示意：木桶效应" width="960" height="560">
+<img src="../assets/kp/weakest-cell.png" alt="图 2-5 木桶效应 原理示意：沿用本节教学条件，非实拍" width="960" height="560">
 <figcaption>图 2-5　木桶效应。原理示意 / 非实拍；数字沿用本节教学条件，不作产品参数。</figcaption>
 </figure>
 

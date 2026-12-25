@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="三步实验：构造合成 SPMe 味裁判、平台核心标定一阶 Thevenin、分窗口报 RMSE；左：SPM、SPMe、DFN 三档模型阶梯；右：分 SOC 窗口的 RMSE 柱状图，平台区 3.08 mV，两端 14.32 与 19.87 mV">
+<svg aria-labelledby="title" aria-describedby="desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="三步实验：构造合成 SPMe 味裁判、平台核心标定一阶 Thevenin、分窗口报 RMSE；左：SPM、SPMe、DFN 三档模型阶梯；右：分 SOC 窗口的 RMSE 柱状图，平台区 3.08 mV，两端 14.32 与 19.87 mV">
+  <title id="title">三步实验</title>
+  <desc id="desc">三步实验：构造合成 SPMe 味裁判、平台核心标定一阶 Thevenin、分窗口报 RMSE；左：SPM、SPMe、DFN 三档模型阶梯；右：分 SOC 窗口的 RMSE 柱状图，平台区 3.08 mV，两端 14.32 与 19.87 mV</desc>
   <rect x="0" y="0" width="960" height="480" fill="#fffdf5"/>
   <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a" letter-spacing="0.5px">仿真当裁判：平台区像，两端露馅</text>
   <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">python code/pybamm_fit.py（stdlib，seed 42）：合成“SPMe 味”端电压当裁判，6573 s 充放双程 + 1 mV 噪声；数字为 demo 输出。</text>

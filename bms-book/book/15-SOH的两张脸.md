@@ -283,7 +283,7 @@ SOC 回答‘现在装了当前油箱的几成’，容量 SOH 回答‘现在�
 **对应图解**　[soh-aging](../../docs/circuits/assets/soh-aging.svg)
 
 <figure>
-<img src="../assets/kp/capacity-vs-power.png" alt="手绘原理示意：容量与内阻双指标" width="960" height="560">
+<img src="../assets/kp/capacity-vs-power.png" alt="图 15-7 容量与内阻双指标 原理示意：沿用本节教学条件，非实拍" width="960" height="560">
 <figcaption>图 15-7　容量与内阻双指标。原理示意 / 非实拍；数字沿用本节教学条件，不作产品参数。</figcaption>
 </figure>
 
