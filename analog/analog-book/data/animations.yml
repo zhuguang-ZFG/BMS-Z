@@ -341,7 +341,7 @@
   title: 运放 vs 比较器：快的不一定能用
   chapter: 7
   anchor: demo47
-  one_line: 绿色游标 1.3 µs 直接跳变，蓝色 4 µs 慢慢爬；坑在开集电极输出的 2.2 ms 上升沿。→ 正文 7.1 为什么不能混用
+  one_line: 绿色游标 1.3 µs 直接跳变，蓝色 4 µs 慢慢爬；开集电极输出的 2.2 ms 上升沿是主要限制。→ 正文 7.1 为什么不能混用
   static_svg: assets/svg/comparator-opamp.svg
 - id: anim-049
   file: p5-00-part5.md
@@ -540,7 +540,7 @@
   title: 运放的六个经典坑
   chapter: 6
   anchor: demo75
-  one_line: 按现场频率排序的六个坑；诊断顺序「输出电平 → 输入端压差 → 最后才怀疑运放」。→ 正文 6.6 运放故障案例
+  one_line: 按现场频率排序的六类故障；诊断顺序「输出电平 → 输入端压差 → 最后才怀疑运放」。→ 正文 6.6 运放故障案例
   static_svg: assets/svg/opamp-pitfalls.svg
 - id: anim-077
   file: p5-00-part5.md
@@ -678,7 +678,7 @@
   title: LDO 负反馈：闭环控制
   chapter: 9
   anchor: demo95
-  one_line: LDO 是闭环控制系统：误差放大器每秒纠正几千次。输出电容 ESR 为什么能把它逼疯（环路稳定性），一眼看懂。 → 正文 9.3 LDO 线性稳压器剖析
+  one_line: LDO 是闭环控制系统：误差放大器每秒纠正几千次。输出电容 ESR 如何影响环路稳定性。 → 正文 9.3 LDO 线性稳压器剖析
   static_svg: assets/svg/ldo-feedback.svg
 - id: anim-096
   file: p5-00-part5.md
@@ -758,7 +758,7 @@
   title: 光耦与隔离：CTR 是设计变量
   chapter: 13
   anchor: demo106
-  one_line: 橙色光粒子穿过 kV 级隔离栅，信号能过、电流不能过；右边列出 CTR 的三个坑（同型号分档 50%~600%、随温与时间衰减、小电流非线性）。
+  one_line: 橙色光粒子穿过 kV 级隔离栅，信号能过、电流不能过；右边列出 CTR 的三项限制（同型号分档 50%~600%、随温与时间衰减、小电流非线性）。
   static_svg: assets/svg/optocoupler-ctr.svg
 - id: anim-107
   file: p5-00-part5.md

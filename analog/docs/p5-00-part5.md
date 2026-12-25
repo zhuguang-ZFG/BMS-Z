@@ -330,7 +330,7 @@ Falstad 交互：`Circuits → 555 Timer Chip → Astable Multivibrator`
 
 <p align="center"><img src="assets/svg/comparator-opamp.svg" width="720" alt="运放与比较器对比SVG动画"></p>
 
-**看点**：绿色游标 1.3 µs 直接跳变，蓝色 4 µs 慢慢爬；坑在开集电极输出的 2.2 ms 上升沿。→ 正文 [7.1 为什么不能混用](p1-08-ch7.md#ch7)
+**看点**：绿色游标 1.3 µs 直接跳变，蓝色 4 µs 慢慢爬；开集电极输出的 2.2 ms 上升沿是主要限制。→ 正文 [7.1 为什么不能混用](p1-08-ch7.md#ch7)
 
 ## 5.48 噪声三税种：不能消灭，只能谈判 <a id="demo48"></a>
 
@@ -498,7 +498,7 @@ Falstad 交互：`Circuits → 555 Timer Chip → Astable Multivibrator`
 
 <p align="center"><img src="assets/svg/opamp-pitfalls.svg" width="720" alt="运放六个坑SVG动画"></p>
 
-**看点**：按现场频率排序的六个坑；诊断顺序「输出电平 → 输入端压差 → 最后才怀疑运放」。→ 正文 [6.6 运放故障案例](p1-07-ch6.md#ch6)
+**看点**：按现场频率排序的六类故障；诊断顺序「输出电平 → 输入端压差 → 最后才怀疑运放」。→ 正文 [6.6 运放故障案例](p1-07-ch6.md#ch6)
 
 ## 5.76 比较器的五个坑：忘接上拉排第一 <a id="demo76"></a>
 
@@ -622,7 +622,7 @@ Falstad 交互：`Circuits → 555 Timer Chip → Astable Multivibrator`
 
 <p align="center"><img src="assets/svg/ldo-feedback.svg" width="720" alt="LDO负反馈动画"></p>
 
-**看点**：LDO 是闭环控制系统：误差放大器每秒纠正几千次。**输出电容 ESR 为什么能把它逼疯（环路稳定性），一眼看懂。** → 正文 [9.3 LDO 线性稳压器剖析](p1-10-ch9.md#ch9)
+**看点**：LDO 是闭环控制系统：误差放大器每秒纠正几千次。**输出电容 ESR 如何影响环路稳定性。** → 正文 [9.3 LDO 线性稳压器剖析](p1-10-ch9.md#ch9)
 
 ## 5.96 去耦电容：本地水库 <a id="demo96"></a>
 
@@ -688,7 +688,7 @@ Falstad 交互：`Circuits → 555 Timer Chip → Astable Multivibrator`
 
 <p align="center"><img src="assets/svg/optocoupler-ctr.svg" width="720" alt="光耦隔离教学动画：LED + 隔离栅 + 光敏三极管，CTR 的三个坑"></p>
 
-**看点**：橙色光粒子穿过 kV 级隔离栅，**信号能过、电流不能过**；右边列出 CTR 的三个坑（同型号分档 50%~600%、随温与时间衰减、小电流非线性）。结论是**按档位最小值 × 2 倍老化余量**反算驱动电流（$R_{in}$ 从 1 kΩ 改 470 Ω）。→ 正文 [13.11 光耦与隔离](p2-03-ch13.md#sec1311)
+**看点**：橙色光粒子穿过 kV 级隔离栅，**信号能过、电流不能过**；右边列出 CTR 的三项限制（同型号分档 50%~600%、随温与时间衰减、小电流非线性）。结论是**按档位最小值 × 2 倍老化余量**反算驱动电流（$R_{in}$ 从 1 kΩ 改 470 Ω）。→ 正文 [13.11 光耦与隔离](p2-03-ch13.md#sec1311)
 
 ## 5.107 误差预算：最坏情况 vs 统计叠加 <a id="demo107"></a>
 

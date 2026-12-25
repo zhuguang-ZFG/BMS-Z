@@ -8,7 +8,7 @@
 
 <aside class="reading-bet" aria-label="开读押注">
 <p class="reading-bet__eyebrow">开读押注 · 两条曲线都很顺，信谁</p>
-<p>同一条回弹尾巴，40 s 窗和 120 s 窗都能拟出漂亮指数线。哪一个 R1 更值得写进参数表？</p>
+<p>同一条回弹尾巴，40 s 窗和 120 s 窗都能拟出平滑指数线。哪一个 R1 更值得写进参数表？</p>
 <ol><li>40 s，离脉冲更近</li><li>120 s，更接近露出渐近线</li><li>两者一样，曲线顺就够了</li></ol>
 </aside>
 
