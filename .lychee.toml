@@ -210,10 +210,10 @@
 #   000，首页与 PDF 同时不可达——源站级暂不可用，与 highstar.com / batteryarchive.org
 #   同类临时豁免，非死链。只排这一份 PDF，hmsemi.com 的其他路径继续受检；正文链接
 #   全部保留。T2 月查点验，恢复后移出重检并记 run 号。
-# exclude 当前为 24 个域名 + 17 条按路径排（glossary-merged.md 为 prepare-book.mjs
+# exclude 当前为 24 个域名 + 12 条按路径排（glossary-merged.md 为 prepare-book.mjs
 # 构建期物化，检出态不存在；与 check_docs.py 同口径，成品站点由 check_pages 兜底）。
 accept = ["200..=299", "401", "403", "412", "418", "429", "440"]
-exclude = ['nxp\.com', 'analog\.com', 'eet-china\.com', 'dangdang\.com', 'szlib\.org\.cn', 'st\.com', 'e2e\.ti\.com', 'ptacts\.uspto\.gov', 'batterydesign\.net', 'doc\.embedfire\.com', 'tao\.hvcis\.com', '912688\.com', 'faradion\.co\.uk', 'aibangsib\.com', 'epever\.com\.cn', 'sigrok\.org', 'youtube\.com', 'youtube-nocookie\.com', 'opac\.app\.nbpu\.edu\.cn', 'mocha-java\.uccs\.edu', 'highstar\.com', 'batteryarchive\.org', 'meters\.uni-trend\.com', 'gdzrlj\.com', 'github\.com/zhuguang-ZFG/BMS-Z/blob/', 'doi\.org/10\.1149/1\.2113792', 'doi\.org/10\.1149/1\.2221597', 'doi\.org/10\.1016/j\.joule\.2022\.02\.007', 'doi\.org/10\.1149/1945-7111/ace4fa', 'www\.gnu\.org/licenses/gpl-faq\.html', 'www\.jk-bms\.com/Upload/2023-11-28/1721585163\.pdf', 'www\.21ic\.com/tags/bms', 'docs/glossary-merged\.md', 'openstd\.samr\.gov\.cn/bzgk/std/newGbInfo', 'www\.hklongwei\.com/product/177\.html', 'hmsemi\.com/downfile/DW01A\.PDF', 'doi\.org/10\.1038/s41560-023-01208-9', 'doi\.org/10\.1557/mrs\.2014\.234', 'link\.springer\.com/book/10\.1007/978-1-4020-6945-1', 'link\.springer\.com/book/10\.1007/978-3-662-53071-9', 'link\.springer\.com/book/10\.1007/978-981-15-0248-4']
+exclude = ['nxp\.com', 'analog\.com', 'eet-china\.com', 'dangdang\.com', 'szlib\.org\.cn', 'st\.com', 'e2e\.ti\.com', 'ptacts\.uspto\.gov', 'batterydesign\.net', 'doc\.embedfire\.com', 'tao\.hvcis\.com', '912688\.com', 'faradion\.co\.uk', 'aibangsib\.com', 'epever\.com\.cn', 'sigrok\.org', 'youtube\.com', 'youtube-nocookie\.com', 'opac\.app\.nbpu\.edu\.cn', 'mocha-java\.uccs\.edu', 'highstar\.com', 'batteryarchive\.org', 'meters\.uni-trend\.com', 'gdzrlj\.com', 'github\.com/zhuguang-ZFG/BMS-Z/blob/', 'doi\.org/10\.1149/1\.2113792', 'doi\.org/10\.1149/1\.2221597', 'doi\.org/10\.1016/j\.joule\.2022\.02\.007', 'doi\.org/10\.1149/1945-7111/ace4fa', 'www\.gnu\.org/licenses/gpl-faq\.html', 'www\.jk-bms\.com/Upload/2023-11-28/1721585163\.pdf', 'www\.21ic\.com/tags/bms', 'docs/glossary-merged\.md', 'openstd\.samr\.gov\.cn/bzgk/std/newGbInfo', 'www\.hklongwei\.com/product/177\.html', 'hmsemi\.com/downfile/DW01A\.PDF', ]
 
 timeout = 20
 retry_wait_time = 4
