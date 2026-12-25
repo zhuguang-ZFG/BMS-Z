@@ -15,9 +15,11 @@ on:
     # .lychee.toml 是外链巡检的排除面：check_docs.py 拿它和《维护说明》逐条对账，
     # 只改这个文件而不跑本工作流，下一次动文档的 PR 才会红（#164/#165 就是这么漏的）。
     # curriculum/** 是课程图与生成页面的源；只改源文件也必须当场跑漂移检查。
-    paths: ["code/**", "curriculum/**", "docs/**", "tools/**", "bms-book/**", "book/**", "analog/**", "README.md", "CONTRIBUTING.md", "BMS*.html", "BMS*.md", "ruff.toml", "package.json", "package-lock.json", "challenges/**", ".github/workflows/tests.yml", ".github/scripts/**", ".lychee.toml"]
+    # assets/whiteboard/** 是 VitePress 白板媒体的源：prepareWhiteboardMedia 读取
+    # 它并写入 docs/public/whiteboard-media，不触发本工作流就无法发现坏引用/缺字段。
+    paths: ["code/**", "curriculum/**", "docs/**", "tools/**", "bms-book/**", "book/**", "analog/**", "assets/whiteboard/**", "README.md", "CONTRIBUTING.md", "BMS*.html", "BMS*.md", "ruff.toml", "package.json", "package-lock.json", "challenges/**", ".github/workflows/tests.yml", ".github/scripts/**", ".lychee.toml"]
   pull_request:
-    paths: ["code/**", "curriculum/**", "docs/**", "tools/**", "bms-book/**", "book/**", "analog/**", "README.md", "CONTRIBUTING.md", "BMS*.html", "BMS*.md", "ruff.toml", "package.json", "package-lock.json", "challenges/**", ".github/workflows/tests.yml", ".github/scripts/**", ".lychee.toml"]
+    paths: ["code/**", "curriculum/**", "docs/**", "tools/**", "bms-book/**", "book/**", "analog/**", "assets/whiteboard/**", "README.md", "CONTRIBUTING.md", "BMS*.html", "BMS*.md", "ruff.toml", "package.json", "package-lock.json", "challenges/**", ".github/workflows/tests.yml", ".github/scripts/**", ".lychee.toml"]
 
 jobs:
   # 四个 job 同时排队时，托管 runner 往往只接走一两个，其余在约 15 分钟后
@@ -79,6 +81,10 @@ jobs:
           python analog/scripts/build_readme.py --check
           python analog/scripts/build_book_data.py --check
           python analog/scripts/build_lab_packages.py --check
+      # 工作流 paths 漏掉产物输入时，PR 与部署都会静默跳过；这里按 GitHub 的
+      # glob 语义核对白板源资产是否触发 tests 与 deploy-pages。pyyaml 上一步已装。
+      - name: Workflow path filters
+        run: python -B .github/scripts/test_workflow_path_filters.py
       # 工程册指纹（bms-book/engineering 的 manifest/claims/figures 与正文绑定）和
       # 共享术语表都由正文派生；改字漏更新时此前只在 20+ 分钟的 site-build 或部署链
       # 才报。两项合计约 1.2 秒，纯标准库、只读 Markdown/JSON。
