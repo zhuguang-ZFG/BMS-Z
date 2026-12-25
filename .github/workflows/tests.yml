@@ -54,6 +54,18 @@ jobs:
         run: |
           pip install "fonttools>=4.47,<5" "brotli>=1.1,<2"
           python analog/scripts/subset_fonts.py --check
+      # 微课事实账本的 source_sha256 是「先复核、再刷新」的凭据：正文改一个字就失配，
+      # lesson_review.py 会拒绝渲染。这条断言此前只在 site-build（20–27 分钟）里出现，
+      # 2026-12-25 的 main 因此红了两个多小时，digest 与字体两条断点还先后暴露。
+      # 五个 slug 合计约 1 秒，纯标准库，放在最靠前的 job 里当场报。
+      - name: 微课源快照与事实账本
+        working-directory: tools/video
+        run: |
+          for f in lessons/I-C00-L*.json; do
+            slug=$(basename "$f" .json)
+            case "$slug" in *.*) continue;; esac
+            python lesson_review.py --slug "$slug" --check
+          done
       # 加强覆盖：导航生成物不可手改漂移；新增 runner 输入，需审阅。
       - name: Curriculum navigation drift
         run: python tools/gen_curriculum_pages.py --check
