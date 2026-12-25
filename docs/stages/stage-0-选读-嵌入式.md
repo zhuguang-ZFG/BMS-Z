@@ -77,10 +77,10 @@ datasheet 上百页，没人从头读到尾。正确的打开顺序像寻宝：
 3. **时序图**：上电顺序、通信建立过程，初始化代码照它写；
 4. **典型应用电路**：第一版原理图照抄，一个电阻都别改。
 
-练手题（阶段 2 还会用到）：在 BQ76920 手册里找出三个寄存器的地址：单体电压寄存器、过压保护阈值寄存器、均衡控制寄存器。
+练习题（阶段 2 还会用到）：在 BQ76920 手册里找出三个寄存器的地址：单体电压寄存器、过压保护阈值寄存器、均衡控制寄存器。
 
 > **原理**　手册不要从头读到尾。先看引脚和推荐电路，再按寄存器地图找到你要改的那一个地址。状态寄存器只读，配置寄存器可写，抄反了会把故障标志当阈值去改。
-> **证据**　练手就用 BQ76920 的寄存器地图。中文方案入口 [TI 储能 BMS](https://www.ti.com.cn/solution/zh-cn/ess-battery-management-system-bms)，官方介绍 [BQ76942 / BQ76952](https://www.youtube.com/watch?v=f0sG9cH1m8Q)（英文，可选）先建立「监测和保护分家」的地图，再回头对地址。
+> **证据**　用 BQ76920 的寄存器地图练习。中文方案入口 [TI 储能 BMS](https://www.ti.com.cn/solution/zh-cn/ess-battery-management-system-bms)，官方介绍 [BQ76942 / BQ76952](https://www.youtube.com/watch?v=f0sG9cH1m8Q)（英文，可选）先建立「监测和保护分家」的地图，再回头对地址。
 > **延伸阅读**　[立创开源 BQ76920 工程](https://oshwhub.com/kaijun/mps-energy-station)
 
 ### 0.3.5 开发环境建议 [评价]

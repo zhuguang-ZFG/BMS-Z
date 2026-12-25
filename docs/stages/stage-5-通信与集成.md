@@ -416,7 +416,7 @@ Voltage() 是 0x09，两个字节，单位 mV，低字节在前。7 位地址常
 
 > **看图**　同时改两个量，为什么就说不清哪一列归谁？
 
-仓库里的教学帧可以先当「已知的好帧」练手。格式是 `code/protocol` 的 AA 55，不是某一家的抓包：
+仓库里的教学帧可以先当「已知的好帧」做测试。格式是 `code/protocol` 的 AA 55，不是某一家的抓包：
 
 ![教学帧在垃圾字节后面重新对齐](../circuits/handraw/exports/protocol-resync.webp)
 

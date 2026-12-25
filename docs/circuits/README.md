@@ -83,7 +83,7 @@ prev:
 
 | 走线 | 动画 | 时间过程怎样失败 |
 |---|---|---|
-| 栅极回路绕远 | [栅极回流](assets/gate-return-loop.svg) | 关断变慢，短路的微秒窗口先被环路电感吃掉 |
+| 栅极回路绕远 | [栅极回流](assets/gate-return-loop.svg) | 关断变慢，短路的微秒窗口被回路电感进一步压缩 |
 | 采样贴着功率铜 | [采样贴着功率](assets/sense-beside-power.svg) | 读数跟着电流跳，去抖会把噪声当成越线 |
 | 电压从螺丝端子取 | [开尔文与两线](assets/kelvin-vs-twowire.svg) | 安时积分按偏大的电流累加 |
 | 均衡电阻贴着基准 | [热烤基准](assets/ref-heat-couple.svg) | 误差跟着温度走，常温标定留不住 |
@@ -183,7 +183,7 @@ prev:
 | 动画 | 演示 | 层级 | 出现位置 |
 |---|---|---|---|
 | [高边驱动与自举](assets/highside-gate-drive.svg) | 栅压顶到母线之上；自举不能常开 | 评价 | 阶段 3 |
-| [MUX 扫描采样](assets/mux-scan.svg) | 一颗 ADC 巡逻测 16 串 | 理解 | ② / 阶段 3 |
+| [MUX 扫描采样](assets/mux-scan.svg) | 一颗 ADC 分时测 16 串 | 理解 | ② / 阶段 3 |
 | [NTC 测温](assets/ntc-temperature.svg) | 分压电路：温度升 → 阻值降 → 中点电压降 | 理解 | ② |
 | [共模与隔离](assets/isolation-common-mode.svg) | 300V 电位差：直连冒烟 vs 隔离跳过 | 理解 | ② |
 | [BQ769 评估板与 isoSPI 线束](assets/bq769-evb-isospi.svg) | 共模按节数乘大约 3.7 V 升高，差分示意停在 2 V。评估板实拍仍然没有 | 分析 | ② §5 / 阶段 3 §3.3 |
@@ -260,7 +260,7 @@ prev:
 |---|---|---|---|
 | [Modbus 帧与差分波形](assets/rs485-modbus-frame.svg) | 8 字节各司其职 + A/B 反相 | 应用 | 阶段 5 |
 | [CAN 仲裁](assets/can-arbitration.svg) | 显性 0 盖过隐性 1，ID 小者胜 | 理解 | 阶段 5 |
-| [GB/T 27930 握手](assets/gbt-27930-handshake.svg) | 四段骨架示意：需求跟随，超时停充。秒和安培不是国标摘录 | 分析 | 阶段 5 |
+| [GB/T 27930 握手](assets/gbt-27930-handshake.svg) | 四段流程示意：需求跟随，超时停充。秒和安培不是国标摘录 | 分析 | 阶段 5 |
 | [UART 字节状态机](assets/uart-byte-machine.svg) | 找帧头、收长度、对 CRC；坏帧计数后重新同步 | 应用 | 阶段 5 §5.2 |
 | [Modbus RTU 静默划帧](assets/modbus-rtu-silence.svg) | 帧间 3.5 字符结束一帧；帧内超过 1.5 字符则丢帧 | 理解 | 阶段 5 §5.3 |
 | [BLE MTU 与重组](assets/ble-mtu-reassembly.svg) | 默认 MTU 23 把长帧切碎；谈大之后仍要按长度拼回去 | 理解 | 阶段 5 §5.5 |
