@@ -54,7 +54,7 @@
   title: 差分对：差模放大、共模抑制
   chapter: 11
   anchor: demo8
-  one_line: 差分对不是把尾电流变多，而是重新分配它：总量始终 1 mA，零差模时两管各 0.5 mA。输入各 ±10 mV 即差模 20 mV 时已偏离直线；差模再大，一边接近独占，线性范围就到头了。→
+  one_line: 差分对重新分配同一份尾电流，总量始终 1 mA，零差模时两管各 0.5 mA。输入各 ±10 mV 即差模 20 mV 时已偏离直线；差模再大，一边接近独占，线性范围就到头了。→
     正文 第 11 章
   static_svg: assets/svg-v2/ch11-diff-steer-v2.svg
 - id: anim-009
@@ -199,7 +199,7 @@
   title: 峰值检测：单向记忆
   chapter: 12
   anchor: demo27
-  one_line: 灰波创新高，绿线立刻跳上跟住；灰波回落，绿线平台守住，泄放电阻让它缓缓遗忘。只许上不许下，这就是峰值表和 AGC 的心脏。→ 正文 12.6 峰值检测
+  one_line: 灰波创新高时，绿线立即跟随；灰波回落后，绿线保持峰值，泄放电阻让它缓慢下降。输出只跟随上升、不跟随下降，这是峰值检测和 AGC 的基本工作方式。→ 正文 12.6 峰值检测
   static_svg: assets/svg/peak-detector.svg
 - id: anim-029
   file: p5-00-part5.md

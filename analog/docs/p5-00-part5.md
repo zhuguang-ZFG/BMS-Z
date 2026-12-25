@@ -90,7 +90,7 @@ Falstad 交互：`Circuits → 555 Timer Chip → Astable Multivibrator`
 
 <p align="center"><img src="assets/svg-v2/ch11-diff-steer-v2.svg" width="720" alt="差分电压重新分配同一份尾电流。负差模把电流分给右管，总量仍是 1 mA。 零差模时两管各得 0.5 mA。 各输入 ±10 mV 对应差模 20 mV，已偏离直线近似。 大差模让一边接近独占，不能无限线性放大。 示意匹配 BJT，集电流和 1 mA，VT=26 mV；忽略基流与 Early 效应。"></p>
 
-**看点**：差分对不是把尾电流变多，而是重新分配它：总量始终 1 mA，零差模时两管各 0.5 mA。输入各 ±10 mV 即差模 20 mV 时已偏离直线；差模再大，一边接近独占，线性范围就到头了。→ 正文 [第 11 章](p2-01-ch11.md#ch11)
+**看点**：差分对重新分配同一份尾电流，总量始终 1 mA，零差模时两管各 0.5 mA。输入各 ±10 mV 即差模 20 mV 时已偏离直线；差模再大，一边接近独占，线性范围就到头了。→ 正文 [第 11 章](p2-01-ch11.md#ch11)
 
 ## 5.9 乙类推挽与交越失真 <a id="demo9"></a>
 
@@ -210,7 +210,7 @@ Falstad 交互：`Circuits → 555 Timer Chip → Astable Multivibrator`
 
 <p align="center"><img src="assets/svg/peak-detector.svg" width="720" alt="峰值检测SVG动画"></p>
 
-**看点**：灰波创新高，绿线立刻跳上跟住；灰波回落，绿线平台守住，泄放电阻让它缓缓遗忘。只许上不许下，这就是峰值表和 AGC 的心脏。→ 正文 [12.6 峰值检测](p2-02-ch12.md#ch12)
+**看点**：灰波创新高时，绿线立即跟随；灰波回落后，绿线保持峰值，泄放电阻让它缓慢下降。输出只跟随上升、不跟随下降，这是峰值检测和 AGC 的基本工作方式。→ 正文 [12.6 峰值检测](p2-02-ch12.md#ch12)
 
 ## 5.28 反相 Buck-Boost：正进负出 <a id="demo28"></a>
 
