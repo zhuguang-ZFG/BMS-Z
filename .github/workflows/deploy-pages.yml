@@ -12,9 +12,12 @@ on:
     # BMS*.html 是仓库根上由站点托管的那一页（BMS学习路径.html）：它的相对路径引用
     # 会被 copy-site-assets.mjs 改写，改写规则和它自己改了都得重新发布才算数。
     # 用通配而不是中文文件名，避免过滤规则在非 ASCII 路径上匹配不到。
-    paths: ["docs/**", "analog/**", "bms-book/**", "book/**", "BMS*.md", "BMS*.html",
-            "package.json", "package-lock.json", ".github/workflows/deploy-pages.yml",
-            ".github/scripts/check_pages.py", ".github/scripts/check_search.mjs"]
+    # assets/whiteboard/** 会由 prepareWhiteboardMedia 写成站点白板视频与字幕；
+    # 只改源资产不触发部署，线上仍会留旧视频。
+    paths: ["docs/**", "analog/**", "bms-book/**", "book/**", "assets/whiteboard/**",
+            "BMS*.md", "BMS*.html", "package.json", "package-lock.json",
+            ".github/workflows/deploy-pages.yml", ".github/scripts/check_pages.py",
+            ".github/scripts/check_search.mjs"]
   workflow_dispatch:
     inputs:
       collection_base_run:
