@@ -130,6 +130,7 @@ visual-ship: visual-check
 	$(PY) -B scripts/audit_visual_density.py --gate
 
 test-browser:
+	$(PY) -B -m unittest discover -s scripts -p "test_calcs.py" -v
 	$(PY) -B -m unittest discover -s scripts -p "test_visual_player.py" -v
 	$(PY) -B -m unittest discover -s scripts -p "test_reading_journey.py" -v
 	$(PY) -B -m unittest discover -s scripts -p "test_diagnostic.py" -v
