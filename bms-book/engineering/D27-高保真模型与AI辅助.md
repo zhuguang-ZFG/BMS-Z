@@ -61,7 +61,7 @@ python code/engineering/modeling/d27_fidelity_ai.py
 
 - 保真阶梯 4 级，每级外推禁止词表非空；
 - AI 留痕种子 1 条，审计 verdict `pass`，findings 0；其产物为文档路径且不在任何 experiment 的 tests/script 中（AI 产物不承载可执行证据）；
-- claims evidence 全仓 232 条（91 条 claim 的 evidence 引用实读），无 AI 产物路径进入任何实验的脚本或测试栏。
+- claims evidence 全仓 236 条（91 条 claim 的 evidence 引用实读），无 AI 产物路径进入任何实验的脚本或测试栏。
 
 ## D27.8 验收边界
 
