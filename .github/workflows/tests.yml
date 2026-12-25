@@ -229,6 +229,11 @@ jobs:
   # 内容的围栏一条不删（remotion-smoke 除外：video/ 不在迁移范围）。
   analog-static:
     name: 卷 I 静态单元与内容闸
+    # 这条链不是数据依赖：全文件没有 download-artifact，本站点由下面的
+    # 「站点可构建性」自己重建。needs 换来的是"同一时刻只排一个 job"——
+    # 托管 runner 一次只接走一两个，其余 15 分钟后以 not acquired 被取消
+    # （见本文件顶部注释）。所以别把它当冗余删掉；站点红时想让静态门仍然出结果，
+    # 正确做法是把要提前的断言搬进更靠前的 job（字体覆盖就是这么搬的）。
     needs: site-build
     runs-on: ubuntu-24.04
     steps:
@@ -252,6 +257,13 @@ jobs:
       - name: 站点可构建性（先于整书测试）
         working-directory: analog
         run: python scripts/build_site.py --build
+      # index-terms.yml 是手写策展数据，正文标题改一个字（哪怕只是数字与单位之间
+      # 补个空格）站点生成的 id 就变，锚点随之失配。这条断言只出现在印刷装配里，
+      # 而 print16k 跑一趟 7–8 分钟；站点刚在上面建好，--no-build 直接复用，
+      # 18 秒出结果（#163 的 149-01c → 149-01-c 就是这么漏到印刷步骤才炸的）。
+      - name: 印刷装配与索引锚点
+        working-directory: analog
+        run: python analog-book/build_print_book.py --no-build
       - name: 静态单元、docs 对账与站点源自洽
         working-directory: analog
         run: make test-static
