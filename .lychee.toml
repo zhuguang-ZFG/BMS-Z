@@ -204,16 +204,13 @@
 #   本身 503——按来源 IP 的域名级拦截，既不是 404，也没有下架证据。
 #   只排这 5 条路径，doi.org 与 link.springer.com 的其他条目继续受检；正文引用全部
 #   保留。T2 月查点验，源站恢复后移出重检并记 run 号。
-# hmsemi.com（2026-12-25，main links run 51626157222，合并提交 931f912a）：
-#   DW01A 规格书 PDF 在 11 个文件里共 23 处，两轮全部 TIMEOUT（20 s），0 条 404。
-#   本机家宽复验：DNS 正常（121.43.237.111），TCP 443 直连 6 s 超时、curl 15 s 返
-#   000，首页与 PDF 同时不可达——源站级暂不可用，与 highstar.com / batteryarchive.org
-#   同类临时豁免，非死链。只排这一份 PDF，hmsemi.com 的其他路径继续受检；正文链接
-#   全部保留。T2 月查点验，恢复后移出重检并记 run 号。
-# exclude 当前为 24 个域名 + 17 条按路径排（glossary-merged.md 为 prepare-book.mjs
+# hmsemi.com（2026-12-25 复验后移出）：DW01A 规格书 PDF 的两轮 20 s 超时已在当天恢复——
+#   本机首页 200 / 2.8 s、PDF 200 / 0.24 s，正文 11 个文件 23 处引用重新受巡检。
+#   按本文件既有做法，移出不必留注释；这一段留着只为交代这条为什么曾经在清单里。
+# exclude 当前为 24 个域名 + 16 条按路径排（glossary-merged.md 为 prepare-book.mjs
 # 构建期物化，检出态不存在；与 check_docs.py 同口径，成品站点由 check_pages 兜底）。
 accept = ["200..=299", "401", "403", "412", "418", "429", "440"]
-exclude = ['nxp\.com', 'analog\.com', 'eet-china\.com', 'dangdang\.com', 'szlib\.org\.cn', 'st\.com', 'e2e\.ti\.com', 'ptacts\.uspto\.gov', 'batterydesign\.net', 'doc\.embedfire\.com', 'tao\.hvcis\.com', '912688\.com', 'faradion\.co\.uk', 'aibangsib\.com', 'epever\.com\.cn', 'sigrok\.org', 'youtube\.com', 'youtube-nocookie\.com', 'opac\.app\.nbpu\.edu\.cn', 'mocha-java\.uccs\.edu', 'highstar\.com', 'batteryarchive\.org', 'meters\.uni-trend\.com', 'gdzrlj\.com', 'github\.com/zhuguang-ZFG/BMS-Z/blob/', 'doi\.org/10\.1149/1\.2113792', 'doi\.org/10\.1149/1\.2221597', 'doi\.org/10\.1016/j\.joule\.2022\.02\.007', 'doi\.org/10\.1149/1945-7111/ace4fa', 'www\.gnu\.org/licenses/gpl-faq\.html', 'www\.jk-bms\.com/Upload/2023-11-28/1721585163\.pdf', 'www\.21ic\.com/tags/bms', 'docs/glossary-merged\.md', 'openstd\.samr\.gov\.cn/bzgk/std/newGbInfo', 'www\.hklongwei\.com/product/177\.html', 'hmsemi\.com/downfile/DW01A\.PDF', 'doi\.org/10\.1038/s41560-023-01208-9', 'doi\.org/10\.1557/mrs\.2014\.234', 'link\.springer\.com/book/10\.1007/978-1-4020-6945-1', 'link\.springer\.com/book/10\.1007/978-3-662-53071-9', 'link\.springer\.com/book/10\.1007/978-981-15-0248-4']
+exclude = ['nxp\.com', 'analog\.com', 'eet-china\.com', 'dangdang\.com', 'szlib\.org\.cn', 'st\.com', 'e2e\.ti\.com', 'ptacts\.uspto\.gov', 'batterydesign\.net', 'doc\.embedfire\.com', 'tao\.hvcis\.com', '912688\.com', 'faradion\.co\.uk', 'aibangsib\.com', 'epever\.com\.cn', 'sigrok\.org', 'youtube\.com', 'youtube-nocookie\.com', 'opac\.app\.nbpu\.edu\.cn', 'mocha-java\.uccs\.edu', 'highstar\.com', 'batteryarchive\.org', 'meters\.uni-trend\.com', 'gdzrlj\.com', 'github\.com/zhuguang-ZFG/BMS-Z/blob/', 'doi\.org/10\.1149/1\.2113792', 'doi\.org/10\.1149/1\.2221597', 'doi\.org/10\.1016/j\.joule\.2022\.02\.007', 'doi\.org/10\.1149/1945-7111/ace4fa', 'www\.gnu\.org/licenses/gpl-faq\.html', 'www\.jk-bms\.com/Upload/2023-11-28/1721585163\.pdf', 'www\.21ic\.com/tags/bms', 'docs/glossary-merged\.md', 'openstd\.samr\.gov\.cn/bzgk/std/newGbInfo', 'www\.hklongwei\.com/product/177\.html', 'doi\.org/10\.1038/s41560-023-01208-9', 'doi\.org/10\.1557/mrs\.2014\.234', 'link\.springer\.com/book/10\.1007/978-1-4020-6945-1', 'link\.springer\.com/book/10\.1007/978-3-662-53071-9', 'link\.springer\.com/book/10\.1007/978-981-15-0248-4']
 
 timeout = 20
 retry_wait_time = 4
