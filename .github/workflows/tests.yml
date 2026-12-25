@@ -45,6 +45,15 @@ jobs:
       # 只统计散文：代码、公式、标签先切掉，紧凑写法在那里是合法的。
       - name: 数值与单位之间的空格
         run: python .github/scripts/check_unit_spacing.py --gate
+      # 字体子集是从全量正文切的：改文案、改 SVG 字幕都可能引入子集里没有的字。
+      # 同一条断言在「卷 I 静态单元与内容闸」的四件套对账里也有，但那个 job
+      # needs: site-build——站点一红就整段跳过，#168 那次缺字就是这样被藏到最后
+      # 才由 book 的 20 分钟预检抓到。这里提到最靠前的 job，20 秒报出来。
+      # brotli 是读 WOFF2 的硬依赖（analog-book/requirements.txt 里也有）。
+      - name: 卷 I 字体字形覆盖
+        run: |
+          pip install "fonttools>=4.47,<5" "brotli>=1.1,<2"
+          python analog/scripts/subset_fonts.py --check
       # 加强覆盖：导航生成物不可手改漂移；新增 runner 输入，需审阅。
       - name: Curriculum navigation drift
         run: python tools/gen_curriculum_pages.py --check
