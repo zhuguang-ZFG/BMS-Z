@@ -1,0 +1,47 @@
+<svg aria-labelledby="title" aria-describedby="desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-label="评审关口四步链：核对带编号的设计与验证产物、回到原始证据、留可查记录，再记「已通过」；只留结论会断开回链">
+  <title id="title">评审关口：从「已通过」回到原始证据</title>
+  <desc id="desc">评审关口四步链：核对带编号的设计与验证产物、回到原始证据、留可查记录，再记「已通过」；只留结论会断开回链</desc>
+  <rect x="0" y="0" width="960" height="380" fill="#fffdf5"/>
+  <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a">评审关口：结论之前先看原件</text>
+  <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65">进入下一阶段前核对带编号的设计与验证产物；产品评审与排故一样，要能回到原始证据。</text>
+
+  <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="92" width="198" height="124" rx="14" fill="#e4f0df" stroke="#377b60" stroke-width="2"/>
+    <text x="52" y="120" font-size="16" font-weight="800" fill="#293b3a">① 核对编号产物</text>
+    <text x="52" y="145" font-size="13" fill="#626d65">需求、用例、报告与数据</text>
+    <text x="52" y="166" font-size="13" fill="#626d65">各自有版本与哈希</text>
+    <text x="52" y="192" font-size="12" fill="#377b60">缺件就不进下一关</text>
+
+    <rect x="270" y="92" width="198" height="124" rx="14" fill="#e4f0df" stroke="#377b60" stroke-width="2"/>
+    <text x="286" y="120" font-size="16" font-weight="800" fill="#293b3a">② 回到原始证据</text>
+    <text x="286" y="145" font-size="13" fill="#626d65">从结论反查测量记录</text>
+    <text x="286" y="166" font-size="13" fill="#626d65">与对应验证工况</text>
+    <text x="286" y="192" font-size="12" fill="#377b60">证明被测对象一致</text>
+
+    <rect x="504" y="92" width="198" height="124" rx="14" fill="#e4f0df" stroke="#377b60" stroke-width="2"/>
+    <text x="520" y="120" font-size="16" font-weight="800" fill="#293b3a">③ 记录四要素</text>
+    <text x="520" y="145" font-size="13" fill="#626d65">谁审、审了哪版</text>
+    <text x="520" y="166" font-size="13" fill="#626d65">依据哪份证据、何时</text>
+    <text x="520" y="192" font-size="12" fill="#377b60">可复查而非只签名</text>
+
+    <rect x="738" y="92" width="186" height="124" rx="14" fill="#eee6d5" stroke="#176b73" stroke-width="2"/>
+    <text x="754" y="120" font-size="16" font-weight="800" fill="#293b3a">④ 记「已通过」</text>
+    <text x="754" y="145" font-size="13" fill="#626d65">结论落在证据之后</text>
+    <text x="754" y="166" font-size="13" fill="#626d65">关联前三项编号</text>
+    <text x="754" y="192" font-size="12" fill="#176b73">放行可追溯</text>
+
+    <g stroke="#377b60" stroke-width="2.5" fill="none">
+      <line x1="236" y1="154" x2="266" y2="154"/>
+      <polyline points="259,148 266,154 259,160"/>
+      <line x1="470" y1="154" x2="500" y2="154"/>
+      <polyline points="493,148 500,154 493,160"/>
+      <line x1="704" y1="154" x2="734" y2="154"/>
+      <polyline points="727,148 734,154 727,160"/>
+    </g>
+
+    <rect x="36" y="252" width="888" height="80" rx="12" fill="#fbefc7" stroke="#926717" stroke-width="2"/>
+    <text x="56" y="280" font-size="15" font-weight="800" fill="#926717">反例：只留下「已通过」</text>
+    <text x="56" y="306" font-size="13" fill="#626d65">找不到对应的设计版本、用例与原始数据时，评审结论无法复核；5 分钟内查不到原件就说明关口没过（26.10）。</text>
+    <text x="24" y="362" font-size="12" fill="#626d65">教学流程示意 / 非实拍；关口编号与证据要求沿用 §26.4、§26.8、§26.11。</text>
+  </g>
+</svg>

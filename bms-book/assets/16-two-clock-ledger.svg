@@ -1,0 +1,54 @@
+<svg aria-labelledby="title" aria-describedby="desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-label="老化两支的账：SEI 膜厚按平方根增长为 25、35、45 nm，析锂当量直线在第 240 圈以 36 nm 追上；循环支 1026 与 2736 EFC 分别损耗 4.0% 与 17.4%">
+  <title id="title">老化两支的账：平方根与直线的交点</title>
+  <desc id="desc">老化两支的账：SEI 膜厚按平方根增长为 25、35、45 nm，析锂当量直线在第 240 圈以 36 nm 追上；循环支 1026 与 2736 EFC 分别损耗 4.0% 与 17.4%</desc>
+  <rect x="0" y="0" width="960" height="380" fill="#fffdf5"/>
+  <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a">老化两支的账：平方根与直线在哪里相交</text>
+  <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65">教学式来自 §16.10 的 aging_ledger.py；横轴为循环圈数 N，纵轴为示意膜厚（nm）。</text>
+
+  <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif">
+    <text x="80" y="86" font-size="15" font-weight="800" fill="#176b73">SEI 膜厚 δ = 5 + 2√N nm</text>
+    <text x="540" y="86" font-size="15" font-weight="800" fill="#926717">析锂当量 0.15N 追上 SEI</text>
+
+    <g stroke="#cfc6b2" stroke-width="1">
+      <line x1="80" y1="290" x2="440" y2="290"/>
+      <line x1="80" y1="110" x2="80" y2="290"/>
+      <line x1="540" y1="290" x2="900" y2="290"/>
+      <line x1="540" y1="110" x2="540" y2="290"/>
+    </g>
+    <polyline points="80,272 102,242 170,200 282,164 440,128" fill="none" stroke="#176b73" stroke-width="3.5"/>
+    <g fill="#176b73">
+      <circle cx="170" cy="200" r="4.5"/>
+      <circle cx="282" cy="164" r="4.5"/>
+      <circle cx="440" cy="128" r="4.5"/>
+    </g>
+    <g font-size="12" fill="#293b3a">
+      <text x="152" y="190">100 圈 · 25 nm</text>
+      <text x="258" y="153">225 圈 · 35 nm</text>
+      <text x="342" y="122">400 圈 · 45 nm</text>
+    </g>
+    <g font-size="12" fill="#626d65">
+      <text x="58" y="294">0</text>
+      <text x="162" y="308">100</text>
+      <text x="272" y="308">225</text>
+      <text x="426" y="308">400</text>
+      <text x="60" y="116">50</text>
+      <text x="80" y="326">N / 圈</text>
+    </g>
+
+    <polyline points="540,272 630,200 756,163 900,128" fill="none" stroke="#176b73" stroke-width="3.5"/>
+    <line x1="540" y1="290" x2="900" y2="136" stroke="#926717" stroke-width="3.5"/>
+    <circle cx="756" cy="160" r="6" fill="#926717"/>
+    <text x="666" y="150" font-size="12.5" font-weight="700" fill="#926717">约第 240 圈 · 36 nm</text>
+    <text x="666" y="168" font-size="12" fill="#626d65">析锂当量追上 SEI</text>
+    <g font-size="12" fill="#626d65">
+      <text x="522" y="294">0</text>
+      <text x="618" y="308">100</text>
+      <text x="742" y="308">240</text>
+      <text x="886" y="308">400</text>
+      <text x="540" y="326">N / 圈</text>
+    </g>
+
+    <rect x="36" y="338" width="888" height="30" rx="8" fill="#e4f0df" stroke="#377b60" stroke-width="1.2"/>
+    <text x="52" y="358" font-size="13" fill="#293b3a">循环支 20·(n/3000)^1.5 %：1026 EFC → 4.0%，2736 EFC → 17.4%；私家车 SOH ≈ 81%（日历 15% + 循环 4%）。</text>
+  </g>
+</svg>
