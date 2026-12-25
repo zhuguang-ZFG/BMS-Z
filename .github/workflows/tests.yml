@@ -66,6 +66,19 @@ jobs:
             case "$slug" in *.*) continue;; esac
             python lesson_review.py --slug "$slug" --check
           done
+      # 正文改写后必须同步重生的还有这几份账本：视觉文本替换记录（记录里的正文、
+      # 图注与字数要与已发布文本一致）、视觉资产 manifest、README/BOOK、animations.yml
+      # 与实验包 zip。它们此前只在 analog-static（排在 20+ 分钟的 site-build 之后）
+      # 里对账——2026-12-25 #168 的 5 条记录漂移就是这么藏到第 25 分钟才红。
+      # 这些检查只读 docs 与 YAML，不依赖站点产物；pyyaml 之外全是标准库。
+      - name: 视觉记录与 docs 派生数据
+        run: |
+          pip install "pyyaml>=6,<7"
+          python -B analog/scripts/test_visual_text_replacement.py
+          python -B analog/scripts/check_visual_manifest.py
+          python analog/scripts/build_readme.py --check
+          python analog/scripts/build_book_data.py --check
+          python analog/scripts/build_lab_packages.py --check
       # 加强覆盖：导航生成物不可手改漂移；新增 runner 输入，需审阅。
       - name: Curriculum navigation drift
         run: python tools/gen_curriculum_pages.py --check
