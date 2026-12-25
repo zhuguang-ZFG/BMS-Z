@@ -79,6 +79,20 @@ jobs:
           python analog/scripts/build_readme.py --check
           python analog/scripts/build_book_data.py --check
           python analog/scripts/build_lab_packages.py --check
+      # 卷 I 的文档链接、无障碍与章节契约此前散在 analog-static（排在 20+ 分钟的
+      # site-build 之后）；套话闸与章节契约甚至不在根 CI 里。这些检查全是标准库、
+      # 只读 docs，合计约 2 秒：跨页锚点、动画回链、图片 alt/emoji、19 章六槽契约
+      # 与套话零命中在第一个 job 当场报。
+      - name: 卷 I 文档链接、无障碍与章节契约
+        working-directory: analog
+        run: |
+          python -B scripts/check_chapter_contract.py docs/p[1-4]*-ch*.md
+          python -B scripts/check_ai_slop.py docs/p[1-4]*-ch*.md
+          python -B -m unittest discover -s scripts -p "test_chapter_contract.py"
+          python -B -m unittest discover -s scripts -p "test_ai_slop.py"
+          python -B scripts/test_docs_links.py
+          python -B scripts/test_readme_links.py
+          python -B scripts/test_a11y.py
       # 加强覆盖：导航生成物不可手改漂移；新增 runner 输入，需审阅。
       - name: Curriculum navigation drift
         run: python tools/gen_curriculum_pages.py --check
