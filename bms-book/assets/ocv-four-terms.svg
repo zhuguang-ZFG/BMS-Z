@@ -3,6 +3,7 @@
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="417.6pt" viewBox="0 0 720 417.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <title>OCV 四项叠加与斜率</title>
+  <desc>左图：合成 OCV 由基准 3.2 V、中段斜率 0.8·soc、低端 tanh 与高端 tanh 四项依次叠出，SOC 0.5 处为 3.7500 V，SOC 0 处为 2.9690 V；右图：斜率 dOCV/dSOC 在 SOC 0.05 冲到 6.8 V/SOC、中段 0.8 V/SOC，同一 5 mV 误差分别换算 0.07 与 0.63 个百分点 SOC</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>

@@ -3,6 +3,7 @@
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="446.4pt" viewBox="0 0 720 446.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <title>参数错与传感器偏置的残差指纹</title>
+  <desc>左图：EKF 的 R0 写成十倍时，按放电电流分组的新息中位数等于 ΔR0 乘以电流偏离稳态 −2 A 的量（679/538/354/230 mV），稳态 −2 A 恰是这条过原点直线的零点；右图：电压读数加 50 mV 时残差长期接近零，SOC 估计偏高约 6 个百分点，直到 SOC 估到 100% 后残差才升到约 40 mV</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
