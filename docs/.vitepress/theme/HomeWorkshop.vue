@@ -46,10 +46,12 @@ const resources = [
   { label: '备器材', details: '按阶段列出的预算清单', link: '/budget' },
 ]
 
-// 首屏路由卡新增入口：识别保护板/NTC（阶段 2 主线）、开线检测/卡值/接触器粘连（阶段 3 主线）。
+// 首屏路由卡入口与落地正文逐项对齐：阶段 2 主线、阶段 3 主线、第 20 课、阶段 6 主线。
 const beginnerEntries = [
   { title: '识别保护板/NTC（B+/P-/背靠背 MOS）', link: pageLink('/stages/stage-2-主线-单节保护板') },
-  { title: '开线检测/卡值/接触器粘连', link: pageLink('/stages/stage-3-主线-AFE与采样') },
+  { title: 'AFE 开线检测与采样数据可信度', link: pageLink('/stages/stage-3-主线-AFE与采样') },
+  { title: '卡值与反馈卡住：故障回放', link: pageLink('/course/20-faults') },
+  { title: '接触器粘连与高压隔离', link: pageLink('/stages/stage-6-主线-高压与安全') },
 ]
 </script>
 

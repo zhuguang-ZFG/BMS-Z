@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="充电机输出电流分成电芯净充电电流与附件消耗电流，说明截止电流必须绑定测点">
+<svg aria-labelledby="title" aria-describedby="desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="充电机输出电流分成电芯净充电电流与附件消耗电流，说明截止电流必须绑定测点">
+  <title id="title">充电机输出电流分成电芯净充电电流与附件消耗电流，说明截止电流必须绑定测点</title>
+  <desc id="desc">充电机输出电流分成电芯净充电电流与附件消耗电流，说明截止电流必须绑定测点</desc>
   <rect width="960" height="360" fill="#fffdf5"/>
   <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a" letter-spacing="0.5px">同样是安培，测点不同，满充结论就不同</text>
   <text x="24" y="55" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">50 Ah 包的 0.05C 截止线为 2.5 A；示例中充电机输出 4.5 A，附件消耗 2.0 A，电芯净充电正好 2.5 A。</text>

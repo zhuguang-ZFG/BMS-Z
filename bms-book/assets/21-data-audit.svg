@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="行级体检流水线：八道闸门抓到越界电压、恒值卡死、时间戳倒错三类瑕疵">
+<svg aria-labelledby="title" aria-describedby="desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="行级体检流水线：八道闸门抓到越界电压、恒值卡死、时间戳倒错三类瑕疵">
+  <title id="title">行级体检流水线</title>
+  <desc id="desc">行级体检流水线：八道闸门抓到越界电压、恒值卡死、时间戳倒错三类瑕疵</desc>
   <rect x="0" y="0" width="960" height="400" fill="#fffdf5"/>
   <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a" letter-spacing="0.5px">行级体检：八道闸门，三次命中</text>
   <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">40 行合成 CC 放电日志，注入 3 类瑕疵；每道闸门对应 data_audit.py 里的一行判断式（教学合成值）。</text>

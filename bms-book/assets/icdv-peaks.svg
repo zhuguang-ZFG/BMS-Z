@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="dQ/dV 两座峰：新鲜 3.40 与 3.68 V，老化峰高乘 0.65、右移 30 mV">
+<svg aria-labelledby="title" aria-describedby="desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="dQ/dV 两座峰：新鲜 3.40 与 3.68 V，老化峰高乘 0.65、右移 30 mV">
+  <title id="title">dQ/dV 两座峰</title>
+  <desc id="desc">dQ/dV 两座峰：新鲜 3.40 与 3.68 V，老化峰高乘 0.65、右移 30 mV</desc>
   <rect x="0" y="0" width="960" height="360" fill="#fffdf5"/>
   <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a" letter-spacing="0.5px">dQ/dV：两座峰的老化指纹</text>
   <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">合成教学曲线（stage-4 §4.6 示意高斯）；跑 code/ic_dv.py 复算。</text>

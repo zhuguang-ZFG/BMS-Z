@@ -43,7 +43,7 @@
     }
     @media (prefers-reduced-motion: reduce) { .bms-spark, .bms-success, .bms-doodle { display: none; } }
 </style>
-  <g transform="scale(.833333)">
+  <g transform="scale(0.8333333333)"><g transform="scale(.833333)">
   <rect width="960" height="520" rx="24" fill="#f7f2e5"/>
   <text x="42" y="48" font-size="24" font-weight="800">在线辨识：有激励才更新，过验证才上线</text>
   <text x="42" y="76" font-size="14" fill="#626d65">参数更新不是每拍都做。静置或平稳小电流时，方程提供不了足够信息。</text>
@@ -92,4 +92,4 @@
   <path class="sketch" d="M40 458 C208 444 348 470 520 452 S798 444 920 458"/>
   <text x="480" y="492" text-anchor="middle" font-size="14" fill="#626d65">辨识结果先是候选参数。通过围栏和趋势验证，才允许进入控制与 SOP 计算。</text>
   </g>
-</svg>
+</g></svg>

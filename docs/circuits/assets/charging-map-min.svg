@@ -41,7 +41,7 @@
     }
     @media (prefers-reduced-motion: reduce) { .bms-spark, .bms-success, .bms-doodle { display: none; } }
 </style>
-  <g transform="scale(.833333)">
+  <g transform="scale(0.8333333333)"><g transform="scale(.833333)">
   <rect width="960" height="540" rx="24" fill="#f7f2e5"/>
   <text x="40" y="46" font-size="24" font-weight="800">充电地图：先查格点，再让四道上限取最小</text>
   <text x="40" y="74" font-size="14" fill="#626d65">示意 2 Ah 电芯。所有温度、倍率和电压边界都必须换成目标电芯的规格与验证结果。</text>
@@ -84,4 +84,4 @@
   <text x="480" y="471" text-anchor="middle" font-size="18" font-weight="800">允许充电电流 = min（析锂，温度，电压，SOP）</text>
   <text x="480" y="496" text-anchor="middle" font-size="13" fill="#626d65">报给充电机的数必须是这一拍真实允许的上限</text>
   </g>
-</svg>
+</g></svg>

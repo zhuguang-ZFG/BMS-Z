@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="诊断会话状态机：默认、扩展、编程三态，security gate 把守编程会话">
+<svg aria-labelledby="title" aria-describedby="desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="诊断会话状态机：默认、扩展、编程三态，security gate 把守编程会话">
+  <title id="title">诊断会话状态机</title>
+  <desc id="desc">诊断会话状态机：默认、扩展、编程三态，security gate 把守编程会话</desc>
   <rect x="0" y="0" width="960" height="360" fill="#fffdf5"/>
   <text x="24" y="32" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="800" fill="#293b3a" letter-spacing="0.5px">诊断会话状态机</text>
   <text x="24" y="54" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#626d65" letter-spacing="0.3px">0x10 负责切换；编程会话由 security gate 把守，任何切换都清零安全状态。</text>
