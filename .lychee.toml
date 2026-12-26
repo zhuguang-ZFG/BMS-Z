@@ -207,10 +207,14 @@
 # hmsemi.com（2026-12-25 复验后移出）：DW01A 规格书 PDF 的两轮 20 s 超时已在当天恢复——
 #   本机首页 200 / 2.8 s、PDF 200 / 0.24 s，正文 11 个文件 23 处引用重新受巡检。
 #   按本文件既有做法，移出不必留注释；这一段留着只为交代这条为什么曾经在清单里。
-# exclude 当前为 24 个域名 + 17 条按路径排（glossary-merged.md 为 prepare-book.mjs
+# pure.bit.edu.cn/zh/persons/rui-xiong（2026-12-26，PR #181，links run 51892020073）：
+#   两轮均报 TLS 证书过期（notAfter 2026-12-25 23:59:59 UTC），本机 Python 默认 TLS
+#   校验复现 certificate has expired。保留 HTTPS 原始出处，不关闭证书校验。
+#   仅按该路径临时排除，T2 月查复验证书与正文；恢复后移出重检，其他路径继续受检。
+# exclude 当前为 24 个域名 + 18 条按路径排（glossary-merged.md 为 prepare-book.mjs
 # 构建期物化，检出态不存在；与 check_docs.py 同口径，成品站点由 check_pages 兜底）。
 accept = ["200..=299", "401", "403", "412", "418", "429", "440"]
-exclude = ['nxp\.com', 'analog\.com', 'eet-china\.com', 'dangdang\.com', 'szlib\.org\.cn', 'st\.com', 'e2e\.ti\.com', 'ptacts\.uspto\.gov', 'batterydesign\.net', 'doc\.embedfire\.com', 'tao\.hvcis\.com', '912688\.com', 'faradion\.co\.uk', 'aibangsib\.com', 'epever\.com\.cn', 'sigrok\.org', 'youtube\.com', 'youtube-nocookie\.com', 'opac\.app\.nbpu\.edu\.cn', 'mocha-java\.uccs\.edu', 'highstar\.com', 'batteryarchive\.org', 'meters\.uni-trend\.com', 'gdzrlj\.com', 'github\.com/zhuguang-ZFG/BMS-Z/blob/', 'doi\.org/10\.1149/1\.2113792', 'doi\.org/10\.1149/1\.2221597', 'doi\.org/10\.1016/j\.joule\.2022\.02\.007', 'doi\.org/10\.1149/1945-7111/ace4fa', 'www\.gnu\.org/licenses/gpl-faq\.html', 'www\.jk-bms\.com/Upload/2023-11-28/1721585163\.pdf', 'www\.21ic\.com/tags/bms', 'docs/glossary-merged\.md', 'openstd\.samr\.gov\.cn/bzgk/std/newGbInfo', 'www\.hklongwei\.com/product/177\.html', 'doi\.org/10\.1038/s41560-023-01208-9', 'doi\.org/10\.1557/mrs\.2014\.234', 'link\.springer\.com/book/10\.1007/978-1-4020-6945-1', 'link\.springer\.com/book/10\.1007/978-3-662-53071-9', 'link\.springer\.com/book/10\.1007/978-981-15-0248-4', 'docs\.espressif\.com/projects/esp-idf/zh_CN/latest/']
+exclude = ['nxp\.com', 'analog\.com', 'eet-china\.com', 'dangdang\.com', 'szlib\.org\.cn', 'st\.com', 'e2e\.ti\.com', 'ptacts\.uspto\.gov', 'batterydesign\.net', 'doc\.embedfire\.com', 'tao\.hvcis\.com', '912688\.com', 'faradion\.co\.uk', 'aibangsib\.com', 'epever\.com\.cn', 'sigrok\.org', 'youtube\.com', 'youtube-nocookie\.com', 'opac\.app\.nbpu\.edu\.cn', 'mocha-java\.uccs\.edu', 'highstar\.com', 'batteryarchive\.org', 'meters\.uni-trend\.com', 'gdzrlj\.com', 'github\.com/zhuguang-ZFG/BMS-Z/blob/', 'doi\.org/10\.1149/1\.2113792', 'doi\.org/10\.1149/1\.2221597', 'doi\.org/10\.1016/j\.joule\.2022\.02\.007', 'doi\.org/10\.1149/1945-7111/ace4fa', 'www\.gnu\.org/licenses/gpl-faq\.html', 'www\.jk-bms\.com/Upload/2023-11-28/1721585163\.pdf', 'www\.21ic\.com/tags/bms', 'docs/glossary-merged\.md', 'openstd\.samr\.gov\.cn/bzgk/std/newGbInfo', 'www\.hklongwei\.com/product/177\.html', 'doi\.org/10\.1038/s41560-023-01208-9', 'doi\.org/10\.1557/mrs\.2014\.234', 'link\.springer\.com/book/10\.1007/978-1-4020-6945-1', 'link\.springer\.com/book/10\.1007/978-3-662-53071-9', 'link\.springer\.com/book/10\.1007/978-981-15-0248-4', 'docs\.espressif\.com/projects/esp-idf/zh_CN/latest/', 'pure\.bit\.edu\.cn/zh/persons/rui-xiong']
 
 timeout = 20
 retry_wait_time = 4
