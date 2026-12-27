@@ -94,7 +94,8 @@ pre { padding: .8em 1em; overflow-x: auto; font: .9em/1.55 Consolas, "Liberation
 pre code { font-family: inherit; background: none; padding: 0; overflow-wrap: normal; }
 table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse;
   width: 100%; margin: 1em 0; font-size: .95rem; }
-mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+mjx-container[display="true"] { display: block; max-width: 100%;
+  overflow-x: auto; overflow-y: hidden; }
 mjx-container:not([display="true"]) { display: inline-block; max-width: 100%;
   overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
 th, td { border: 1px solid var(--line); padding: .35em .6em; text-align: left; }
