@@ -31,11 +31,6 @@ def landing_page(release, files):
         volumes.append(
             f'<section class="volume"><p class="index">卷 {escape(volume["id"])}</p><h3>{escape(volume["title"])}</h3><p>{escape(volume.get("subtitle", ""))}</p>{links}</section>'
         )
-    report = (
-        '<a href="combined-build-report.json">合集构建记录</a>'
-        if release.get("combined_report")
-        else ""
-    )
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -89,5 +84,5 @@ def landing_page(release, files):
 <a class="route" href="../book/10-模型OCV四项.html"><span class="route-no">03</span><div><h3>只看电压，能猜出电量吗？</h3><p>拆开开路电压、端电压与 SOC，再看模型能补上什么。</p><small>卷二 10–13 章 · 从一张曲线走到状态估计</small></div><span aria-hidden="true">↗</span></a>
 <p class="reading-note">留一页空白做手记：<strong>我的猜测 → 我的计算 → 证据 → 还不能证明什么。</strong></p></section>
 <section aria-labelledby="volumes-title" class="separate"><p class="index">分卷阅读</p><h2 id="volumes-title">也可以一次只带走一卷。</h2><p>HTML 可离线查看公式、插图与交互；PDF 适合整页阅读；EPUB 支持随字号重排。</p><div class="volumes">{"".join(volumes)}</div></section>
-<section class="verification" aria-label="版本与文件校验"><h2>把这一版收好</h2><p>v{escape(release["version"])} · 稳定下载地址与版本文件均在上方。校验值用于核对下载是否完整。</p><nav aria-label="校验文件"><a href="SHA256SUMS.txt">SHA-256 校验清单</a><a href="downloads.json">文件与版本清单</a>{report}</nav><p class="fine">16K 印刷分册随 <a href="https://github.com/zhuguang-ZFG/BMS-Z/releases">GitHub Release</a> 工件提供。</p></section></main>
+<section class="verification" aria-label="版本与文件校验"><h2>把这一版收好</h2><p>v{escape(release["version"])} · 稳定下载地址与版本文件均在上方。校验值用于核对下载是否完整。</p><nav aria-label="校验文件"><a href="SHA256SUMS.txt">SHA-256 校验清单</a><a href="downloads.json">文件与版本清单</a><a href="combined-build-report.json">合集构建记录</a></nav><p class="fine">16K 印刷分册随 <a href="https://github.com/zhuguang-ZFG/BMS-Z/releases">GitHub Release</a> 工件提供。</p></section></main>
 <footer><a href="../reading.html">← 返回书籍与阅读路线</a><span>文档 CC BY-SA 4.0 · 代码 MIT</span></footer></div></body></html>"""

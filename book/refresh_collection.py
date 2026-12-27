@@ -11,6 +11,8 @@ import subprocess
 import sys
 import tarfile
 
+from build_combined import build_collection
+
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {
     ".github/scripts/check_search.mjs",
@@ -82,13 +84,10 @@ def main():
         restored.append(dest.relative_to(ROOT).as_posix())
     if len(set(restored)) != 6:
         raise ValueError("必须恢复两卷全部六份文件")
-    run(sys.executable, "book/build_combined.py")
-    report_path = ROOT / "book/dist/combined/combined-build-report.json"
-    report = json.loads(report_path.read_text(encoding="utf-8"))
-    report["source_release"] = {"run_id": run_id, "git_commit": sha,
-                                "report_sha256": digest(old_report),
-                                "unchanged_volume_files": restored}
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    build_collection(source_release={
+        "run_id": run_id, "git_commit": sha, "report_sha256": digest(old_report),
+        "unchanged_volume_files": restored,
+    })
     run(sys.executable, "book/downloads.py", "--site-dir", str(site))
     # Search checks compare the published index with generated source pages.
     # A fresh checkout has none of these ignored pages; restore them from the

@@ -58,27 +58,33 @@ def _display_size(size: int) -> str:
     return f"{size} B"
 
 
-def load_release() -> dict:
-    manifest = json.loads((BOOK / "manifest.json").read_text(encoding="utf-8"))
-    title = manifest.get("title")
-    subtitle = manifest.get("subtitle")
-    version = manifest.get("version")
+def load_release(path: Path | None = None) -> dict:
+    """成书预检和下载发布共用同一份总清单结构校验。"""
+    try:
+        manifest = json.loads((path or BOOK / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise DownloadError(f"无法读取 book/manifest.json：{exc}") from exc
+    if not isinstance(manifest, dict):
+        raise DownloadError("book/manifest.json 必须是 JSON 对象")
     volumes = manifest.get("volumes")
-    if not isinstance(title, str) or not title.strip():
-        raise DownloadError("book/manifest.json 缺丛书 title")
-    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
-        raise DownloadError(f"book/manifest.json 的 version 非法：{version!r}")
-    if not isinstance(volumes, list) or not volumes:
-        raise DownloadError("book/manifest.json 缺 volumes")
-    for volume in volumes:
-        if not isinstance(volume, dict) or not volume.get("title"):
-            raise DownloadError(f"book/manifest.json 的卷登记非法：{volume!r}")
+    if not isinstance(volumes, list) or not all(isinstance(v, dict) for v in volumes):
+        raise DownloadError("book/manifest.json 的 volumes 必须是卷对象数组")
     ids = [volume.get("id") for volume in volumes]
     expected_ids = list(VOLUME_SLUG)
     if ids != expected_ids:
         raise DownloadError(f"book/manifest.json 的卷清单应为 {expected_ids!r}，实际为 {ids!r}")
-    return {"title": title, "subtitle": subtitle or "", "version": version,
-            "volumes": volumes}
+    for volume in volumes:
+        if not isinstance(volume.get("title"), str) or not volume["title"].strip():
+            raise DownloadError(f"book/manifest.json 缺卷 {volume['id']} title")
+        if not isinstance(volume.get("subtitle", ""), str):
+            raise DownloadError(f"book/manifest.json 的卷 {volume['id']} subtitle 必须是字符串")
+    title = manifest.get("title")
+    version = manifest.get("version")
+    if not isinstance(title, str) or not title.strip():
+        raise DownloadError("book/manifest.json 缺丛书 title")
+    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise DownloadError(f"book/manifest.json 的 version 非法：{version!r}")
+    return manifest
 
 
 def collect_files(release: dict) -> list[dict]:
@@ -117,12 +123,43 @@ def collect_files(release: dict) -> list[dict]:
     return files
 
 
+def _check_report(report: dict, files: list[dict]) -> None:
+    """按卷目录和文件名核对暂存内容，不能按同名的 book.epub / book-a4.pdf 合并。"""
+    if not isinstance(report, dict) or not isinstance(report.get("generated_at"), str):
+        raise DownloadError("合集构建记录缺少生成时间")
+    expected = {"inputs": {}, "outputs": {}}
+    for item in files:
+        if item["kind"] == "html":
+            continue
+        section = "outputs" if item["volume"] == "combined" else "inputs"
+        expected[section][f"{item['volume']}/{item['source'].name}"] = item
+    for section, remaining in expected.items():
+        entries = report.get(section, [])
+        if not isinstance(entries, list) or len(entries) != len(remaining):
+            raise DownloadError(f"合集构建记录 {section} 与下载文件数量不匹配，请重新构建合集")
+        for entry in entries:
+            if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+                raise DownloadError(f"合集构建记录 {section} 缺少有效路径")
+            name = entry["path"].removeprefix("book/dist/")
+            item = remaining.pop(name, None)
+            if (item is None or entry.get("sha256") != item["sha256"]
+                    or ("bytes" in entry and entry["bytes"] != item["bytes"])):
+                raise DownloadError(f"合集构建记录 {section} 与 {name} 不匹配，请重新构建合集")
+
+
 def build_downloads(site_dir: Path) -> dict:
     """把两卷产物发布到 site_dir/downloads，返回机器可读清单。"""
     release = load_release()
     files = collect_files(release)
 
     with staged_directory(site_dir / "downloads") as staging_dir:
+        report_path = COMBINED_DIR / "combined-build-report.json"
+        staged_report = staging_dir / report_path.name
+        try:
+            shutil.copyfile(report_path, staged_report)
+            report = json.loads(staged_report.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise DownloadError(f"无法读取合集构建记录，请重新构建合集：{exc}") from exc
         payload = []
         sums = []
         for item in files:
@@ -131,7 +168,9 @@ def build_downloads(site_dir: Path) -> dict:
             shutil.copyfile(item["source"], staged_latest)
             item["sha256"] = _sha256(staged_latest)
             item["bytes"] = staged_latest.stat().st_size
-            shutil.copyfile(staged_latest, staging_dir / item["versioned"])
+        _check_report(report, files)
+        for item in files:
+            shutil.copyfile(staging_dir / item["latest"], staging_dir / item["versioned"])
             digest = item["sha256"]
             payload.append({
                 "volume": item["volume"], "volume_title": item["volume_title"],
@@ -142,20 +181,10 @@ def build_downloads(site_dir: Path) -> dict:
             sums.append(f"{digest} *{item['versioned']}")
 
         metadata = {"title": release["title"], "version": release["version"], "files": payload}
-        report_path = COMBINED_DIR / "combined-build-report.json"
-        if report_path.is_file():
-            staged_report = staging_dir / report_path.name
-            shutil.copyfile(report_path, staged_report)
-            report = json.loads(staged_report.read_text(encoding="utf-8"))
-            recorded = {Path(item["path"]).name: item["sha256"] for item in report["outputs"]}
-            for item in files:
-                if item["volume"] == "combined" and recorded.get(item["source"].name) != item["sha256"]:
-                    raise DownloadError("合集构建记录与下载文件不匹配，请重新构建合集")
-            digest = _sha256(staged_report)
-            sums.append(f"{digest} *{report_path.name}")
-            metadata["combined_build_report"] = {"file": report_path.name, "sha256": digest,
-                                                 "generated_at": report["generated_at"]}
-            release["combined_report"] = True
+        digest = _sha256(staged_report)
+        sums.append(f"{digest} *{report_path.name}")
+        metadata["combined_build_report"] = {"file": report_path.name, "sha256": digest,
+                                             "generated_at": report["generated_at"]}
         (staging_dir / "downloads.json").write_text(
             json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8", newline="\n")
