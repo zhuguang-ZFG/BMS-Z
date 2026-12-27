@@ -405,7 +405,9 @@ def test_cover_has_a_clear_title_art_and_publication_hierarchy_on_each_format():
 def test_formulas_and_figures_work_offline(artifact):
     doc, text = artifact
     assert "mjx-container" in text
-    assert 'data-mml-node="merror"' not in text
+    # MathJax's stylesheet contains a selector named "merror"; only an actual
+    # rendered error node (<g data-mml-node="merror">) is a content failure.
+    assert not re.search(r'<g[^>]*\bdata-mml-node="merror"', text)
     assert not doc.scripts
     assert doc.images
     assert all(img["src"].startswith(("data:image/svg+xml;base64,", "data:image/jpeg;base64,", "data:image/png;base64,", "data:image/webp;base64,")) for img in doc.images)

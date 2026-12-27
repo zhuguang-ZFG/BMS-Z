@@ -588,7 +588,7 @@ def check_stage_counts() -> list[str]:
     return problems
 
 
-# 全库动画张数是人手写的，散在七个文件里、25 处：README 四句 + 三处中文数字锚点、门户
+# 全库动画张数是人手写的，散在六个文件里、22 处：README 四句 + 三处中文数字锚点、门户
 # HTML 五句、动画索引正文一句 + 标题与目录三处中文数字、路线图 SVG 的 desc／步骤卡／底栏
 # 胶囊三句、文档站首页三句、站点 description 与构建注释两句、Obsidian 说明一句。
 # 147→148 那轮漂过：README 和索引跟着改，门户 HTML、路线图动画、社交卡位图还写 147
@@ -686,6 +686,18 @@ def check_animation_claims(total: int) -> list[str]:
                 f"{rel}: 该有 {want} 处写全库动画张数，正则只捞到 {len(hits)} 处"
                 f"（写法被改了吗？改了要把正则一起补上，别留空门）"
             )
+    # docs/维护说明.md 不在 ANIM_CLAIM_FILES 里（它保留了 147/148 等历史示例），
+    # 但当前口径仍要钉住：文件数/处数由本模块现算，避免维护文档自己再漂一次。
+    maint = ROOT / "docs" / "维护说明.md"
+    if maint.is_file():
+        text = maint.read_text(encoding="utf-8")
+        expected = (
+            f"**{total} 张动画",
+            f"{len(ANIM_CLAIM_FILES)} 个文件、{sum(ANIM_CLAIM_EXPECT.values())} 处",
+        )
+        for needle in expected:
+            if needle not in text:
+                problems.append(f"docs/维护说明.md: 缺少当前口径「{needle}」")
     return problems
 
 
@@ -719,6 +731,7 @@ def check_svg_index(svgs: list[Path]) -> list[str]:
 # 清单点数，正好漏掉新加的那条——所以让脚本去数配置文件。
 EXCLUDE_DOCS = ("README.md", "docs/维护说明.md", "docs/共建任务板.md")
 COUNT_RE = re.compile(r"(\d+)\s*个[^。\n]{0,40}域名")
+MONTH_SCOPE_RE = re.compile(r"月查范围就是[^。\n]*现在这\s*(\d+)\s*个")
 
 # lychee 的抓取范围就是仓库里的 *.md 与 *.html，这道账用同一套口径，
 # 免得「检查器看见的链接」与「巡检看见的链接」又是两拨。
@@ -811,6 +824,11 @@ def check_lychee_exclude() -> list[str]:
                 problems.append(
                     f"{rel}: 写着 {n} 个域名，exclude 按域名排的有 {len(hosts)} 个"
                     f"（另有 {len(domains) - len(hosts)} 条按路径排，不占月查的数）"
+                )
+        for n in MONTH_SCOPE_RE.findall(text):
+            if int(n) != len(hosts):
+                problems.append(
+                    f"{rel}: 月查范围写着现在这 {n} 个，exclude 按域名排的有 {len(hosts)} 个"
                 )
     maint = (ROOT / "docs" / "维护说明.md").read_text(encoding="utf-8")
     for d in sorted(domains):
@@ -1202,6 +1220,23 @@ def check_local_gate_lists() -> list[str]:
                 problems.append(
                     f"CONTRIBUTING.md 写「{mm.group(0)}」，两份脚本现数的是 {want}——"
                     f"全表 {total} 步、头注释点名本地专属 {m_local} 道"
+                )
+
+        maint = (ROOT / RELEASE_DOC).read_text(encoding="utf-8")
+        for rx, label, want in (
+            (PRE_STEPS_RE, "和 CI 对齐的那几步", total - m_local),
+            (POST_STEPS_RE, "只在本地跑的那几步", m_local),
+            (LOCAL_NOUN_RE, "只在本地跑的那几样", m_local),
+        ):
+            mm = rx.search(maint)
+            if not mm:
+                problems.append(
+                    f"{RELEASE_DOC}: 找不到「{label}」的数（{rx.pattern}）——"
+                    "维护说明也要写当前口径"
+                )
+            elif cn_or_int(mm.group(1)) != want:
+                problems.append(
+                    f"{RELEASE_DOC} 写「{mm.group(0)}」，两份脚本现数的是 {want}"
                 )
 
     for rel, text in (

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 本地一键复跑 CI 全部检查门（与 .github/workflows/tests.yml 对齐）。
 # 用法：bash scripts/local-gates.sh
+# 首次运行：bash scripts/setup-local-gates.sh
 # FAIL 使退出码非零；工具缺失记 SKIP，不算失败。CI 才是真门禁。
 # 本地专属的门：「生成图对账」（CI 的 numpy 跟着 requirements 区间走，浮点微差会
 # 让无关 PR 变红）、「社交卡对账」（要系统里的中文字体，runner 上没有）、

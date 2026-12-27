@@ -23,6 +23,15 @@ function repoRoot() {
 const ROOT = repoRoot()
 const ENGINEERING = path.join(ROOT, 'bms-book/engineering')
 
+// MathJax's SVG wrapper creates `mjx-<random>` ids through Math.random().
+// This renderer is a standalone build step: seed the PRNG so a second build
+// from unchanged sources is byte-identical.
+let randomState = 0x6d2b79f5
+Math.random = () => {
+  randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0
+  return randomState / 0x100000000
+}
+
 function readJson(rel) {
   try {
     return JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'))

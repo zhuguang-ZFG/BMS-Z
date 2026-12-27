@@ -17,9 +17,9 @@ on:
     # curriculum/** 是课程图与生成页面的源；只改源文件也必须当场跑漂移检查。
     # assets/whiteboard/** 是 VitePress 白板媒体的源：prepareWhiteboardMedia 读取
     # 它并写入 docs/public/whiteboard-media，不触发本工作流就无法发现坏引用/缺字段。
-    paths: ["code/**", "curriculum/**", "docs/**", "tools/**", "bms-book/**", "book/**", "analog/**", "assets/whiteboard/**", "README.md", "CONTRIBUTING.md", "BMS*.html", "BMS*.md", "ruff.toml", "package.json", "package-lock.json", "challenges/**", ".github/workflows/tests.yml", ".github/scripts/**", ".lychee.toml"]
+    paths: ["code/**", "curriculum/**", "docs/**", "tools/**", "bms-book/**", "book/**", "analog/**", "assets/whiteboard/**", "README.md", "CONTRIBUTING.md", "BMS*.html", "BMS*.md", "ruff.toml", "package.json", "package-lock.json", ".npmrc", "challenges/**", ".github/workflows/**", ".github/scripts/**", ".github/DISCUSSION_TEMPLATE/**", "scripts/**", "CHANGELOG.md", ".lychee.toml"]
   pull_request:
-    paths: ["code/**", "curriculum/**", "docs/**", "tools/**", "bms-book/**", "book/**", "analog/**", "assets/whiteboard/**", "README.md", "CONTRIBUTING.md", "BMS*.html", "BMS*.md", "ruff.toml", "package.json", "package-lock.json", "challenges/**", ".github/workflows/tests.yml", ".github/scripts/**", ".lychee.toml"]
+    paths: ["code/**", "curriculum/**", "docs/**", "tools/**", "bms-book/**", "book/**", "analog/**", "assets/whiteboard/**", "README.md", "CONTRIBUTING.md", "BMS*.html", "BMS*.md", "ruff.toml", "package.json", "package-lock.json", ".npmrc", "challenges/**", ".github/workflows/**", ".github/scripts/**", ".github/DISCUSSION_TEMPLATE/**", "scripts/**", "CHANGELOG.md", ".lychee.toml"]
 
 jobs:
   # 四个 job 同时排队时，托管 runner 往往只接走一两个，其余在约 15 分钟后

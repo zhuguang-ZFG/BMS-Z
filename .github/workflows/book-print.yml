@@ -12,6 +12,7 @@ on:
       - "docs/**"
       - "package.json"
       - "package-lock.json"
+      - ".npmrc"
       - ".github/workflows/book-print.yml"
   pull_request:
     paths:
@@ -21,6 +22,7 @@ on:
       - "docs/**"
       - "package.json"
       - "package-lock.json"
+      - ".npmrc"
       - ".github/workflows/book-print.yml"
   workflow_dispatch:
 
