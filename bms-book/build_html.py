@@ -901,6 +901,41 @@ def _cover_markup(cover_src: str, version: str) -> str:
 </header>'''
 
 
+_MJX_STYLE_MARKER = 'mjx-container[jax="SVG"] {'
+_MJX_STYLE_CLOSE = '\n      }\n      '
+
+
+def _dedupe_mathjax_styles(doc: str) -> str:
+    """Keep MathJax's per-formula wrapper rules without copying its CSS 414 times.
+
+    markdown-it-mathjax3 wraps every equation in a scoped <style> that embeds the
+    complete SVG stylesheet. The scoped wrapper is needed for display:contents and
+    assistive MathML, but the stylesheet is identical. Move one global copy into
+    <head> and leave only the per-formula wrapper in the body.
+    """
+    styles = list(re.finditer(r"<style>(.*?)</style>", doc, re.S))
+    replacements: list[tuple[re.Match[str], str]] = []
+    global_css: str | None = None
+    for match in styles:
+        body = match.group(1)
+        if "#mjx-" not in body or _MJX_STYLE_MARKER not in body:
+            continue
+        start = body.find(_MJX_STYLE_MARKER)
+        if not body.endswith(_MJX_STYLE_CLOSE):
+            return doc
+        candidate = body[start:-len(_MJX_STYLE_CLOSE)]
+        if global_css is None:
+            global_css = candidate
+        elif candidate != global_css:
+            return doc
+        replacements.append((match, body[:start].rstrip() + _MJX_STYLE_CLOSE))
+    if not replacements or global_css is None:
+        return doc
+    for match, body in reversed(replacements):
+        doc = doc[:match.start()] + f"<style>{body}</style>" + doc[match.end():]
+    return doc.replace("</head>", f"<style>{global_css}</style>\n</head>", 1)
+
+
 def main(fit: dict[str, int] | None = None) -> None:
     """生成单文件 HTML；fit 为章号（data-chapter-no）→紧排级别，由 PDF 逐级排版回填。"""
     fit = fit or {}
@@ -1078,7 +1113,7 @@ def main(fit: dict[str, int] | None = None) -> None:
 </html>
 """
     out = DIST / "bms-book.html"
-    out.write_text(doc, encoding="utf-8")
+    out.write_text(_dedupe_mathjax_styles(doc), encoding="utf-8")
     for message in emblems.warnings:
         print(f"warn  {message}")
     print(f"built {out} ({out.stat().st_size} bytes, {index} chapters)")
