@@ -16,9 +16,8 @@ import json
 import re
 import shutil
 from pathlib import Path
-from uuid import uuid4
 
-from assemble import BOOK, DIST, VOLUME_DIR, BuildError
+from assemble import BOOK, DIST, VOLUME_DIR, BuildError, staged_directory
 from combined_front import cover_png
 from download_page import ASSETS, landing_page
 
@@ -59,18 +58,6 @@ def _display_size(size: int) -> str:
     return f"{size} B"
 
 
-def _make_sibling_dir(parent: Path, prefix: str) -> Path:
-    """在同级分配一个继承父目录 Windows ACL 的临时目录。"""
-    for _ in range(8):
-        candidate = parent / f"{prefix}{uuid4().hex}"
-        try:
-            candidate.mkdir()
-            return candidate
-        except FileExistsError:
-            continue
-    raise DownloadError(f"无法在 {parent} 下分配临时目录")
-
-
 def load_release() -> dict:
     manifest = json.loads((BOOK / "manifest.json").read_text(encoding="utf-8"))
     title = manifest.get("title")
@@ -84,8 +71,12 @@ def load_release() -> dict:
     if not isinstance(volumes, list) or not volumes:
         raise DownloadError("book/manifest.json 缺 volumes")
     for volume in volumes:
-        if volume.get("id") not in VOLUME_SLUG or not volume.get("title"):
+        if not isinstance(volume, dict) or not volume.get("title"):
             raise DownloadError(f"book/manifest.json 的卷登记非法：{volume!r}")
+    ids = [volume.get("id") for volume in volumes]
+    expected_ids = list(VOLUME_SLUG)
+    if ids != expected_ids:
+        raise DownloadError(f"book/manifest.json 的卷清单应为 {expected_ids!r}，实际为 {ids!r}")
     return {"title": title, "subtitle": subtitle or "", "version": version,
             "volumes": volumes}
 
@@ -131,20 +122,16 @@ def build_downloads(site_dir: Path) -> dict:
     release = load_release()
     files = collect_files(release)
 
-    output_dir = site_dir / "downloads"
-    if output_dir.exists() and (not output_dir.is_dir() or output_dir.is_symlink()):
-        raise DownloadError(f"输出路径不是受控目录：{output_dir}")
-    output_dir.parent.mkdir(parents=True, exist_ok=True)
-    staging_dir = _make_sibling_dir(output_dir.parent, f".{output_dir.name}-staging-")
-    backup_dir: Path | None = None
-    try:
+    with staged_directory(site_dir / "downloads") as staging_dir:
         payload = []
         sums = []
         for item in files:
-            item["sha256"] = _sha256(item["source"])
-            item["bytes"] = item["source"].stat().st_size
-            shutil.copyfile(item["source"], staging_dir / item["latest"])
-            shutil.copyfile(item["source"], staging_dir / item["versioned"])
+            # 源产物可能被并行构建替换；两个文件名和清单共用同一份暂存内容。
+            staged_latest = staging_dir / item["latest"]
+            shutil.copyfile(item["source"], staged_latest)
+            item["sha256"] = _sha256(staged_latest)
+            item["bytes"] = staged_latest.stat().st_size
+            shutil.copyfile(staged_latest, staging_dir / item["versioned"])
             digest = item["sha256"]
             payload.append({
                 "volume": item["volume"], "volume_title": item["volume_title"],
@@ -157,13 +144,14 @@ def build_downloads(site_dir: Path) -> dict:
         metadata = {"title": release["title"], "version": release["version"], "files": payload}
         report_path = COMBINED_DIR / "combined-build-report.json"
         if report_path.is_file():
-            report = json.loads(report_path.read_text(encoding="utf-8"))
+            staged_report = staging_dir / report_path.name
+            shutil.copyfile(report_path, staged_report)
+            report = json.loads(staged_report.read_text(encoding="utf-8"))
             recorded = {Path(item["path"]).name: item["sha256"] for item in report["outputs"]}
             for item in files:
                 if item["volume"] == "combined" and recorded.get(item["source"].name) != item["sha256"]:
                     raise DownloadError("合集构建记录与下载文件不匹配，请重新构建合集")
-            shutil.copyfile(report_path, staging_dir / report_path.name)
-            digest = _sha256(report_path)
+            digest = _sha256(staged_report)
             sums.append(f"{digest} *{report_path.name}")
             metadata["combined_build_report"] = {"file": report_path.name, "sha256": digest,
                                                  "generated_at": report["generated_at"]}
@@ -179,22 +167,7 @@ def build_downloads(site_dir: Path) -> dict:
         for name in ("download.css", "download.js"):
             shutil.copyfile(ASSETS / name, staging_dir / name)
         (staging_dir / "collection-cover.png").write_bytes(cover_png())
-
-        if output_dir.exists():
-            backup_dir = _make_sibling_dir(output_dir.parent, f".{output_dir.name}-backup-")
-            backup_dir.rmdir()
-            output_dir.replace(backup_dir)
-        try:
-            staging_dir.replace(output_dir)
-        except OSError:
-            if backup_dir is not None and backup_dir.exists():
-                backup_dir.replace(output_dir)
-            raise
-        if backup_dir is not None:
-            shutil.rmtree(backup_dir, ignore_errors=True)
-        return metadata
-    finally:
-        shutil.rmtree(staging_dir, ignore_errors=True)
+    return metadata
 
 
 def main() -> int:
@@ -204,7 +177,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         result = build_downloads(args.site_dir)
-    except (OSError, json.JSONDecodeError, DownloadError) as exc:
+    except (OSError, json.JSONDecodeError, BuildError) as exc:
         parser.error(str(exc))
     print(f"downloads -> {args.site_dir / 'downloads'} "
           f"（{result['title']} v{result['version']}，{len(result['files'])} 件）")
