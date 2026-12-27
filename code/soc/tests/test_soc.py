@@ -129,14 +129,42 @@ def test_rest_anchor_tolerates_current_noise():
 
 
 def test_full_anchor_fires_only_at_cv_cutoff():
-    """满充锚点只认"电压高位 + 衰减中的充电电流"：CV 截止才复位 1.0；
+    """满充锚点只认"电压高位 + 衰减中的充电电流 + 持续 CV 窗口"；
     电流为零（非充电）或仍是 CC 大电流都不得触发。"""
     est = CoulombWithResets(0.90, 10.0)
-    assert est.step(0.3, 4.20, 1.0) == 1.0          # 0<0.3A<0.5A 截止, 4.20>4.15
+    assert est.step(0.3, 4.20, 60.0) == 1.0         # 0<0.3A<0.5A 截止, 4.20>4.15
     est = CoulombWithResets(0.90, 10.0)
     assert est.step(0.0, 4.20, 1.0) != 1.0          # 无充电电流 → 不触发
     est = CoulombWithResets(0.90, 10.0)
     assert est.step(4.0, 4.20, 1.0) != 1.0          # CC 大电流 → 不触发
+
+
+def test_full_anchor_requires_cv_hold_and_plausible_voltage():
+    """单拍低流高压和超出量程的电压都不能伪造满充。"""
+    est = CoulombWithResets(0.90, 10.0)
+    assert est.step(0.3, 4.20, 59.0) != 1.0
+    assert est.step(0.3, 4.20, 1.0) == 1.0
+    est = CoulombWithResets(0.90, 10.0)
+    assert est.step(0.3, 9.0, 60.0) != 1.0
+
+
+@pytest.mark.parametrize("voltage", [0.0, np.nan, 9.0])
+def test_rest_anchor_requires_plausible_voltage(voltage):
+    """开线/NaN/超量程读数不得触发静置 OCV 复位。"""
+    est = CoulombWithResets(0.50, 10.0)
+    for _ in range(900):
+        est.step(0.0, voltage, 1.0)
+    assert est.soc == pytest.approx(0.50)
+
+
+def test_ekf_zero_variance_update_does_not_emit_nan():
+    """零观测方差是可拒绝的边界，不应把 NaN 写进状态或 NIS。"""
+    est = EKFEstimator(0.5, 10.0, 0.02, 0.015, 3000.0,
+                       q_soc=0.0, q_urc=0.0, r_volt=0.0)
+    est.P = np.zeros_like(est.P)
+    out = est.step(0.0, 4.0, 1.0)
+    assert np.isfinite(out)
+    assert np.isnan(est.last_nis)
 
 
 def test_ekf_converges_from_wrong_initial_soc():

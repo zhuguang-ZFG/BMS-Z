@@ -1,5 +1,6 @@
 ﻿# 本地一键复跑 CI 全部检查门（与 .github/workflows/tests.yml 对齐）。
 # 用法：powershell -File scripts/local-gates.ps1
+# 首次运行：powershell -NoProfile -File scripts/setup-local-gates.ps1
 # 语义：FAIL 使退出码非零；工具缺失记 SKIP（附安装提示）但不算失败，
 #       因为 CI 才是真门禁——本脚本只为提交前自查省时。
 #       本地专属的门：「生成图对账」（CI 的 numpy 跟着 requirements 区间走，

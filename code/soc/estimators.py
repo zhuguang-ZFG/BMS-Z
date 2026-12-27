@@ -9,6 +9,8 @@
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 from cell_model import ocv, docv_dsoc, _validate_capacity_ah
@@ -35,40 +37,58 @@ class CoulombOnly:
 class CoulombWithResets:
     """方案二：安时积分 + 两个校准锚点（教程 §4.2 的工程做法）。
 
-    - 满充校准：CV 段电流衰减到截止值 → 必然满电 → SOC 复位 1.0；
-    - 静置 OCV 校准：电流近似为零持续一段时间 → 端电压可信 → 查 OCV 表复位。
+    - 满充校准：CV 段电压/电流合格并持续 cv_hold_s → SOC 复位 1.0；
+    - 静置 OCV 校准：低电流持续且电压有限、落在 OCV 范围内 → 查表复位。
     """
 
     def __init__(self, soc0: float, q_assumed_ah: float,
                  cv_cutoff_a: float = 0.5, v_full: float = 4.15,
-                 rest_current_a: float = 0.05, rest_time_s: float = 900.0):
+                 rest_current_a: float = 0.05, rest_time_s: float = 900.0,
+                 cv_hold_s: float = 60.0, max_cell_v: float = 5.0):
         _validate_capacity_ah(q_assumed_ah)
+        if not math.isfinite(cv_hold_s) or cv_hold_s < 0.0:
+            raise ValueError("cv_hold_s must be finite and non-negative")
+        if not math.isfinite(max_cell_v) or max_cell_v <= v_full:
+            raise ValueError("max_cell_v must be finite and greater than v_full")
         self.soc = soc0
         self.q = q_assumed_ah
         self.cv_cutoff_a = cv_cutoff_a
         self.v_full = v_full
         self.rest_current_a = rest_current_a
         self.rest_time_s = rest_time_s
+        self.cv_hold_s = cv_hold_s
+        self.max_cell_v = max_cell_v
         self._rest_accum = 0.0
+        self._cv_accum = 0.0
 
     def step(self, current_a: float, v_meas: float, dt_s: float) -> float:
         self.soc += current_a * (dt_s / 3600.0) / self.q
 
-        # 满充校准：电压已在高位 + 电流衰减到截止值以下（CV 段尾声）
-        if v_meas > self.v_full and 0.0 < current_a < self.cv_cutoff_a:
-            self.soc = 1.0
+        # 满充校准：电压在高位、电流衰减到截止值以下，并且持续到 CV 尾声。
+        # 单拍高压/低流不构成"满充"证据，电压还必须是有限且在合理量程内。
+        cv_qualified = (
+            math.isfinite(v_meas)
+            and self.v_full < v_meas <= self.max_cell_v
+            and 0.0 < current_a < self.cv_cutoff_a
+        )
+        if cv_qualified:
+            self._cv_accum = min(self._cv_accum + dt_s, self.cv_hold_s)
             self._rest_accum = 0.0      # 充电打断静置，撤流后须重新等待 OCV 校准
-
-        # 静置 OCV 校准：电流近似为零持续足够久 → 极化消散、电压可信。
-        # 计时是双向去抖而不是"一拍超限就清零"：电流传感器有噪声时，
-        # 连续 rest_time_s 秒全部合格的概率是 (1-p)^N ≈ 0——清零式计时
-        # 会让这个锚点统计上永远触发不了（与固件去抖同一思想，教程 §3.4）。
-        elif abs(current_a) < self.rest_current_a:
-            self._rest_accum = min(self._rest_accum + dt_s, self.rest_time_s)
-            if self._rest_accum >= self.rest_time_s:
-                self.soc = self._ocv_to_soc(v_meas)
+            if self._cv_accum >= self.cv_hold_s:
+                self.soc = 1.0
         else:
-            self._rest_accum = max(0.0, self._rest_accum - 4.0 * dt_s)
+            self._cv_accum = 0.0
+            # 静置 OCV 校准：电流近似为零持续足够久 → 极化消散、电压可信。
+            # 无效电压不得推进计时，否则恢复读数后会立即借用旧窗口复位。
+            rest_voltage_valid = (
+                math.isfinite(v_meas) and ocv(0.0) <= v_meas <= ocv(1.0)
+            )
+            if abs(current_a) < self.rest_current_a and rest_voltage_valid:
+                self._rest_accum = min(self._rest_accum + dt_s, self.rest_time_s)
+                if self._rest_accum >= self.rest_time_s:
+                    self.soc = self._ocv_to_soc(v_meas)
+            else:
+                self._rest_accum = max(0.0, self._rest_accum - 4.0 * dt_s)
 
         self.soc = float(np.clip(self.soc, 0.0, 1.0))
         return self.soc
@@ -140,8 +160,13 @@ class EKFEstimator:
         S = C @ self.P @ C.T + self.R
         # 记录在更新之前：这是"这一步观测推翻了多少假设"的原话。
         self.last_innovation_v = float(residual)
-        self.last_nis = float(residual * residual / S)
-        K = self.P @ C.T / S
+        s_value = float(np.asarray(S).item())
+        if not (math.isfinite(residual) and math.isfinite(s_value) and s_value > 0.0):
+            # 零/非有限方差没有可定义的 NIS，也不能让 NaN 污染状态更新。
+            self.last_nis = float("nan")
+            return float(self.x[0])
+        self.last_nis = float(residual * residual / s_value)
+        K = self.P @ C.T / s_value
         self.x = self.x + K * residual
         self.x[0] = float(np.clip(self.x[0], 0.0, 1.0))
         self.P = (np.eye(2) - np.outer(K, C)) @ self.P

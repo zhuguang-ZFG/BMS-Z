@@ -15,9 +15,9 @@ on:
     # assets/whiteboard/** 会由 prepareWhiteboardMedia 写成站点白板视频与字幕；
     # 只改源资产不触发部署，线上仍会留旧视频。
     paths: ["docs/**", "analog/**", "bms-book/**", "book/**", "assets/whiteboard/**",
-            "BMS*.md", "BMS*.html", "package.json", "package-lock.json",
+            "BMS*.md", "BMS*.html", "package.json", "package-lock.json", ".npmrc", "tools/**",
             ".github/workflows/deploy-pages.yml", ".github/scripts/check_pages.py",
-            ".github/scripts/check_search.mjs"]
+            ".github/scripts/check_search.mjs", ".github/scripts/search-report.mjs"]
   workflow_dispatch:
     inputs:
       collection_base_run:
