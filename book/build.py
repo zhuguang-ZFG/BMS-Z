@@ -23,8 +23,8 @@ from pathlib import Path
 
 from assemble import (BOOK, DIST, EXPECTED, HTML_LIMITS_BYTES, MAX_PRINT_PAGES, PY,
                       ROOT, VOLUME_DIR, BuildError, build_html, build_site,
-                      ensure_dir, volumes)
-from downloads import build_downloads
+                      ensure_dir, report_workspace, volumes)
+from downloads import build_downloads, load_release
 from epub import build_epub
 from pdf import build_pdf
 
@@ -65,26 +65,45 @@ def capture_check(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
 
 
 def check_manifest() -> list[dict]:
-    root = json.loads((BOOK / "manifest.json").read_text(encoding="utf-8"))
     checks: list[dict] = []
 
     def record(name: str, ok: bool, detail: str) -> None:
         checks.append({"name": name, "status": "ok" if ok else "fail", "detail": detail})
 
-    record("总 manifest schema", root.get("schema") == 3,
-           f"schema={root.get('schema')}")
-    ids = [volume["id"] for volume in root.get("volumes", [])]
-    record("卷清单", ids == ["I", "II"], f"volumes={ids}")
-    for volume in root.get("volumes", []):
-        manifest_path = ROOT / volume["manifest"]
-        record(f"卷 {volume['id']} manifest 存在", manifest_path.is_file(),
-               str(manifest_path.relative_to(ROOT)))
+    try:
+        root = load_release(BOOK / "manifest.json")
+    except BuildError as exc:
+        record("总 manifest", False, str(exc))
+        return checks
+
+    record("总 manifest schema", root.get("schema") == 3, f"schema={root.get('schema')}")
+    ids = [volume["id"] for volume in root["volumes"]]
+    record("卷清单", True, f"volumes={ids}")
+    for volume in root["volumes"]:
+        relative = volume.get("manifest")
+        valid = (isinstance(relative, str) and bool(relative.strip()) and "\x00" not in relative
+                 and not Path(relative).anchor and ".." not in Path(relative).parts
+                 and (ROOT / relative).is_file())
+        record(f"卷 {volume['id']} manifest 存在", valid, str(relative))
+        spec = volume.get("print")
+        if not isinstance(spec, dict):
+            record(f"卷 {volume['id']} print", False, "印刷规格必须是对象")
+    front = root.get("shared_front_matter")
+    if not isinstance(front, list) or not all(
+        isinstance(entry, dict) and all(
+            isinstance(entry.get(key), str) and entry[key].strip() and "\x00" not in entry[key]
+            for key in ("file", "title")
+        ) for entry in front
+    ):
+        record("共享卷首", False, "shared_front_matter 必须是含 file 和 title 的对象数组")
+    if any(item["status"] == "fail" for item in checks):
+        return checks
 
     sys.path.insert(0, str(BOOK))
     from manifests.convert_bms import convert, ManifestError
 
     try:
-        converted = convert(print_spec=root["volumes"][1].get("print"))
+        converted = convert(print_spec=root["volumes"][1]["print"])
         record("BMS manifest 转换与契约校验", True,
                f"{len(converted['parts'])} parts, {len(converted['index_terms'])} terms")
         out = ensure_dir(DIST / "manifests") / "volume-2.json"
@@ -344,17 +363,33 @@ def build_check() -> int:
         "checks": checks,
         "artifacts": artifacts,
     }
-    combined_report = DIST / "combined" / "combined-build-report.json"
-    if combined_report.is_file():
-        report["combined"] = json.loads(combined_report.read_text(encoding="utf-8"))
-    ensure_dir(DIST)
-    (DIST / "build-report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report_path = DIST / "build-report.json"
+    with report_workspace(report_path) as pending:
+        combined_report = DIST / "combined" / "combined-build-report.json"
+        if combined_report.is_file():
+            report["combined"] = json.loads(combined_report.read_text(encoding="utf-8"))
+        pending.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        pending.replace(report_path)
     failed = [item for item in checks if item["status"] == "fail"]
     for item in checks:
         print(f"[{item['status']}] {item['name']}: {item['detail']}")
     print(f"报告 -> {DIST / 'build-report.json'}（{len(checks)} 项，{len(failed)} 项失败）")
     return 0 if not failed else 1
+
+
+def _build_editions(site: Path, selection: str, no_build: bool) -> None:
+    for volume in volumes(selection):
+        build_html(volume, no_build)
+        build_pdf(volume, "a4", True)
+        build_pdf(volume, "16k", True)
+        build_epub(volume, True)
+    if selection == "all":
+        import build_combined
+        if build_combined.main([]) != 0:
+            raise BuildError("合集构建失败，站点未替换")
+        build_downloads(site)
+    if build_check() != 0:
+        raise BuildError("最终审计失败，站点未替换")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -405,18 +440,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise BuildError("源文预检失败：" + "; ".join(
                     f"{item['name']}: {item['detail']}" for item in failed_sources
                 ))
-            build_site(args.no_build)
-            for volume in volumes(args.volume):
-                build_html(volume, args.no_build)
-                build_pdf(volume, "a4", True)
-                build_pdf(volume, "16k", True)
-                build_epub(volume, True)
-            if args.volume == "all":
-                import build_combined
-                if build_combined.main([]) != 0:
-                    return 1
-                build_downloads(DIST / "site")
-            return build_check()
+            build_site(args.no_build, before_publish=lambda site: _build_editions(
+                site, args.volume, args.no_build))
     except BuildError as exc:
         print(f"build error: {exc}", file=sys.stderr)
         return 1

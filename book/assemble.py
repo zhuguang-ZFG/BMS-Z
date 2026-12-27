@@ -9,8 +9,8 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
-from collections.abc import Iterator
-from contextlib import contextmanager
+from collections.abc import Callable, Iterator
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from uuid import uuid4
 
@@ -58,8 +58,24 @@ def _make_sibling_dir(parent: Path, prefix: str) -> Path:
 
 
 @contextmanager
-def staged_directory(destination: Path) -> Iterator[Path]:
-    """写入同级暂存目录；成功后整体替换，替换失败则恢复旧目录。"""
+def report_workspace(report: Path) -> Iterator[Path]:
+    """总审计和合集构建互斥写入顶层报告，避免一方覆盖另一方的记录。"""
+    ensure_dir(report.parent)
+    workspace = report.with_name(f".{report.name}.lock")
+    try:
+        workspace.mkdir()
+    except FileExistsError as exc:
+        raise BuildError(f"构建报告正在更新：{workspace}") from exc
+    try:
+        yield workspace / report.name
+    finally:
+        shutil.rmtree(workspace, ignore_errors=True)
+
+
+@contextmanager
+def staged_directory(destination: Path, *,
+                     companion: tuple[Path, Path] | None = None) -> Iterator[Path]:
+    """整体替换目录；若另有配套文件，待它也替换成功后才丢弃旧目录。"""
     if destination.is_symlink() or (destination.exists() and not destination.is_dir()):
         raise BuildError(f"输出路径不是受控目录：{destination}")
     ensure_dir(destination.parent)
@@ -67,16 +83,18 @@ def staged_directory(destination: Path) -> Iterator[Path]:
     try:
         yield staging
         backup = None
-        if destination.exists():
-            backup = _make_sibling_dir(destination.parent, f".{destination.name}-backup-")
-            backup.rmdir()
-            destination.replace(backup)
-        try:
+        with ExitStack() as rollback:
+            if destination.exists():
+                backup = _make_sibling_dir(destination.parent, f".{destination.name}-backup-")
+                backup.rmdir()
+                destination.replace(backup)
+                rollback.callback(backup.replace, destination)
             staging.replace(destination)
-        except OSError:
-            if backup is not None:
-                backup.replace(destination)
-            raise
+            if companion is not None:
+                rollback.callback(destination.replace, staging)
+                pending, target = companion
+                pending.replace(target)
+            rollback.pop_all()
         if backup is not None:
             shutil.rmtree(backup, ignore_errors=True)
     finally:
@@ -118,7 +136,7 @@ def copy_site_tree(src: Path, dst: Path) -> list[str]:
     return skipped
 
 
-def build_site(no_build: bool) -> None:
+def build_site(no_build: bool, *, before_publish: Callable[[Path], None] | None = None) -> None:
     if not no_build:
         npm = shutil.which("npm") or "npm"
         run([npm, "run", "docs:build"], cwd=ROOT)
@@ -131,6 +149,8 @@ def build_site(no_build: bool) -> None:
             skipped = copy_site_tree(src, staging)
             if skipped:
                 raise BuildError(f"站点未替换，以下条目不可读：{', '.join(skipped)}")
+            if before_publish is not None:
+                before_publish(staging)
             size = sum(path.stat().st_size for path in staging.rglob("*") if path.is_file())
     except OSError as exc:
         raise BuildError(f"站点刷新失败：{exc}") from exc
