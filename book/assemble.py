@@ -9,7 +9,10 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
@@ -40,6 +43,44 @@ def run(cmd: list[str], cwd: Path = ROOT) -> None:
 def ensure_dir(path: Path) -> Path:
     path.mkdir(parents=True, exist_ok=True)
     return path
+
+
+def _make_sibling_dir(parent: Path, prefix: str) -> Path:
+    """在同级分配一个继承父目录 Windows ACL 的临时目录。"""
+    for _ in range(8):
+        candidate = parent / f"{prefix}{uuid4().hex}"
+        try:
+            candidate.mkdir()
+            return candidate
+        except FileExistsError:
+            continue
+    raise BuildError(f"无法在 {parent} 下分配临时目录")
+
+
+@contextmanager
+def staged_directory(destination: Path) -> Iterator[Path]:
+    """写入同级暂存目录；成功后整体替换，替换失败则恢复旧目录。"""
+    if destination.is_symlink() or (destination.exists() and not destination.is_dir()):
+        raise BuildError(f"输出路径不是受控目录：{destination}")
+    ensure_dir(destination.parent)
+    staging = _make_sibling_dir(destination.parent, f".{destination.name}-staging-")
+    try:
+        yield staging
+        backup = None
+        if destination.exists():
+            backup = _make_sibling_dir(destination.parent, f".{destination.name}-backup-")
+            backup.rmdir()
+            destination.replace(backup)
+        try:
+            staging.replace(destination)
+        except OSError:
+            if backup is not None:
+                backup.replace(destination)
+            raise
+        if backup is not None:
+            shutil.rmtree(backup, ignore_errors=True)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
 
 
 def copy_artifact(src: Path, dst: Path) -> Path:
@@ -85,12 +126,15 @@ def build_site(no_build: bool) -> None:
     if not src.is_dir():
         raise BuildError(f"站点产物不存在：{src}（先跑 python book/build.py site）")
     dst = DIST / "site"
-    if dst.exists():
-        shutil.rmtree(dst)
-    skipped = copy_site_tree(src, dst)
-    if skipped:
-        print(f"警告：以下站点条目不可读，已跳过：{', '.join(skipped)}")
-    print(f"site -> {dst} ({sum(p.stat().st_size for p in dst.rglob('*') if p.is_file())} bytes)")
+    try:
+        with staged_directory(dst) as staging:
+            skipped = copy_site_tree(src, staging)
+            if skipped:
+                raise BuildError(f"站点未替换，以下条目不可读：{', '.join(skipped)}")
+            size = sum(path.stat().st_size for path in staging.rglob("*") if path.is_file())
+    except OSError as exc:
+        raise BuildError(f"站点刷新失败：{exc}") from exc
+    print(f"site -> {dst} ({size} bytes)")
 
 
 def build_html(volume: str, no_build: bool) -> None:

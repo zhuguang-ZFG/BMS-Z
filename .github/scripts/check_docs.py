@@ -40,24 +40,12 @@ MERGED_VOLUME_DIRS = {"analog"}
 
 
 def is_pruned(path: Path) -> bool:
-    """Return whether a generated/cache path should stay outside docs checks.
-
-    根目录 `tmp/` 与 `.tmp-` 前缀都是本机临时产物，整条跳过，而不是只跳 `.tmp-pytest-`：
-    那条 ignore 规则就是「本机工具留下的临时文件」的约定出处，临时目录里常有一份
-    整书 HTML 副本（如 .tmp-book-continue/bms-book.html）。只跳 pytest 那一种时，
-    这类副本会被当成仓库文件扫链接，把本地门报成几十条假死链——而 CI 的 checkout
-    里没有这些目录，于是「本地红、CI 绿」，正好是最难判断的那种红。
-    """
-    return bool(
-        PRUNED_DIRS.intersection(path.parts)
-        or ROOT / "tmp" in path.parents
-        or any(part.startswith(".tmp-") for part in path.parts)
-        # 只跳仓根 tmp/，不按目录名全局匹配：文档树里真叫 tmp 的小节不该被
-        # 顺手漏掉。仓根 tmp/ 是本机 pytest 的 --basetemp，见 .gitignore。
-        or path == TMP_ROOT
-        or TMP_ROOT in path.parents
-        or path == CODEX_ROOT
-        or CODEX_ROOT in path.parents
+    """只检查仓库根目录以下的路径，不因检出目录或其上层叫 `.tmp-*` 而漏扫。"""
+    return (
+        any(part in PRUNED_DIRS or part.startswith(".tmp-")
+            for part in path.relative_to(ROOT).parts)
+        or path.is_relative_to(TMP_ROOT)
+        or path.is_relative_to(CODEX_ROOT)
     )
 
 
