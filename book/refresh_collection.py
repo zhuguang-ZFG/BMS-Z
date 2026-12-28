@@ -121,10 +121,13 @@ def _preflight_baseline(
     if not isinstance(manifest, dict) or not isinstance(manifest.get("files"), list):
         raise ValueError("基线下载清单无效")
     record = manifest.get("combined_build_report")
-    if not isinstance(record, dict) or report_sha256 != record.get("sha256"):
+    if not isinstance(record, dict) or record.get("file") != REPORT.name:
+        raise ValueError("基线下载清单的报告条目无效")
+    if report_sha256 != record.get("sha256"):
         raise ValueError("基线构建记录哈希不匹配")
     baseline = json.loads(report.decode("utf-8"))
-    if not isinstance(baseline, dict) or baseline.get("git_commit") != sha or "source_release" in baseline:
+    if (not isinstance(baseline, dict) or baseline.get("scope") != "combined"
+            or baseline.get("git_commit") != sha or "source_release" in baseline):
         raise ValueError("基线必须是该提交的全量构建，不能串接增量发布")
 
     inputs = _baseline_inputs(baseline)
@@ -193,23 +196,33 @@ def _extract_baseline_site(
 
 def _publish_outputs(staging: Path, dist: Path, paths: tuple[Path, ...]) -> None:
     """Replace only staged outputs, rolling back completed moves on failure."""
+    if dist.is_symlink() or not dist.is_dir():
+        raise ValueError(f"正式输出根目录不能是链接或非目录：{dist}")
+    prepared = []
+    for path in paths:
+        source, target = staging / path, dist / path
+        parent = target.parent
+        if parent != dist and parent.is_symlink():
+            raise ValueError(f"正式分卷路径不能是链接：{parent}")
+        if target.is_symlink():
+            raise ValueError(f"正式产物路径不能是链接：{target}")
+        if source.is_symlink() or not (source.is_file() or source.is_dir()):
+            raise ValueError(f"暂存产物缺失或非普通文件/目录：{path}")
+        if target.exists() and (
+            (source.is_file() and not target.is_file())
+            or (source.is_dir() and not target.is_dir())
+        ):
+            raise ValueError(f"正式产物类型不匹配：{target}")
+        prepared.append((source, target, parent))
     backup = Path(mkdtemp(prefix=".collection-backup-", dir=dist))
     rollback = ExitStack()
     try:
-        for path in paths:
-            source, target = staging / path, dist / path
-            parent = target.parent
-            if parent != dist and parent.is_symlink():
-                raise ValueError(f"正式分卷路径不能是链接：{parent}")
+        for source, target, parent in prepared:
             if not parent.is_dir():
                 parent.mkdir()
                 rollback.callback(parent.rmdir)
-            if target.is_symlink():
-                raise ValueError(f"正式产物路径不能是链接：{target}")
             if target.exists():
-                if not (target.is_dir() if source.is_dir() else target.is_file()):
-                    raise ValueError(f"正式产物类型不匹配：{target}")
-                previous = backup / path
+                previous = backup / target.relative_to(dist)
                 previous.parent.mkdir(parents=True, exist_ok=True)
                 target.replace(previous)
                 rollback.callback(previous.replace, target)
