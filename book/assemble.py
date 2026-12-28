@@ -60,7 +60,10 @@ def _make_sibling_dir(parent: Path, prefix: str) -> Path:
 @contextmanager
 def report_workspace(report: Path) -> Iterator[Path]:
     """总审计和合集构建互斥写入顶层报告，避免一方覆盖另一方的记录。"""
-    ensure_dir(report.parent)
+    parent = report.parent
+    if parent.is_symlink() or (parent.exists() and not parent.is_dir()):
+        raise BuildError(f"构建报告目录不能是链接或非目录：{parent}")
+    ensure_dir(parent)
     workspace = report.with_name(f".{report.name}.lock")
     try:
         workspace.mkdir()
