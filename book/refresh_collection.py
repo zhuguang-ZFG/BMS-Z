@@ -21,10 +21,12 @@ DIST_PATH = Path("book/dist")
 DOWNLOADS = Path("downloads")
 MANIFEST = DOWNLOADS / "downloads.json"
 REPORT = DOWNLOADS / "combined-build-report.json"
-# Published routes used by site navigation, the download page and Pages checks.
+# All primary navigation destinations plus routes checked directly by Pages.
 SITE_ENTRIES = (
-    Path("index.html"), Path("reading.html"),
+    Path("index.html"), Path("reading.html"), Path("course/index.html"),
     Path("volume-1/index.html"), Path("book/00-前言.html"),
+    Path("bms-resources.html"), Path("glossary-merged.html"),
+    Path("circuits/README.html"), Path("擂台.html"),
     Path("engineering/engineering-book.html"), Path("engineering/engineering.epub"),
 )
 ALLOWED = {
