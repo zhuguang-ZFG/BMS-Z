@@ -105,6 +105,8 @@ def _preflight_baseline(
     entries = {}
     for entry in archive.getmembers():
         path = _archive_path(entry.name)
+        if not (entry.isfile() or entry.isdir()):
+            raise ValueError(f"基线制品仅允许普通文件和目录：{entry.name}")
         if path in entries:
             raise ValueError(f"基线制品路径重复：{path}")
         if path == Path(".") and not entry.isdir():
@@ -204,8 +206,8 @@ def _publish_outputs(staging: Path, dist: Path, paths: tuple[Path, ...]) -> None
     for path in paths:
         source, target = staging / path, dist / path
         parent = target.parent
-        if parent != dist and parent.is_symlink():
-            raise ValueError(f"正式分卷路径不能是链接：{parent}")
+        if parent != dist and (parent.is_symlink() or (parent.exists() and not parent.is_dir())):
+            raise ValueError(f"正式分卷路径父目录不能是链接或非目录：{parent}")
         if target.is_symlink():
             raise ValueError(f"正式产物路径不能是链接：{target}")
         if source.is_symlink() or not (source.is_file() or source.is_dir()):
