@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from traceback import clear_frames
 
 import fitz
 from reading_lab import LAB_TITLE, lab_page
@@ -20,6 +21,18 @@ from combined_front import (
 )
 
 ROWS_PER_PAGE = 22
+
+
+def _open_pdf(path: Path) -> fitz.Document:
+    try:
+        return fitz.open(path)
+    except fitz.FileDataError as exc:
+        # A failed open can retain the file stream in the exception frames,
+        # blocking staging cleanup on Windows. Keep the traceback, not its locals.
+        if exc.__cause__ is not None:
+            clear_frames(exc.__cause__.__traceback__)
+        clear_frames(exc.__traceback__)
+        raise
 
 
 def flat(page):
@@ -155,7 +168,7 @@ def page_label_rules(labels):
 
 
 def build(vol1: Path, vol2: Path, output: Path) -> dict:
-    with fitz.open(vol1) as d1, fitz.open(vol2) as d2, fitz.open() as out:
+    with _open_pdf(vol1) as d1, _open_pdf(vol2) as d2, fitz.open() as out:
         docs = [d1, d2]
         skips, chunks, front, maps, aliases = layout(docs)
         cover(out)
@@ -291,7 +304,7 @@ def build(vol1: Path, vol2: Path, output: Path) -> dict:
 
 
 def validate(path: Path, vol1: Path, vol2: Path) -> dict:
-    with fitz.open(vol1) as d1, fitz.open(vol2) as d2, fitz.open(path) as doc:
+    with _open_pdf(vol1) as d1, _open_pdf(vol2) as d2, _open_pdf(path) as doc:
         sources = [d1, d2]
         skips, chunks, front, maps, aliases = layout(sources)
         expected = front + sum(len(m) for m in maps)

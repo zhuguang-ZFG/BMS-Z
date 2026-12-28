@@ -87,19 +87,25 @@ def load_release(path: Path | None = None) -> dict:
     return manifest
 
 
-def collect_files(release: dict) -> list[dict]:
+def volume_download_name(slug: str, artifact: str) -> str:
+    """分卷稳定下载名也是选择性刷新时允许恢复的唯一来源。"""
+    return f"{slug}{Path(artifact).suffix}"
+
+
+def collect_files(release: dict, *, combined_dir: Path) -> list[dict]:
     """核对 6 件分卷产物 + 2 件合集产物齐全，缺失时整体失败。"""
     missing: list[str] = []
     files: list[dict] = []
     for volume in release["volumes"]:
         slug = VOLUME_SLUG[volume["id"]]
+        volume_dir = combined_dir.parent / VOLUME_DIR[volume["id"]].name
         for kind, artifact, label, description in FORMATS:
-            source = VOLUME_DIR[volume["id"]] / artifact
+            source = volume_dir / artifact
             if not source.is_file():
                 missing.append(f"{slug}/{artifact}")
                 continue
-            latest = f"{slug}{Path(artifact).suffix}"
-            versioned = f"{slug}-v{release['version']}{Path(artifact).suffix}"
+            latest = volume_download_name(slug, artifact)
+            versioned = volume_download_name(f"{slug}-v{release['version']}", artifact)
             files.append({
                 "volume": slug, "volume_id": volume["id"],
                 "volume_title": volume["title"],
@@ -107,7 +113,7 @@ def collect_files(release: dict) -> list[dict]:
                 "source": source, "latest": latest, "versioned": versioned,
             })
     for kind, artifact, label, description in COMBINED_FORMATS:
-        source = COMBINED_DIR / artifact
+        source = combined_dir / artifact
         if not source.is_file():
             missing.append(f"combined/{artifact}")
             continue
@@ -147,13 +153,14 @@ def _check_report(report: dict, files: list[dict]) -> None:
                 raise DownloadError(f"合集构建记录 {section} 与 {name} 不匹配，请重新构建合集")
 
 
-def build_downloads(site_dir: Path) -> dict:
+def build_downloads(site_dir: Path, *, dist: Path | None = None) -> dict:
     """把两卷产物发布到 site_dir/downloads，返回机器可读清单。"""
     release = load_release()
-    files = collect_files(release)
+    combined_dir = COMBINED_DIR if dist is None else dist / COMBINED_DIR.name
+    files = collect_files(release, combined_dir=combined_dir)
 
     with staged_directory(site_dir / "downloads") as staging_dir:
-        report_path = COMBINED_DIR / "combined-build-report.json"
+        report_path = combined_dir / "combined-build-report.json"
         staged_report = staging_dir / report_path.name
         try:
             shutil.copyfile(report_path, staged_report)
