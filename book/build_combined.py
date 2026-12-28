@@ -17,14 +17,13 @@ import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from assemble import BuildError, report_workspace, staged_directory
+from assemble import DIST, ROOT, VOLUME_DIR, BuildError, report_workspace, staged_directory
 
-ROOT = Path(__file__).resolve().parent.parent
-VOL1 = ROOT / "book/dist/volume-1/book.epub"
-VOL2 = ROOT / "book/dist/volume-2/book.epub"
-VOL1_PDF = ROOT / "book/dist/volume-1/book-a4.pdf"
-VOL2_PDF = ROOT / "book/dist/volume-2/book-a4.pdf"
-OUT_DIR = ROOT / "book/dist/combined"
+VOL1 = VOLUME_DIR["I"] / "book.epub"
+VOL2 = VOLUME_DIR["II"] / "book.epub"
+VOL1_PDF = VOLUME_DIR["I"] / "book-a4.pdf"
+VOL2_PDF = VOLUME_DIR["II"] / "book-a4.pdf"
+OUT_DIR = DIST / "combined"
 OUT = OUT_DIR / "from-analog-to-bms.epub"
 OUT_PDF = OUT_DIR / "from-analog-to-bms.pdf"
 
@@ -134,17 +133,24 @@ def fingerprint(path: Path, *, published_as: Path | None = None) -> dict:
     return {'path': name, 'bytes': path.stat().st_size, 'sha256': digest}
 
 
-def _assemble(staging: Path) -> dict:
+def _assemble(staging: Path, dist: Path) -> dict:
     from combined_epub import build as assemble_epub, validate as validate_epub
     from combined_pdf import build as assemble_pdf, validate as validate_pdf
     from epub_standard import check as check_standard
 
     pending_epub = staging / OUT.name
     pending_pdf = staging / OUT_PDF.name
-    sources = (VOL1, VOL2, VOL1_PDF, VOL2_PDF)
-    inputs = [fingerprint(p) for p in sources]
+    published_sources = (VOL1, VOL2, VOL1_PDF, VOL2_PDF)
+    sources = tuple(dist / path.relative_to(DIST) for path in published_sources)
+    vol1, vol2, vol1_pdf, vol2_pdf = sources
+
+    def fingerprint_inputs():
+        return [fingerprint(path, published_as=published)
+                for path, published in zip(sources, published_sources, strict=True)]
+
+    inputs = fingerprint_inputs()
     print('构建合集 EPUB：整理卷首与跨卷引用', flush=True)
-    epub_build = assemble_epub(VOL1, VOL2, pending_epub)
+    epub_build = assemble_epub(vol1, vol2, pending_epub)
     epub_check = validate_epub(pending_epub)
     epub_standard = check_standard(pending_epub)
     if epub_standard is not None:
@@ -155,8 +161,8 @@ def _assemble(staging: Path) -> dict:
         raise ValueError('; '.join(problems))
     print(f'PASS: EPUB {epub_check}', flush=True)
     print('构建合集 PDF：重建总目录、链接与卷号页码', flush=True)
-    pdf_build = assemble_pdf(VOL1_PDF, VOL2_PDF, pending_pdf)
-    pdf_check = validate_pdf(pending_pdf, VOL1_PDF, VOL2_PDF)
+    pdf_build = assemble_pdf(vol1_pdf, vol2_pdf, pending_pdf)
+    pdf_check = validate_pdf(pending_pdf, vol1_pdf, vol2_pdf)
     print(f'PASS: PDF {pdf_check}', flush=True)
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True,
                             text=True, check=True).stdout.strip()
@@ -164,7 +170,7 @@ def _assemble(staging: Path) -> dict:
                             text=True, check=True).stdout.splitlines()
     outputs = [fingerprint(pending_epub, published_as=OUT),
                fingerprint(pending_pdf, published_as=OUT_PDF)]
-    if inputs != [fingerprint(p) for p in sources]:
+    if inputs != fingerprint_inputs():
         raise ValueError('构建期间分卷输入发生变化；未替换正式合集')
     return {
         'schema': 1, 'scope': 'combined', 'generated_at': datetime.now(UTC).isoformat(),
@@ -178,22 +184,23 @@ def _assemble(staging: Path) -> dict:
     }
 
 
-def build_collection(*, source_release: dict | None = None) -> None:
-    report_path = OUT_DIR.parent / 'build-report.json'
+def build_collection(*, source_release: dict | None = None, dist: Path = DIST) -> None:
+    out_dir = dist / OUT_DIR.name
+    report_path = dist / 'build-report.json'
     with (report_workspace(report_path) as pending,
-          staged_directory(OUT_DIR, companion=(pending, report_path)) as staging):
+          staged_directory(out_dir, companion=(pending, report_path)) as staging):
         # 保留旧分卷审计的原始时间，不把旧检查冒充本轮全量检查。
         previous = json.loads(report_path.read_text(encoding='utf-8')) if report_path.exists() else {}
         if not isinstance(previous, dict):
             raise BuildError(f'构建报告必须是 JSON 对象：{report_path}')
-        report = _assemble(staging)
+        report = _assemble(staging, dist)
         if source_release is not None:
             report['source_release'] = source_release
         previous['combined'] = report
         (staging / 'combined-build-report.json').write_text(
             json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         pending.write_text(json.dumps(previous, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'合集与构建记录已更新 -> {OUT_DIR}')
+    print(f'合集与构建记录已更新 -> {OUT_DIR}' if dist == DIST else '合集与构建记录已暂存')
 
 
 def main(argv: list[str] | None = None) -> int:
