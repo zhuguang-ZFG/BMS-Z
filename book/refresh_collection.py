@@ -30,14 +30,13 @@ SITE_ENTRIES = (
     Path("engineering/engineering-book.html"), Path("engineering/engineering.epub"),
     Path("downloads/index.html"),
 )
+# 门禁与工作流不在白名单：改动它们时必须全量构建，避免旧分卷绕过新审计。
 ALLOWED = {
-    ".github/scripts/check_search.mjs",
-    ".github/workflows/deploy-pages.yml", "book/refresh_collection.py",
+    "book/refresh_collection.py",
     "book/build_combined.py", "book/combined_epub.py", "book/combined_pdf.py",
     "book/combined_front.py", "book/reading_lab.py", "book/download_page.py",
     "book/assets/download.css", "book/assets/download.js",
-    "book/downloads.py", "book/epub_standard.py", "book/check_compatibility.py",
-    "book/README.md", "book/REFERENCE_REVIEW.md",
+    "book/downloads.py", "book/README.md", "book/REFERENCE_REVIEW.md",
 }
 
 
