@@ -45,6 +45,11 @@ def ensure_dir(path: Path) -> Path:
     return path
 
 
+def is_link(path: Path) -> bool:
+    """路径本身是否为符号链接或 Windows junction（重解析点）。"""
+    return path.is_symlink() or bool(getattr(path, "is_junction", lambda: False)())
+
+
 def _make_sibling_dir(parent: Path, prefix: str) -> Path:
     """在同级分配一个继承父目录 Windows ACL 的临时目录。"""
     for _ in range(8):
@@ -61,7 +66,7 @@ def _make_sibling_dir(parent: Path, prefix: str) -> Path:
 def report_workspace(report: Path) -> Iterator[Path]:
     """总审计和合集构建互斥写入顶层报告，避免一方覆盖另一方的记录。"""
     parent = report.parent
-    if parent.is_symlink() or (parent.exists() and not parent.is_dir()):
+    if is_link(parent) or (parent.exists() and not parent.is_dir()):
         raise BuildError(f"构建报告目录不能是链接或非目录：{parent}")
     ensure_dir(parent)
     workspace = report.with_name(f".{report.name}.lock")
@@ -79,7 +84,7 @@ def report_workspace(report: Path) -> Iterator[Path]:
 def staged_directory(destination: Path, *,
                      companion: tuple[Path, Path] | None = None) -> Iterator[Path]:
     """整体替换目录；若另有配套文件，待它也替换成功后才丢弃旧目录。"""
-    if destination.is_symlink() or (destination.exists() and not destination.is_dir()):
+    if is_link(destination) or (destination.exists() and not destination.is_dir()):
         raise BuildError(f"输出路径不是受控目录：{destination}")
     ensure_dir(destination.parent)
     staging = _make_sibling_dir(destination.parent, f".{destination.name}-staging-")

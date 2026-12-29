@@ -13,7 +13,7 @@ import tarfile
 from tempfile import TemporaryDirectory, mkdtemp
 from typing import BinaryIO
 
-from assemble import ROOT, report_workspace
+from assemble import ROOT, is_link, report_workspace
 from build_combined import build_collection
 from downloads import COMBINED_DIR, FORMATS, VOLUME_SLUG, build_downloads, volume_download_name
 
@@ -28,6 +28,7 @@ SITE_ENTRIES = (
     Path("bms-resources.html"), Path("glossary-merged.html"),
     Path("circuits/README.html"), Path("擂台.html"),
     Path("engineering/engineering-book.html"), Path("engineering/engineering.epub"),
+    Path("downloads/index.html"),
 )
 ALLOWED = {
     ".github/scripts/check_search.mjs",
@@ -53,6 +54,19 @@ def validate_changes(paths):
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _require_plain_directory(path: Path) -> None:
+    """拒绝仓库根到目标之间已存在的链接、junction 与非目录父级。"""
+    try:
+        relative = path.relative_to(ROOT)
+    except ValueError as exc:
+        raise ValueError(f"输出目录必须位于仓库根内：{path}") from exc
+    current = ROOT
+    for part in relative.parts:
+        current = current / part
+        if is_link(current) or (current.exists() and not current.is_dir()):
+            raise ValueError(f"输出目录不能经过链接、junction 或非目录：{current}")
 
 
 def _archive_path(name: str) -> Path:
@@ -200,17 +214,28 @@ def _extract_baseline_site(
 
 def _publish_outputs(staging: Path, dist: Path, paths: tuple[Path, ...]) -> None:
     """Replace only staged outputs, rolling back completed moves on failure."""
-    if dist.is_symlink() or not dist.is_dir():
+    if is_link(dist) or not dist.is_dir():
         raise ValueError(f"正式输出根目录不能是链接或非目录：{dist}")
+    if is_link(staging) or not staging.is_dir():
+        raise ValueError(f"暂存输出根目录不能是链接或非目录：{staging}")
     prepared = []
+    seen = set()
     for path in paths:
+        if not path.parts or path.is_absolute() or ".." in path.parts:
+            raise ValueError(f"正式产物路径必须是 dist 下的相对路径：{path}")
+        if path in seen:
+            raise ValueError(f"正式产物路径重复：{path}")
+        seen.add(path)
         source, target = staging / path, dist / path
         parent = target.parent
-        if parent != dist and (parent.is_symlink() or (parent.exists() and not parent.is_dir())):
-            raise ValueError(f"正式分卷路径父目录不能是链接或非目录：{parent}")
-        if target.is_symlink():
-            raise ValueError(f"正式产物路径不能是链接：{target}")
-        if source.is_symlink() or not (source.is_file() or source.is_dir()):
+        current = dist
+        for part in parent.relative_to(dist).parts:
+            current = current / part
+            if is_link(current) or (current.exists() and not current.is_dir()):
+                raise ValueError(f"正式产物路径不能经过链接、junction 或非目录：{current}")
+        if is_link(target):
+            raise ValueError(f"正式产物路径不能是链接或 junction：{target}")
+        if is_link(source) or not (source.is_file() or source.is_dir()):
             raise ValueError(f"暂存产物缺失或非普通文件/目录：{path}")
         if target.exists() and (
             (source.is_file() and not target.is_file())
@@ -257,6 +282,9 @@ def main():
     validate_changes(run("git", "diff", "--name-only", "--no-renames", sha, "HEAD").splitlines())
     dist = ROOT / DIST_PATH
     report_path = dist / "build-report.json"
+    _require_plain_directory(dist)
+    if is_link(report_path) or (report_path.exists() and not report_path.is_file()):
+        raise ValueError(f"构建报告路径不能是链接、junction 或非普通文件：{report_path}")
     with ExitStack() as workspace:
         with TemporaryDirectory(prefix=f"collection-base-{run_id}-", dir=os.environ["RUNNER_TEMP"]) as temp:
             run("gh", "run", "download", run_id, "--repo", repo, "--name", "github-pages", "--dir", temp)
@@ -286,7 +314,7 @@ def main():
             run("node", f"docs/.vitepress/{script}.mjs")
         for path in SITE_ENTRIES:
             entry = site / path
-            if entry.is_symlink() or not entry.is_file() or not entry.stat().st_size:
+            if is_link(entry) or not entry.is_file() or not entry.stat().st_size:
                 raise ValueError(f"暂存站点缺少有效入口：{path}")
         outputs = (*restored, Path(COMBINED_DIR.name), Path(report_path.name), Path(site.name))
         _publish_outputs(staging, dist, outputs)
