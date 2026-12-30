@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMS-Z · 虚拟 4S 电池包仿真</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <rect x="5" y="12" width="25" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="31" y="16" width="4" height="8" rx="1.5" fill="currentColor"/>
+          <rect x="9" y="17" width="4" height="6" rx="1" fill="#2dd4bf"/>
+          <rect x="15" y="17" width="4" height="6" rx="1" fill="#2dd4bf"/>
+          <rect x="21" y="17" width="4" height="6" rx="1" fill="#fbbf24"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">BMS-Z <span class="brand-divider">/</span> 虚拟 4S 电池包</div>
+        <div class="brand-sub">用大白话看懂每一拍 · 教学仿真，不连接真实电池</div>
+      </div>
+    </div>
+    <nav class="view-tabs" aria-label="视图切换">
+      <button id="tab-physics" class="view-tab active" type="button" data-view="physics">
+        <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M2.5 10h2.2l1.6-4.6 2.4 9.2 2.2-6.2 1.4 3.2h5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        真实仿真
+      </button>
+      <button id="tab-learn" class="view-tab" type="button" data-view="learn">
+        <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M8 3h4M9 3v4.2l-4.2 7.1A1.5 1.5 0 0 0 6.1 16.5h7.8a1.5 1.5 0 0 0 1.3-2.2L11 7.2V3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 12.2h5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        引导学习
+      </button>
+      <button id="tab-sim" class="view-tab" type="button" data-view="sim">
+        <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M6 4.2v11.6L16 10z" fill="currentColor"/></svg>
+        课程回放
+      </button>
+      <button id="tab-analog" class="view-tab" type="button" data-view="analog">
+        <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M2 10h2.2l1.4-3.6 2.2 7.2 1.6-4.2h1.8l1.4 3.2H18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        模拟电路
+      </button>
+      <button id="tab-library" class="view-tab" type="button" data-view="library">
+        <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M3.5 4.5h5a2 2 0 0 1 2 2v9.5a1.6 1.6 0 0 0-1.6-1.4H3.5zm13 0h-5a2 2 0 0 0-2 2v9.5a1.6 1.6 0 0 1 1.6-1.4h5.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        书本
+      </button>
+    </nav>
+    <div class="header-right">
+      <div id="run-state" class="run-state is-idle">
+        <span class="state-dot"></span>
+        <span id="run-state-text">正在载入…</span>
+      </div>
+      <button id="open-btn" class="btn btn-header" type="button">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+          <path d="M2.5 6.5a2 2 0 0 1 2-2h3l1.5 1.8h6.5a2 2 0 0 1 2 2v5.7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        打开 input.json
+      </button>
+    </div>
+  </header>
+
+  <div class="app-body" id="physics-view">
+    <aside class="sidebar">
+      <div class="side-intro">
+        <div class="eyebrow light">REAL-TIME PHYSICS</div>
+        <h2>真实物理仿真</h2>
+        <p>每节电芯都有开路电压、内阻、极化和温度；电流、开关和保护会互相影响，像真电池一样掉压、发热、回弹。</p>
+      </div>
+
+      <div id="physics-preset-list" class="scenario-list" role="list">
+        <div class="scenario-placeholder">正在准备物理模型…</div>
+      </div>
+
+      <div class="phys-controls">
+        <div class="phys-control-title">实时调节（立刻生效）</div>
+        <div class="mode-group" id="phys-mode-group" role="group" aria-label="工作模式">
+          <button type="button" data-mode="discharge" class="active">放电</button>
+          <button type="button" data-mode="charge">充电</button>
+          <button type="button" data-mode="rest">静置</button>
+        </div>
+        <label class="phys-slider">
+          <span>设定电流 <b id="phys-current-label">2.0 A</b></span>
+          <input id="phys-current" type="range" min="0.2" max="10" step="0.2" value="2">
+        </label>
+        <label class="phys-slider">
+          <span>环境温度 <b id="phys-ambient-label">25 °C</b></span>
+          <input id="phys-ambient" type="range" min="0" max="45" step="1" value="25">
+        </label>
+        <div class="phys-speed-label">时间快进</div>
+        <div class="speed-group phys-speed" id="phys-speed-group" role="group" aria-label="仿真速度">
+          <button type="button" data-speed="1">1×</button>
+          <button type="button" data-speed="10">10×</button>
+          <button type="button" data-speed="60">60×</button>
+          <button type="button" data-speed="240" class="active">240×</button>
+        </div>
+        <button id="phys-short-btn" class="btn btn-soft phys-short-btn" type="button">触发外部短路</button>
+      </div>
+
+      <div class="side-note">
+        <div class="eyebrow light">模型说明</div>
+        <p><b>电芯</b>　开路电压随电量变化，内阻随温度变化；负载撤掉后电压会因极化慢慢回弹。</p>
+        <p><b>发热</b>　欧姆热 + 极化热 + 可逆热，同时向环境散热；0 °C 内阻约是 25 °C 的 1.7 倍。</p>
+        <p><b>边界</b>　4 串 2 Ah 教学参数，不是任何真实电芯规格书；不连接真实电池。</p>
+      </div>
+
+      <div class="side-foot">
+        <span>4S · 2 Ah</span>
+        <span>Thevenin + Thermal + EKF</span>
+      </div>
+    </aside>
+
+    <main class="workspace" id="phys-workspace">
+      <section id="phys-lesson-panel" class="panel lesson-panel" hidden>
+        <div class="lesson-panel-head">
+          <div class="lesson-panel-heading">
+            <div class="eyebrow">GUIDED LAB</div>
+            <div class="lesson-panel-title">
+              <h2 id="phys-lesson-title"></h2>
+              <span id="phys-lesson-progress" class="lesson-progress-pill"></span>
+            </div>
+          </div>
+          <div class="lesson-panel-actions">
+            <button id="phys-lesson-restart" class="btn btn-soft" type="button">重做本课</button>
+            <button id="phys-lesson-exit" class="btn btn-soft" type="button">返回学习地图</button>
+          </div>
+        </div>
+        <p id="phys-lesson-goal" class="lesson-panel-goal"></p>
+        <div id="phys-lesson-steps" class="lesson-panel-steps"></div>
+        <div id="phys-lesson-current" class="lesson-panel-current"></div>
+      </section>
+
+      <section class="panel hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow" id="phys-hero-eyebrow">真实物理仿真 · 4S 2 Ah</div>
+          <h1 id="phys-hero-title">正在准备物理模型…</h1>
+          <p id="phys-hero-desc" class="hero-desc"></p>
+          <div class="hero-tags" id="phys-hero-tags"></div>
+        </div>
+        <div class="transport">
+          <div class="transport-main">
+            <button id="phys-play-btn" class="btn btn-primary" type="button" disabled>
+              <span id="phys-play-icon">⏸</span>
+              <span id="phys-play-label">暂停仿真</span>
+            </button>
+            <button id="phys-reset-btn" class="btn btn-soft" type="button" disabled>↺ 重新开始</button>
+          </div>
+          <div class="timeline-wrap">
+            <div class="timeline-labels">
+              <span id="phys-time-label">仿真时间 0.00 s</span>
+              <span id="phys-state-pill" class="phys-state-pill">准备中</span>
+            </div>
+            <div class="phys-progress-note">这是按物理方程实时推进的连续仿真，不是固定样本回放。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel pack-panel" id="phys-pack-panel" aria-label="4S 电池组实时仿真">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">BATTERY PACK SIMULATION</div>
+            <h2>电池组实时仿真</h2>
+          </div>
+          <div class="pack-head-stats">
+            <span id="phys-pack-state" class="pack-state-pill">准备中</span>
+            <span id="phys-pack-reading" class="threshold-count">-- V · -- A</span>
+          </div>
+        </div>
+        <div id="phys-pack-stage" class="pack-stage" role="img" aria-label="4S 电池组、BMS、主开关与外部负载的实时仿真示意图"></div>
+        <div class="pack-legend">
+          <span><i class="pack-legend-fill"></i>18650 电量窗 = 真实 SOC</span>
+          <span><i class="pack-legend-flow"></i>流动虚线 = 电流方向（放电从 P+ 流出 / 充电流入 P+）</span>
+          <span><i class="pack-legend-balance"></i>蓝框 = 均衡中</span>
+          <span><i class="pack-legend-fault"></i>红框 = 越线 / 保护锁存</span>
+          <span><i class="pack-legend-ntc"></i>橙色点 = NTC 测温探头</span>
+        </div>
+      </section>
+
+      <section class="panel afe-panel" id="phys-afe-panel" aria-label="模拟前端 BMS 采样链路">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">ANALOG FRONT-END · BMS MEASUREMENT CHAIN</div>
+            <h2>模拟前端：分压 → RC 滤波 → ADC 量化</h2>
+          </div>
+          <div class="diag-head-right">
+            <span id="afe-mode-pill" class="threshold-count">16-bit · 分压 0.400 · τ 1.00 ms</span>
+            <button id="afe-default-btn" class="btn btn-soft" type="button">恢复默认前端</button>
+          </div>
+        </div>
+        <p class="chart-caption">真实电芯端电压先经过 R1/R2 分压、RC 低通滤波，再由 ADC 量化成码值；BMS 的 OVP/UVP、EKF 与均衡都使用量化后的「BMS 测量」值。调节参数或点下方预设，观察 10-bit 量化、慢滤波和分压饱和如何改变保护与估算。</p>
+        <div class="afe-grid">
+          <div class="afe-controls">
+            <div class="inj-title">分压 / 滤波 / ADC 参数</div>
+            <label class="phys-slider afe-slider">
+              <span>上臂电阻 R1 <b id="afe-r1-label">30 kΩ</b></span>
+              <input id="afe-r1" type="range" min="10" max="200" step="1" value="30">
+            </label>
+            <label class="phys-slider afe-slider">
+              <span>下臂电阻 R2 <b id="afe-r2-label">20 kΩ</b></span>
+              <input id="afe-r2" type="range" min="10" max="200" step="1" value="20">
+            </label>
+            <label class="phys-slider afe-slider">
+              <span>滤波电阻 R <b id="afe-rc-r-label">10 kΩ</b></span>
+              <input id="afe-rc-r" type="range" min="1" max="100" step="1" value="10">
+            </label>
+            <label class="phys-slider afe-slider">
+              <span>滤波电容 C <b id="afe-rc-c-label">100 nF</b></span>
+              <input id="afe-rc-c" type="range" min="10" max="1000" step="10" value="100">
+            </label>
+            <div class="afe-bits-row">
+              <span>ADC 分辨率</span>
+              <div class="afe-bits" id="afe-bits-group" role="group" aria-label="ADC 分辨率">
+                <button type="button" class="afe-chip" data-afe-bits="10">10 bit</button>
+                <button type="button" class="afe-chip" data-afe-bits="12">12 bit</button>
+                <button type="button" class="afe-chip active" data-afe-bits="16">16 bit</button>
+              </div>
+            </div>
+            <div class="afe-presets" id="afe-presets">
+              <button type="button" class="afe-preset-btn" data-afe-preset="standard">标准 16-bit</button>
+              <button type="button" class="afe-preset-btn" data-afe-preset="12bit">12-bit 采样</button>
+              <button type="button" class="afe-preset-btn" data-afe-preset="10bit">10-bit 粗糙</button>
+              <button type="button" class="afe-preset-btn" data-afe-preset="slow">慢滤波 100 ms</button>
+              <button type="button" class="afe-preset-btn" data-afe-preset="saturate">分压饱和</button>
+            </div>
+            <div class="inj-note" id="afe-hint">默认：R1=30 kΩ、R2=20 kΩ、R=10 kΩ、C=100 nF、16-bit ADC。切到 10-bit 看量化台阶；切到慢滤波看 BMS 测量滞后；分压饱和会让 ADC 钳位并让 BMS 读到偏低电压。</div>
+          </div>
+          <div class="afe-results">
+            <div class="afe-derived">
+              <div class="afe-metric"><span>分压比 R2/(R1+R2)</span><b id="afe-ratio">0.4000</b></div>
+              <div class="afe-metric"><span>RC 时间常数 / 截止频率</span><b id="afe-tau">1.00 ms · 159.2 Hz</b></div>
+              <div class="afe-metric"><span>ADC 分辨率 / 单步 LSB</span><b id="afe-lsb">16 bit · 0.050 mV</b></div>
+              <div class="afe-metric"><span>电芯端等效 LSB</span><b id="afe-lsb-cell">0.13 mV</b></div>
+            </div>
+            <div id="afe-warning" class="afe-warning" hidden></div>
+            <div id="afe-chain" class="afe-chain"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-grid">
+        <article id="phys-story-card" class="panel story-panel" aria-live="polite"></article>
+        <article class="panel events phys-events">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">LIVE EVENTS</div>
+              <h2>刚刚发生了什么</h2>
+            </div>
+            <span id="phys-event-count" class="muted"></span>
+          </div>
+          <div id="phys-event-list" class="event-list"></div>
+        </article>
+      </section>
+
+      <section class="kpi-grid" id="phys-kpi-grid" aria-label="实时关键指标"></section>
+
+      <section class="panel cells-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">LIVE CELLS</div>
+            <h2>每节电芯的真实状态</h2>
+          </div>
+          <div class="cell-thresholds">
+            <span><i class="th-dot uv"></i>欠压 ≤ 3.00 V</span>
+            <span><i class="th-dot ov"></i>过压 ≥ 4.20 V</span>
+            <span id="phys-cell-note" class="threshold-count">4S · 2 Ah</span>
+          </div>
+        </div>
+        <div id="phys-cells-grid" class="cells-grid"></div>
+      </section>
+
+      <section class="panel diag-panel" id="phys-diag-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">FAULT INJECTION &amp; DIAGNOSTICS</div>
+            <h2>故障注入与诊断台</h2>
+          </div>
+          <div class="diag-head-right">
+            <span id="phys-dtc-count" class="threshold-count">0 个故障码</span>
+            <button id="inj-clear" class="btn btn-soft" type="button">清除全部注入</button>
+          </div>
+        </div>
+        <p class="chart-caption">模拟 HIL 台架的硬件故障注入：电压/温度/电流偏置只改变 BMS 的采样值，冷却失效会改变真实散热；触发保护时 Rust 引擎锁存 DTC 并记录首次保护动作的冻结帧（真实量 vs 采样量）。</p>
+        <div class="diag-grid">
+          <div class="inj-controls">
+            <div class="inj-title">注入开关与偏置</div>
+            <button id="inj-cooling" class="inj-toggle" type="button" aria-pressed="false">
+              <span class="inj-dot"></span>
+              <span>冷却失效（等效热阻 ×4）</span>
+              <b id="inj-cooling-label">未注入</b>
+            </button>
+            <label class="phys-slider inj-slider">
+              <span>3 号电芯电压采样偏置 <b id="inj-v-bias-label">+0.00 V</b></span>
+              <input id="inj-v-bias" type="range" min="-0.4" max="0.4" step="0.02" value="0">
+            </label>
+            <label class="phys-slider inj-slider">
+              <span>温度传感器偏置 <b id="inj-t-bias-label">+0 °C</b></span>
+              <input id="inj-t-bias" type="range" min="-20" max="20" step="1" value="0">
+            </label>
+            <label class="phys-slider inj-slider">
+              <span>电流传感器零点漂移 <b id="inj-i-bias-label">+0.0 A</b></span>
+              <input id="inj-i-bias" type="range" min="-10" max="10" step="0.5" value="0">
+            </label>
+            <div class="inj-note">复现示例：2 A 放电时电压偏置 +0.34 V 可让 3 号电芯误触发 OVP；电流零点 +8.5 A 可误触发 OCP；环境 30 °C 时温度偏置 +20 °C 可误触发 OT。保护锁存后点「重新开始」复位。</div>
+          </div>
+          <div class="diag-results">
+            <div class="diag-title">DTC 故障码</div>
+            <div id="phys-dtc-list" class="dtc-list"></div>
+          </div>
+          <div class="diag-freeze">
+            <div class="diag-title">冻结帧（首次保护动作时记录）</div>
+            <div id="phys-freeze" class="freeze-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="charts-grid phys-charts">
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">CELL VOLTAGE</div>
+              <h2>端电压怎么变</h2>
+            </div>
+            <div id="phys-voltage-legend" class="legend"></div>
+          </div>
+          <p class="chart-caption">实线是 4 节电芯的真实端电压，虚线是 3.00 V 欠压线和 4.20 V 过压线。负载越大、温度越低，电压瞬间掉得越深；撤掉负载后极化慢慢消散，电压回弹。</p>
+          <div id="phys-voltage-chart" class="chart-wrap"></div>
+        </article>
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">SOC</div>
+              <h2>真实电量 vs BMS 估算</h2>
+            </div>
+            <div class="legend">
+              <span><i style="--dot: var(--accent)"></i>真实 SOC</span>
+              <span><i style="--dot: #2563eb"></i>BMS 估算</span>
+              <span><i style="--dot: #16a34a"></i>开关接通</span>
+              <span><i style="--dot: #dc2626"></i>开关断开</span>
+            </div>
+          </div>
+          <p class="chart-caption">BMS 看不到真实电量：它靠电流积分 + 电压校正（EKF）来估算。两条线越接近，说明 BMS 估得越准。</p>
+          <div id="phys-soc-chart" class="chart-wrap"></div>
+        </article>
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">CURRENT</div>
+              <h2>电流怎么变</h2>
+            </div>
+            <div class="legend"><span><i style="--dot: #b45309"></i>实际电流</span></div>
+          </div>
+          <p class="chart-caption">正数是放电，负数是充电。放电超过 10 A 持续 0.2 秒触发过流保护（OCP）；超过 25 A 立即触发短路保护（SCD）。</p>
+          <div id="phys-current-chart" class="chart-wrap"></div>
+        </article>
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">TEMPERATURE</div>
+              <h2>温度怎么变</h2>
+            </div>
+            <div id="phys-temp-legend" class="legend"></div>
+          </div>
+          <p class="chart-caption">4 条彩线是 4 节电芯温度，灰色虚线是环境温度。大电流发热、向环境散热；超过 45 °C 或低于 0 °C 并持续 0.2 秒触发温度保护。</p>
+          <div id="phys-temp-chart" class="chart-wrap"></div>
+        </article>
+      </section>
+
+      <section class="panel report-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">MODEL NOTES</div>
+            <h2>这个“真实仿真”到底算了什么</h2>
+          </div>
+          <button id="phys-export-btn" class="btn btn-soft" type="button">保存本次记录 CSV</button>
+        </div>
+        <div class="phys-model-grid">
+          <div class="phys-model-item"><b>电芯电路</b>端电压 = OCV(SOC) − I·R0 − U_rc；一阶 RC 极化随时间指数衰减；R0、R1 随温度变化。放电电流为正、充电为负。</div>
+          <div class="phys-model-item"><b>发热与散热</b>发热 = I²R0 + U_rc²/R1 + 可逆熵热；同时按 (T − 环境温度)/R_th 向环境散热。</div>
+          <div class="phys-model-item"><b>BMS 与估算</b>保护：OVP/UVP/OCP/OT 去抖 0.2 s，SCD 立即锁存；开关动作延迟 30 ms；BMS 用 EKF 根据带噪电压和电流估算 SOC。</div>
+          <div class="phys-model-item"><b>参数边界</b>4 串 2 Ah NMC 风格教学参数：R0 = 26 mΩ、R1 = 16 mΩ、τ = 38 s、热容 38 J/K、热阻 8.5 K/W。不是产品模型。</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="app-body" id="learn-view" hidden>
+    <main class="workspace learn-workspace" id="learn-workspace">
+      <section class="panel learn-hero">
+        <div class="learn-hero-copy">
+          <div class="eyebrow">GUIDED LABS · 从入门到精通</div>
+          <h1>从入门到精通：在仿真里做实验</h1>
+          <p>10 门引导实验分成入门、进阶、综合挑战三个阶段：先建立电压/内阻/保护直觉，再观察 EKF 失配、热平衡、锁存时序与采样偏置诊断，最后在温度和电流约束下完成安全放电挑战。实验条件由 Rust 引擎实时判定，小测验在 Rust 后端批改，进度自动保存在本机。</p>
+        </div>
+        <div class="learn-progress-box">
+          <div class="learn-progress-head">
+            <span>学习进度</span>
+            <b id="learn-progress-text">正在载入…</b>
+          </div>
+          <div class="learn-progress-bar"><span id="learn-progress-fill"></span></div>
+          <div class="learn-progress-note">入门 5 门 → 进阶 4 门 → 综合挑战 1 门 · 全部由 Rust 判定与保存</div>
+          <button id="testbench-jump" class="btn btn-soft learn-jump-btn" type="button">跳到自动验收测试台 ↓</button>
+        </div>
+      </section>
+
+      <section id="learn-lesson-list" class="lesson-tiers" aria-label="学习任务列表">
+        <div class="scenario-placeholder">正在载入学习任务…</div>
+      </section>
+
+      <section class="panel testbench-panel" id="testbench-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">AUTOMATED TEST BENCH</div>
+            <h2>自动验收测试台</h2>
+          </div>
+          <span id="testbench-summary" class="threshold-count">正在载入测试计划…</span>
+        </div>
+        <p class="chart-caption">在 Rust 中对独立仿真实例无头运行验收用例（不会打断当前仿真台）：覆盖标称放电、保护边界、采样故障诊断和高温降流策略；每个用例给出通过/失败与实测证据。</p>
+        <div id="testbench-plan-list" class="testbench-grid">
+          <div class="scenario-placeholder">正在载入测试计划…</div>
+        </div>
+        <div id="testbench-report" class="testbench-report" hidden></div>
+      </section>
+
+      <section class="panel learn-tip">
+        <strong>怎么学？</strong>
+        <span>点一门课会自动载入对应预置并跳到真实仿真台；左侧可随时调模式、电流、环境温度和快进速度。完成观察步骤后，解说区会变成小测验，通过后进度自动保存。综合挑战需要同时控制环境温度和设定电流，建议先完成进阶课程。下方的自动验收测试台用 Rust 独立运行回归用例，可导出 JSON 报告；它不会影响你当前正在运行的仿真状态。</span>
+      </section>
+    </main>
+  </div>
+
+  <div class="app-body" id="sim-view" hidden>
+    <aside class="sidebar">
+      <div class="side-intro">
+        <div class="eyebrow light">CHOOSE A STORY</div>
+        <h2>选一个场景看它怎么跑</h2>
+        <p>点一下场景就会自动播放。上方会用大白话告诉你：现在发生了什么、为什么、接下来会怎样。</p>
+      </div>
+
+      <div id="scenario-list" class="scenario-list" role="list">
+        <div class="scenario-placeholder">正在读取场景列表…</div>
+      </div>
+
+      <button id="open-side-btn" class="open-card" type="button">
+        <span class="open-card-icon" aria-hidden="true">＋</span>
+        <span class="open-card-text">
+          <strong id="open-card-title">打开 input.json</strong>
+          <small id="open-card-sub">用自己的输入文件跑一遍</small>
+        </span>
+      </button>
+
+      <div class="side-note">
+        <div class="eyebrow light">先记住三件事</div>
+        <p><b>安全线</b>　单节电芯 3.00–4.20 V；太低或太高都会保护。<br><b>不急着一拍就断</b>　电压越线要连续 0.2 秒才动作；读数或远程指令太旧也会断。</p>
+        <p><b>仅教学演示</b>　数字是合成的，不连真实电池。</p>
+      </div>
+
+      <div class="side-foot">
+        <span>virtual-4S-v1</span>
+        <span id="engine-version">Rust engine</span>
+      </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+      <div id="fatal-banner" class="fatal-banner" hidden>
+        <div class="fatal-copy">
+          <strong id="fatal-title">遇到问题</strong>
+          <span id="fatal-text"></span>
+        </div>
+        <button id="fatal-close" class="fatal-close" type="button" aria-label="关闭错误提示">×</button>
+      </div>
+
+      <section class="panel hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow" id="hero-eyebrow">正在准备场景</div>
+          <h1 id="hero-title">正在载入仿真…</h1>
+          <p id="hero-desc" class="hero-desc">马上就好。</p>
+          <div class="hero-tags" id="hero-tags"></div>
+        </div>
+        <div class="transport">
+          <div class="transport-main">
+            <button id="play-btn" class="btn btn-primary" type="button" disabled>
+              <span id="play-icon">▶</span>
+              <span id="play-label">运行仿真</span>
+            </button>
+            <button id="reset-btn" class="btn btn-icon" type="button" title="回到开头" aria-label="回到开头" disabled>↺</button>
+            <button id="prev-btn" class="btn btn-icon" type="button" title="上一拍" aria-label="上一拍" disabled>‹</button>
+            <button id="next-btn" class="btn btn-icon" type="button" title="下一拍" aria-label="下一拍" disabled>›</button>
+            <div class="speed-group" id="speed-group" role="group" aria-label="播放速度">
+              <button type="button" data-speed="0.5">0.5×</button>
+              <button type="button" data-speed="1" class="active">1×</button>
+              <button type="button" data-speed="2">2×</button>
+              <button type="button" data-speed="4">4×</button>
+            </div>
+          </div>
+          <div class="timeline-wrap">
+            <div class="timeline-labels">
+              <span id="tick-label">第 0 / 0 拍</span>
+              <span id="time-label">t = 0.00 s</span>
+            </div>
+            <input id="timeline" class="timeline" type="range" min="0" max="0" value="0" step="1" aria-label="播放进度" disabled>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-grid">
+        <article id="story-card" class="panel story-panel" aria-live="polite"></article>
+        <article class="panel events">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">STORY TIMELINE</div>
+              <h2>关键事件</h2>
+            </div>
+            <span id="event-count" class="muted"></span>
+          </div>
+          <div id="event-list" class="event-list"></div>
+        </article>
+      </section>
+
+      <section class="kpi-grid" id="kpi-grid" aria-label="关键指标"></section>
+
+      <section class="panel cells-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">4 CELLS</div>
+            <h2>每节电芯现在多少伏</h2>
+          </div>
+          <div class="cell-thresholds">
+            <span><i class="th-dot uv"></i>低于 3.00 V：欠压</span>
+            <span><i class="th-dot ov"></i>高于 4.20 V：过压</span>
+            <span id="cell-count-label" class="threshold-count">4 节</span>
+          </div>
+        </div>
+        <div id="cells-grid" class="cells-grid"></div>
+      </section>
+
+      <section class="charts-grid">
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">HOW VOLTAGE MOVES</div>
+              <h2>每节电芯的电压怎么变</h2>
+            </div>
+            <div id="voltage-legend" class="legend"></div>
+          </div>
+          <p class="chart-caption">四条彩线是 4 节电芯；橙色虚线是 3.00 V 欠压线，红色虚线是 4.20 V 过压线；黑色竖线是当前播放位置。点一下图表可以跳到那一拍。</p>
+          <div id="voltage-chart" class="chart-wrap"></div>
+        </article>
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">CHARGE &amp; SWITCH</div>
+              <h2>还剩多少电、开关通不通</h2>
+            </div>
+            <div class="legend">
+              <span><i style="--dot: var(--accent)"></i>剩余电量</span>
+              <span><i style="--dot: #16a34a"></i>开关接通</span>
+              <span><i style="--dot: #dc2626"></i>开关断开</span>
+              <span><i style="--dot: #d97706"></i>有保护动作</span>
+            </div>
+          </div>
+          <p class="chart-caption">上面曲线是剩余电量（纵轴自动放大，方便看清水面变化）；下面两条色带分别表示开关状态和有没有触发保护。点一下图表可以跳到那一拍。</p>
+          <div id="soc-chart" class="chart-wrap"></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel inspector">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">TECHNICAL DETAILS</div>
+              <h2>本拍细节（给想深入的人）</h2>
+            </div>
+            <span id="tick-chip" class="tick-chip">#0</span>
+          </div>
+          <div id="status-grid" class="status-grid"></div>
+          <div class="fault-box">
+            <div class="fault-box-head">
+              <span>已触发的保护（不会自动恢复）</span>
+              <span id="fault-count" class="muted"></span>
+            </div>
+            <div id="fault-chips" class="fault-chips"></div>
+          </div>
+          <p id="inspector-note" class="inspector-note"></p>
+        </article>
+
+        <article class="panel report-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">RUN REPORT</div>
+              <h2>这一次的运行记录</h2>
+            </div>
+            <div class="export-actions">
+              <button class="btn btn-soft" type="button" data-export="report" disabled>保存报告 JSON</button>
+              <button class="btn btn-soft" type="button" data-export="trace" disabled>保存轨迹 CSV</button>
+              <button class="btn btn-soft" type="button" data-export="input" disabled>保存输入 JSON</button>
+            </div>
+          </div>
+          <div id="report-grid" class="report-grid"></div>
+          <p class="report-note">
+            这是 Rust 引擎按课程 <code>virtual-4S-v1</code> 规则算出的确定性结果，和 <code>code/course/project.py</code> 同口径。
+            只作教学演示，不连接真实电池，也不构成硬件在环或安全认证依据。
+          </p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="app-body" id="analog-view" hidden>
+    <aside class="sidebar analog-side">
+      <div class="side-intro">
+        <div class="eyebrow light">ANALOG CIRCUIT LAB</div>
+        <h2>模拟电路实验室</h2>
+        <p>选择实验，拖动滑块，对照电路和波形。</p>
+        <select id="analog-jump" aria-label="快速选择电路实验"></select>
+        <button class="btn btn-soft" id="open-bench" type="button">＋ 自由搭建与示波器</button>
+      </div>
+      <div id="analog-lab-list" class="analog-lab-list"></div>
+      <div class="side-foot">
+        <span>公式实时计算</span>
+        <span id="analog-side-progress"></span>
+      </div>
+    </aside>
+    <main class="workspace" id="analog-workspace">
+      <section class="panel analog-hero">
+        <div class="analog-hero-copy">
+          <div class="eyebrow">ANALOG CIRCUITS · 交互实验</div>
+          <h1>模拟电路实验室</h1>
+          <p>从分压和采样出发，探索谐振、整流、晶体管开关、运算放大器与振荡器。可以任选实验，进度自动保存在本机。</p>
+        </div>
+        <div class="analog-progress-box">
+          <div class="learn-progress-head">
+            <span>实验进度</span>
+            <b id="analog-progress-text"></b>
+          </div>
+          <div class="learn-progress-bar"><span id="analog-progress-fill"></span></div>
+          <div class="learn-progress-note">通过记录保存在本机，复位参数不影响进度。</div>
+          <button id="analog-open-book" class="btn btn-soft learn-jump-btn" type="button">去书本看模拟电路 →</button>
+        </div>
+      </section>
+      <section id="analog-lab-stage"></section>
+      <section class="panel learn-tip">
+        <strong>怎么学？</strong>
+        <span>每一关先看实时电路和波形，再拖动右侧滑块观察节点电压、增益、截止频率或 ADC 码值怎么变；完成“过关任务”后本关自动打勾并保存。遇到不懂的公式，点本关右上角“去书里看相关章节”，读完可按“回到模拟电路”继续。</span>
+      </section>
+    </main>
+  </div>
+
+  <div class="library-body" id="library-view" hidden>
+    <aside class="library-side">
+      <div class="side-intro">
+        <div class="eyebrow light">OFFLINE BOOKS</div>
+        <h2>随书查阅</h2>
+        <p>课程与两卷书已内置，断网也能读。先看“配套仿真”，或者直接搜索你不懂的词。</p>
+      </div>
+      <div class="library-search-box">
+        <input id="library-search-input" type="search" placeholder="搜一搜：欠压、SOC、MOS、保护…" autocomplete="off" aria-label="搜索书本内容">
+        <button id="library-search-clear" class="library-search-clear" type="button" title="清空搜索" aria-label="清空搜索">×</button>
+      </div>
+      <div id="library-categories" class="library-categories" role="tablist" aria-label="书本分类"></div>
+      <div id="library-toc" class="library-toc"></div>
+      <div class="side-foot">
+        <span>已内置 <b id="library-count">0</b> 篇</span>
+        <span id="library-size"></span>
+      </div>
+    </aside>
+    <main class="library-main" id="library-main">
+      <div id="library-home" class="library-home">
+        <div class="panel library-hero">
+          <div class="eyebrow">READ ALONG</div>
+          <h1>边看仿真，边翻书</h1>
+          <p>仿真里的每一条保护规则、每一个时间限制，书里都有更完整的前因后果。先从当前仿真相关的章节看起，或者从左边的书架挑一本。</p>
+          <div class="library-hero-tags">
+            <span class="tag"><b>120</b> 篇内置文章</span>
+            <span class="tag">连续课程 24 课</span>
+            <span class="tag">BMS 实战 32 章 + 附录</span>
+            <span class="tag">模拟电路之路</span>
+            <span class="tag accent">断网可读</span>
+          </div>
+        </div>
+        <section id="library-related" class="library-section"></section>
+        <section id="library-category-cards" class="library-category-cards"></section>
+        <div class="panel library-tip">
+          <strong>怎么配合仿真看？</strong>
+          <span>在「仿真台」看到不懂的现象，点解说卡片右下角的「去书里看相关章节」；读完可按「回到仿真」继续播放。</span>
+        </div>
+      </div>
+
+      <article id="library-reader" class="library-reader" hidden>
+        <div class="reader-toolbar">
+          <button id="reader-back-home" class="btn btn-soft" type="button">← 返回书架</button>
+          <div id="reader-crumb" class="reader-crumb"></div>
+          <button id="reader-back-sim" class="btn btn-soft" type="button">回到真实仿真</button>
+        </div>
+        <div class="reader-sheet">
+          <header class="reader-head">
+            <div class="eyebrow" id="reader-category"></div>
+            <h1 id="reader-title"></h1>
+            <div id="reader-meta" class="reader-meta"></div>
+            <div id="reader-compass" class="reader-compass"></div>
+            <div id="reader-related" class="reader-related"></div>
+          </header>
+          <div id="reader-content" class="book-content"></div>
+          <footer class="reader-pager">
+            <button id="reader-prev" class="btn btn-soft" type="button">← 上一篇</button>
+            <button id="reader-next" class="btn btn-soft" type="button">下一篇 →</button>
+          </footer>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="file-input" type="file" accept=".json,application/json" hidden>
+</div>
+<script src="markdown.js"></script>
+<script src="experiments.js"></script>
+<dialog id="bench" aria-labelledby="bench-title">
+  <header><strong id="bench-title">自由搭建 · 电路实验台</strong><button id="example-dc">分压示例</button><button data-demo="C">RC 充放电</button><button data-demo="L">RL 上电</button><button data-demo="D">二极管导通</button><button id="clear-dc">清空</button><button id="undo-dc">撤销</button><button id="close-dc">返回实验 ×</button></header>
+  <div class="dc-tools"><button data-part="V">＋ 电压源</button><button data-part="R">＋ 电阻</button><button data-part="C">＋ 电容</button><button data-part="L">＋ 电感</button><button data-part="D">＋ 二极管</button><button data-part="G">＋ 接地</button>
+    <label id="dc-field"><span></span> <input type="number" step="any" id="dc-value"></label>
+    <button id="rotate-dc">旋转</button><button id="delete-dc">删除选中</button></div>
+  <div class="bench-grid">
+    <svg id="dc-board" viewBox="0 0 960 420" aria-label="电路画布"></svg>
+    <section id="scope">
+      <strong>瞬态示波器</strong>
+      <div><select id="drive" aria-label="所有电源激励"><option value="step">上电阶跃</option><option value="pulse">后半程归零</option></select>
+      <label>时长 <input type="number" step="any" value="100" id="duration"> ms</label></div>
+      <div><select id="probe" aria-label="测量通道"></select><button id="trace">运行瞬态</button></div>
+      <svg id="wave" viewBox="0 0 320 154" aria-label="瞬态波形"></svg>
+      <input id="cursor" type="range" min="1" max="500" value="250" aria-label="波形游标">
+      <output id="reading" aria-live="polite"></output>
+    </section>
+  </div>
+  <div id="dc-status" role="status"></div>
+  <small>点击或拖入元件，依次点击端点接线，同一端点可分支，交叉处不相连。正方向从左到右或从上到下。画布显示直流稳态，示波器从零储能开始。拖动波形读数。</small>
+</dialog>
+<script src="dc.js"></script>
+<script src="analog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

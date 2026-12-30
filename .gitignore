@@ -70,3 +70,7 @@ book/dist/
 skills-lock.json
 .venv-os01/
 .venv-case01-pre/
+
+# Rust 桌面仿真 app 的构建产物（Tauri 生成的 schema 缓存也不入库）
+/bms-sim/target/
+/bms-sim/gen/
